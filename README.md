@@ -63,7 +63,6 @@ Brasil). Suporta múltiplas bancas e formatos de alternativa.
 
 ## Observações
 
-- Projeto não é repositório git.
 - Não há testes automatizados (`npm test` apenas imprime mensagem).
 - As melhorias e limitações do importador estão em
   `importador/README_PROXY.md`.
