@@ -1,0 +1,167 @@
+{
+  "versao": "1.0",
+  "prova": {
+    "instituicao": "Instituição de Ensino Exemplo",
+    "banca": "Banca Exemplo",
+    "edital": "Edital nº 01/2026",
+    "cargo": "Professor de Língua Portuguesa",
+    "esfera": "estadual",
+    "estado": "CE",
+    "municipio": "Fortaleza",
+    "ano": 2026,
+    "data_prova": "2026-08-16",
+    "caderno": "Tipo A"
+  },
+  "arquivos": [
+    {
+      "nome": "prova_exemplo.pdf",
+      "caminho": "provas_baixadas/estaduais/prova_exemplo.pdf",
+      "hash": null,
+      "tipo": "prova"
+    }
+  ],
+  "textos_base": [
+    {
+      "identificador": "TEXTO_1",
+      "titulo": "Texto de referência",
+      "conteudo": "Conteúdo fictício do texto-base utilizado nas questões.",
+      "pagina_inicio": 2,
+      "pagina_fim": 3
+    }
+  ],
+  "questoes": [
+    {
+      "numero_original": "1",
+      "secao": "Conhecimentos específicos",
+      "disciplina": "Língua Portuguesa",
+      "assunto": "Interpretação textual",
+      "tipo": "multipla_escolha",
+      "enunciado": "De acordo com o texto-base, qual alternativa apresenta a interpretação adequada?",
+      "alternativas": [
+        {"letra": "A", "texto": "Primeira alternativa."},
+        {"letra": "B", "texto": "Segunda alternativa."},
+        {"letra": "C", "texto": "Terceira alternativa."},
+        {"letra": "D", "texto": "Quarta alternativa."}
+      ],
+      "gabarito": "B",
+      "status": "valida",
+      "pagina_inicio": 4,
+      "pagina_fim": 4,
+      "textos_base": ["TEXTO_1"],
+      "detalhes_discursivos": null,
+      "revisao": {
+        "status": "pendente",
+        "revisada": false,
+        "observacoes": []
+      },
+      "avisos": []
+    },
+    {
+      "numero_original": "2",
+      "secao": "Conhecimentos específicos",
+      "disciplina": "Língua Portuguesa",
+      "assunto": "Variação linguística",
+      "tipo": "certo_errado",
+      "enunciado": "A variação linguística deve ser considerada no ensino de língua portuguesa.",
+      "alternativas": [],
+      "gabarito": "Certo",
+      "status": "valida",
+      "pagina_inicio": 5,
+      "pagina_fim": 5,
+      "textos_base": [],
+      "detalhes_discursivos": null,
+      "revisao": {
+        "status": "pendente",
+        "revisada": false,
+        "observacoes": []
+      },
+      "avisos": []
+    },
+    {
+      "numero_original": "3",
+      "secao": "Conhecimentos específicos",
+      "disciplina": "Língua Portuguesa",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "enunciado": "Questão fictícia posteriormente anulada pela banca.",
+      "alternativas": [],
+      "gabarito": null,
+      "status": "anulada",
+      "pagina_inicio": 6,
+      "pagina_fim": 6,
+      "textos_base": [],
+      "detalhes_discursivos": null,
+      "revisao": {
+        "status": "pendente",
+        "revisada": false,
+        "observacoes": ["Questão anulada conforme gabarito oficial."]
+      },
+      "avisos": []
+    },
+    {
+      "numero_original": "4",
+      "secao": "Conhecimentos específicos",
+      "disciplina": "Língua Portuguesa",
+      "assunto": "Análise do discurso",
+      "tipo": "multipla_escolha",
+      "enunciado": "Questão cujo gabarito não foi localizado na extração.",
+      "alternativas": [
+        {"letra": "A", "texto": "Primeira alternativa."},
+        {"letra": "B", "texto": "Segunda alternativa."},
+        {"letra": "C", "texto": "Terceira alternativa."},
+        {"letra": "D", "texto": "Quarta alternativa."}
+      ],
+      "gabarito": null,
+      "status": "sem_gabarito",
+      "pagina_inicio": 7,
+      "pagina_fim": 7,
+      "textos_base": [],
+      "detalhes_discursivos": null,
+      "revisao": {
+        "status": "pendente",
+        "revisada": false,
+        "observacoes": ["Gabarito não identificado."]
+      },
+      "avisos": ["Conferir o gabarito oficial."]
+    },
+    {
+      "numero_original": "5",
+      "secao": "Prova discursiva",
+      "disciplina": "Língua Portuguesa",
+      "assunto": "Ensino de língua portuguesa",
+      "tipo": "discursiva",
+      "enunciado": "Elabore um texto dissertativo em resposta à proposta apresentada.",
+      "alternativas": [],
+      "gabarito": null,
+      "status": "valida",
+      "pagina_inicio": 8,
+      "pagina_fim": 9,
+      "textos_base": ["TEXTO_1"],
+      "detalhes_discursivos": {
+        "proposta": "Discuta os desafios do ensino de língua portuguesa na educação básica.",
+        "excerto_motivador": "Excerto fictício utilizado como motivação para a resposta.",
+        "orientacoes": "Redija um texto dissertativo com argumentação consistente.",
+        "criterios": "Adequação temática, argumentação, coesão e domínio da norma escrita."
+      },
+      "revisao": {
+        "status": "pendente",
+        "revisada": false,
+        "observacoes": []
+      },
+      "avisos": []
+    }
+  ],
+  "diagnostico": {
+    "total_paginas": 9,
+    "questoes_detectadas": 5,
+    "questoes_objetivas": 4,
+    "questoes_discursivas": 1,
+    "gabaritos_identificados": 2,
+    "textos_base_identificados": 1,
+    "pendencias": [
+      "Conferir o gabarito da questão 4.",
+      "Confirmar a anulação da questão 3."
+    ],
+    "revisao_concluida": false
+  }
+}

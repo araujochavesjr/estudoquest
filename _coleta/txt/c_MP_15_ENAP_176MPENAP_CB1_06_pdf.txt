@@ -1,0 +1,232 @@
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+• Cada um dos itens das provas objetivas está vinculado ao comando que imediatamente o antecede. De acordo com o comando a que cada um deles esteja vinculado, marque, na Folha de Respostas, para cada item: o campo designado com o código C, caso julgue o item CERTO; ou o campo designado com o código E, caso julgue o item ERRADO. A ausência de marcação ou a marcação de ambos os campos não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a Folha de Respostas, único documento válido para a correção das suas provas objetivas.
+• Nos itens que avaliam noções de informática, a menos que seja explicitamente informado o contrário, considere que todos os programas mencionados estão em configuração-padrão, em português, que o mouse está configurado para pessoas destras, que expressões como clicar, clique simples e clique duplo referem-se a cliques com o botão esquerdo do mouse e que teclar corresponda à operação de pressionar uma tecla e, rapidamente, liberá-la, acionando-a apenas uma vez. Considere também que não há restrições de proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+• Em suas provas, caso haja item(ns) constituído(s) pela estrutura Situação hipotética:... seguida de Assertiva:..., os dados apresentados como situação hipotética deverão ser considerados como premissa(s) para o julgamento da assertiva proposta.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de provas poderão ser utilizados para anotações, rascunhos etc.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+
+CONHECIMENTOS BÁSICOS
+
+1
+
+O conceito de planejamento surgiu no final do século
+
+XIX, na Inglaterra, como um conceito vinculado ao
+
+planejamento de cidades. Data dessa época, por exemplo,
+
+4 o conceito de “cidade-jardim” (Howard, 1902), segundo o
+
+qual se poderia planejar uma cidade, distribuindo-se
+
+espacialmente suas funções, a fim de tornar o espaço mais
+
+7 agradável a todos. Esse conceito gerou forte impacto na área
+
+de urbanismo do século passado, com o aparecimento de
+
+várias cidades-jardim ao redor do mundo. Até essa época,
+
+10 planejamento era função estritamente técnica do urbanista
+
+ou do arquiteto, considerados uma espécie de visionários.
+
+Com a criação da União Soviética, no início da década de 20
+
+13 do século passado, outra vertente de planejamento
+
+apareceu: o planejamento econômico centralizado. Sob essa
+
+ótica, o Estado teria completo controle sobre os recursos e
+
+16 os distribuiria de acordo com planos e metas determinados
+
+por políticos ou burocratas. Já a partir da década de 70 do
+
+século passado, o conceito de planejamento não era mais
+
+19 tão visto como um instrumento técnico e, sim, como um
+
+instrumento político capaz de moldar e de articular os
+
+diversos interesses envolvidos no processo de intervenção
+
+22 de políticas públicas. O planejador deveria ser o mediador
+
+dos interesses da sociedade no processo, e o resultado final
+
+deveria ser encontrado preferivelmente em consenso.
+
+José Antônio Puppim de Oliveira. Desafios do planejamento em políticas públicas: diferentes visões e práticas. Internet: <www.scielo.br> (com adaptações).
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+Considerando as estruturas linguísticas e os sentidos do texto — Desafios do planejamento em políticas públicas: diferentes visões e práticas —, julgue os próximos itens.
+1 Infere-se do texto que o conceito de planejamento sempre esteve relacionado à construção de cidades planejadas.
+2 Mantendo-se a correção gramatical e os sentidos originais do texto, seu segundo período poderia ser assim reescrito: O conceito de cidade-jardim, por exemplo, proposto por Howard (1902), data dessa época. De acordo com esse conceito, uma cidade poderia ser planejada por meio da distribuição espacial de suas funções, com a finalidade de tornar o espaço mais aprazível para as pessoas.
+3 A locução “capaz de” (R.20) poderia, sem prejuízo do sentido original do texto, ser substituída por para.
+4 A correção gramatical do texto seria mantida caso o trecho “Com a criação (...) apareceu” (R. 12 a 14) fosse assim reescrito: No início da década de 20 do século passado, outra vertente de planejamento apareceu, relacionada a criação da União Soviética.
+5 Depreende-se do texto que, após 1970, o Estado planejador passou a agir, considerando como premissa o fato de que a técnica propicia o consenso necessário à consecução de políticas públicas.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+
+1
+
+As mudanças políticas, sociais e culturais, nos últimos
+
+vinte anos, fizeram-se sentir no âmbito do direito
+
+administrativo e, mais especificamente, na forma de
+
+4 administrar a coisa pública. Diante dessa nova realidade,
+
+para atender às necessidades fundamentais da sociedade de
+
+forma eficaz e com o menor custo possível, a administração
+
+7 pública precisou aperfeiçoar sua atuação, afastando-se da
+
+administração burocrática e adotando uma administração
+
+gerencial.
+
+10
+
+A antiga forma de administrar empregada pela
+
+administração pública calcava-se essencialmente em
+
+uma gestão eivada de processos burocráticos, criados
+
+13 para evitar desvios de recursos públicos, o que a tornava
+
+pouco ágil, pouco econômica e ineficiente. A nova
+
+administração gerencial tende a simplificar a atividade do
+
+16 gestor público sem afastá-lo, porém, da legalidade absoluta,
+
+uma vez que dispõe de valores públicos que devem ser bem
+
+empregados para garantir que os direitos fundamentais dos
+
+19 cidadãos sejam atendidos.
+
+Assim, implementou-se a administração gerencial e,
+
+para isso, foi necessário que os agentes públicos mudassem
+
+22 suas posturas e se adequassem para desenvolver a nova
+
+gestão pública. O novo gestor público precisou lançar mão
+
+de técnicas de gestão utilizadas pela iniciativa privada e
+
+25 verificou, ainda, que era necessário o acompanhamento
+
+constante da execução das atividades propostas, para que
+
+efetivamente se chegasse a uma gestão eficiente, uma
+
+28 gestão por resultados.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+Para levar a cabo o novo modelo de gestão pública, será preciso adotar novas tecnologias e promover condições 31 de trabalho adequadas, assim como mudanças culturais, desenvolvimento pessoal dos agentes públicos, planejamento de ações e controle de resultados.
+Maria Denise Abeijon Pereira Gonçalves. A gestão pública adaptada ao novo paradigma da eficiência. Internet: <www.egov.ufsc.br> (com adaptações).
+De acordo com as ideias do texto A gestão pública adaptada ao novo paradigma da eficiência,
+6 há relação de causa e efeito entre as transformações políticas, sociais e culturais e as mudanças ocorridas no âmbito da administração pública.
+7 a concepção de administração gerencial apresenta aspectos positivos e negativos: por um lado, abre espaço para a desburocratização dos processos e, por outro, pode provocar o desrespeito à legalidade no atendimento das demandas da população pelo gestor estatal.
+8 o conceito de gestão pública eficiente relaciona-se ao emprego de técnicas de administração consagradas pelas empresas do setor privado e ao controle constante dos processos e dos resultados.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+Acerca das estruturas linguísticas do texto A gestão pública adaptada ao novo paradigma da eficiência, julgue os itens subsecutivos.
+9 Sem prejuízo para a correção gramatical e para os sentidos originais do texto, o vocábulo “eivada” (R.12) poderia ser substituído por repleta.
+10 Na linha 29, a correção gramatical do trecho seria mantida, caso se inserisse acento indicativo de crase no vocábulo “a” que compõe a locução “a cabo”.
+11 As vírgulas empregadas nas linhas 4 e 6 isolam segmento de natureza adverbial: “para atender (...) custo possível”.
+12 A correção gramatical do período seria preservada ao se substituir “implementou-se” (R.20) por foi implementada.
+Com base no Manual de Redação da Presidência da República, julgue os itens a seguir, relativos ao formato e à linguagem das correspondências oficiais.
+13 A concisão é um princípio da redação oficial que tem por finalidade dar objetividade ao trabalho da administração pública.
+14 Na redação de um documento oficial subscrito por funcionário público de um ministério e endereçado ao ministro desse órgão, deve-se empregar o fecho “Cordialmente,”, por se tratar de destinatário detentor de cargo hierarquicamente superior ao do remetente.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+15 O relatório é um documento que contém informações sobre tarefas executadas e(ou) sobre fatos ou ocorrências no serviço público.
+16 Em uma correspondência oficial, dirigida ao presidente da Câmara dos Deputados, o vocativo a ser usado deve ser “Excelentíssimo Senhor Presidente”.
+17 Em correspondências encaminhadas pelo presidente da República, é facultativa a apresentação de identificação de cargo ou nome do emissor.
+Com relação ao sistema político brasileiro e às relações entre Estado, governo e administração pública, julgue os itens seguintes.
+18 O Conselho Nacional de Defesa Civil, assim como outros conselhos do Estado, conta com representantes de vários ministérios e órgãos do governo.
+19 São formas de governo a federação, a confederação e o governo único.
+20 Ao instituir um teto para o preço dos medicamentos, aumentar a taxa de juros ou determinar a diminuição de impostos, o governo estabelece um controle indireto na economia.
+21 O Brasil é uma república federativa presidencialista, uma vez que o seu chefe de Estado e de governo, o presidente da República, é eleito democraticamente e por tempo limitado.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+A respeito das reformas administrativas no Brasil e da organização administrativa da União, julgue os itens a seguir.
+22 A Constituição Federal de 1988 representou um avanço à descentralização do poder público, uma vez que acrescentou poderes à administração indireta por meio da flexibilização de suas normas operacionais.
+23 A administração federal foi o foco do Plano Diretor da Reforma do Aparelho do Estado, que também incluiu as administrações estaduais e municipais.
+24 A reforma administrativa de 1967, realizada por meio do Decreto-lei n.º 200, ampliou a administração indireta, transferindo atividades para fundações e empresas públicas.
+Tendo como referência as disposições do Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal (Decreto n.º 1.171/1994), da Lei n.º 8.112/1990 e alterações e da Lei n.º 8.429/1992, julgue os próximos itens.
+25 Ao negar publicidade a ato oficial, o servidor público comete ato de improbidade administrativa que atenta contra os princípios da administração pública.
+26 As competências da comissão de ética não incluem aplicar penalidade a servidor público que esteja na condição de contratado temporariamente.
+27 Na situação em que se sentir prejudicado, o servidor público terá o direito de negar-se a atualizar seus dados cadastrais.
+28 Ao servidor público que recusar fé a documentos públicos será aplicada a penalidade de advertência.
+29 As sanções decorrentes de prejuízos ao erário causados por servidor que se tenha enriquecido ilicitamente podem recair a seu sucessor, até o limite do valor da herança.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+As visitas oficiais de chefes de Estado e altas autoridades a um país normalmente são resultado de relações cordiais entre os países envolvidos e indicam o propósito e o esforço de se manter a cordialidade das relações. Julgue os itens a seguir, acerca de visitas ocorridas recentemente no continente americano.
+30 Em visita recente à Bolívia, o Papa Francisco defendeu o papel desempenhado pela Igreja Católica em relação aos indígenas durante a chamada Conquista da América.
+31 Na visita da presidenta Dilma Rousseff a Washington, o presidente Obama declarou que, para o seu governo, o Brasil é uma potência global, e não apenas regional.
+Impressiona a velocidade com que surgem novas tecnologias; algumas delas, pouco úteis; outras, revolucionárias. Julgue os itens seguintes, sobre acontecimentos referentes a tecnologias.
+32 O recente voo do avião Impulse, movido a energia solar, atesta os avanços tecnológicos do mundo contemporâneo e sinaliza para a possibilidade de utilização dessa tecnologia em diversos setores, contribuindo para a redução da emissão de gases poluentes na atmosfera.
+33 Após treze anos de uso contínuo, a Estação Espacial Internacional, uma iniciativa multinacional, foi desativada porque suas estruturas alcançaram o limite da vida útil.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+No final da década passada, o mundo assistiu a uma crise financeira, cujos resquícios persistem ainda hoje nos países com economias mais frágeis. Considerando esse contexto, julgue os próximos itens.
+34 No quadro atual da economia mundial, as crises tendem a ser cíclicas e, em geral, também se globalizam.
+35 Uma das consequências da crise financeira grega foi o retorno da moeda nacional, o dracma, para as contas públicas, ao passo que o euro foi mantido para uso comercial.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+A figura da página anterior ilustra uma janela do Word 2010 em um computador com o sistema operacional Windows 7, na qual foi aberto o documento Dicas do Word 2010. Com relação a essa figura e ao programa Word 2010, julgue os próximos itens.
+
+36 O Word 2010 tem vários modos de exibição, e o documento em questão está aberto no modo de exibição Layout de Impressão.
+
+37 Na situação mostrada, se o documento denominado Dicas do
+
+Word 2010 tiver sido o único aberto no programa Word, ao se
+
+clicar no botão
+
+, no canto superior direito da janela,
+
+esse documento será fechado e o Word permanecerá
+
+aberto.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+A figura da página anterior ilustra uma pasta de trabalho aberta em uma janela do programa Excel 2010, em um computador com o sistema operacional Windows 7. A respeito dessa figura e do Excel 2010, julgue os itens que se seguem.
+38 O resultado apresentado na célula G3 pode ter sido obtido mediante a execução da seguinte sequência de operações: selecionar a célula G3; digitar a fórmula =SE(E3<$E$12;$G$11;SE(E3<$E$13;$G$12;$G$13)); pressionar
+a tecla «.
+39 Os valores contidos nas células de E3 a E8 podem ter sido obtidos mediante a execução do seguinte procedimento:
+clicar na célula E3; digitar =MÉDIA(B3:D3); teclar «; clicar
+na célula E3; arrastar o canto inferior direito da célula E3 até a célula E8.
+40 Os resultados apresentados nas células do segmento de coluna de F3 a F8 podem ter sido obtidos mediante a execução da seguinte sequência de operações: selecionar a região F3:F8 (deixando a célula F3 ativa); digitar a fórmula =PROCV(E3;$A$11:$C$15;3;FALSO); pressionar e
+manter pressionada a tecla §; em seguida, pressionar a tecla «.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+A respeito da figura acima apresentada, do Internet Explorer 11 e de segurança da informação, julgue os itens a seguir. 41 Para ativar o recurso Filtro SmartScreen do Internet Explorer
+11, na barra de comandos, o usuário deve clicar o botão , apontar para Filtro SmartScreen no menu
+apresentado e clicar em Ativar Filtro SmartScreen. 42 Trackwares são programas que rastreiam a atividade do
+sistema, reúnem informações do sistema ou rastreiam os hábitos do usuário, retransmitindo essas informações a organizações de terceiros.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+Considerando a proposição P: “Se João se esforçar o bastante, então João conseguirá o que desejar”, julgue os itens a seguir. 43 A proposição “João não se esforça o bastante ou João
+conseguirá o que desejar” é logicamente equivalente à proposição P. 44 A proposição “Se João não conseguiu o que desejava, então João não se esforçou o bastante” é logicamente equivalente à proposição P. 45 Se a proposição “João desejava ir à Lua, mas não conseguiu” for verdadeira, então a proposição P será necessariamente falsa. 46 A negação da proposição P pode ser corretamente expressa por “João não se esforçou o bastante, mas, mesmo assim, conseguiu o que desejava”.
+A partir dos argumentos apresentados pelo personagem Calvin na tirinha acima mostrada, julgue os seguintes itens. 47 Considerando o sentido da proposição “Os ignorantes é que
+são felizes”, utilizada por Calvin no segundo quadrinho, é correto afirmar que a negação dessa proposição pode ser expressa por “Não só os ignorantes são felizes”.
+
+CESPE | CEBRASPE – MPENAP – Aplicação: 2015
+48 Considere que o argumento enunciado por Calvin na tirinha seja representado na forma: “P: Se for ignorante, serei feliz; Q: Se assistir à aula, não serei ignorante; R: Serei feliz; S: Logo, não assistirei à aula”, em que P, Q e R sejam as premissas e S seja a conclusão, é correto afirmar que essa representação constitui um argumento válido.
+Determinado órgão público é composto por uma diretoria geral e quatro secretarias; cada secretaria é formada por três diretorias; cada diretoria tem quatro coordenações; cada coordenação é constituída por cinco divisões, com um chefe e sete funcionários subalternos em cada divisão.
+A respeito desse órgão público, julgue os itens seguintes, sabendo que cada executivo e cada funcionário subalterno só pode ocupar um cargo nesse órgão.
+49 O referido órgão possui mais de 2.000 servidores.
+50 Se, entre onze servidores previamente selecionados, forem escolhidos: sete para compor determinada divisão, um para chefiar essa divisão, um para a chefia da coordenação correspondente, um para a diretoria e um para a secretaria, haverá menos de 8.000 maneiras distintas de se fazer essas escolhas.
+
+

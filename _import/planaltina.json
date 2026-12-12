@@ -1,0 +1,1245 @@
+{
+  "arquivo": "p_144037.pdf",
+  "total_paginas": 18,
+  "total_questoes": 40,
+  "total_gabaritos": 0,
+  "identificacao": {
+    "instituicao": "Prefeitura Municipal de Planaltina/GO",
+    "banca": "INSTITUTO ACCESS",
+    "ano": 2026,
+    "disciplina": "Tipo 1 Professor Pedagogo"
+  },
+  "ocr": false,
+  "total_textos_base": 0,
+  "textos_base": [],
+  "questoes": [
+    {
+      "numero": 1,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "A advogada Gabriela, de quarenta anos, tentou dietas rigorosas e treinos intensos para \"perder\" o peso da pandemia,masnão\"teve\"sucesso. Os verbos destacados na frase encontram-se conjugados,respectivamente,no:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "\"perder\" no particípio regular e \"teve\" no pretérito imperfeitodosubjuntivo."
+        },
+        {
+          "letra": "B",
+          "texto": "\"perder\" no infinitivo pessoal e \"teve\" no pretérito imperfeitodoindicativo."
+        },
+        {
+          "letra": "C",
+          "texto": "\"perder\" no infinitivo impessoal e \"teve\" no pretérito perfeitodoindicativo."
+        },
+        {
+          "letra": "D",
+          "texto": "\"perder\" no particípio irregular e \"teve\" no pretérito perfeitodoindicativo."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 2,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "O texto aborda o uso de canetas emagrecedoras por indivíduos que não atendem aos critérios clínicos exigidos, destacando riscos médicos, fiscalização insuficiente e motivação estética predominante nos casosnarrados. De acordo com o texto-base, analise as afirmações a seguireassinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "AfiscalizaçãonoReinoUnidoevitaquepessoassem necessidade clínica comprem canetas emagrecedoras, pois as farmácias online realizam verificaçõesrigorosas."
+        },
+        {
+          "letra": "B",
+          "texto": "O caso da mulher que faleceu na Paraíba demonstra queousosupervisionadodascanetaspodeprovocar eventos fatais mesmo quando há acompanhamento médicoadequado."
+        },
+        {
+          "letra": "C",
+          "texto": "A situação de Gabriela e Andrew evidencia que ambos utilizam as canetas emagrecedoras movidos por razões estéticas, embora não se enquadrem nas indicaçõesclínicasprevistas."
+        },
+        {
+          "letra": "D",
+          "texto": "A ampliação dos critérios de prescrição no Brasil, ocorrida em 2025, eliminou a necessidade de avaliação clínica prévia para pessoas com IMC inferioratrinta."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 3,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "\"Há também o risco de perda de massa muscular\", piora dacomposiçãocorporaleefeitosanfona. Sintaticamente, é correto afirmar que, na oração destacada,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o verbo \"há\" tem sentido de existência e, por isso, configura oração sem sujeito, já que se trata de verbo impessoal cujo complemento é \"o risco de perdademassamuscular\"."
+        },
+        {
+          "letra": "B",
+          "texto": "o verbo \"há\" possui sujeito oculto, recuperável pelo contexto, e \"o risco de perda de massa muscular\" funcionacomopredicativo."
+        },
+        {
+          "letra": "C",
+          "texto": "o predicado da oração é formado apenas por \"há também\", cabendo a \"o risco de perda de massa muscular\"afunçãodeadjuntoadnominal."
+        },
+        {
+          "letra": "D",
+          "texto": "o termo \"o risco de perda de massa muscular\" constitui sujeito simples, e o verbo \"há\" permanece no singular por concordância obrigatória com o primeironúcleo."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 4,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "O corpo reage \"à perda\" de peso elevando hormônios da fome[...]. Em relação ao sinal indicativo de crase, é correto afirmar que,nestafrase,",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "a forma \"à perda\" decorre da existência subentendida de um termo antecedente feminino, o que impõe a contração entre a preposição \"a\" e o artigoassociadoaotermoretomado."
+        },
+        {
+          "letra": "B",
+          "texto": "a ocorrência de \"à perda\" decorre da regência do verbo \"reagir\", que exige a preposição \"a\", somada ao artigo feminino que determina o substantivo \"perda\",formandoacontraçãoobrigatória."
+        },
+        {
+          "letra": "C",
+          "texto": "o acento grave em \"à perda\" se explica porque \"perda\" funciona como núcleo de um complemento nominal, justificando a contração com a preposição exigidapeloadjetivocorrespondente."
+        },
+        {
+          "letra": "D",
+          "texto": "a presença de \"à perda\" resulta de uma locução prepositiva fixa, em que o artigo feminino integra a formação lexical e não se relaciona à regência verbal de\"reagir\"."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 5,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Apesar da eficácia, há riscos importantes. O uso sem necessidade clínica ainda gera incertezas, principalmentequandofeitodeformaintermitente. Considerandoacoesãoeacoerêncianotrechoacima,é corretoafirmarque:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o trecho \"há riscos importantes\" funciona como conclusão do parágrafo, indicando fechamento do argumento e ausência de continuidade lógica na fraseseguinte."
+        },
+        {
+          "letra": "B",
+          "texto": "a expressão \"o uso sem necessidade clínica\" funciona como retomada anafórica de \"eficácia\", reforçando a ideia de que somente medicamentos eficazesdispensamindicaçãomédica."
+        },
+        {
+          "letra": "C",
+          "texto": "a relação entre \"gera incertezas\" e \"principalmente quando feito de forma intermitente\" estabelece oposição entre as duas ideias, criando ruptura na coerêncialógicadoperíodo."
+        },
+        {
+          "letra": "D",
+          "texto": "o conector \"apesar da eficácia\" estabelece relação concessiva que introduz oposição entre o resultado positivo sugerido pela eficácia e a ideia de risco, garantindo coerência ao contraste argumentativo que estruturaoperíodo."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 6,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "O texto-base apresenta situações em que expressões são utilizadas tanto em sentido literal quanto em construções que podem sugerir efeitos de sentido ampliados, dependendo do contexto e da carga semânticaenvolvida. De acordo com o texto-base, analise as afirmações a seguireassinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A referência a \"efeito sanfona\", ao tratar das oscilações de peso, é empregada em sentido denotativo, pois o texto descreve exatamente o movimentofísicodeumasanfona."
+        },
+        {
+          "letra": "B",
+          "texto": "A expressão \"perdeu peso rapidamente\", usada para descrever a situação de Andrew, encontra-se em sentido denotativo, pois designa de maneira literal a reduçãoefetivademassacorporal."
+        },
+        {
+          "letra": "C",
+          "texto": "A expressão \"uso inadequado\", empregada para caracterizaraaquisiçãodascanetasnoReinoUnido, apresenta valor conotativo, pois confere sentido figurado ao termo \"uso\" ao relacioná-lo a comportamentosarriscados."
+        },
+        {
+          "letra": "D",
+          "texto": "O segmento \"forte redução do apetite\", referente aos efeitos sentidos por Gabriela, constitui exemplo de conotação, porque \"redução\" extrapola seu sentido usual para sugerir impacto emocional associado ao emagrecimento."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 7,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Especialistas reforçam que o foco desses medicamentos étratardoenças,nãodesejosestéticos. Considerando a significação das palavras no enunciado acima,écorretoafirmarque:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o vocábulo \"desejos\" apresenta valor estritamente denotativo de necessidades fisiológicas, sendo utilizado para caracterizar impulsos orgânicos relacionadosaotratamentomédico."
+        },
+        {
+          "letra": "B",
+          "texto": "o termo \"foco\" é empregado em sentido metafórico abstrato, indicando finalidade ou propósito central dos medicamentos, e não referência concreta a pontofocaloupercepçãovisual."
+        },
+        {
+          "letra": "C",
+          "texto": "o termo \"estéticos\" é usado para qualificar características físicas objetivas mensuráveis, sem relação com preferências pessoais ou construções culturais."
+        },
+        {
+          "letra": "D",
+          "texto": "a palavra \"doenças\" está empregada com valor conotativo, sugerindo figuras de linguagem associadas ao comportamento social e não a condiçõesclínicasconcretas."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 8,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "No Reino Unido, farmácias online fazem verificações superficiais,permitindousoinadequado,commaisdeum milhãodepessoasutilizandoomedicamentoatéagora. Considerando a concordância verbal na frase acima, é corretoafirmarque:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o verbo \"fazem\" poderia flexionar no singular sem prejuízo da correção, uma vez que o sujeito pode ser interpretado globalmente como coletivo sintático, admitindoconcordâncialógica."
+        },
+        {
+          "letra": "B",
+          "texto": "a flexão plural de \"fazem\" decorre da presença do termo \"mais de um milhão de pessoas\", que exerce força atrativa sobre o verbo, reforçando a concordância com o substantivo \"pessoas\" em posiçãoadjacente."
+        },
+        {
+          "letra": "C",
+          "texto": "a forma verbal \"fazem\" estabelece concordância com o termo \"verificações superficiais\", que funciona como núcleo do sujeito devido ao seu papel semânticodealvodaação."
+        },
+        {
+          "letra": "D",
+          "texto": "o verbo \"fazem\" concorda corretamente com o núcleo do sujeito \"farmácias\", sendo as demais estruturas — como os gerúndios \"permitindo\" e \"utilizando\" e o sintagma \"mais de um milhão de pessoas\" — elementos acessórios que não interferem na determinação do sujeito nem na flexão verbal. Informática Básica"
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 9,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "AnaliseasseguintesfuncionalidadesdoMS-Word: I.O recurso \"Controlar Alterações\" permite que as edições feitas em um documento sejam rastreadas, facilitandoarevisãoecolaboraçãoentreváriosusuários. II.A \"Mala Direta\" é uma ferramenta que permite criar documentos personalizados (cartas, etiquetas, envelopes) a partir de uma fonte de dados, como uma planilhadoExcel. III.O \"Verificador Ortográfico e Gramatical\" analisa o texto em busca de erros de digitação e gramática, sugerindocorreções. Estãocorretasasafirmativas:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I,IIeIII."
+        },
+        {
+          "letra": "B",
+          "texto": "I,apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "IeII,apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "IIeIII,apenas."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Noções de Informática",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 10,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Um computador está com vários programas abertos (navegador, editor de texto, planilha) e começa a apresentar lentidão. O sistema operacional precisa gerenciar o acesso desses programas ao processador e à memória RAM. Qual função do sistema operacional é responsável por essa tarefa, garantindo que todos os programas tenham a oportunidade de serem executados?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Gerenciamentodearquivos."
+        },
+        {
+          "letra": "B",
+          "texto": "Gerenciamentoderede."
+        },
+        {
+          "letra": "C",
+          "texto": "Gerenciamentodeprocessoseescalonamento."
+        },
+        {
+          "letra": "D",
+          "texto": "Gerenciamentodedispositivosdeentradaesaída."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Noções de Informática",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar",
+      "imagens": [
+        "data:image/png;base64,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"
+      ]
+    },
+    {
+      "numero": 11,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "AnaliseosseguintescomandosdoMS-DOS: I.DIR: lista o conteúdo do diretório atual (arquivos e subdiretórios). II.CD:permitenavegarentreosdiretórios(pastas). III.COPY:utilizadoparacopiararquivosdeumlocalpara outro. Estãocorretasasafirmativas:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I,IIeIII."
+        },
+        {
+          "letra": "B",
+          "texto": "IeII,apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "IIeIII,apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "I,apenas."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Noções de Informática",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 12,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Software fundamental que atua como intermediário entre o hardware do computador e o usuário, gerenciando os recursos do sistema e fornecendo uma interface para a execução de aplicativos. Qual das alternativas abaixo correspondeaestesoftware?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Antivírus."
+        },
+        {
+          "letra": "B",
+          "texto": "PacotedeEscritório."
+        },
+        {
+          "letra": "C",
+          "texto": "SistemaOperacional(SO)."
+        },
+        {
+          "letra": "D",
+          "texto": "NavegadordeInternet."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Noções de Informática",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 13,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Analise as seguintes funcionalidades comuns aos navegadores web como Google Chrome e Mozilla Firefox: I Navegação por abas (guias), que permite abrir várias páginaswebnamesmajaneladonavegador. II.Histórico de navegação, que armazena uma lista dos sitesvisitadospelousuário. III.Favoritos (ou Marcadores), que permite salvar os endereçosdesitesparaacessorápidonofuturo. Estãocorretasasafirmativas:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "IeII,apenas."
+        },
+        {
+          "letra": "B",
+          "texto": "IIeIII,apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "I,apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "I,IIeIII."
+        }
+      ],
+      "secao": "",
+      "textos_base": [],
+      "disciplina": "Noções de Informática",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 19,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Durante a elaboração de uma campanha institucional sobre prevenção de acidentes, a Secretaria de Comunicação decidiu incluir o nome e a imagem do Prefeito como elemento central de identidade visual. A Controladoria alertou que a ação poderia contrariar princípios constitucionais aplicáveis à publicidade oficial. O gestor de comunicação defendeu que a estratégia aumentaria o engajamento social. Diante do conflito entre estratégia de comunicação e parâmetros constitucionais,assinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O princípio da moralidade admite personalização de campanhasemcasosdeinteressesocial."
+        },
+        {
+          "letra": "B",
+          "texto": "A publicidade é válida se aumentar a participação da comunidade."
+        },
+        {
+          "letra": "C",
+          "texto": "A inclusão de elementos de promoção pessoal viola diretamente o princípio da impessoalidade e a vedaçãodoart.37,§1º,daCF."
+        },
+        {
+          "letra": "D",
+          "texto": "A eficiência permite adaptação da publicidade para fins de gestão, ainda que personalize agentes públicos."
+        }
+      ],
+      "secao": "Conhecimentos Gerais",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 20,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Em uma auditoria anual, verificou-se que diversas unidadesadministrativas do Municípiovinham praticando atos de contratação direta sem respaldo legal, justificando-senaurgênciadasdemandasenaescassez de pessoal. Durante a análise, a equipe técnica apontou que, mesmo diante de situações emergenciais, a Administração deve observar estritamente os comandos dosartigos37a43daConstituiçãoFederal,queimpõem balizas para a atuação estatal, especialmente quanto à legalidade, formas de provimento de cargos e limites de autonomia decisória. Diante deste contexto, assinale a alternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Aurgênciaadministrativaautorizaaflexibilizaçãodos princípiosconstitucionaisdaAdministraçãoPública."
+        },
+        {
+          "letra": "B",
+          "texto": "Os artigos 37 a 43 da Constituição Federal determinam observância obrigatória aos princípios e regrasdelegalidade,exigindoquequalquerformade contratação siga processo legalmente previsto, ainda quehajaurgênciaadministrativa."
+        },
+        {
+          "letra": "C",
+          "texto": "A Constituição permite contratação direta quando o gestoratesta\"necessidadeadministrativarelevante\"."
+        },
+        {
+          "letra": "D",
+          "texto": "A observância aos artigos 37 a 43 da CF é recomendável, mas não obrigatória para atos administrativosdeurgência."
+        }
+      ],
+      "secao": "Conhecimentos Gerais",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 21,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Um candidato aprovado apresentou diploma universitário, mas não comprovou idade mínima exigida em lei para o cargo. Alegou que a competência profissional deveria prevalecer sobre a restrição etária. A comissão de posse consultou a Constituição, que trata dos requisitos gerais para ingresso em cargos públicos. Diantedacontrovérsia,assinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O candidato não pode tomar posse sem cumprir todos os requisitos legais, pois a CF exige atendimentointegralàscondiçõesprevistasemlei."
+        },
+        {
+          "letra": "B",
+          "texto": "Orequisitoetárioérelativoepodeserflexibilizado."
+        },
+        {
+          "letra": "C",
+          "texto": "Ocandidatopodeassumirocargoenquantoaguarda completaraidademínima."
+        },
+        {
+          "letra": "D",
+          "texto": "A idade mínima só tem validade se constar expressamentenoedital,nãonalei."
+        }
+      ],
+      "secao": "Conhecimentos Gerais",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 22,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Um município decidiu criar um \"Tribunal Municipal de Contas\" com competências equivalentes às de um Tribunal de Contas estadual, alegando necessidade de controle mais rigoroso dos gastos locais. A Procuradoria alertou que a medida poderia confrontar a estrutura do Estado definida pela Constituição Federal (CF), que distribui funções de controle entre diferentes instituições. Após debate jurídico, buscou-se esclarecer os limites municipais.Assinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A CF autoriza Municípios a instituírem qualquer órgãonecessárioaocontrole."
+        },
+        {
+          "letra": "B",
+          "texto": "O Município pode criar órgão julgador de contas se houverautonomiafinanceira."
+        },
+        {
+          "letra": "C",
+          "texto": "A CF não permite que Municípios criem órgãos com competências típicas de Tribunais de Contas, pois a estrutura do Estado define tais funções como estaduaisoufederais."
+        },
+        {
+          "letra": "D",
+          "texto": "AestruturadoEstadoéapenasreferencial."
+        }
+      ],
+      "secao": "Conhecimentos Gerais",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 23,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Durante a execução de serviços de iluminação pública, um cabo energizado, mal fixado pela empresa contratada, causou choque elétrico em um morador. A empresa alegou que a responsabilidade seria do Município,responsávelpelaredeelétrica.AProcuradoria analisou o caso à luz do regime constitucional de responsabilidadecivil.Assinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Tanto o Município quanto a empresa prestadora respondem objetivamente pelos danos decorrentes daprestaçãodeserviçopúblico."
+        },
+        {
+          "letra": "B",
+          "texto": "A empresa só responde se houver culpa comprovada."
+        },
+        {
+          "letra": "C",
+          "texto": "AresponsabilidadeéexclusivamentedoMunicípio."
+        },
+        {
+          "letra": "D",
+          "texto": "Aresponsabilidadedependedeprevisãocontratual."
+        }
+      ],
+      "secao": "Conhecimentos Gerais",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 24,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Uma servidora em função gratificada alegou que não poderia cumprir jornada de 8 horas, pois seu cargo efetivo previa 6 horas diárias. A chefia informou que o Estatuto fixa regras próprias para funções gratificadas, independentemente do cargo de origem. Em discussão administrativa, buscou-se solução coerente com a norma estatutária.Assinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ocupantes de função gratificada devem cumprir jornadade8horas,conformeoEstatuto,aindaqueo cargodeorigemtenhajornadainferior."
+        },
+        {
+          "letra": "B",
+          "texto": "Ajornadasomenteaumentasehouvercompensação porhorasextras."
+        },
+        {
+          "letra": "C",
+          "texto": "Ajornadadeveseguirocargodeorigem."
+        },
+        {
+          "letra": "D",
+          "texto": "Ajornadapodeserreduzidaporacordoindividual."
+        }
+      ],
+      "secao": "Conhecimentos Gerais",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 25,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Durante uma investigação sobre contratos públicos, constatou-se que um diretor municipal celebrou convênios com entidades privadas sem autorização legal expressa. Ele alegou possuir delegação verbal do Prefeito. A Lei Orgânica Municipal (LOM), contudo, impõe limites claros ao exercício de competências e à delegação entre Poderes e agentes. Considerando o cenário,assinaleaalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Convêniosindependemdeautorizaçãolegal."
+        },
+        {
+          "letra": "B",
+          "texto": "A delegação é inválida, pois a LOM veda delegação de competências fora das hipóteses expressamente previstas."
+        },
+        {
+          "letra": "C",
+          "texto": "Aautorizaçãolegislativaéopcionalquandooobjetivo ésocial."
+        },
+        {
+          "letra": "D",
+          "texto": "A delegação verbal é válida desde que testemunhadaporservidores."
+        }
+      ],
+      "secao": "Conhecimentos Gerais",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 26,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "A análise sociológica da educação abrange diversas correntes que interpretam o papel da instituição escolar na estrutura social, destacando-se as teorias crítico-reprodutivistas, que veem a escola como um instrumento de manutenção da hegemonia da classe dominante. Louis Althusser, em sua obra clássica, classifica a escola como o Aparelho Ideológico de Estado (AIE) dominante nas formações capitalistas maduras, substituindo o papel que outrora pertencia à Igreja. Considerando a especificidade da análise althusseriana sobre o funcionamento da escola, assinale aalternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Garante a mobilidade social ascendente ao selecionar os mais aptos com base exclusivamente no mérito individual, independentemente da origem declassedosestudantes."
+        },
+        {
+          "letra": "B",
+          "texto": "Inculca a ideologia dominante através de um processo prolongado de segregação das crianças, dissimulando seu conteúdo ideológico sob a aparência de um ambiente neutro e desprovido de ideologia."
+        },
+        {
+          "letra": "C",
+          "texto": "Opera primordialmente através da violência física e da repressão direta para garantir a obediência dos alunos às normas estabelecidas pelo Estado burguês."
+        },
+        {
+          "letra": "D",
+          "texto": "Promove a transformação social ao capacitar os alunos das classes trabalhadoras com conhecimentos críticos que lhes permitem derrubar asestruturasdepodervigentes."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 27,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "A Companhia de Jesus, ao desembarcar no Brasil Colônia em 1549, instituiu o primeiro sistema educacional organizado no território, pautado em um documento normativo oficializado em 1599 que padronizava currículos, métodos e a gestão escolar em todos os colégios jesuítas globais. Esse sistema, caracterizado por uma rígida disciplina e pelo ensino das humanidades clássicas, utilizava métodos pedagógicos que visavam não apenas a instrução intelectual, mas a formação moral e religiosa do indivíduo. Considerando o impacto e as características metodológicas do Ratio Studiorum na história da educação brasileira, assinale a alternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Baseava-se no ensino das humanidades, retórica, filosofia e teologia, utilizando a preleção, a repetição e a emulação como estratégias centrais para garantir afixaçãodoconteúdoeadisciplinadiscente."
+        },
+        {
+          "letra": "B",
+          "texto": "Priorizava a formação técnica e profissionalizante dos indígenas e colonos, visando atender às demandas imediatas da economia agroexportadora açucareiradacolônia."
+        },
+        {
+          "letra": "C",
+          "texto": "Focava exclusivamente na alfabetização em língua vernácula, negligenciando o ensino do latim e da gramática clássica em favor de uma educação práticaeutilitária."
+        },
+        {
+          "letra": "D",
+          "texto": "Adotava uma abordagem dialógica e experimental, incentivando a crítica às estruturas coloniais e promovendo a autonomia intelectual dos estudantes atravésdapesquisacientífica."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 28,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "A Pedagogia Histórico-Crítica, formulada por Dermeval Saviani, contrapõe-se tanto às pedagogias tradicionais quanto às pedagogias novas (não-diretivas), propondo a valorizaçãodoconteúdosistematizadocomoinstrumento de compreensão e transformação da realidade social. Nessa perspectiva, o trabalho educativo é entendido como o ato de produzir, direta e intencionalmente, em cada indivíduo singular, a humanidade que é produzida histórica e coletivamente pelo conjunto dos homens. Considerando os passos metodológicos propostos por essa teoria para a prática educativa, analise as afirmativasaseguir. I.O ponto de partida da prática pedagógica é a \"prática social\", um denominador comum onde professor e alunos se encontram, embora possuam níveis de compreensãodistintossobrearealidade. II.A \"catarse\" representa o momento culminante do processo educativo, configurando-se como a incorporação efetiva dos instrumentos culturais pelo aluno,permitindo-lheumanovaleituradapráticasocial. III.A metodologia deve centrar-se na \"autonomia espontânea\" do aluno, onde o professor atua apenas como facilitador, evitando intervenções diretas na transmissão de conteúdos para não cercear a liberdade criativa. Estácorretooqueseafirmaem:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I,IIeIII."
+        },
+        {
+          "letra": "B",
+          "texto": "IeIIIapenas."
+        },
+        {
+          "letra": "C",
+          "texto": "IIeIIIapenas."
+        },
+        {
+          "letra": "D",
+          "texto": "IeIIapenas."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 29,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "O financiamento da educação básica no Brasil sofreu alterações estruturais profundas com a promulgação da Emenda Constitucional nº 108/2020 e a sanção da Lei nº 14.113/2020, que regulamentou o novo Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação (Novo FUNDEB). A nova legislação tornou o fundo permanente e alterou a lógica de distribuição da complementação da União, visando reduzir as desigualdades regionais e locais. Considerando as novas modalidades de repasse da União estabelecidas pelo Novo FUNDEB, assinale a alternativacorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Extinguiu o critério de valor por aluno, passando a distribuir os recursos federais baseando-se unicamente no número total de habitantes de cada município,independentementedasmatrículas."
+        },
+        {
+          "letra": "B",
+          "texto": "Determinou que a totalidade dos recursos da complementação da União (100%) deve ser destinada exclusivamente ao pagamento de aposentadorias e pensões dos profissionais do magistério."
+        },
+        {
+          "letra": "C",
+          "texto": "Instituiu um modelo híbrido de complementação composto pelo VAAF (Valor Aluno Ano Fundeb), VAAT (Valor Aluno Ano Total) e VAAR (Valor Aluno Ano por Resultados), ampliando a participação federalnofundo."
+        },
+        {
+          "letra": "D",
+          "texto": "Manteve a estrutura anterior de complementação única de 10% do valor total do fundo, distribuída apenas aos estados que não atingem o valor mínimo nacionalporaluno."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 30,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "ALeideDiretrizeseBasesdaEducaçãoNacional(LDB- Lei nº 9.394/1996) define os princípios e fins da educação nacional, bem como a organização dos sistemas de ensino e as incumbências dos entes federados e das unidades escolares. Um dos pilares da legislaçãoéagestãodemocráticadoensinopúblico,que deve ser implementada conforme as peculiaridades de cada sistema, garantindo a participação da comunidade escolar e local em conselhos escolares ou equivalentes. Acerca das disposições da LDB sobre a gestão democrática e a autonomia das escolas, registre V, para asafirmativasverdadeiras,eF,paraasfalsas: (__)Os sistemas de ensino definirão as normas da gestão democrática do ensino público na educação básica, garantindo a participação dos profissionais da educação na elaboração do projeto pedagógico da escola. (__)A legislação determina que a escolha dos diretores de escola deve ocorrer, obrigatoriamente em todo o território nacional, por meio de concurso público de provasetítulos,vedandoeleiçõesdiretas. (__)As unidades escolares públicas de educação básica terão assegurados graus progressivos de autonomia pedagógica e administrativa e de gestão financeira, observadas as normas gerais de direito financeiro público. (__)A participação das comunidades escolar e local em conselhos escolares ou equivalentes é facultativa, cabendo a cada diretor decidir sobre a conveniência de suaimplementaçãonaunidadeescolar. Após análise, assinale a alternativa que apresenta a sequênciacorretadositensacima,decimaparabaixo:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "V,F,F,V."
+        },
+        {
+          "letra": "B",
+          "texto": "V,V,V,F."
+        },
+        {
+          "letra": "C",
+          "texto": "V,F,V,F."
+        },
+        {
+          "letra": "D",
+          "texto": "F,F,V,V. Conhecimentos específicos"
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 31,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "No campo educacional, o currículo constitui-se como território de disputas políticas, culturais e epistemológicas, transcendendo sua dimensão prescritiva. As múltiplas camadas curriculares − como o prescrito, o oculto e o real − tensionam o papel do pedagogo, sobretudo frente à implementação de documentos como a Base Nacional Comum Curricular - BNCC e as Diretrizes Curriculares Nacionais - DCNs, queregulam,masnãoesgotam,oprocessoformativo. À luz dessas discussões, assinale a alternativa que apresenta um entendimento compatível com as implicaçõescríticasdocurrículonapráticapedagógica.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A operacionalização da base curricular comum deve desconsiderar os elementos implícitos das práticas escolares, de modo a evitar interferências subjetivas que comprometam a fidelidade dos conteúdos ao projetopedagógicoinstitucional."
+        },
+        {
+          "letra": "B",
+          "texto": "A análise das diferentes expressões do currículo requer compreender que os documentos oficiais orientam a ação docente, mas não determinam integralmente o que se realiza no cotidiano escolar, marcado por múltiplas mediações e disputas simbólicas."
+        },
+        {
+          "letra": "C",
+          "texto": "A distinção entre currículo prescrito e real torna-se irrelevante na medida em que as diretrizes nacionais definem, com precisão, os direitos de aprendizagem, o que assegura a equivalência entre intenção e efetividadedaaçãopedagógica."
+        },
+        {
+          "letra": "D",
+          "texto": "A presença da BNCC como parâmetro normativo permite reduzir a fragmentação das práticas, conferindo ao pedagogo uma função de garantia da linearidade curricular por meio da supervisão dos planejamentosdidáticosemtemporeal."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 32,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Considerando as teorias pedagógicas que fundamentam a prática docente no âmbito da educação escolar, analise as proposições abaixo e identifique aquela cuja compreensão está em consonância com pressupostos críticosdeformaçãohumana.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A escola, no campo das pedagogias críticas, é entendida como espaço autônomo de reconstrução simbólica, devendo preservar-se de influências contextuais para manter a integridade dos processos cognitivos."
+        },
+        {
+          "letra": "B",
+          "texto": "A atuação docente, no paradigma libertador, subordina-se à prática de escuta sensível, conduzida por estratégias intuitivas, com foco na experiência emocional como centro estruturante do vínculo pedagógico."
+        },
+        {
+          "letra": "C",
+          "texto": "A concepção de aprendizagem, nas abordagens pedagógicas de viés crítico, está vinculada à apropriação de saberes historicamente sistematizados, articulando práticas educativas à mediaçãoconscientedarealidadesocial."
+        },
+        {
+          "letra": "D",
+          "texto": "As propostas pedagógicas pautadas na transformação social privilegiam o espontaneísmo da cultura popular como eixo metodológico, priorizando os saberes tácitos em detrimento das estruturas cognitivasformais."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 33,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Apesar de haver distinções conceituais e operacionais entre a proposta de educação integral e os enfoques interdisciplinares no currículo, ambas as abordagens, quando articuladas no interior do projeto pedagógico escolar, podem potencializar os processos de formação humananasdimensõesética,estética,cognitiva,sociale política. Diante das informações apresentadas, é pertinenteocorrer:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A concentração da gestão pedagógica nas áreas do conhecimento prioritárias, otimizando a carga horária das disciplinas com maior impacto nos índices oficiaisdedesempenhoeducacional."
+        },
+        {
+          "letra": "B",
+          "texto": "A reorganização do tempo e dos espaços escolares, favorecendo práticas que integrem os saberes disciplinares com experiências formativas que considerem o estudante em sua pluralidade e historicidade."
+        },
+        {
+          "letra": "C",
+          "texto": "A substituição progressiva dos conteúdos escolares tradicionais por eixos temáticos integradores, assegurando que as práticas educativas sejam orientadas por critérios de transversalidade institucional."
+        },
+        {
+          "letra": "D",
+          "texto": "A delimitação precisa dos campos de conhecimento, de modo que os projetos interdisciplinares estejam subordinados às competências gerais previamente estabelecidaspeloscomponentescurriculares."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 34,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "O planejamento educacional, em suas distintas esferas − institucional, curricular e pedagógica − integra um processo político de tomada de decisões voltadas à materialização de princípios educativos. O Projeto Político-Pedagógico, nesse contexto, representa não apenas um documento técnico-administrativo, mas um instrumento de construção coletiva, tensionado por disputassimbólicas,ideológicaseepistêmicas. Diante disso, considerando uma compreensão teórico-metodológica compatível com os fundamentos democráticos da organização escolar, pode-se afirmar que:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A avaliação do projeto pedagógico consiste na análise dos resultados esperados segundo critérios estabelecidos ex ante, sendo o cumprimento das metas quantitativas o principal indicativo da eficácia daaçãoeducativanoâmbitoescolar."
+        },
+        {
+          "letra": "B",
+          "texto": "O currículo, enquanto instrumento de organização do ensino, deve refletir padrões avaliativos previamente definidos, assegurando previsibilidade das ações escolares em consonância com os indicadores de desempenhoestabelecidosemregimeoficial."
+        },
+        {
+          "letra": "C",
+          "texto": "A elaboração do projeto político-pedagógico requer a articulação entre concepções de conhecimento, sujeitos e sociedade, pressupondo um planejamento intencional que permita ressignificar as práticas escolares à luz de compromissos ético-políticos coletivos."
+        },
+        {
+          "letra": "D",
+          "texto": "O processo de implementação do planejamento institucional deve respeitar as normativas superiores sem, contudo, interferir na autonomia didático-curricular dos docentes, priorizando metas pactuadascomosórgãoscentralizadores."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 35,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Ao compreendermos que os indicadores educacionais e as avaliações externas refletem disputas sobre o conceito de qualidade, e que os resultados por eles gerados não são neutros, mas produtos de escolhas teóricas e políticas, torna-se essencial que o pedagogo atue como mediador crítico entre esses dados e os processosdeformação. Nesse contexto, uma atuação adequada a ser assumida porumpedagogoéaquelaquecompreendeque:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O uso pedagógico de dados avaliativos requer que o pedagogo os interprete como sínteses parciais da realidade escolar, promovendo diálogos que articulem planejamento, equidade e criticidade pedagógica."
+        },
+        {
+          "letra": "B",
+          "texto": "A vinculação entre desempenho institucional e metas avaliativas exige que o pedagogo organize o currículo de forma responsiva, realocando conteúdos paraotimizarosindicadoresderendimento."
+        },
+        {
+          "letra": "C",
+          "texto": "A leitura dos indicadores avaliativos deve ser orientada por protocolos comparativos, assegurando a equivalência entre escolas e viabilizando a reformulação metodológica a partir dos percentis aferidos."
+        },
+        {
+          "letra": "D",
+          "texto": "A objetivação estatística das avaliações externas garante legitimidade técnica ao processo decisório, permitindo ao pedagogo estabelecer parâmetros pedagógicos diretamente baseados nos índices obtidos."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 36,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "A gestão pedagógica, como dimensão constitutiva da organização escolar, exige do pedagogo uma atuação que transcenda o cumprimento de funções administrativas, envolvendo ações formativas, político-institucionais e de mediação entre os diversos sujeitos do espaço educativo. Sua inserção nos processos democráticos da escola, bem como sua responsabilidade no acompanhamento da aprendizagem e na articulação entre os segmentos escolares, revela um campo de atuação marcado por tensões, escolhas e projetoscoletivos,umavezque:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A especificidade da função pedagógica na escola está vinculada à manutenção da ordem institucional, cabendo ao pedagogo estabelecer rotinas operacionais que reduzam os conflitos gerados pelas diferençasculturaisepedagógicas."
+        },
+        {
+          "letra": "B",
+          "texto": "A atuação do pedagogo demanda competência técnico-política para fomentar processos dialógicos e colaborativos entre equipe gestora, professores, estudantes e comunidade, promovendo coerência entreoprojetopedagógicoeapráticacotidiana."
+        },
+        {
+          "letra": "C",
+          "texto": "O papel do pedagogo consiste em garantir o cumprimento das metas institucionais por meio de intervenções planejadas que padronizem as metodologias e assegurem a uniformidade dos processosavaliativosemtodososníveisdeensino."
+        },
+        {
+          "letra": "D",
+          "texto": "A responsabilidade pela gestão democrática limita-se à direção escolar, sendo função do pedagogo acompanhar os indicadores de desempenho e orientar os professores para ajustarem-se às diretrizesnormativasdefinidasexternamente."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 37,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Considerando os pressupostos da psicopedagogia institucional, das políticas educacionais brasileiras e das múltiplas possibilidades de atuação do pedagogo, analiseasproposiçõesabaixo: I.A mediação de conflitos interpessoais e a promoção do clima ético-escolar são funções que articulam fundamentos da psicologia do desenvolvimento à atuação do pedagogo como agente de construção coletivadaconvivência. II.A pedagogia social e hospitalar ampliam os espaços formais de atuação do pedagogo, sendo regulamentadas pela LDB como modalidades de ensino, exigindo formação complementar e vinculação obrigatória ao sistemapúblicodeeducação. III.A Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva, de 2008, prevê o Atendimento Educacional Especializado como parte complementar à escolarização, sendo organizado institucionalmente em função das especificidades dos estudantes. IV.A atuação psicopedagógica, no âmbito institucional, concentra-se exclusivamente no diagnóstico clínico individual, devendo o pedagogo acionar profissionais externos sempre que identificar déficits de aprendizagem. Écorretooqueseafirmaem:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "IIeIV,apenas."
+        },
+        {
+          "letra": "B",
+          "texto": "I,IIeIII,apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "IeIII,apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "II,IIIeIV,apenas."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 38,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Aoconsiderarmosqueaescolaéumespaçodedisputas de sentidos e de reconhecimento de subjetividades historicamente silenciadas, compreendemos que a construção de práticas pedagógicas voltadas à equidade exige não apenas a aplicação de normativas legais, mas o tensionamento de estruturas, discursos e saberes excludentes. Nessa perspectiva, o papel do pedagogo diantedaspolíticasdeinclusãoedadiversidadeimplica:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Adequar os planejamentos ao público-alvo da educação especial, priorizando a adaptação curricular como estratégia compensatória que garanta a inserção técnica dos sujeitos com deficiência."
+        },
+        {
+          "letra": "B",
+          "texto": "Compreender a inclusão como ação política e formativa, intervindo nas culturas escolares com vistas à desconstrução de padrões normativos e à ampliaçãodosmodosdepertencimento."
+        },
+        {
+          "letra": "C",
+          "texto": "Assessorar os docentes nas práticas de diversidade étnico-racial e de gênero, desde que compatíveis com os modelos pedagógicos já consolidados no projetopolíticodaescola."
+        },
+        {
+          "letra": "D",
+          "texto": "Reforçar as diretrizes das políticas afirmativas mediante a homogeneização dos conteúdos, garantindo tratamento pedagógico uniforme e acesso equitativoaosmesmosrecursosdidáticos."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 39,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Ao compreendermos que a avaliação constitui um ato intencional ancorado em determinadas concepções de sujeito, de conhecimento e de sociedade, e que a formação docente continuada participa desse mesmo horizonte ético-político, torna-se evidente que ambas se inter-relacionamcomopráticasdepoderelinguagem. Sobesseprisma,épossívelafirmarque:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A articulação entre avaliação e formação docente pressupõe que ambas operem em coerência com uma racionalidade crítica, em que o acompanhamento formativo se configure como mediaçãoreflexivaenãocomoaferiçãolinear."
+        },
+        {
+          "letra": "B",
+          "texto": "O aprimoramento das práticas educativas depende da objetividade do processo avaliativo, sendo desejável que os critérios sejam estabelecidos com antecedência e utilizados de forma uniforme nas diversasetapasdeformação"
+        },
+        {
+          "letra": "C",
+          "texto": "A avaliação emancipadora, para cumprir seu papel pedagógico, deve recorrer a instrumentos padronizados que facilitem a comparação entre os processos formativos e reduzam a dispersão metodológicanaspráticasescolares."
+        },
+        {
+          "letra": "D",
+          "texto": "O desenvolvimento profissional contínuo exige que a avaliação dos professores se oriente por matrizes estruturadas, de modo a assegurar uma correspondência entre competências docentes e indicadoresdedesempenhoinstitucional."
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 40,
+      "instituicao": "Prefeitura Municipal de Planaltina/GO",
+      "banca": "INSTITUTO ACCESS",
+      "ano": 2026,
+      "enunciado": "Considerando os fundamentos epistemológicos que sustentam a função do pedagogo na mediação entre os saberes escolares e os processos socioculturais mais amplos, bem como as distintas matrizes teóricas que orientam as concepções pedagógicas críticas e não críticas, analise as proposições abaixo. Em contextos de formação intencional, a prática pedagógica deve ser compreendida como atividade teórico-prática vinculada à realidade concreta e, nesse sentido, orientada por uma racionalidade crítica comprometida com a superação de determinismos históricos. Nessa perspectiva, assinale a alternativaquesealinhaaesseentendimento.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A organização do trabalho pedagógico, em sua dimensão institucional, requer que o educador neutralizeelementosdeordemideológica,garantindo uma mediação técnica que favoreça o acesso imparcialaoconhecimentoescolar."
+        },
+        {
+          "letra": "B",
+          "texto": "A atuação do pedagogo como agente formador implica reconhecer a educação como prática social vinculada às condições históricas, e, nesse campo, a mediação teórica exige leitura crítica das estruturas queconfiguramoprocessoeducativo."
+        },
+        {
+          "letra": "C",
+          "texto": "A concepção de mediação adotada no exercício pedagógico se consolida na medida em que o professor compreende a aprendizagem como adaptação funcional, ajustando-se aos fatores internosdodesenvolvimentopsicogenético."
+        },
+        {
+          "letra": "D",
+          "texto": "A efetividade das ações pedagógicas reside na capacidade do pedagogo em alinhar conteúdos curriculares a parâmetros de desempenho, adotando dispositivos normativos que minimizem desvios interpretativoseriscosformativos. PROFESSOR PEDAGOGO - 1 13 PROVA DISCURSIVA – ESTUDO DE CASO ESTUDO DE CASO — Atendimento ao cidadão e interesse público Contextualização Em uma unidade administrativa do Município de Planaltina-GO, um cidadão procura atendimento para resolver umademanda relacionada a um serviço público essencial (saúde, educação, mobilidade ou assistência social). O servidor responsável identifica que o pedido não está formalmente instruído conforme as normas internas, mas percebe que se trata de uma situação urgente, envolvendo risco social e possível violação de direitos fundamentais. Ao mesmo tempo, há orientação da chefia imediata para que nenhum processo seja recebido sem a documentação completa, sob pena de responsabilização funcional do servidor. Problema central O servidor precisa decidir entre seguir rigidamente o procedimento formal ou adotar uma providência excepcional para garantir o atendimento imediato ao cidadão, respeitando os princípios da Administração Pública e evitando prejuízo social. Comandos Como servidor público municipal, responda: a) Analise a situação apresentada, identificando os princípios da Administração Pública envolvidos. b) Indique qual deve ser a conduta do servidor diante do conflito entre formalidade administrativa e proteção de direitos do cidadão. c) Justifique sua resposta à luz dos princípios constitucionais envolvidos USE O ESPAÇO ABAIXO COMO RASCUNHO E DEPOIS TRANSCREVA PARA A FOLHA DE TEXTO DEFINITIVO 17 CONCURSO PÚBLICO DA PREFEITURA MUNICIPAL DE PLANALTINA 30 CONCURSO PÚBLICO DA PREFEITURA MUNICIPAL DE PLANALTINA"
+        }
+      ],
+      "secao": "Conhecimentos Pedagógicos",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+||CBMCET13_CBNS01_01N124591||
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+
+• De acordo com o comando a que cada um dos itens a seguir se refira, marque, na folha de respostas, para cada item: o campo designado com o código C, caso julgue o item CERTO; ou o campo designado com o código E, caso julgue o item ERRADO. A ausência de marcação ou a marcação de ambos os campos não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a folha de respostas, único documento válido para a correção das suas provas objetivas.
+• Nos itens que avaliam conhecimentos de informática, a menos que seja explicitamente informado o contrário, considere que todos os programas mencionados estão em configuração-padrão, em português, e que não há restrições de proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+CONHECIMENTOS BÁSICOS
+
+1
+
+País mais pobre das Américas, o Haiti foi
+
+praticamente destruído anos atrás por um terremoto de
+
+7,3 graus na escala Richter, gerando comoção mundial e a
+
+4 reação de organizações estrangeiras, de entidades civis e da
+
+comunidade internacional. Em decorrência do sismo, cerca de
+
+220 mil pessoas morreram e 1,5 milhão ficou desabrigada no
+
+7 Haiti.
+
+O Brasil passou, então, a ser um dos principais
+
+colaboradores do Haiti no processo de reconstrução e
+
+10 capacitação profissional, fornecendo tropas para a Missão de
+
+Paz das Nações Unidas (Minustah), que está no Haiti desde
+
+2004. As tropas têm o objetivo de garantir a estabilidade e
+
+13 segurança do país. Os militares brasileiros trabalham também
+
+no desenvolvimento urbano com projetos de engenharia e
+
+projetos sociais.
+
+16
+
+O embaixador do Brasil no Haiti, José Luiz Machado
+
+e Costa, ressaltou que a solidariedade é fundamental para o
+
+processo de reconstrução do Haiti e é um dos pilares da relação
+
+19 do Brasil com o país.
+
+Renata Giraldi. Internet: <www.ebc.com.br> (com adaptações).
+
+Acerca de aspectos gramaticais e semânticos do texto acima, julgue os seguintes itens.
+
+1 O termo “então” (R.8), empregado no texto como conjunção conclusiva, poderia, sem prejuízo do sentido original do texto, ser substituída por por isso.
+2 A palavra “sismo” (R.5) retoma, por coesão, “terremoto” (R.2).
+3 No texto, afirma-se que a colaboração entre Brasil e Haiti é concretizada com o envio de tropas para auxiliar a Minustah na garantia da estabilidade e segurança do país, bem como para colaborar no seu desenvolvimento urbano, no campo da engenharia e da assistência social.
+4 A palavra “milhão” (R.6) poderia ser empregada no plural — milhões — sem prejuízo da correção gramatical do texto.
+5 No texto, a solidariedade é eleita como um dos pilares das relações entre Brasil e Haiti.
+
+1
+
+O envio de duzentos cientistas à Antártida
+
+representará o reinício da pesquisa biológica e meteorológica
+
+brasileira no continente, depois do incêndio que destruiu a base
+
+4 que o Brasil operava ali desde 1984. A Marinha brasileira
+
+ainda não construiu a base definitiva que substituirá a Estação
+
+Antártida Comandante Ferraz, e, por isso, os pesquisadores
+
+7 trabalharão em contêineres provisórios que funcionarão como
+
+laboratórios e dormitórios.
+
+Um primeiro navio polar da Marinha zarpará rumo à
+
+10 Antártida com os contêineres e todo o material científico e
+
+logístico necessário para a manutenção da base provisória
+
+durante o próximo verão austral, quando as temperaturas mais
+
+13 amenas permitem as atividades.
+
+A maioria dos cientistas viajará de avião e
+
+permanecerá na base provisória conforme as exigências de seus
+
+16 estudos, e outros irão em um segundo navio polar da Marinha.
+
+Nos contêineres, dotados com laboratórios para química,
+
+meteorologia e aquários, poderão alojar-se cerca de oitenta
+
+19 pesquisadores, sem contar os militares e as pessoas que
+
+trabalharão na construção da nova estação. Os demais
+
+cientistas trabalharão nos navios polares.
+
+22
+
+Apesar de os pesquisadores responsáveis pelos
+
+estudos na Antártida terem mantido suas atividades desde o
+
+incêndio de fevereiro de 2012, que deixou o Brasil sem base no
+
+25 continente branco, os cientistas não tinham voltado a
+
+pisar no gelo. Alguns estudos foram realizados a partir de
+
+navios brasileiros e outros, em universidades com os dados
+
+28 meteorológicos coletados pelos instrumentos que ainda
+
+funcionam na Antártida.
+
+Internet: <http://noticias.terra.com.br/ciencia/brasil> (com adaptações).
+
+Em relação às ideias e aspectos linguísticos do texto, julgue os itens a seguir.
+6 Seria mantida a correção gramatical do texto caso a oração “Alguns estudos foram realizados” (R.26) fosse assim reescrita: Realizaram-se alguns estudos.
+7 A oração “que ainda funcionam na Antártida” (R.28-29) particulariza o sentido do termo “instrumentos” (R.28).
+8 Das informações do texto depreende-se que dois navios da Marinha brasileira na Antártida servem como base para oitenta pesquisadores.
+9 Na linha 1, o emprego do sinal indicativo de crase em “à Antártida” justifica-se porque o termo “envio” exige complemento regido da preposição “a” e o termo “Antártida” está precedido de artigo definido feminino.
+10 As palavras “meteorológica”, “científico” e “contêineres” são acentuadas segundo diferentes regras de acentuação gráfica.
+11 O termo “continente branco” (R.25) é empregado, no texto, em referência a “Antártida” (R.23).
+12 No trecho “A maioria dos cientistas viajará de avião” (R.14), é opcional o emprego da forma verbal no plural ou no singular.
+
+– 1 –
+
+||CBMCET13_CBNS01_01N124591||
+
+1
+
+A história da formação dos corpos de bombeiros no
+
+país começou no século XVI, no Rio de Janeiro. Nessa época,
+
+quando ocorria um incêndio, os voluntários, aguadeiros e
+
+4 milicianos, corriam para apagá-lo e, na maior parte das vezes,
+
+perdiam a batalha devido às construções de madeira. Os
+
+incêndios ocorridos à noite vitimavam ainda mais pessoas,
+
+7 devido à precária iluminação das ruas.
+
+Quando havia um incêndio na cidade, os aguadeiros
+
+eram avisados por três disparos de canhão, partidos do morro
+
+10 do Castelo, e por toques de sinos da igreja de São Francisco de
+
+Paula, correspondendo o número de badaladas ao número da
+
+freguesia onde se verificava o sinistro. Esses toques eram
+
+13 reproduzidos pela igreja matriz da freguesia. Assim, os homens
+
+corriam para os aguadeiros, e a população fazia aquela fila
+
+quilométrica, passando baldes de mão em mão, do chafariz até
+
+16 o incêndio.
+
+Os primeiros bombeiros militares surgiram na
+
+Marinha, pois os incêndios nos antigos navios de madeira eram
+
+19 constantes. Porém, eles existiam apenas como uma
+
+especialidade, e não como uma corporação. A denominação de
+
+bombeiros deveu-se a operarem principalmente bombas
+
+22 d’água, dispositivos rudimentares em madeira, ferro e couro.
+
+Com a vinda da família real portuguesa ao Brasil, no
+
+século XIX, mais precisamente ao Rio de Janeiro, foi criado,
+
+25 em julho de 1856, por decreto imperial, o Corpo de Bombeiros
+
+Provisório da Corte. Quando recebiam aviso de incêndio, os
+
+praças saíam puxando o corrico (que tinha de seis a oito
+
+28 mangueiras) pela via pública e procuravam debelar o fogo,
+
+solicitando os reforços necessários, conforme a extensão do
+
+sinistro.
+
+Internet: <www.bombeirosfoz.com.br> (com adaptações).
+
+Considerando as ideias e a estrutura linguística do texto, julgue os itens que se seguem.
+13 Na linha 24, o emprego do masculino singular em “criado” deve-se à concordância com “decreto imperial” (R.25).
+14 Seriam mantidos a correção gramatical e o sentido do texto caso os parênteses empregados nas linhas 27 e 28 fossem substituídos por vírgulas.
+15 O pronome “eles” (R.19) é empregado em referência a “Os primeiros bombeiros militares” (R.17).
+16 Infere-se da leitura do texto que o número de vítimas dos incêndios aumentava quando estes ocorriam em casas de madeira e à noite.
+17 O termo “aguadeiros e milicianos” (R.3-4) é empregado com a função de explicar o termo antecedente “voluntários” (R.3).
+18 O substantivo “freguesia” (R.12) pode ser substituído no texto, sem prejuízo de sentido, por clientela.
+19 Nesse texto, de cunho informativo, predomina o tipo narrativo.
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+
+1
+
+Proprietária de alguns sítios, todos situados na região
+
+árida e pobre, intermediária entre o Sertão Seco e a rica área
+
+verde do Cariri, a família Augusto, quando ainda unida, vivia
+
+4 no Sítio do Tatu. Era uma propriedade comum: casa grande
+
+com alpendre, açude, engenho, uma fileira de casas de taipa
+
+para os negros; seria uma das únicas da região a ter uma
+
+7 capela. Tratava-se da área de maior concentração de escravos
+
+nos sertões, a ponto de existirem quadrinhas abordando esse
+
+estranho recorde: “Caraíba é prata fina/Sussuarana, ouro em
+
+10 pó/Xique Xique é mala veia/E o Tatu é negro só” e “O Tatu
+
+para criar negros/Sobradim pra criação/São Francisco para
+
+fuxico/Calabaço pra algodão”. Talvez o grande número de
+
+13 escravos no Sítio do Tatu se devesse ao fato de Federalina
+
+possuir um grupo de escravas que eram usadas como parideiras
+
+de moleques, que após algum tempo eram vendidos ao aparecer
+
+16 comprador.
+
+Uma das histórias de crueldade de Dona Federalina
+
+(que deve ser mentirosa) versa sobre uma dessas negras
+
+19 parideiras e o filho que seria vendido, embora já estivesse com
+
+ela havia mais de um ano. A escrava, agarrada à criança, correu
+
+para o mato, mas Federalina deu ordem para que fossem atrás
+
+22 e trouxessem o menino. Na tentativa de proteger o filho, a
+
+negra foi apunhalada; ainda correu para casa, e lá a patroa
+
+mandou que mãe e filho fossem embebidos com querosene, e
+
+25 ela própria ateou-lhes fogo. A escrava, soltando o filho,
+
+debateu-se até morrer. Conta-se que as marcas de sangue da
+
+negra não saíam nunca da parede, mesmo que a caiassem
+
+28 continuamente. O reboco teve de ser retirado, e um outro feito
+
+em seu lugar.
+
+Rachel de Queiroz e Heloísa Buarque de Hollanda. Matriarcas do Ceará D. Federalina de Lavras. Internet: <www.ime.usp.br> (com adaptações).
+
+Julgue os próximos itens, acerca dos sentidos e de aspectos linguísticos do texto.
+20 A oração iniciada com “embora” (R.19) exprime ideia de oposição em relação ao fato expresso na oração anterior.
+21 Na linha 25, estaria mantida a correção gramatical do texto caso o pronome “lhes” fosse deslocado para antes da forma verbal “ateou”.
+22 A forma verbal “Conta-se” (R.26) poderia estar flexionada no plural, sem prejuízo da correção gramatical do texto, em concordância com “as marcas de sangue da negra” (R.26-27), dada a presença do pronome apassivador.
+23 O trecho “Tratava-se da área de maior concentração de escravos nos sertões, a ponto de existirem quadrinhas abordando esse estranho recorde” (R.7-9) pode ser reescrito, sem prejuízo do sentido original do texto e da correção gramatical, da seguinte forma: Tratavam-se de escravos concentrados, majoritariamente, na área dos sertões, a ponto de haverem quadrinhas abordando esse estranho recorde.
+24 O emprego da forma verbal “devesse” (R.13) no subjuntivo justifica-se pelo sentido hipotético da primeira oração do período.
+25 A oração “que após algum tempo eram vendidos ao aparecer comprador” (R.15-16) tem natureza explicativa.
+– 2 –
+
+||CBMCET13_CBNS01_01N124591||
+Considerando as orientações do Manual de redação da Presidência da República, julgue os itens a seguir.
+26 Na mensagem, diferentemente do ofício, prescinde-se da identificação do signatário e registra-se a data após o texto da comunicação.
+27 A clareza, que diz respeito à compreensão imediata do texto pelo leitor, é prejudicada pela ambiguidade e é conferida ao texto mediante fatores como uso do padrão culto da língua, padronização e concisão.
+Ainda, com base no Manual de redação da Presidência da República, julgue os próximos itens, relativos ao padrão ofício.
+28 No ofício, devem constar o nome e o cargo da pessoa a quem se dirige a comunicação, bem como o endereço do destinatário.
+29 O fecho Respeitosamente é adequado a avisos e inadequado a memorandos.
+30 Em razão de serem expedidos exclusivamente por ministros de Estado, os avisos dispensam a menção ao cargo do signatário.
+No que se refere aos ambientes Windows e Linux, julgue os itens que se seguem.
+31 Os efeitos de transição de eslaides no Microsoft Power Point são utilizados para reorganizar automaticamente, em um novo eslaide, o conteúdo que extrapolar os limites do eslaide em edição.
+32 No sistema operacional Windows, a tecla ¨ pode ser
+utilizada para selecionar uma sequência de objetos de uma lista.
+33 No diretório /dev do Linux, constam os arquivos de configuração do sistema utilizados para desenvolver alterações do ambiente gráfico.
+34 Em um texto em edição no Word, os parágrafos podem apresentar diferentes formatações. Para tanto, a quebra de linha
+ou de parágrafo deve ser feita por meio da tecla «.
+Com relação a redes, Internet e segurança, julgue os itens de 35 a 40.
+35 No Internet Explorer, pode ser configurado, por meio da guia Segurança das Opções de Internet, um conjunto de zonas de segurança, como a zona da Internet, a zona da intranet local, a zona de sítios confiáveis e a zona de sítios restritos.
+36 O supervisor de conteúdo do Internet Explorer permite o ajuste das configurações de restrição ou permissão de acesso a conteúdos da Internet.
+37 Em comparação ao Microsoft Outlook, o Mozzilla Thunderbird tem a desvantagem de não realizar a filtragem de mensagens de spam recebidas pelo usuário desse programa de email.
+38 Os fóruns ou listas de discussão na Internet, denominados também salas de chat ou de bate-papo, dispõem de ambiente on-line para discussão em tempo real entre os membros cadastrados.
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+39 Na criptografia simétrica são utilizadas duas chaves: uma para cifrar a mensagem e outra para decifrar a mensagem.
+40 Quando o firewall do Windows estiver ativado, as fontes externas que se conectarem ao computador serão bloqueadas, exceto aquelas que estiverem relacionadas à guia de exceções da configuração do firewall.
+Com relação aos efeitos da seca no estado do Ceará ao longo do ano de 2013, julgue os itens subsequentes.
+41 A maior parte dos carros-pipas do estado do Ceará está sob a responsabilidade do Exército brasileiro, que cumpre importante papel no combate aos efeitos da seca.
+42 A despeito da gravidade da seca, houve aumento na área plantada no estado do Ceará, graças aos sistemas de irrigação existentes no estado.
+43 Em 2013, pelo segundo ano consecutivo, as precipitações ocorridas no estado do Ceará foram inferiores à média histórica desse estado, contudo tal fato ainda não causou efeitos negativos no nível de água armazenada nos açudes públicos.
+De acordo com o Instituto de Pesquisa Econômica Aplicada (IPEA), o Brasil é um dos países mais violentos do mundo. Considerando esse assunto e os múltiplos aspectos a ele relacionados, julgue os itens subsecutivos.
+44 No período entre 1980 e 2010, o crescimento da taxa de homicídios no estado do Ceará foi relativamente maior que aquele registrado no restante do país.
+45 Em Fortaleza, assim como no restante do país, um dos grupos mais vulneráveis à violência é o de jovens entre dezoito e vinte e quatro anos de idade.
+46 No estado do Ceará, o fenômeno da violência ocorre predominantemente na capital e na região metropolitana. No interior do estado, mantêm-se os mesmos níveis de violência desde o ano de 1980.
+47 Na capital cearense, as vítimas de violência são predominantemente homens, o que se deve ao maior envolvimento desses, em relação às mulheres, em situações de brigas e em acidentes de trânsito.
+No que concerne à saúde pública no estado do Ceará, julgue os itens seguintes.
+48 O Ceará consolidou-se como um polo de realização de transplantes, tendo nesse estado sido realizado, em 2013, o maior número desse tipo de cirurgia em toda sua história.
+49 No Ceará, o Programa Mais Médicos foi implantado apenas em municípios do interior do estado, onde se localiza a população carente.
+50 De acordo com a Secretaria de Saúde do Ceará, o número de pessoas infectadas pela dengue em Fortaleza durante o ano de 2013 foi menor que em 2012.
+– 3 –
+
+||CBMCET13_001_01N721827||
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+
+CONHECIMENTOS ESPECÍFICOS
+
+Em cada um dos itens a seguir, é apresentada uma situação hipotética, seguida de uma assertiva a ser julgada, com base no que dispõe o Código Disciplinar da Polícia Militar e do Corpo de Bombeiros Militar do Estado do Ceará (CBMCE), o Estatuto dos Militares Estaduais do Ceará e o Código de Segurança contra Incêndio e Pânico.
+
+51 Ao realizar inspeção em determinada construção, um bombeiro militar fiscal constatou diversas irregularidades que oferecem perigo iminente. Nessa situação, ele poderia interditá-la, temporária ou definitivamente, devendo a notificação do autuado, independentemente do local de lavratura do auto, ser feita pessoalmente.
+52 João é proprietário de uma edificação residencial unifamiliar. Diante dessa situação, ele está isento de cumprir as exigências preconizadas no Código de Segurança contra Incêndio e Pânico.
+53 Em determinado final de semana, um tenente e sua guarnição que estavam de serviço ingeriram bebida alcoólica em comemoração ao aniversário de um dos integrantes da equipe. No primeiro dia útil seguinte, ao tomar conhecimento do ocorrido, o comandante da organização militar instaurou procedimento administrativo e, ao final, advertiu verbalmente todos os militares envolvidos. Tendo em vista que nenhum dos militares possuía registro de punição anterior em seus assentamentos, é correto afirmar que a advertência foi a sanção adequada.
+54 No quartel do CBMCE, houve indícios de que um tenente havia assumido compromisso no comércio local em nome da corporação sem estar devidamente autorizado. Ao ser questionado acerca do fato, o oficial, ao negar a autoria, apresentou comportamento agressivo e violento, pondo em risco a própria vida e a de terceiros. Nessa situação, o comandante da organização poderia recolhê-lo transitoriamente, mesmo sem nota de punição publicada em boletim, pois esse recolhimento não constitui sanção disciplinar.
+55 Um tenente, em razão do nascimento de seu filho, está em gozo de licença paternidade por dez dias, a contar da data do natalício. Nessa situação, se, durante esse período, o oficial for indiciado em inquérito policial militar, a licença poderá ser interrompida.
+Com relação à organização básica do CBMCE, julgue o próximo item.
+
+A figura acima mostra uma escada de comprimento L apoiada em uma parede, sem atrito, fazendo um ângulo α = 45ºcom a direção horizontal. Uma pessoa de massa m sobre a escada está a uma distância x do ponto de apoio da escada com o piso. Nessa figura, FP é a força de reação horizontal da parede e FR é a força de reação do solo na direção da escada.
+Tendo a figura como base e considerando as informações acima, julgue os itens a seguir.
+57 Quando a pessoa sobe e desce a escada, o trabalho da força peso é nulo.
+58 O módulo de força de reação horizontal da parede é x
+proporcional à razão . L
+59 A força de atrito necessária para manter a escada sem escorregar depende da posição x da pessoa na escada.
+RASCUNHO
+
+56 O Conselho Consultivo, órgão de direção superior do CBMCE, é presidido pelo comandante geral da corporação e tem como atribuição assessorar diretamente o governador do estado em assuntos de alta relevância no cumprimento de suas missões.
+– 4 –
+
+||CBMCET13_001_01N721827||
+
+RASCUNHO
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+
+Figura I
+
+Figura II
+O efeito fotoelétrico consiste, basicamente, na emissão de elétrons induzida pela ação da luz. Na figura I, é representada uma montagem experimental em que uma luz incidente na placa metálica A, dentro de uma célula vazia, arranca elétrons que vão para o coletor (placa B), gerando uma corrente, que é medida pelo amperímetro G. Esse fenômeno ocorre mesmo quando a voltagem entre as placas é nula. Na figura II, é representado o típico comportamento da corrente I versus a voltagem relativa a valores de intensidade de luz monocromática incidente na fotocélula; I1, I2 e I3 correspondem a valores de correntes à saturação. O gráfico apresentado na figura II refere-se ao tipo de fotocélula esquematizada na figura I.
+Com base nas figuras e no texto acima, julgue os itens que se seguem.
+60 A razão entre as potências dissipadas por efeito Joule das
+
+curvas correspondentes às correntes I2 e I3 é dada por
+
+.
+
+61 As curvas correspondentes às correntes I1 e I2 referem-se a uma mesma fonte monocromática de luz.
+62 O esquema representado na figura I corresponde à situação em que ΔV é negativo.
+63 Em qualquer situação, a corrente elétrica é no sentido horário, ou seja, parte da placa A para a placa B.
+64 A função trabalho referente à curva I1 é maior que a das outras curvas.
+– 5 –
+
+||CBMCET13_001_01N721827|| O coletor solar, um dispositivo que transforma energia
+solar em energia térmica, constitui-se de uma caixa isolada termicamente com uma janela de vidro transparente à luz visível (comprimento de onda entre 4 e 8 décimos de mícrons) e opaco a parte da radiação infravermelha (comprimento de onda entre 2 e 100 mícrons) e com uma placa absorvedora de luz solar soldada a um encanamento por onde passa a água a ser aquecida, conforme ilustrado na figura abaixo, que esquematiza um típico coletor solar e seus componentes.
+
+RASCUNHO
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+
+Considere que a intensidade da luz solar incidente seja igual a 500 W/m2 e que 60% dessa intensidade seja utilizada para aquecer a água. Considere, ainda, que a área da placa absorvedora seja de 2 m2 e que o coeficiente de dilatação linear do material que a compõe seja α = 20 × 10!6 ºC!1. Considere, por fim, que a água tenha máxima densidade à temperatura de 4 oC e que
+seja o calor específico, considerado constante.
+Com base nessas informações, julgue os itens subsequentes.
+65 A variação percentual da área da placa ( ΔA / A ) será superior a 1% quando a sua temperatura subir de 4 oC para 40 oC.
+66 Quando um fóton de 0,6 mícrons entra no coletor e depois outro fóton de 3 mícrons é reemitido internamente ocorre o efeito estufa.
+67 Supondo que, em vez de isolante térmico, haja vácuo entre as paredes interna e externa do coletor, é correto afirmar que não haverá perda de calor pelo fundo da caixa.
+68 Considerando que a água esteja presa nos canos, é correto afirmar que a sua pressão aumentará quando a temperatura cair de 4 oC para 3 oC.
+– 6 –
+
+||CBMCET13_001_01N721827||
+Metais pirofóricos, como sódio (Na), zinco (Zn), magnésio (Mg), potássio (K), bário (Ba), cálcio (Ca), alumínio (Al), zircônio (Zr) e titânio (Ti), podem sofrer ignição instantânea ao entrarem em contato com umidade ou oxigênio e causar incêndios classificados como de classe D. Portanto esses metais devem ser estocados em atmosfera inerte ou em óleos minerais. O potássio, por exemplo, reage explosivamente com água, devido à liberação de hidrogênio. O bário, ao ser queimado, forma chamas coloridas de altíssimas temperaturas. As equações químicas não balanceadas, apresentadas a seguir, ilustram esses processos.
+K(s) + H2O(l) ÷ KOH(aq) + H2(g)
+Ba(s) + O2(g) ÷ BaO(s)
+Para combater a classe de incêndios gerados por esses materiais, deve-se empregar um extintor de pó químico elaborado à base de cloreto de sódio (NaCl).
+Considerando o texto acima e os múltiplos aspectos que ele suscita, julgue os itens a seguir, utilizando, caso necessário, a tabela periódica inserida no final deste caderno de provas.
+69 No material base que compõe o pó químico dos extintores utilizados contra incêndios classe D, a espécie química cloro apresenta a configuração eletrônica 1s22s2 2p6 3s2 3p5, conforme o diagrama de Linus Pauling.
+70 O estado de oxidação do bário é mais reduzido na forma metálica desse elemento que na estrutura da substância que resulta como produto de sua queima.
+71 Considerando-se o valor aproximado de 6 × 1023 mol-1 para a constante de Avogadro, infere-se que, quando são colocados 1,8 × 1024 átomos de bário e 2 mols de gás oxigênio em reação, formam-se mais de 400 g de BaO.
+72 A reação do potássio metálico com água forma dois produtos, um de natureza iônica e outro de natureza molecular, os quais apresentam ligações covalentes em sua estrutura.
+73 A concepção de átomo proposta por Rutherford permite explicar a coloração da chama emitida no processo de combustão do bário.
+74 Entre os metais citados no texto, aquele que apresenta maior energia de ionização é o alumínio.
+Em setembro de 2013, ocorreu, em Santa Catarina, uma grande explosão, seguida de incêndio, em um depósito de fertilizantes à base de NH4NO3. Devido ao acidente, uma grande quantidade de gases tóxicos foi liberada na atmosfera, expondo a população e os bombeiros que trabalharam no controle do incêndio a riscos de intoxicação. Nesse sentido, considere que a decomposição do NH4NO3 ocorra por meio da reação abaixo apresentada, que não está balanceada.
+NH4NO3 (s) ÷ NH3 (g) + N2O (g) + NO2 (g) + H2O (l) + O2 (g)
+Com base nessas informações, julgue os itens que se seguem, considerando que as massas molares do N, do H e do O sejam iguais a 14, 1 e 16 g/mol, respectivamente.
+75 Considere que 3,0 L de uma solução de NH4NO3 tenham sido preparados pela dissolução de 8,0 g do composto em quantidade suficiente de água. Nessa situação, é correto afirmar que a concentração da solução preparada é superior a 0,030 mol/L.
+76 O NH4NO3, um sal cuja nomenclatura é nitrato de amônio, pode ser sintetizado a partir da reação de neutralização do ácido nítrico com amônia.
+77 A reação de decomposição do NH4NO3 (s) está corretamente balanceada na equação 8NH4NO3 (s) ÷ 4NH3 + 8N2O (g) + 4NO2 (g) + 10H2O (l) + O2 (g).
+
+RASCUNHO
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+– 7 –
+
+||CBMCET13_001_01N721827|| Um material bastante empregado na confecção de
+roupas antichama, como as utilizadas por bombeiros e pilotos de Fórmula 1, é o polímero Nomex, cuja estrutura é mostrada abaixo.
+Nomex Considere que esse polímero seja formado a partir dos monômeros 1 e 2 abaixo representados, os quais podem ser obtidos a partir do benzeno, por meio de uma série de reações.
+Com base nas informações acima, julgue os próximos itens. 78 O benzeno apresenta solubilidade em água e pontos de fusão
+e ebulição superiores aos dos monômeros 1 e 2. 79 Na combustão completa de 1 mol do monômero 2, a
+quantidade de água formada é igual a 1 mol. 80 O monômero 1, o monômero 2 e o Nomex apresentam,
+respectivamente, as funções orgânicas amina, ácido carboxílico e amida. Com relação à respiração, função vital do corpo humano, julgue os itens seguintes. 81 No processo de respiração, os pulmões são expandidos a partir da contração do diafragma, que se eleva, permitindo a entrada do ar durante a inspiração, e se abaixa ao relaxar, permitindo a saída do ar da caixa torácica durante a expiração. 82 Os pulmões são formados por pequenas unidades, denominadas alvéolos, que são responsáveis pelas trocas gasosas. Julgue os itens a seguir, relativos ao choque circulatório. 83 A causa mais comum do choque por hipovolemia é a hemorragia, que diminui a pressão de enchimento da circulação e provoca aumento do retorno venoso, com a consequente queda do débito cardíaco. 84 No início do desenvolvimento do choque hipovolêmico, o indivíduo pode relatar sintomas de fraqueza, náusea e vertigem associados aos sinais de aumento da pulsação, aumento da respiração e agressividade. 85 É correto prevenir o choque hipovolêmico de uma vítima de trauma posicionando-a com os membros inferiores mais elevados em relação ao corpo, a cabeça e os ombros ligeiramente levantados e oferecendo-lhe líquidos por via oral.
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+Com relação à classificação, aos sinais e aos sintomas das queimaduras, julgue os itens subsequentes.
+86 As queimaduras de primeiro grau ou superficiais caracterizam-se pela ocorrência de bolhas, pela presença de dor forte e pela destruição da epiderme e de parte da derme.
+87 As queimaduras profundas são menos dolorosas, visto que a destruição dos tecidos provoca também a eliminação das terminações nervosas sensitivas.
+Os traumatismos cranioencefálicos podem ser a causa de lesões no sistema nervoso central e no periférico, com consequências que podem limitar as atividades usuais da vítima. A respeito da gravidade das lesões encefálicas, julgue os itens que se seguem.
+88 A contusão cerebral — que pode ser aberta ou fechada, linear, deprimida ou composta, sem caracterizar fratura de crânio — provoca danos cerebrais graves e exige observação rigorosa pelo profissional especializado.
+89 A comoção caracteriza-se pela presença de sintomas neurológicos sem lesão identificável, mas com danos microscópicos reversíveis ou irreversíveis.
+Com relação aos traumas em extremidades, julgue o item abaixo.
+90 Fratura é a quebra do osso que pode ou não lesar estruturas anatômicas vizinhas, como articulações, vasos sanguíneos, nervos e órgãos.
+RASCUNHO
+
+– 8 –
+
+||CBMCET13_001_01N721827||
+No que se refere ao poder disciplinar e ao poder de polícia administrativa, julgue os itens a seguir à luz da doutrina de referência.
+91 Um dos meios de atuação do poder de polícia de que se utiliza o Estado é a edição de atos normativos mediante os quais se cria limitações administrativas ao exercício dos direitos e das atividades individuais.
+92 Ao apreender mercadorias deterioradas em um estabelecimento comercial, a administração pública exerce o poder disciplinar, que se caracteriza pela aplicação de penalidades estabelecidas com base na natureza e na gravidade da infração cometida.
+Julgue os itens seguintes, relativos à responsabilidade penal e administrativa do servidor e ao instituto da redistribuição.
+93 O deslocamento de servidor de cargo de provimento efetivo para outro órgão ou entidade do mesmo poder caracteriza a redistribuição, a qual pode ocorrer tanto para cargo ocupado quanto para cargo vago no âmbito do quadro geral de pessoal.
+94 A absolvição de servidor público na esfera penal, em virtude da inexistência de prova suficiente para a sua condenação, implica que, no âmbito disciplinar administrativo, o servidor não poderá ser punido em virtude do mesmo fato.
+Julgue o item abaixo, relativo a atos administrativos, com base na doutrina de referência.
+95 As licenças, autorizações, decretos, certidões e atestados representam atos administrativos dotados do atributo da imperatividade.
+Considerando o disposto na Lei n.º 8.666/1993, julgue os itens que se seguem, a respeito de licitação e de contratos administrativos.
+96 A multa, uma das sanções aplicáveis pela administração pública em caso de inexecução total ou parcial de contrato administrativo, pode ser aplicada juntamente com qualquer outra sanção de natureza administrativa prevista na Lei de Licitações e Contratos.
+97 Caso a administração pública pretenda contratar serviços de publicidade e divulgação que se caracterizem como de natureza singular e cuja execução requeira profissionais ou empresas de notória especialização, ela poderá fazê-lo diretamente, configurando uma situação de licitação inexigível.
+Com relação à organização administrativa e ao princípio da moralidade, julgue os próximos itens à luz da doutrina de referência e da Constituição Federal de 1988 (CF).
+98 A ação popular, um dos instrumentos de tutela jurisdicional do princípio da moralidade, pode ser proposta por qualquer cidadão visando anular atos do poder público lesivos à moralidade administrativa.
+99 Todas as pessoas jurídicas instituídas pelo Estado, sejam elas pessoas de direito público ou de direito privado, são dotadas de capacidade de autoadministração e de patrimônio próprios.
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+Com relação ao conceito e às fontes do direito constitucional, julgue o item seguinte.
+100 Considerando-se a experiência histórica dos Estados, é correto afirmar que a própria Constituição é fonte formal do direito constitucional.
+No que se refere aos direitos e garantias fundamentais e às ações constitucionais, julgue os itens que se seguem.
+101 De acordo com a CF, é assegurado aos trabalhadores celetistas e aos bombeiros militares o direito de sindicalização, contudo o direito de greve é garantido apenas aos celetistas, sendo vedado aos bombeiros militares.
+102 Bombeiro militar preso em flagrante acusado de homicídio pode, por meio de advogado, peticionar liberdade provisória, mas não impetrar ordem de habeas corpus.
+103 Estrangeiro residente no Brasil há mais de quinze anos ininterruptos e sem condenação penal não pode impetrar ação popular, mas pode se valer do direito e garantia fundamental individual de petição, sem a necessidade de advogado.
+Após a invasão do quartel central de uma corporação do corpo de bombeiros de determinado estado por um grupo de bombeiros grevistas, o governador se manifestou, afirmando que a greve é inconstitucional e que os grevistas estariam praticando o crime de motim. Ao participar de um programa de rádio, um ex-bombeiro militar eleito deputado federal pelo referido estado atacou a honra do governador, com o objetivo de defender os bombeiros amotinados.
+Considerando essa situação hipotética, julgue os itens subsequentes.
+104 O presidente da República pode conceder graça coletiva aos amotinados, mesmo que sem requerimento prévio.
+105 Se ocorrer condenação pelo crime de motim praticado na corporação do corpo de bombeiros, o Poder Legislativo federal pode, em razão de competência legislativa exclusiva, conceder anistia aos amotinados.
+106 Nessa situação, o referido deputado federal estaria protegido pela inviolabilidade material e não responderia civil ou penalmente por sua manifestação no programa de rádio.
+Considerando a defesa do Estado e das instituições democráticas, os direitos e garantias fundamentais dos cidadãos e as funções essenciais à justiça, julgue os itens a seguir.
+107 Ao bombeiro militar que comprove insuficiência de recursos é garantida assistência jurídica integral e gratuita por meio da defensoria pública.
+108 A defesa das instituições democráticas é exercida por meio da segurança pública, da qual os corpos de bombeiros militares são órgãos integrantes.
+
+– 9 –
+
+||CBMCET13_001_01N721827||
+Com relação ao conceito de crime, à lei penal no tempo e aos demais institutos previstos na parte geral do Código Penal, julgue os itens seguintes.
+109 O princípio da ultratividade da lei penal refere-se à aplicação da lei mais benéfica para fatos ocorridos antes e depois de sua vigência.
+110 Constituem causas extintivas da punibilidade a retratação do agente nos casos admitidos em lei, a decadência, a perempção, a prescrição, o perdão judicial e a inimputabilidade.
+111 A obrigação de indenizar o dano causado pelo crime é efeito da condenação, portanto, caso lei posterior desconsidere a conduta como crime, essa obrigação desaparecerá.
+112 Nos crimes materiais, conduta, resultado, tipicidade e nexo causal entre conduta e resultado constituem elementos do fato típico.
+Com relação aos dispositivos previstos na parte especial do Código Penal, julgue os próximos itens.
+113 O delito de rixa é um crime de concurso necessário, uma vez que exige a participação de três ou mais pessoas.
+114 O crime de resistência distingue-se do crime de desobediência, haja vista que, no primeiro, pressupõe-se a utilização de violência ou grave ameaça para impedir o funcionário público de executar um ato legal e, no segundo, o autor simplesmente desatende a ordem legal emanada.
+
+CESPE/UnB – CBMCE – Aplicação: 2014
+No que se refere a princípios do direito processual penal, garantias do réu e inquérito policial, julgue os itens a seguir.
+115 O direito à defesa técnica, uma das garantias do acusado no processo penal, traduz-se no dever de o juiz nomear defensor sempre que o réu deixar de fazê-lo.
+116 Cabe ao delegado de polícia dirigir a investigação e, se for o caso, arquivar o inquérito policial.
+117 Em razão do princípio da estrita legalidade, são vedadas, no âmbito do direito processual penal, a interpretação extensiva e a aplicação analógica.
+Julgue os itens subsequentes, relativos à ação penal, competência e prova no direito processual penal.
+118 A competência para o processo e o julgamento dos crimes de ação penal pública é regulada pelo local de domicílio do réu, ainda que seja conhecido o lugar em que se praticou o último ato de execução.
+119 Tratando-se de crimes de ação pública condicionada à representação, o ofendido tem o direito de retratar-se da representação até o oferecimento da denúncia.
+120 A confissão do acusado, tomada isoladamente, não é apta a suprir o exame de corpo de delito nos crimes que deixam vestígios.
+
+CLASSIFICAÇÃO PERIÓDICA DOS ELEMENTOS
+
+– 10 –
+
+

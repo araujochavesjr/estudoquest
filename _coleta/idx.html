@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="nofollow" />
+    <meta name="googlebot" content="noindex">
+    <title>CESPE / UnB</title>
+     <style type="text/css">
+        * {
+            margin: 0px;
+            padding: 0px;
+            font-family: Verdana, Arial, Helvetica, sans-serif;
+        }
+
+        li {
+            text-align: left;
+            list-style-type: none;
+        }
+
+        fieldset {
+            border: 1px solid #d6e0ff;
+            padding: 0.8em;
+        }
+
+        legend {
+            background-color: #e8ecf9;
+            padding: 0.8em;
+        }
+
+        #divConteiner {
+            width: 100%;
+        }
+
+        #divCabecalho {
+            width: 100%;
+            background-color: #000066;
+            vertical-align: middle;
+        }
+
+        #divMenu {
+            width: 15%;
+            height: 100%;
+            background-color: #000066;
+            float: left;
+        }
+
+        #divConteudo {
+            width: 85%;
+            background-color: #FFFFFF;
+            float: right;
+            font-weight: bold;
+            font-size: 10px;
+        }
+
+            #divConteudo a {
+                color: #000000;
+                text-decoration: none;
+                font-weight: bold;
+                font-size: 10px;
+            }
+
+                #divConteudo a:hover {
+                    background-color: #000066;
+                    color: #FFFFFF;
+                }
+
+        #menuFormatacao a {
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 10px;
+            text-decoration: none;
+        }
+
+            #menuFormatacao a:hover {
+                background-color: #F3F3F3;
+                color: #000066;
+            }
+
+        #tblContato {
+            font-size: 10px;
+            color: #FFFFFF;
+            text-align: right;
+            vertical-align: bottom;
+        }
+
+            #tblContato a {
+                color: #FFFFFF;
+                font-weight: bold;
+                font-size: 10px;
+                text-decoration: none;
+            }
+
+                #tblContato a:hover {
+                    background-color: #F3F3F3;
+                    color: #000066;
+                }
+
+        #tdMenuSpacer {
+            height: 460px;
+        }
+
+        .style1 {
+            height: 25px;
+        }
+                #bloqueiaTudo {
+            width: 100%;
+            height: 100%;
+            display: block;
+            opacity: 0.65;
+            -moz-opacity: 0.65;
+            filter: alpha(opacity=1);
+            background-color: #000000;
+            position: absolute;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+        }
+           #AvisoConsulta {
+            margin-left: auto;
+            margin-right: auto;
+            top: 10%;
+            left: 40%;
+            width: 400px;
+            margin-left: -200px;
+            position: absolute;
+            z-index: 10000;
+            font-family: Arial;
+            font-size: 14px;
+            font-weight: 500;
+            color: #003366;
+            border-radius: 15px !important;
+        }
+
+            #AvisoConsulta p {
+                /*border: 1px solid black;*/
+                background-color: white;
+                padding: 0.8em;
+                text-align: center;
+            }
+
+            #AvisoConsulta span {
+                text-align: center;
+                width: 100%;
+                display: block;
+            }
+
+            #AvisoConsulta input {
+                border: 2px solid #003366;
+                /*width: 100px;*/
+                height: 30px;
+                font-size: 20px;
+            }
+        .auto-style1 {
+            height: 24px;
+
+        }
+    </style>
+        <script type="text/javascript">
+        //function VaiURL() {
+        //	location.href = "http://164.41.144.149:8080/pas";
+        //}
+
+        function FechaAviso() {
+            document.getElementById("bloqueiaTudo").style.display = 'none';
+            document.getElementById("AvisoConsulta").style.display = 'none';
+        }
+    </script>
+</head>
+<script type="text/javascript">
+    //		function breakout_of_frame()
+    //		{	// see http://www.thesitewizard.com/archive/framebreak.shtml
+    //			// for an explanation of this script and how to use it on your
+    //			// own website
+    //			if (top.location != location) {
+    //				top.location.href = document.location.href ;
+    //			}
+    //		}
+</script>
+<body onload="breakout_of_frame();">
+    <div id="divConteiner">
+        <div id="divCabecalho">
+            <table width="100%" border="0" cellspacing="15" cellpadding="0">
+                <tr>
+                    <td width="100%">
+                        <a href="../default.asp">
+                            <img src="../imagens/logoCespeNova.jpg" border="0" /></a>
+                    </td>
+                    <td align="right" valign="middle"></td>
+                </tr>
+            </table>
+        </div>
+        <div id="divMenu">
+            <table width="100%">
+                <tr>
+                    <td>
+                        <table width="100%" border="1" cellpadding="0" cellspacing="0" bordercolor="#333366" id="menuFormatacao">
+                            <tr>
+                                <td align="right" height="25"><a href="http://www.cespe.unb.br/cespe" class="MenuLadoLinks">&nbsp;CESPE&nbsp;</a></td>
+                            </tr>
+                          <!--  <tr>
+                                <td align="right" height="25"><a href="http://www.cespe.unb.br/cebraspe" class="MenuLadoLinks">&nbsp;Cebraspe&nbsp;</a></td>
+                            </tr>-->
+                            <tr>
+                                <td align="right" height="25"><a href="../avaliacao" target="_blank" class="MenuLadoLinks">&nbsp;Avaliação Educacional&nbsp;</a></td>
+                            </tr>
+                            <tr>
+                                <td align="right" height="25"><a href="../colaboradores/default.asp" class="MenuLadoLinks">&nbsp;Colaboradores&nbsp;</a></td>
+                            </tr>
+                            <tr>
+                                <td align="right" height="25"><a href="../concursos" class="MenuLadoLinks">&nbsp;Concursos e Seleções&nbsp;</a></td>
+                            </tr>
+                            <tr>
+                                <td align="right" height="25"><a href="../interacao" class="MenuLadoLinks">&nbsp;Interação&nbsp;</a></td>
+                            </tr>
+                            <tr>
+                                <td align="right" height="25"><a href="../profissiografia_e_mapeamento" class="MenuLadoLinks">Profissiografia e Mapeamento</a></td>
+                            </tr>
+                            <tr>
+                                <td align="right" height="25"><a href="../pas" class="MenuLadoLinks">&nbsp;PAS&nbsp;</a></td>
+                            </tr>
+                            <tr>
+                                <td align="right" height="25"><a href="../vestibular" class="MenuLadoLinks">&nbsp;Vestibular / Acesso UnB&nbsp;</a></td>
+                            </tr>
+                            <tr>
+                                <td align="right" height="25"><a href="http://www.unb.br" target="_blank" class="MenuLadoLinks">&nbsp;UnB&nbsp;</a></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td id="tdMenuSpacer"></td>
+                </tr>
+                <tr>
+                    <td id="tblContato">
+                        <table>
+                            <tr>
+                                <td align="right">CESPE/UnB</td>
+                            </tr>
+                            <tr>
+                                <td align="right">Fale Conosco</td>
+                            </tr>
+                      <!--      <tr>
+                                <td align="right">Fone: 61 3448.0100</td>
+                            </tr>
+                            <tr>
+                                <td align="right">Fax: 61 3448.0110</td>
+                            </tr>-->
+                            <tr>
+                                <td align="right"><em>e-mail</em>: <a href="mailto:sac@cespe.unb.br"><strong>sac@cespe.unb.br</strong></a></td>
+                            </tr>
+                            <tr>
+                                <td align="right"><a href="http://www.adobe.com/products/acrobat/readstep2.html">
+                                    <img src="imagens/AdobeReader.gif" border="0" /></a></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div id="divConteudo">
+            <table border="0" align="right" cellpadding="0" cellspacing="0">
+                <tr align="center" valign="bottom">
+                    <td><a href="../" class="MenuCimaLinks">&nbsp;&nbsp;In&iacute;cio&nbsp;&nbsp;</a></td>
+                    <td><a href="./_antigos/default.asp" class="MenuCimaLinks">&nbsp;&nbsp;Antigos&nbsp;&nbsp;</a></td>
+                    <td height="15" bgcolor="#000066" class="Linha">
+                        <font color="#FFFFFF" size="1" face="Verdana, Arial, Helvetica, sans-serif"><strong>&nbsp;&nbsp;Concursos e Sele&ccedil;&otilde;es&nbsp;&nbsp;
+                        </strong></font>
+                    </td>
+                    <td><a href="../avaliacao" class="MenuCimaLinks">&nbsp;&nbsp;Avalia&ccedil;&otilde;es&nbsp;&nbsp;</a></td>
+                    <td><a href="./provas.htm" class="MenuCimaLinks">&nbsp;&nbsp;Provas&nbsp;&nbsp;</a></td>
+                    <td><a href="../faq" class="MenuCimaLinks">&nbsp;&nbsp;Ajuda&nbsp;&nbsp;</a></td>
+                </tr>
+            </table>
+            <br />
+            <br />
+
+            <!-- INSCRIÇÕES NOVAS -->
+            <div align="center">
+                <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0" bordercolor="#D6E0FF">
+                    <tr bgcolor="#E8ECF9">
+                        <td height="25" colspan="2">&nbsp;Novos</td>
+                    </tr>
+                    <tr valign="top" class="Conteudo">
+                        <td width="50%" class="auto-style1">
+                            <ul>
+                                
+                            </ul>
+
+                        </td>
+                        <td class="auto-style1">
+                            <ul>
+                                
+                                
+                                
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+                <br />
+
+                <!-- INSCRIÇÕES ABERTAS -->
+                <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0" bordercolor="#D6E0FF">
+                    <tr bgcolor="#E8ECF9">
+                        <td height="25" colspan="2">&nbsp;Inscrições abertas</td>
+                    </tr>
+                    <tr valign="top" class="Conteudo">
+                        <td width="50%">
+                            <ul>
+                                <li><a href="DOCENTESUNB" class="Links">FUB/UnB-Professor</a></li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                
+                            </ul>
+                        </td>
+
+                    </tr>
+                </table>
+                <br />
+
+                <!-- CURSO DE FORMAÇÃO -->
+                <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0" bordercolor="#D6E0FF">
+                    <tr bgcolor="#E8ECF9">
+                        <td colspan="2" class="style1">&nbsp;Curso de Formação</td>
+                    </tr>
+                    <tr valign="top" class="Conteudo">
+                        <td width="50%">
+                            <ul>
+
+                                <li><a href="TCU_15_AUFC" class="Links">TCU 2015 - Auditor Federal de Controle Externo</a></li>
+                                
+
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                <li><a href="TCU_15_TFCE" class="Links">TCU 2015 - Técnico Federal de Controle Externo</a></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+                <br />
+
+                <!-- OUTRAS FASES -->
+                <table width="80%" border="1" align="center" cellpadding="5" cellspacing="0" bordercolor="#D6E0FF">
+                    <tr bgcolor="#E8ECF9" class="Conteudo">
+                        <td height="25" colspan="2" class="ConteudoTitulo_">&nbsp;Outras fases</td>
+                    </tr>
+                    <tr valign="top" class="Conteudo">
+                        <td width="50%">
+                            <ul>
+                                <li><a href="CGE_CE_18" class="Links">CGE_CE_18</a></li>
+                                <li><a href="MP_PI_18_PROMOTOR" class="Links">MP_PI_18_PROMOTOR</a></li>
+                                <li><a href="MPU_18" class="Links">MPU_18</a></li>
+                                <li><a href="PC_MA_17_APC" class="Links">PC/MA APC 2017</a></li>
+                                <li><a href="PC_SE_18_DELEGADO" class="Links">PC_SE_18_DELEGADO </a></li>  
+                                <li><a href="pf_18" class="Links">PF_18</a></li>
+                                <li><a href="PGE_PE_18_SERVIDOR" class="Links">PGE_PE_18_SERVIDOR</a></li>
+                                <li><a href="PGM_JP_18_PROCURADOR" class="Links">PGM_JP_18_PROCURADOR</a></li>
+                                <li><a href="PM_AL_18_SOLDADO" class="Links">PM_AL_18_SOLDADO</a></li>
+                                <li><a href="PM_MA_17" class="Links">PM_MA_17</a></li>
+                            </ul>
+                        </td>
+                        <td width="50%">
+                            <ul>
+                                
+                                
+                                <li><a href="PRF_18" class="Links">PRF_18</a></li>
+                                <li><a href="SLU_DF_19" class="Links">SLU_DF_19</a></li>
+                                <li><a href="TJDFT_19_NOTARIOS" class="Links">TJDFT_19_NOTARIOS</a></li>
+                                <li><a href="tj_ba_18_juiz" class="Links">TJ_BA_18_JUIZ</a></li>
+                                <li><a href="TJ_CE_18_JUIZ" class="Links">TJ_CE_18_JUIZ</a></li>
+                                <li><a href="TJ_PR_18_JUIZ" class="Links">TJ_PR_18_JUIZ</a></li>
+                                <li><a href="tj_sc_19_juiz" class="Links">TJ_SC_19_JUIZ</a></li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+     <div id="bloqueiaTudo" onclick="FechaAviso();" class="auto-style1">
+    </div>
+    <div id="AvisoConsulta">
+        <div style="background-color: transparent; text-align: center; width: 50%; margin-right: auto; margin-left: auto;"onclick="FechaAviso();">
+            <br />
+
+            <a href="https://www.cebraspe.org.br/concursos/">
+                <img src="2019_Pop-up_Cespe-concursos-selecoes_aviso_2.png" style="width: 250%;" /><br />
+            </a>
+
+
+            <a style="cursor: pointer; padding: 10px 20px; position: absolute; left: 133%; top: 7%; background-color: white; z-index: 9999; color: #f47b35"><strong>X</strong></a>
+            <br />
+            <br />
+        </div>
+    </div>
+    <!-- Piwik -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//_analytics.cebraspe.org.br/";
+    _paq.push(['setTrackerUrl', u+'piwik.php']);
+    _paq.push(['setSiteId', 1]);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript><p><img src="//_analytics.cebraspe.org.br/piwik.php?idsite=1" style="border:0;" alt="" /></p></noscript>
+<!-- End Piwik Code -->
+</body>
+</html>
+<script id="f5_cspm">(function(){var f5_cspm={f5_p:'AHMLKJPJMJOFGMNCNENGJFNNIKFAKPBCAJEMGLIKNMCGHGPFCJLKMHNJLJPGFLFGOEDBEMEGAACNMNOOADAAPNBLAAANIONJPMLLPKNIFCMDIOIEIBHPFMHJJFIGJBBG',setCharAt:function(str,index,chr){if(index>str.length-1)return str;return str.substr(0,index)+chr+str.substr(index+1);},get_byte:function(str,i){var s=(i/16)|0;i=(i&15);s=s*32;return((str.charCodeAt(i+16+s)-65)<<4)|(str.charCodeAt(i+s)-65);},set_byte:function(str,i,b){var s=(i/16)|0;i=(i&15);s=s*32;str=f5_cspm.setCharAt(str,(i+16+s),String.fromCharCode((b>>4)+65));str=f5_cspm.setCharAt(str,(i+s),String.fromCharCode((b&15)+65));return str;},set_latency:function(str,latency){latency=latency&0xffff;str=f5_cspm.set_byte(str,40,(latency>>8));str=f5_cspm.set_byte(str,41,(latency&0xff));str=f5_cspm.set_byte(str,35,2);return str;},wait_perf_data:function(){try{var wp=window.performance.timing;if(wp.loadEventEnd>0){var res=wp.loadEventEnd-wp.navigationStart;if(res<60001){var cookie_val=f5_cspm.set_latency(f5_cspm.f5_p,res);window.document.cookie='f5avr1374714730aaaaaaaaaaaaaaaa_cspm_='+encodeURIComponent(cookie_val)+';path=/';}
+return;}}
+catch(err){return;}
+setTimeout(f5_cspm.wait_perf_data,100);return;},go:function(){var chunk=window.document.cookie.split(/\s*;\s*/);for(var i=0;i<chunk.length;++i){var pair=chunk[i].split(/\s*=\s*/);if(pair[0]=='f5_cspm'&&pair[1]=='1234')
+{var d=new Date();d.setTime(d.getTime()-1000);window.document.cookie='f5_cspm=;expires='+d.toUTCString()+';path=/;';setTimeout(f5_cspm.wait_perf_data,100);}}}}
+f5_cspm.go();}());</script>

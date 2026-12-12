@@ -1,0 +1,1067 @@
+{
+  "arquivo": "p_98541.pdf",
+  "total_paginas": 12,
+  "total_questoes": 50,
+  "total_gabaritos": 0,
+  "identificacao": {
+    "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+    "banca": "FGV",
+    "ano": 2023,
+    "disciplina": "Tempo Não Será Permitido"
+  },
+  "ocr": false,
+  "total_textos_base": 0,
+  "textos_base": [],
+  "questoes": [
+    {
+      "numero": 21,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Com base no Art. 210 da Constituição Federal de 1988, a respeito da educação é incorreto afirmar que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "serão fixados conteúdos mínimos para o ensino fundamental, de maneira a assegurar formação básica comum e respeito aos valores culturais e artísticos, nacionais e regionais."
+        },
+        {
+          "letra": "B",
+          "texto": "o ensino religioso, de matrícula facultativa, constituirá disciplina dos horários normais das escolas públicas de ensino fundamental."
+        },
+        {
+          "letra": "C",
+          "texto": "o ensino fundamental regular será ministrado em língua portuguesa, assegurada às comunidades indígenas também a utilização de suas línguas maternas e processos próprios de aprendizagem."
+        },
+        {
+          "letra": "D",
+          "texto": "aplicam-se ao ensino médio as mesmas disposições que regulamentam a oferta do ensino fundamental."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 22,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "O Artigo 203 da Constituição Estadual de Minas Gerais dispõe que “ Os recursos públicos serão destinados às escolas públicas e podem ser dirigidos às escolas comunitárias, confessionais ou filantrópicas, definidas em lei ”. Há, todavia, condições definidas no artigo para que as escolas que não são púbicas recebam recursos públicos. Assinale a afirmativa que indica corretamente essas condições.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "As escolas devem comprovar finalidade não lucrativa e aplicar seus excedentes financeiros em educação."
+        },
+        {
+          "letra": "B",
+          "texto": "As escolas devem comprovar finalidade não lucrativa e assegurar a destinação do seu patrimônio a outra escola comunitária, filantrópica ou confessional, ou ao Poder Público, no caso de encerramento de suas atividades."
+        },
+        {
+          "letra": "C",
+          "texto": "As escolas devem comprovar finalidade não lucrativa, aplicar seus excedentes financeiros em educação e assegurar a destinação do seu patrimônio a outra escola comunitária, filantrópica ou confessional, ou ao Poder Público, no caso de encerramento de suas atividades."
+        },
+        {
+          "letra": "D",
+          "texto": "As escolas devem aplicar seus excedentes financeiros em educação e assegurar a destinação do seu patrimônio a outra escola comunitária, filantrópica ou confessional, ou ao Poder Público, no caso de encerramento de suas atividades."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 23,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "O Artigo 26 da versão atual da Lei nº 9.394/96, que estabelece as diretrizes e bases da educação nacional, dispõe que “Os currículos da educação infantil, do ensino fundamental e do ensino médio devem ter base nacional comum, a ser complementada, em cada sistema de ensino e em cada estabelecimento escolar, por uma parte diversificada, exigida pelas características regionais e locais da sociedade, da cultura, da economia e dos educandos” (Redação dada pela Lei nº 12.796, de 2013). O parágrafo primeiro desse artigo fixa os estudos que os currículos devem obrigatoriamente abranger. São eles:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O estudo da língua portuguesa e da matemática e o conhecimento da realidade ambiental, social e política do Brasil."
+        },
+        {
+          "letra": "B",
+          "texto": "O estudo da língua portuguesa e da matemática, o conhecimento do mundo físico e natural e da realidade social e política, especialmente do Brasil."
+        },
+        {
+          "letra": "C",
+          "texto": "O estudo da língua portuguesa e da matemática, o conhecimento do mundo físico e natural, bem como o da realidade socioeconômica do Brasil."
+        },
+        {
+          "letra": "D",
+          "texto": "O estudo da língua portuguesa e da matemática, o conhecimento do mundo biológico e da realidade social e política, especialmente do Brasil."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 24,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "A Lei nº 9.394, de 20 de dezembro de 1996, estabelece que nos estabelecimentos de ensino fundamental e médio, oficiais e particulares, o ensino sobre História e Cultura Afro-Brasileira e Indígena é obrigatório. Avalie se, para resgatar a contribuição do povo negro nas áreas social, econômica e política pertinentes à História do Brasil, o conteúdo programático correspondente deve incluir: I. o estudo da História da África e dos Africanos; II. a luta dos negros e dos povos indígenas no Brasil; III. a cultura negra e indígena brasileira e o negro e o índio na formação da sociedade nacional. Estão corretos os itens",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I e II, apenas."
+        },
+        {
+          "letra": "B",
+          "texto": "I e III, apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "II e III, apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "I, II e III."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 25,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "A Base Nacional Comum Curricular – BNCC é apresentada como “ um documento de caráter normativo que define o conjunto orgânico e progressivo de aprendizagens essenciais que todos os alunos devem desenvolver ao longo das etapas e modalidades da Educação Básica, de modo a que tenham assegurados seus direitos de aprendizagem e desenvolvimento, em conformidade com o que preceitua o Plano Nacional de Educação (PNE) ”. Assinale a opção que indica corretamente a aplicação normativa da BNCC.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Aplica-se exclusivamente à educação escolar."
+        },
+        {
+          "letra": "B",
+          "texto": "Aplica-se apenas às etapas da Educação Infantil e do Ensino Fundamental."
+        },
+        {
+          "letra": "C",
+          "texto": "Aplica-se somente às escolas públicas municipais."
+        },
+        {
+          "letra": "D",
+          "texto": "Aplica-se somente às escolas públicas estaduais."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 26,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "A Lei nº 13.005/14, que aprova o Plano Nacional de Educação – PNE, dispõe em seu Art. 5º que “ A execução do PNE e o cumprimento de suas metas serão objeto de monitoramento contínuo e de avaliações periódicas ” por parte de um conjunto de instâncias. Assinale a opção que identifica corretamente o conjunto dessas instâncias.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ministério da Educação, Comissão de Educação da Câmara dos Deputados, Comissão de Educação, Cultura e Esporte do Senado Federal, Conselho Nacional de Educação e Fórum Nacional de Educação."
+        },
+        {
+          "letra": "B",
+          "texto": "Ministério da Educação, Comissão de Educação, Cultura e Esporte do Senado Federal, Conselho Nacional de Educação e Fórum Nacional de Educação."
+        },
+        {
+          "letra": "C",
+          "texto": "Comissão de Educação da Câmara dos Deputados, Comissão de Educação, Conselho Nacional de Educação e Fórum Nacional de Educação."
+        },
+        {
+          "letra": "D",
+          "texto": "Comissão de Educação da Câmara dos Deputados, Comissão de Educação, Cultura e Esporte do Senado Federal e Conselho Nacional de Educação."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 27,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "O Art. 5º da Lei nº 23.197/18, que institui o Plano Estadual de Educação (PEE) de Minas Gerais, define a periodicidade para a realização das avaliações do PEE em no máximo",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "um ano."
+        },
+        {
+          "letra": "B",
+          "texto": "dois anos."
+        },
+        {
+          "letra": "C",
+          "texto": "três anos."
+        },
+        {
+          "letra": "D",
+          "texto": "quatro anos."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 28,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Avalie, com base na Lei Estadual nº 15.293/2004, se os fundamentos da estruturação das carreiras dos Profissionais de Educação Básica incluem: I. a valorização do profissional da educação; II. a humanização da educação pública; III. a avaliação periódica de desempenho individual como requisito necessário para o desenvolvimento na carreira por meio de promoção e progressão. Estão corretos os itens:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "I, II e III."
+        },
+        {
+          "letra": "B",
+          "texto": "I e II, apenas."
+        },
+        {
+          "letra": "C",
+          "texto": "I e III, apenas."
+        },
+        {
+          "letra": "D",
+          "texto": "II e III, apenas."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 29,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Com relação ao disposto sobre projeto político pedagógico na Resolução SEE nº 4.692/2021, que trata da organização e o funcionamento do ensino nas Escolas Estaduais de Educação Básica de Minas Gerais e dá outras providências, não é correto afirmar que",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o projeto político pedagógico se constitui como um documento formal, intencional e articulador dos processos que ocorrem na escola."
+        },
+        {
+          "letra": "B",
+          "texto": "a escola estadual deverá avaliar seu projeto político pedagógico a cada período de cinco anos."
+        },
+        {
+          "letra": "C",
+          "texto": "o projeto político pedagógico é um conjunto de diretrizes organizacionais e operacionais que expressam e orientam os programas, projetos e práticas pedagógicas e administrativas da escola."
+        },
+        {
+          "letra": "D",
+          "texto": "os planos e projetos de que a escola faz parte devem estar contemplados no projeto político pedagógico."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 30,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Segundo o Decreto Estadual nº 46.644/2014, que dispõe sobre o código de conduta ética do agente público e da alta administração estadual, os direitos do agente público incluem os seguintes, à exceção de um . Assinale-o.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Igualdade de acesso e oportunidades de crescimento intelectual e profissional em sua respectiva carreira."
+        },
+        {
+          "letra": "B",
+          "texto": "Liberdade de manifestação, observado o respeito à imagem da instituição e dos demais agentes públicos."
+        },
+        {
+          "letra": "C",
+          "texto": "Manifestação sobre fatos que possam prejudicar seu desempenho ou reputação."
+        },
+        {
+          "letra": "D",
+          "texto": "Opção por não utilizar conhecimentos, avanços técnicos e científicos ao seu alcance no desenvolvimento de suas atividades. M II - C E ÓDULO ONHECIMENTOS SPECÍFICOS"
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 31,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Libâneo atribui a Iohannes Amos Comenius a posição de precursor do ideal moderno de educação. Em sua Didactica Magna , Comenius expressa uma ideia que lhe confere esse título, que pode ser sintetizada como",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "ensinar tudo a todos."
+        },
+        {
+          "letra": "B",
+          "texto": "educar para a indústria."
+        },
+        {
+          "letra": "C",
+          "texto": "especializar as inteligências."
+        },
+        {
+          "letra": "D",
+          "texto": "emancipar pela autoridade."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 32,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "De acordo com Bernard Charlot, a educação está envolvida em um triplo processo. Um dos três aspectos é aquele em que o indivíduo se torna propriamente humano. Esse aspecto é conhecido como",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "integração."
+        },
+        {
+          "letra": "B",
+          "texto": "socialização."
+        },
+        {
+          "letra": "C",
+          "texto": "hominização."
+        },
+        {
+          "letra": "D",
+          "texto": "singularização."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 33,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Segundo as Diretrizes Curriculares Nacionais da Educação Básica, a identidade do Ensino Médio deve ser definida pela superação do dualismo entre a educação propedêutica e a educação profissional. Isso significa que o Ensino Médio deve se definir por oferecer uma educação voltada para",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "o oferecimento de condições para que o corpo discente saia da escola com competências para a atuação profissional."
+        },
+        {
+          "letra": "B",
+          "texto": "o provimento dos conhecimentos úteis para o perfil majoritário, que precisa desempenhar atividades para subsistência."
+        },
+        {
+          "letra": "C",
+          "texto": "a garantia de uma formação que leve a uma conexão vertical dos estudos com o ensino de nível superior."
+        },
+        {
+          "letra": "D",
+          "texto": "a proposição de possibilidades variadas de aprendizagem para suprir diferentes demandas e contextos."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 34,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "O Currículo Referência do Ensino Médio de Minas Gerais orienta os professores no modo como conduzir o componente curricular do Projeto de Vida dos estudantes. Para tanto, este documento pressupõe um modo de conceber a juventude. De acordo com ele, a juventude é",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "um período de indefinição, situado entre a infância e os desafios da vida adulta."
+        },
+        {
+          "letra": "B",
+          "texto": "um tempo determinante, em que já se é um sujeito de características definidas e fechadas."
+        },
+        {
+          "letra": "C",
+          "texto": "um momento dinâmico, no qual as decisões presentes projetam um horizonte futuro."
+        },
+        {
+          "letra": "D",
+          "texto": "um estágio de heteronomia, em que o indivíduo ainda não tem capacidade de decisão."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Educação Brasileira: Temas Educacionais e Pedagógicos",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 35,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a opção que indica uma marca mais adequada à língua falada que à escrita.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A estrutura topicalizada em lugar de sujeito + predicado."
+        },
+        {
+          "letra": "B",
+          "texto": "A ligação entre os elementos da frase é predominantemente lógica."
+        },
+        {
+          "letra": "C",
+          "texto": "A predominância de vocábulos de conteúdo semântico específico e não de conteúdo geral."
+        },
+        {
+          "letra": "D",
+          "texto": "As ligações entre os componentes são explícitas, evitando-se a possibilidade de polissemia."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 36,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a opção em que só um dos vocábulos mostra forma gráfica correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "enfarte / enfarto."
+        },
+        {
+          "letra": "B",
+          "texto": "chipanzé / chimpanzé."
+        },
+        {
+          "letra": "C",
+          "texto": "rubrica / rúbrica."
+        },
+        {
+          "letra": "D",
+          "texto": "assovio / assobio."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 37,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase em que o diminutivo sublinhado mostra valor pejorativo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Há uma linhazinha fina entre genialidade e loucura. Eu apaguei essa linha."
+        },
+        {
+          "letra": "B",
+          "texto": "As pedrinhas que rolam não criam limo."
+        },
+        {
+          "letra": "C",
+          "texto": "As criticazinhas dos jornais prejudicaram sua carreira."
+        },
+        {
+          "letra": "D",
+          "texto": "Quando eu era jovenzinho, eu não queria ser um fracasso."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 38,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Observe a seguinte frase: “Felicidade é um lugar onde você pode pousar, mas não pode fazer seu ninho.” Sobre os componentes e a significação desse pensamento, assinale a observação adequada.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O termo “seu ninho” depende metaforicamente de “pousar”."
+        },
+        {
+          "letra": "B",
+          "texto": "O termo “onde” deveria ser adequadamente substituído por “aonde”."
+        },
+        {
+          "letra": "C",
+          "texto": "A conjunção adversativa “mas” tem, nesse caso, valor de adição."
+        },
+        {
+          "letra": "D",
+          "texto": "A expressão “fazer seu ninho” corresponde semanticamente a “aninhar”. Atenção: Use o texto a seguir, do romance “Dom Casmurro’, de Machado de Assis, para responder às três próximas questões. “Meses depois fui para o seminário de São José. Se eu pudesse contar as lágrimas que chorei na véspera e na manhã, somaria mais que todas as vertidas desde Adão e Eva. Há nisto alguma exageração; mas é bom ser enfático, uma ou outra vez, para compensar este escrúpulo de exatidão que me aflige. Entretanto, se eu me ativer só à lembrança da sensação, não fico longe da verdade; aos quinze anos, tudo é infinito. Realmente, por mais preparado que estivesse, padecia muito. Minha mãe também padeceu, mas sofria com alma e coração; demais, o Padre Cabral achara um meio-termo: experimentar-me a vocação; se no fim de dois anos, eu não revelasse vocação eclesiástica, seguiria outra carreira.”"
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 39,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a opção que indica corretamente o estilo de época a que pertence essa obra de Machado de Assis.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Naturalismo."
+        },
+        {
+          "letra": "B",
+          "texto": "Realismo."
+        },
+        {
+          "letra": "C",
+          "texto": "Romantismo."
+        },
+        {
+          "letra": "D",
+          "texto": "Modernismo."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 40,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Observe o segmento introdutório do texto de Machado de Assis: “Meses depois fui para o seminário de São José. Se eu pudesse contar as lágrimas que chorei na véspera e na manhã, somaria mais que todas as vertidas desde Adão e Eva. Há nisto alguma exageração; mas é bom ser enfático, uma ou outra vez, para compensar este escrúpulo de exatidão que me aflige.” Sobre esse fragmento, assinale a afirmativa correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O fragmento “este escrúpulo de exatidão que me aflige” mostra as preocupações românticas do narrador."
+        },
+        {
+          "letra": "B",
+          "texto": "O fragmento do texto é inteiramente narrativo, abrangendo fatos da vida do narrador."
+        },
+        {
+          "letra": "C",
+          "texto": "O narrador do texto é um personagem da história narrada, daí que não possa ser onisciente."
+        },
+        {
+          "letra": "D",
+          "texto": "A história é narrada em terceira pessoa, para que haja distanciamento de uma visão crítica."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 41,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Observe esse fragmento do mesmo texto de Machado: “Meses depois fui para o seminário de São José. Se eu pudesse contar as lágrimas que chorei na véspera e na manhã, somaria mais que todas as vertidas desde Adão e Eva. Há nisto alguma exageração; mas é bom ser enfático...” Esse fragmento alude ao seguinte tipo de linguagem figurada:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "metáfora."
+        },
+        {
+          "letra": "B",
+          "texto": "metonímia."
+        },
+        {
+          "letra": "C",
+          "texto": "eufemismo."
+        },
+        {
+          "letra": "D",
+          "texto": "hipérbole."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 42,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase abaixo que exemplifica uma construção de voz passiva.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Milhares de velas podem ser acesas de uma única vela e a vida da vela não será encurtada."
+        },
+        {
+          "letra": "B",
+          "texto": "É proibido se apresentar com barba crescida ou por fazer, com cabelos compridos ou despenteados."
+        },
+        {
+          "letra": "C",
+          "texto": "O povo está preocupado com os resultados obtidos pela seleção, que não correspondem às expectativas gerais do povo."
+        },
+        {
+          "letra": "D",
+          "texto": "Você pode fingir ser sério; você não pode fingir ser espirituoso."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 43,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase a seguir que, diferentemente das demais, não se estrutura numa oposição.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A eleição direta é mais festiva; a indireta, mais solene."
+        },
+        {
+          "letra": "B",
+          "texto": "Manda quem pode, obedece quem tem juízo."
+        },
+        {
+          "letra": "C",
+          "texto": "Indicamos para o cargo um amigo. O absurdo seria se indicássemos um inimigo."
+        },
+        {
+          "letra": "D",
+          "texto": "O direito a ser ouvido não inclui o direito de ser levado a sério."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 44,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Nas frases a seguir há um conector sublinhado. Assinale a opção que mostra um outro conector de mesmo sentido.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Se um homem não faz novas amizades à medida que avança na vida, ficará logo sozinho. / logo que."
+        },
+        {
+          "letra": "B",
+          "texto": "Indicamos para o cargo um amigo. O absurdo seria se indicássemos um inimigo. / caso."
+        },
+        {
+          "letra": "C",
+          "texto": "É provavelmente verdadeiro, como diz Gore Vidal, que a literatura não carece de escritores, mas talvez de leitores. / sempre que."
+        },
+        {
+          "letra": "D",
+          "texto": "Mesmo que eu fosse o Lloyd’s inglês, eu não faria o seguro da democracia brasileira. / Assim que."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 45,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Nas frases a seguir há a ocorrência de comparações. Assinale a opção que mostra corretamente os dois termos comparados.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A sociedade brasileira precisa desse projeto, como os cidadãos pacíficos precisam de armas para enfrentar os inimigos traiçoeiros. / “projeto” e “inimigos traiçoeiros”."
+        },
+        {
+          "letra": "B",
+          "texto": "Voto secreto no Congresso e casamento são um convite ao adultério. / “casamento” e “adultério”."
+        },
+        {
+          "letra": "C",
+          "texto": "Culpar Cristóvão Colombo pelos abusos coloniais na América seria igual a responsabilizar Jesus Cristo pelos abusos da Inquisição. / “culpar” e “responsabilizar”."
+        },
+        {
+          "letra": "D",
+          "texto": "A Bahia é o Mississipi do Brasil. / “Bahia” e “Brasil”."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 46,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase em que a preposição COM mostra valor de “companhia”.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "É proibido se apresentar COM barba crescida ou por fazer, COM cabelos compridos ou despenteados."
+        },
+        {
+          "letra": "B",
+          "texto": "Política não se faz COM ódio, pois não é função hepática. É filha da consciência, irmã do caráter, hóspede do coração."
+        },
+        {
+          "letra": "C",
+          "texto": "Trabalhar COM os amigos traz prazer à atividade."
+        },
+        {
+          "letra": "D",
+          "texto": "Já vi político brigar COM a mãe, COM o pai, COM o filho e até COM o Papa. Mas nunca vi um que esteja disposto a brigar com os eleitores."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 47,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase em que houve respeito absoluto à norma culta da Língua Portuguesa.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "A maioria dos soldados sofre em suas primeiras batalhas."
+        },
+        {
+          "letra": "B",
+          "texto": "A tropa chegou meia cansada ao quartel."
+        },
+        {
+          "letra": "C",
+          "texto": "Chegou muitos alunos após o começo das aulas."
+        },
+        {
+          "letra": "D",
+          "texto": "Me empreste a sua caneta, por favor."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 48,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase cujo conectivo sublinhado está corretamente classificado.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Não vivemos na plenitude democrática, mas não existe aqui uma ditadura e sim uma situação autoritária. / aditivo."
+        },
+        {
+          "letra": "B",
+          "texto": "É proibido se apresentar com barba crescida ou por fazer, com cabelos compridos ou despenteados. /conclusivo."
+        },
+        {
+          "letra": "C",
+          "texto": "Política não é só o bônus, mas também os ônus. / adversativo."
+        },
+        {
+          "letra": "D",
+          "texto": "Brincar vai ser a ocupação principal do próximo século, pois não haverá trabalho para os homens. / explicativo."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 49,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase em que a indicação da área de estudo de língua referido na frase ocorre de forma errada .",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Se falta o substantivo – democracia -, que importa, no caso, o adjetivo? / classes de palavras."
+        },
+        {
+          "letra": "B",
+          "texto": "A doença é metade corpo, metade carma – uma metáfora da qual você precisa se livrar. / linguagem figurada."
+        },
+        {
+          "letra": "C",
+          "texto": "Se estou de acordo ou em desacordo com as suas opiniões, é problema meu. / concordância verbal."
+        },
+        {
+          "letra": "D",
+          "texto": "Se João conversa com Pedro em seu consultório, de quem é o consultório? / ambiguidade"
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    },
+    {
+      "numero": 50,
+      "instituicao": "Secretaria de Estado de Educação de Minas Gerais – SEE",
+      "banca": "FGV",
+      "ano": 2023,
+      "enunciado": "Assinale a frase em que só uma das formas do pronome demonstrativo destacado é cabível.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Se exerço a presidência da República do Paraguai há 25 anos, é única e exclusivamente porque essa/esta foi e é a vontade majoritária do povo paraguaio."
+        },
+        {
+          "letra": "B",
+          "texto": "A discussão é eterna: entre o filme e o livro, prefiro este/esse àquele."
+        },
+        {
+          "letra": "C",
+          "texto": "O Brasil tem de honrar os seus compromissos, tem de pagar as suas dívidas. Mas isto/isso não quer dizer que os bancos vão mandar em nossas vidas."
+        },
+        {
+          "letra": "D",
+          "texto": "O governo quer tangenciar os problemas fundamentais. Falam em mudar os nomes dos partidos. É isto/isso que nos assusta."
+        }
+      ],
+      "secao": "Língua Portuguesa",
+      "textos_base": [],
+      "disciplina": "Língua Portuguesa",
+      "assunto": "",
+      "tipo": "multipla_escolha",
+      "gabarito": null,
+      "avisos": [
+        "Gabarito nao encontrado"
+      ],
+      "status": "revisar"
+    }
+  ]
+}

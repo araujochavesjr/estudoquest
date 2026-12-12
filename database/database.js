@@ -1,0 +1,2794 @@
+
+const Database = require('better-sqlite3');
+const path = require('path');
+const fs = require('fs');
+
+let db;
+
+// ======================================================
+// INICIALIZAÇÃO DO BANCO DE DADOS
+// ======================================================
+
+function initializeDatabase(userDataPath) {
+    const databaseFolder = path.join(userDataPath, 'database');
+
+    fs.mkdirSync(databaseFolder, { recursive: true });
+
+    const databasePath = path.join(databaseFolder, 'questoes.db');
+
+    db = new Database(databasePath);
+
+    db.pragma('journal_mode = WAL');
+    db.pragma('foreign_keys = ON');
+
+    // --------------------------------------------------
+    // Criação das tabelas
+    // --------------------------------------------------
+
+    db.exec(`
+        CREATE TABLE IF NOT EXISTS provas (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            instituicao TEXT,
+            banca TEXT,
+            edital TEXT,
+            cargo TEXT,
+            esfera TEXT,
+            estado TEXT,
+            municipio TEXT,
+            ano INTEGER,
+            data_prova TEXT,
+            caderno TEXT,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS questoes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            disciplina TEXT NOT NULL,
+            assunto TEXT,
+            enunciado TEXT NOT NULL,
+            gabarito TEXT,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            tipo TEXT NOT NULL DEFAULT 'multipla_escolha',
+            prova_id INTEGER,
+            numero_original TEXT,
+            secao TEXT,
+            status TEXT NOT NULL DEFAULT 'valida',
+            pagina_inicio INTEGER,
+            pagina_fim INTEGER,
+            ordem INTEGER,
+            banca TEXT,
+            orgao TEXT,
+            ano INTEGER,
+            cargo TEXT,
+            FOREIGN KEY (prova_id)
+                REFERENCES provas(id)
+                ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS alternativas (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            questao_id INTEGER NOT NULL,
+            letra TEXT NOT NULL,
+            texto TEXT NOT NULL,
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE,
+            UNIQUE (questao_id, letra)
+        );
+
+        CREATE TABLE IF NOT EXISTS tentativas (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            questao_id INTEGER NOT NULL,
+            resposta TEXT NOT NULL,
+            correta INTEGER NOT NULL,
+            respondida_em TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS textos_base (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            prova_id INTEGER,
+            identificador TEXT,
+            titulo TEXT,
+            conteudo TEXT NOT NULL,
+            pagina_inicio INTEGER,
+            pagina_fim INTEGER,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (prova_id)
+                REFERENCES provas(id)
+                ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS questoes_textos_base (
+            questao_id INTEGER NOT NULL,
+            texto_base_id INTEGER NOT NULL,
+            PRIMARY KEY (questao_id, texto_base_id),
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE,
+            FOREIGN KEY (texto_base_id)
+                REFERENCES textos_base(id)
+                ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS questoes_discursivas (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            questao_id INTEGER NOT NULL UNIQUE,
+            proposta TEXT,
+            excerto_motivador TEXT,
+            orientacoes TEXT,
+            criterios_correcao TEXT,
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS sessoes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            tipo TEXT NOT NULL DEFAULT 'estudo',
+            configuracao TEXT,
+            total_questoes INTEGER NOT NULL DEFAULT 0,
+            duracao_segundos INTEGER,
+            iniciada_em TEXT DEFAULT CURRENT_TIMESTAMP,
+            finalizada_em TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS sessoes_questoes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            sessao_id INTEGER NOT NULL,
+            questao_id INTEGER NOT NULL,
+            resposta TEXT,
+            correta INTEGER,
+            respondida_em TEXT DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE (sessao_id, questao_id),
+            FOREIGN KEY (sessao_id)
+                REFERENCES sessoes(id)
+                ON DELETE CASCADE,
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS revisoes (
+            questao_id INTEGER PRIMARY KEY,
+            proxima_revisao TEXT NOT NULL,
+            intervalo_dias INTEGER NOT NULL DEFAULT 1,
+            acertos_seguidos INTEGER NOT NULL DEFAULT 0,
+            total_revisoes INTEGER NOT NULL DEFAULT 0,
+            ultima_revisao TEXT,
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS arquivos_prova (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            prova_id INTEGER,
+            nome_arquivo TEXT NOT NULL,
+            caminho_original TEXT,
+            hash_sha256 TEXT,
+            tipo_arquivo TEXT DEFAULT 'pdf',
+            situacao_importacao TEXT DEFAULT 'pendente',
+            data_importacao TEXT,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (prova_id)
+                REFERENCES provas(id)
+                ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS materiais (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            titulo TEXT NOT NULL,
+            tipo TEXT NOT NULL DEFAULT 'livro',
+            disciplina TEXT,
+            nome_arquivo TEXT NOT NULL,
+            caminho TEXT,
+            total_paginas INTEGER NOT NULL DEFAULT 0,
+            sumario TEXT NOT NULL DEFAULT '[]',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS material_paginas (
+            material_id INTEGER NOT NULL,
+            numero INTEGER NOT NULL,
+            texto TEXT,
+            PRIMARY KEY (material_id, numero),
+            FOREIGN KEY (material_id)
+                REFERENCES materiais(id)
+                ON DELETE CASCADE
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_material_paginas_material
+            ON material_paginas(material_id, numero);
+    `);
+
+    // --------------------------------------------------
+    // Migrações incrementais
+    // --------------------------------------------------
+
+    function adicionarColunaSeAusente(nome, definicao) {
+        const colunas = db.prepare(
+            'PRAGMA table_info(questoes)'
+        ).all();
+
+        if (!colunas.some(coluna => coluna.name === nome)) {
+            db.exec(`
+                ALTER TABLE questoes
+                ADD COLUMN ${nome} ${definicao}
+            `);
+        }
+    }
+
+    adicionarColunaSeAusente(
+        'tipo',
+        "TEXT NOT NULL DEFAULT 'multipla_escolha'"
+    );
+
+    adicionarColunaSeAusente(
+        'prova_id',
+        'INTEGER REFERENCES provas(id) ON DELETE SET NULL'
+    );
+
+    adicionarColunaSeAusente('numero_original', 'TEXT');
+    adicionarColunaSeAusente('secao', 'TEXT');
+
+    adicionarColunaSeAusente(
+        'status',
+        "TEXT NOT NULL DEFAULT 'valida'"
+    );
+
+    adicionarColunaSeAusente('pagina_inicio', 'INTEGER');
+    adicionarColunaSeAusente('pagina_fim', 'INTEGER');
+    adicionarColunaSeAusente('ordem', 'INTEGER');
+    adicionarColunaSeAusente('imagens', 'TEXT');
+    adicionarColunaSeAusente('banca', 'TEXT');
+    adicionarColunaSeAusente('orgao', 'TEXT');
+    adicionarColunaSeAusente('ano', 'INTEGER');
+    adicionarColunaSeAusente('cargo', 'TEXT');
+
+    const colunasMaterial = db.prepare(
+        'PRAGMA table_info(materiais)'
+    ).all();
+
+    if (!colunasMaterial.some(coluna => coluna.name === 'sumario')) {
+        db.exec(`
+            ALTER TABLE materiais
+            ADD COLUMN sumario TEXT NOT NULL DEFAULT '[]'
+        `);
+    }
+
+    // --------------------------------------------------
+    // Anotações pessoais e tempo por questão
+    // --------------------------------------------------
+
+    db.exec(`
+        CREATE TABLE IF NOT EXISTS anotacoes (
+            questao_id INTEGER PRIMARY KEY,
+            texto TEXT NOT NULL,
+            atualizada_em TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE
+        );
+    `);
+
+    const colunasSessaoQuestao = db.prepare(
+        'PRAGMA table_info(sessoes_questoes)'
+    ).all();
+
+    if (
+        !colunasSessaoQuestao.some(
+            coluna => coluna.name === 'tempo_segundos'
+        )
+    ) {
+        db.exec(`
+            ALTER TABLE sessoes_questoes
+            ADD COLUMN tempo_segundos INTEGER
+        `);
+    }
+
+    // --------------------------------------------------
+    // Migração: permitir gabarito nulo
+    // --------------------------------------------------
+
+    const colunasQuestao = db.prepare(
+        'PRAGMA table_info(questoes)'
+    ).all();
+
+    const colunaGabarito = colunasQuestao.find(
+        coluna => coluna.name === 'gabarito'
+    );
+
+    if (colunaGabarito && colunaGabarito.notnull === 1) {
+
+        // As chaves estrangeiras precisam ficar temporariamente
+        // desativadas durante a reconstrução da tabela.
+        db.pragma('foreign_keys = OFF');
+
+        try {
+            const migrarQuestoes = db.transaction(() => {
+
+                db.exec(`
+                    CREATE TABLE questoes_nova (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        disciplina TEXT NOT NULL,
+                        assunto TEXT,
+                        enunciado TEXT NOT NULL,
+                        gabarito TEXT,
+                        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                        tipo TEXT NOT NULL DEFAULT 'multipla_escolha',
+                        prova_id INTEGER,
+                        numero_original TEXT,
+                        secao TEXT,
+                        status TEXT NOT NULL DEFAULT 'valida',
+                        pagina_inicio INTEGER,
+                        pagina_fim INTEGER,
+                        ordem INTEGER,
+                        FOREIGN KEY (prova_id)
+                            REFERENCES provas(id)
+                            ON DELETE SET NULL
+                    );
+
+                    INSERT INTO questoes_nova (
+                        id,
+                        disciplina,
+                        assunto,
+                        enunciado,
+                        gabarito,
+                        created_at,
+                        tipo,
+                        prova_id,
+                        numero_original,
+                        secao,
+                        status,
+                        pagina_inicio,
+                        pagina_fim,
+                        ordem
+                    )
+                    SELECT
+                        id,
+                        disciplina,
+                        assunto,
+                        enunciado,
+                        gabarito,
+                        created_at,
+                        tipo,
+                        prova_id,
+                        numero_original,
+                        secao,
+                        status,
+                        pagina_inicio,
+                        pagina_fim,
+                        ordem
+                    FROM questoes;
+
+                    DROP TABLE questoes;
+
+                    ALTER TABLE questoes_nova
+                    RENAME TO questoes;
+                `);
+            });
+
+            migrarQuestoes();
+
+        } finally {
+            // Reativa as chaves estrangeiras mesmo se ocorrer erro.
+            db.pragma('foreign_keys = ON');
+        }
+
+        // Verifica se as relações continuam íntegras.
+        const errosIntegridade = db.pragma(
+            'foreign_key_check'
+        );
+
+        if (errosIntegridade.length > 0) {
+            throw new Error(
+                'Foram encontrados problemas nas relações do banco: ' +
+                JSON.stringify(errosIntegridade)
+            );
+        }
+    }
+
+    // Verificação final da integridade.
+    const integridade = db.pragma('integrity_check');
+
+    if (
+        integridade.length === 0 ||
+        integridade[0].integrity_check !== 'ok'
+    ) {
+        throw new Error('Falha na verificação de integridade do banco.');
+    }
+
+    return databasePath;
+}
+
+
+// ======================================================
+// LISTAGEM DE QUESTÕES
+// ======================================================
+
+function listarQuestoes() {
+    const questoes = db.prepare(`
+        SELECT
+            q.id,
+            q.disciplina,
+            q.assunto,
+            q.enunciado,
+            q.gabarito,
+            q.tipo,
+            q.prova_id,
+            q.numero_original,
+            q.secao,
+            q.status,
+            q.pagina_inicio,
+            q.pagina_fim,
+            q.ordem,
+            q.created_at,
+            q.imagens,
+
+            COALESCE(p.banca, q.banca) AS banca,
+            COALESCE(p.instituicao, q.orgao) AS instituicao,
+            COALESCE(p.ano, q.ano) AS ano,
+            COALESCE(p.cargo, q.cargo) AS cargo,
+
+            (                SELECT t.resposta
+                FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC
+                LIMIT 1
+            ) AS ultima_resposta,
+
+            (
+                SELECT t.correta
+                FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC
+                LIMIT 1
+            ) AS ultimo_resultado,
+
+            CASE
+                WHEN EXISTS (
+                    SELECT 1
+                    FROM tentativas t
+                    WHERE t.questao_id = q.id
+                )
+                THEN q.gabarito
+                ELSE NULL
+            END AS gabarito_revelado
+
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        ORDER BY q.id DESC
+    `).all();
+
+    const buscarAlternativas = db.prepare(`
+        SELECT letra, texto
+        FROM alternativas
+        WHERE questao_id = ?
+        ORDER BY letra
+    `);
+
+    const buscarTextosBase = db.prepare(`
+        SELECT tb.id, tb.titulo, tb.conteudo
+        FROM textos_base tb
+        JOIN questoes_textos_base qtb ON qtb.texto_base_id = tb.id
+        WHERE qtb.questao_id = ?
+        ORDER BY tb.id
+    `);
+
+    return questoes.map(questao => ({
+        ...questao,
+        alternativas: buscarAlternativas.all(questao.id),
+        textos_base: buscarTextosBase.all(questao.id)
+    }));
+}
+
+
+// ======================================================
+// CADASTRO DE QUESTÕES
+// ======================================================
+
+function cadastrarQuestao(dados) {
+    const inserir = db.prepare(`
+        INSERT INTO questoes (
+            disciplina,
+            assunto,
+            enunciado,
+            gabarito,
+            tipo,
+            prova_id,
+            numero_original,
+            secao,
+            status,
+            pagina_inicio,
+            pagina_fim,
+            ordem,
+            imagens
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+
+    const inserirAlternativa = db.prepare(`
+        INSERT INTO alternativas (
+            questao_id,
+            letra,
+            texto
+        ) VALUES (?, ?, ?)
+    `);
+
+    const inserirDiscursiva = db.prepare(`
+        INSERT INTO questoes_discursivas (
+            questao_id,
+            proposta,
+            excerto_motivador,
+            orientacoes,
+            criterios_correcao
+        ) VALUES (?, ?, ?, ?, ?)
+    `);
+
+    const transacao = db.transaction(() => {
+
+        const resultado = inserir.run(
+            dados.disciplina,
+            dados.assunto || '',
+            dados.enunciado,
+            dados.gabarito ?? null,
+            dados.tipo || 'multipla_escolha',
+            dados.prova_id ?? null,
+            dados.numero_original ?? null,
+            dados.secao ?? null,
+            dados.status || 'valida',
+            dados.pagina_inicio ?? null,
+            dados.pagina_fim ?? null,
+            dados.ordem ?? null,
+            Array.isArray(dados.imagens)
+                ? JSON.stringify(dados.imagens)
+                : (dados.imagens ?? null)
+        );
+
+        const id = Number(resultado.lastInsertRowid);
+
+        for (const alternativa of dados.alternativas || []) {
+            inserirAlternativa.run(
+                id,
+                alternativa.letra,
+                alternativa.texto
+            );
+        }
+
+        if (dados.detalhes_discursivos) {
+            const detalhes = dados.detalhes_discursivos;
+
+            inserirDiscursiva.run(
+                id,
+                detalhes.proposta ?? null,
+                detalhes.excerto_motivador ?? null,
+                detalhes.orientacoes ?? null,
+                detalhes.criterios ?? null
+            );
+        }
+
+        return { id };
+    });
+
+    return transacao();
+}
+
+
+// ======================================================
+// VERIFICAÇÃO DE QUESTÕES DUPLICADAS
+// ======================================================
+
+function normalizarTextoDuplicidade(texto) {
+    return String(texto ?? '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+}
+
+function verificarQuestaoExistente(dados) {
+    const candidatas = db.prepare(`
+        SELECT id, gabarito
+        FROM questoes
+        WHERE LOWER(TRIM(disciplina)) = LOWER(TRIM(?))
+        AND LOWER(TRIM(enunciado)) = LOWER(TRIM(?))
+    `).all(dados.disciplina ?? '', dados.enunciado ?? '');
+
+    if (candidatas.length === 0) {
+        return null;
+    }
+
+    // Um mesmo comando de questão ("Assinale a alternativa em que a
+    // concordância verbal está correta.") aparece em vários blocos com
+    // alternativas diferentes. Só é duplicata quando o conteúdo inteiro
+    // coincide: enunciado, alternativas e gabarito.
+    if (!Array.isArray(dados.alternativas)) {
+        return candidatas[0];
+    }
+
+    const assinatura = dados.alternativas.map(
+        alternativa => normalizarTextoDuplicidade(alternativa?.texto)
+    );
+
+    const gabarito = normalizarTextoDuplicidade(dados.gabarito);
+
+    const buscarAlternativas = db.prepare(`
+        SELECT texto
+        FROM alternativas
+        WHERE questao_id = ?
+        ORDER BY letra
+    `);
+
+    for (const candidata of candidatas) {
+        const existentes = buscarAlternativas
+            .all(candidata.id)
+            .map(alternativa => normalizarTextoDuplicidade(alternativa.texto));
+
+        if (existentes.length !== assinatura.length) {
+            continue;
+        }
+
+        if (existentes.some((texto, indice) => texto !== assinatura[indice])) {
+            continue;
+        }
+
+        if (
+            gabarito &&
+            normalizarTextoDuplicidade(candidata.gabarito) !== gabarito
+        ) {
+            continue;
+        }
+
+        return candidata;
+    }
+
+    return null;
+}
+
+
+// ======================================================
+// REGISTRO DE RESPOSTAS
+// ======================================================
+
+function responderQuestao(id, resposta) {
+    const questao = db.prepare(`
+        SELECT
+            id,
+            gabarito,
+            tipo,
+            status
+        FROM questoes
+        WHERE id = ?
+    `).get(id);
+
+    if (!questao) {
+        throw new Error('Questão não encontrada.');
+    }
+
+    if (questao.tipo === 'discursiva') {
+        throw new Error(
+            'Questões discursivas não utilizam este sistema de respostas.'
+        );
+    }
+
+    if (questao.status === 'anulada') {
+        throw new Error('Esta questão foi anulada.');
+    }
+
+    if (
+        questao.status === 'sem_gabarito' ||
+        questao.gabarito === null ||
+        questao.gabarito === undefined
+    ) {
+        throw new Error(
+            'Esta questão ainda não possui gabarito disponível.'
+        );
+    }
+
+    if (questao.status !== 'valida') {
+        throw new Error('Esta questão não está disponível para resolução.');
+    }
+
+    const tentativaAnterior = db.prepare(`
+        SELECT id
+        FROM tentativas
+        WHERE questao_id = ?
+        LIMIT 1
+    `).get(id);
+
+    if (tentativaAnterior) {
+        throw new Error('Esta questão já foi respondida.');
+    }
+
+    const correta = questao.gabarito === resposta;
+
+    db.prepare(`
+        INSERT INTO tentativas (
+            questao_id,
+            resposta,
+            correta
+        ) VALUES (?, ?, ?)
+    `).run(id, resposta, correta ? 1 : 0);
+
+    return {
+        correta,
+        gabarito: questao.gabarito
+    };
+}
+
+
+// ======================================================
+// ESTATÍSTICAS
+// ======================================================
+
+function obterEstatisticas() {
+
+    // Considera somente a tentativa mais recente de cada questão.
+    const ultimaTentativa = `
+        WITH ultima_tentativa AS (
+            SELECT t.*
+            FROM tentativas t
+            INNER JOIN (
+                SELECT
+                    questao_id,
+                    MAX(id) AS ultimo_id
+                FROM tentativas
+                GROUP BY questao_id
+            ) u ON t.id = u.ultimo_id
+        )
+    `;
+
+    // Questões que participam das estatísticas de desempenho.
+    const filtroQuestoes = `
+        q.status = 'valida'
+        AND q.tipo != 'discursiva'
+        AND q.gabarito IS NOT NULL
+    `;
+
+    // Indicadores gerais.
+    const geral = db.prepare(`
+        ${ultimaTentativa}
+        SELECT
+            COUNT(DISTINCT q.id) AS totalQuestoes,
+            COUNT(t.id) AS respondidas,
+            COUNT(DISTINCT q.id) - COUNT(t.id) AS pendentes,
+            COALESCE(SUM(t.correta), 0) AS acertos,
+            COUNT(t.id) - COALESCE(SUM(t.correta), 0) AS erros
+        FROM questoes q
+        LEFT JOIN ultima_tentativa t
+            ON t.questao_id = q.id
+        WHERE ${filtroQuestoes}
+    `).get();
+
+    // Desempenho por disciplina.
+    const porDisciplina = db.prepare(`
+        ${ultimaTentativa}
+        SELECT
+            q.disciplina,
+            COUNT(DISTINCT q.id) AS totalQuestoes,
+            COUNT(t.id) AS respondidas,
+            COALESCE(SUM(t.correta), 0) AS acertos,
+            COUNT(t.id) - COALESCE(SUM(t.correta), 0) AS erros,
+            COALESCE(
+                ROUND(
+                    100.0 * SUM(t.correta) /
+                    NULLIF(COUNT(t.id), 0),
+                    1
+                ),
+                0
+            ) AS aproveitamento
+        FROM questoes q
+        LEFT JOIN ultima_tentativa t
+            ON t.questao_id = q.id
+        WHERE ${filtroQuestoes}
+        GROUP BY q.disciplina
+        ORDER BY q.disciplina
+    `).all();
+
+    // Desempenho por assunto.
+    const porAssunto = db.prepare(`
+        ${ultimaTentativa}
+        SELECT
+            q.disciplina,
+            COALESCE(
+                NULLIF(TRIM(q.assunto), ''),
+                'Geral'
+            ) AS assunto,
+            COUNT(DISTINCT q.id) AS totalQuestoes,
+            COUNT(t.id) AS respondidas,
+            COALESCE(SUM(t.correta), 0) AS acertos,
+            COUNT(t.id) - COALESCE(SUM(t.correta), 0) AS erros,
+            COALESCE(
+                ROUND(
+                    100.0 * SUM(t.correta) /
+                    NULLIF(COUNT(t.id), 0),
+                    1
+                ),
+                0
+            ) AS aproveitamento
+        FROM questoes q
+        LEFT JOIN ultima_tentativa t
+            ON t.questao_id = q.id
+        WHERE ${filtroQuestoes}
+        GROUP BY
+            q.disciplina,
+            COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral')
+        ORDER BY q.disciplina, assunto
+    `).all();
+
+    const aproveitamento = geral.respondidas > 0
+        ? Number(
+            (100 * geral.acertos / geral.respondidas).toFixed(1)
+        )
+        : 0;
+
+    return {
+        ...geral,
+        total: geral.respondidas,
+        aproveitamento,
+        porDisciplina,
+        porAssunto
+    };
+}
+
+// ======================================================
+// CADASTRO DE PROVAS
+// ======================================================
+
+function cadastrarProva(dados) {
+    const resultado = db.prepare(`
+        INSERT INTO provas (
+            instituicao,
+            banca,
+            edital,
+            cargo,
+            esfera,
+            estado,
+            municipio,
+            ano,
+            data_prova,
+            caderno
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+        dados.instituicao ?? null,
+        dados.banca ?? null,
+        dados.edital ?? null,
+        dados.cargo ?? null,
+        dados.esfera ?? null,
+        dados.estado ?? null,
+        dados.municipio ?? null,
+        dados.ano ?? null,
+        dados.data_prova ?? null,
+        dados.caderno ?? null
+    );
+
+    return { id: Number(resultado.lastInsertRowid) };
+}
+
+
+// ======================================================
+// CADASTRO DE ARQUIVOS DE PROVA
+// ======================================================
+
+function cadastrarArquivoProva(dados) {
+    const resultado = db.prepare(`
+        INSERT INTO arquivos_prova (
+            prova_id,
+            nome_arquivo,
+            caminho_original,
+            hash_sha256,
+            tipo_arquivo,
+            situacao_importacao,
+            data_importacao
+        ) VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run(
+        dados.prova_id ?? null,
+        dados.nome_arquivo,
+        dados.caminho_original ?? null,
+        dados.hash_sha256 ?? null,
+        dados.tipo_arquivo ?? 'pdf',
+        dados.situacao_importacao ?? 'pendente',
+        dados.data_importacao ?? null
+    );
+
+    return { id: Number(resultado.lastInsertRowid) };
+}
+
+
+// ======================================================
+// CADASTRO DE TEXTOS-BASE
+// ======================================================
+
+function cadastrarTextoBase(dados) {
+    const resultado = db.prepare(`
+        INSERT INTO textos_base (
+            prova_id,
+            identificador,
+            titulo,
+            conteudo,
+            pagina_inicio,
+            pagina_fim
+        ) VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+        dados.prova_id ?? null,
+        dados.identificador ?? null,
+        dados.titulo ?? null,
+        dados.conteudo,
+        dados.pagina_inicio ?? null,
+        dados.pagina_fim ?? null
+    );
+
+    return { id: Number(resultado.lastInsertRowid) };
+}
+
+
+// ======================================================
+// ASSOCIAÇÃO ENTRE QUESTÕES E TEXTOS-BASE
+// ======================================================
+
+function associarTextoBase(questaoId, textoBaseId) {
+    db.prepare(`
+        INSERT OR IGNORE INTO questoes_textos_base (
+            questao_id,
+            texto_base_id
+        ) VALUES (?, ?)
+    `).run(questaoId, textoBaseId);
+
+    return { sucesso: true };
+}
+
+
+function obterOuCriarTextoBase(dados) {
+    const existente = db.prepare(`
+        SELECT id
+        FROM textos_base
+        WHERE conteudo = ? AND IFNULL(titulo, '') = IFNULL(?, '')
+        LIMIT 1
+    `).get(dados.conteudo, dados.titulo ?? null);
+
+    if (existente) {
+        return { id: existente.id };
+    }
+
+    return cadastrarTextoBase(dados);
+}
+
+
+// ======================================================
+// IMPORTAÇÃO COMPLETA DE UMA PROVA
+// ======================================================
+
+function importarProvaCompleta(dados) {
+    if (!dados || typeof dados !== 'object') {
+        throw new Error('Dados da prova inválidos.');
+    }
+
+    if (!dados.prova || typeof dados.prova !== 'object') {
+        throw new Error('Os dados de identificação da prova não foram informados.');
+    }
+
+    if (!Array.isArray(dados.questoes) || dados.questoes.length === 0) {
+        throw new Error('A prova precisa conter pelo menos uma questão.');
+    }
+
+    if (
+        !dados.diagnostico ||
+        dados.diagnostico.revisao_concluida !== true
+    ) {
+        throw new Error(
+            'A revisão da prova precisa estar concluída antes da importação.'
+        );
+    }
+
+    for (const questao of dados.questoes) {
+        if (
+            !questao.revisao ||
+            questao.revisao.revisada !== true
+        ) {
+            throw new Error(
+                `A questão ${questao.numero_original ?? '(sem número)'} ainda não foi revisada.`
+            );
+        }
+    }
+
+    const arquivos = dados.arquivos || [];
+    const textosBase = dados.textos_base || [];
+
+    if (!Array.isArray(arquivos) || !Array.isArray(textosBase)) {
+        throw new Error('Arquivos e textos-base devem ser listas.');
+    }
+
+    const tiposPermitidos = [
+        'multipla_escolha',
+        'certo_errado',
+        'discursiva'
+    ];
+
+    const statusPermitidos = [
+        'valida',
+        'anulada',
+        'sem_gabarito'
+    ];
+
+    const transacao = db.transaction(() => {
+
+        // --------------------------------------------------
+        // 1. CADASTRAR A PROVA
+        // --------------------------------------------------
+
+        const p = dados.prova;
+
+        const resultadoProva = db.prepare(`
+            INSERT INTO provas (
+                instituicao, banca, edital, cargo,
+                esfera, estado, municipio, ano,
+                data_prova, caderno
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(
+            p.instituicao ?? null,
+            p.banca ?? null,
+            p.edital ?? null,
+            p.cargo ?? null,
+            p.esfera ?? null,
+            p.estado ?? null,
+            p.municipio ?? null,
+            p.ano ?? null,
+            p.data_prova ?? null,
+            p.caderno ?? null
+        );
+
+        const provaId = Number(resultadoProva.lastInsertRowid);
+
+        // --------------------------------------------------
+        // 2. CADASTRAR OS ARQUIVOS
+        // --------------------------------------------------
+
+        const inserirArquivo = db.prepare(`
+            INSERT INTO arquivos_prova (
+                prova_id,
+                nome_arquivo,
+                caminho_original,
+                hash_sha256,
+                tipo_arquivo,
+                situacao_importacao,
+                data_importacao
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        `);
+
+        for (const arquivo of arquivos) {
+            if (
+            !arquivo ||
+            typeof arquivo.nome !== 'string' ||
+            !arquivo.nome.trim()
+            ) {
+                throw new Error('Existe um arquivo sem nome válido.');
+            }
+
+            inserirArquivo.run(
+                provaId,
+                arquivo.nome.trim(),
+                arquivo.caminho ?? null,
+                arquivo.hash ?? null,
+                arquivo.tipo ?? 'pdf',
+                arquivo.situacao_importacao ?? 'importado',
+                arquivo.data_importacao ?? null
+            );
+        }
+
+        // --------------------------------------------------
+        // 3. CADASTRAR OS TEXTOS-BASE
+        // --------------------------------------------------
+
+        const inserirTexto = db.prepare(`
+            INSERT INTO textos_base (
+                prova_id,
+                identificador,
+                titulo,
+                conteudo,
+                pagina_inicio,
+                pagina_fim
+            ) VALUES (?, ?, ?, ?, ?, ?)
+        `);
+
+        const textosPorIdentificador = new Map();
+
+        for (const texto of textosBase) {
+            if (
+                !texto ||
+                typeof texto.identificador !== 'string' ||
+                !texto.identificador.trim() ||
+                typeof texto.conteudo !== 'string' ||
+                !texto.conteudo.trim()
+            ) {
+                throw new Error(
+                    'Existe um texto-base sem identificador ou conteúdo válido.'
+                );
+            }
+
+            const identificador = texto.identificador.trim();
+
+            if (textosPorIdentificador.has(identificador)) {
+                throw new Error(
+                    `Identificador de texto-base duplicado: ${identificador}.`
+                );
+            }
+
+            const resultadoTexto = inserirTexto.run(
+                provaId,
+                identificador,
+                texto.titulo ?? null,
+                texto.conteudo,
+                texto.pagina_inicio ?? null,
+                texto.pagina_fim ?? null
+            );
+
+            textosPorIdentificador.set(
+                identificador,
+                Number(resultadoTexto.lastInsertRowid)
+            );
+        }
+
+        // --------------------------------------------------
+        // 4. PREPARAR AS INSERÇÕES DAS QUESTÕES
+        // --------------------------------------------------
+
+        const inserirQuestao = db.prepare(`
+            INSERT INTO questoes (
+                disciplina,
+                assunto,
+                enunciado,
+                gabarito,
+                tipo,
+                prova_id,
+                numero_original,
+                secao,
+                status,
+                pagina_inicio,
+                pagina_fim,
+                ordem,
+                imagens
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `);
+
+        const inserirAlternativa = db.prepare(`
+            INSERT INTO alternativas (
+                questao_id,
+                letra,
+                texto
+            ) VALUES (?, ?, ?)
+        `);
+
+        const inserirDiscursiva = db.prepare(`
+            INSERT INTO questoes_discursivas (
+                questao_id,
+                proposta,
+                excerto_motivador,
+                orientacoes,
+                criterios_correcao
+            ) VALUES (?, ?, ?, ?, ?)
+        `);
+
+        const inserirAssociacao = db.prepare(`
+            INSERT INTO questoes_textos_base (
+                questao_id,
+                texto_base_id
+            ) VALUES (?, ?)
+        `);
+
+        // --------------------------------------------------
+        // 5. CADASTRAR AS QUESTÕES
+        // --------------------------------------------------
+
+        let objetivas = 0;
+        let discursivas = 0;
+        let alternativasTotal = 0;
+
+        const questoesImportadas = [];
+
+        for (const questao of dados.questoes) {
+
+            if (
+                !questao ||
+                typeof questao.disciplina !== 'string' ||
+                !questao.disciplina.trim() ||
+                typeof questao.enunciado !== 'string' ||
+                !questao.enunciado.trim()
+            ) {
+                throw new Error(
+                    'Existe uma questão sem disciplina ou enunciado válido.'
+                );
+            }
+
+            if (!tiposPermitidos.includes(questao.tipo)) {
+                throw new Error(
+                    `Tipo de questão inválido: ${questao.tipo}.`
+                );
+            }
+
+            const tipo = questao.tipo;
+            const status = questao.status || 'valida';
+
+            if (!statusPermitidos.includes(status)) {
+                throw new Error(
+                    `Status de questão inválido: ${status}.`
+                );
+            }
+
+            let gabarito = questao.gabarito ?? null;
+
+            // Padroniza a informação apresentada no gabarito.
+            if (tipo !== 'discursiva') {
+                if (status === 'anulada') {
+                    gabarito = 'Anulada';
+                } else if (status === 'sem_gabarito') {
+                    gabarito = 'Sem gabarito';
+                }
+            }
+
+            let alternativas = [];
+
+            if (tipo === 'multipla_escolha') {
+
+                if (status === 'valida' && gabarito === null) {
+                    throw new Error(
+                        'Questão objetiva válida sem gabarito.'
+                    );
+                }
+
+                const listaAlternativas = questao.alternativas ?? [];
+
+                if (!Array.isArray(listaAlternativas)) {
+                    throw new Error(
+                        'As alternativas devem ser informadas em uma lista.'
+                    );
+                }
+
+
+                if (listaAlternativas.length > 0) {
+
+                    if (![4, 5].includes(listaAlternativas.length)) {
+                        throw new Error(
+                            'Questão de múltipla escolha deve ter quatro ou cinco alternativas.'
+                        );
+                    }
+
+                    const letrasPermitidas = ['A', 'B', 'C', 'D', 'E'];
+                    const letrasUtilizadas = new Set();
+
+                    alternativas = listaAlternativas.map(
+                        (alternativa, indice) => {
+                            if (
+                                !alternativa ||
+                                typeof alternativa.texto !== 'string' ||
+                                !alternativa.texto.trim()
+                            ) {
+                                throw new Error(
+                                    'Existe alternativa sem texto válido.'
+                                );
+                            }
+
+                            const letra = alternativa.letra ??
+                                String.fromCharCode(65 + indice);
+
+                            if (!letrasPermitidas.includes(letra)) {
+                                throw new Error(
+                                    `Letra de alternativa inválida: ${letra}.`
+                                );
+                            }
+
+                            if (letrasUtilizadas.has(letra)) {
+                                throw new Error(
+                                    `Letra de alternativa duplicada: ${letra}.`
+                                );
+                            }
+
+                            letrasUtilizadas.add(letra);
+
+                            return {
+                                letra,
+                                texto: alternativa.texto.trim()
+                            };
+                        }
+                    );
+
+                    const letrasEncontradas = alternativas
+                        .map(alternativa => alternativa.letra)
+                        .sort();
+
+                    const sequenciaEsperada =
+                        alternativas.length === 4
+                            ? ['A', 'B', 'C', 'D']
+                            : ['A', 'B', 'C', 'D', 'E'];
+
+                    if (
+                        JSON.stringify(letrasEncontradas) !==
+                        JSON.stringify(sequenciaEsperada)
+                    ) {
+                        throw new Error(
+                            'A sequência de alternativas está incompleta ou inconsistente.'
+                        );
+                    }
+                }
+
+
+                if (
+                    status === 'valida' &&
+                    alternativas.length === 0
+                ) {
+                    throw new Error(
+                        'Questão válida sem alternativas.'
+                    );
+                }
+
+                if (
+                    status === 'valida' &&
+                    gabarito !== null &&
+                    !alternativas.some(a => a.letra === gabarito)
+                ) {
+                    throw new Error(
+                        'Gabarito incompatível com as alternativas.'
+                    );
+                }
+
+            } else if (tipo === 'certo_errado') {
+
+                if (
+                    status === 'valida' &&
+                    !['Certo', 'Errado'].includes(gabarito)
+                ) {
+                    throw new Error(
+                        'Gabarito inválido para questão de certo ou errado.'
+                    );
+                }
+
+                if (
+                    status === 'valida' &&
+                    gabarito !== null &&
+                    !['Certo', 'Errado'].includes(gabarito)
+                ) {
+                    throw new Error(
+                        'Gabarito inválido para questão de certo ou errado.'
+                    );
+                }
+
+            } else if (tipo === 'discursiva') {
+
+                if (gabarito !== null) {
+                    throw new Error(
+                        'Questões discursivas não devem possuir gabarito objetivo.'
+                    );
+                }
+
+                if (questao.alternativas?.length) {
+                    throw new Error(
+                        'Questões discursivas não podem possuir alternativas.'
+                    );
+                }
+            }
+
+            const resultadoQuestao = inserirQuestao.run(
+                questao.disciplina.trim(),
+                questao.assunto ?? '',
+                questao.enunciado.trim(),
+                gabarito,
+                tipo,
+                provaId,
+                questao.numero_original ?? null,
+                questao.secao ?? null,
+                status,
+                questao.pagina_inicio ?? null,
+                questao.pagina_fim ?? null,
+                questao.ordem ?? null,
+                Array.isArray(questao.imagens)
+                    ? JSON.stringify(questao.imagens)
+                    : (questao.imagens ?? null)
+            );
+
+            const questaoId = Number(
+                resultadoQuestao.lastInsertRowid
+            );
+
+            // Alternativas
+            for (const alternativa of alternativas) {
+                inserirAlternativa.run(
+                    questaoId,
+                    alternativa.letra,
+                    alternativa.texto
+                );
+
+                alternativasTotal++;
+            }
+
+            // Detalhes da questão discursiva
+            if (tipo === 'discursiva') {
+                const detalhes = questao.detalhes_discursivos || {};
+
+                inserirDiscursiva.run(
+                    questaoId,
+                    detalhes.proposta ?? null,
+                    detalhes.excerto_motivador ?? null,
+                    detalhes.orientacoes ?? null,
+                    detalhes.criterios ?? null
+                );
+
+                discursivas++;
+            } else {
+                objetivas++;
+            }
+
+            // Associação aos textos-base
+            const referencias = questao.textos_base || [];
+
+            if (!Array.isArray(referencias)) {
+                throw new Error(
+                    'As referências aos textos-base devem ser uma lista.'
+                );
+            }
+
+            for (const identificador of referencias) {
+                const textoBaseId = textosPorIdentificador.get(
+                    identificador
+                );
+
+                if (!textoBaseId) {
+                    throw new Error(
+                        `Texto-base não encontrado: ${identificador}.`
+                    );
+                }
+
+                inserirAssociacao.run(
+                    questaoId,
+                    textoBaseId
+                );
+            }
+
+            questoesImportadas.push({
+                id: questaoId,
+                numero_original: questao.numero_original ?? null,
+                tipo
+            });
+        }
+
+        return {
+            prova_id: provaId,
+            total_questoes: questoesImportadas.length,
+            questoes_objetivas: objetivas,
+            questoes_discursivas: discursivas,
+            total_alternativas: alternativasTotal,
+            total_textos_base: textosBase.length,
+            total_arquivos: arquivos.length,
+            questoes: questoesImportadas
+        };
+    });
+
+    return transacao();
+}
+
+
+// ======================================================
+// EXPORTAÇÃO
+// ======================================================
+
+// ======================================================
+// PLATAFORMA DE ESTUDOS
+// Sessões guiadas, simulados e revisão espaçada
+// ======================================================
+
+const FILTRO_QUESTAO_VALIDA = `
+    q.status = 'valida'
+    AND q.tipo != 'discursiva'
+    AND q.gabarito IS NOT NULL
+`;
+
+// O primeiro acerto volta em 3 dias. Erros voltam em 1 dia.
+const INTERVALOS_REVISAO = [3, 7, 15, 30, 60];
+
+// Revisão vencida que ainda não foi feita hoje.
+// Impede que a mesma questão volte no mesmo dia em que foi respondida.
+const CONDICAO_REVISAO_PENDENTE = `
+    r.proxima_revisao <= ?
+    AND COALESCE(date(r.ultima_revisao, 'localtime'), '') < date('now', 'localtime')
+`;
+
+const MODOS_ESTUDO = [
+    'novas',
+    'todas',
+    'erradas',
+    'revisao',
+    'fracos',
+    'erro_recente'
+];
+
+function dataLocalISO(data = new Date()) {
+    const ano = data.getFullYear();
+    const mes = String(data.getMonth() + 1).padStart(2, '0');
+    const dia = String(data.getDate()).padStart(2, '0');
+
+    return `${ano}-${mes}-${dia}`;
+}
+
+function adicionarDias(dias) {
+    const data = new Date();
+    data.setDate(data.getDate() + dias);
+
+    return dataLocalISO(data);
+}
+
+function normalizarLista(valor) {
+    if (!Array.isArray(valor)) return [];
+
+    return valor
+        .filter(item => typeof item === 'string')
+        .map(item => item.trim())
+        .filter(Boolean);
+}
+
+function montarFiltroEstudo(filtros = {}) {
+    const condicoes = [`(${FILTRO_QUESTAO_VALIDA})`];
+    const parametros = [];
+
+    const disciplinas = normalizarLista(filtros.disciplinas);
+    const assuntos = normalizarLista(filtros.assuntos);
+    const tipo = filtros.tipo ? String(filtros.tipo).trim() : '';
+    const banca = filtros.banca ? String(filtros.banca).trim() : '';
+    const ano = filtros.ano ? String(filtros.ano).trim() : '';
+    const secao = filtros.secao ? String(filtros.secao).trim() : '';
+    const busca = filtros.busca ? String(filtros.busca).trim().toLowerCase() : '';
+
+    if (disciplinas.length > 0) {
+        condicoes.push(
+            `q.disciplina IN (${disciplinas.map(() => '?').join(', ')})`
+        );
+        parametros.push(...disciplinas);
+    }
+
+    if (assuntos.length > 0) {
+        condicoes.push(
+            `COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral') IN (${assuntos.map(() => '?').join(', ')})`
+        );
+        parametros.push(...assuntos);
+    }
+
+    if (tipo) {
+        condicoes.push('q.tipo = ?');
+        parametros.push(tipo);
+    }
+
+    if (banca) {
+        condicoes.push('q.banca = ?');
+        parametros.push(banca);
+    }
+
+    if (ano) {
+        condicoes.push('q.ano = ?');
+        parametros.push(Number(ano));
+    }
+
+    if (secao) {
+        condicoes.push("COALESCE(NULLIF(TRIM(q.secao), ''), 'Sem origem') = ?");
+        parametros.push(secao);
+    }
+
+    if (busca) {
+        condicoes.push('LOWER(q.enunciado) LIKE ?');
+        parametros.push(`%${busca}%`);
+    }
+
+    const modo = MODOS_ESTUDO.includes(filtros.modo)
+        ? filtros.modo
+        : 'todas';
+
+    if (modo === 'novas') {
+        condicoes.push(`
+            NOT EXISTS (
+                SELECT 1 FROM tentativas t
+                WHERE t.questao_id = q.id
+            )
+        `);
+    }
+
+    if (modo === 'erradas') {
+        condicoes.push(`
+            (
+                SELECT t.correta
+                FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC
+                LIMIT 1
+            ) = 0
+        `);
+    }
+
+    if (modo === 'fracos') {
+        // Só entram questões de assuntos com pelo menos 2 respostas
+        // e aproveitamento abaixo de 60%.
+        condicoes.push(`
+            EXISTS (
+                SELECT 1
+                FROM tentativas t
+                INNER JOIN questoes qq ON qq.id = t.questao_id
+                WHERE qq.disciplina = q.disciplina
+                  AND COALESCE(NULLIF(TRIM(qq.assunto), ''), 'Geral')
+                      = COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral')
+                GROUP BY qq.disciplina,
+                    COALESCE(NULLIF(TRIM(qq.assunto), ''), 'Geral')
+                HAVING COUNT(*) >= 2
+                   AND SUM(t.correta) * 1.0 / COUNT(*) < 0.6
+            )
+        `);
+    }
+
+    if (modo === 'erro_recente') {
+        condicoes.push(`
+            EXISTS (
+                SELECT 1 FROM tentativas t
+                WHERE t.questao_id = q.id
+                  AND t.correta = 0
+                  AND t.respondida_em >= datetime('now', '-1 day')
+            )
+        `);
+    }
+
+    if (modo === 'revisao') {
+        condicoes.push(`
+            EXISTS (
+                SELECT 1 FROM revisoes r
+                WHERE r.questao_id = q.id
+                AND ${CONDICAO_REVISAO_PENDENTE}
+            )
+        `);
+        parametros.push(dataLocalISO());
+    }
+
+    let ordenacao = 'RANDOM()';
+
+    if (modo === 'revisao') {
+        ordenacao = `
+            (
+                SELECT r.proxima_revisao FROM revisoes r
+                WHERE r.questao_id = q.id
+            ) ASC
+        `;
+    }
+
+    if (modo === 'erradas') {
+        ordenacao = `
+            (
+                SELECT COUNT(*) FROM tentativas t
+                WHERE t.questao_id = q.id AND t.correta = 0
+            ) DESC, RANDOM()
+        `;
+    }
+
+    if (modo === 'erro_recente') {
+        ordenacao = `
+            (
+                SELECT MAX(t.id) FROM tentativas t
+                WHERE t.questao_id = q.id AND t.correta = 0
+            ) DESC
+        `;
+    }
+
+    return {
+        modo,
+        condicoes,
+        parametros,
+        ordenacao,
+        ids: Array.isArray(filtros.questaoIds)
+            ? filtros.questaoIds.filter(Number.isInteger)
+            : []
+    };
+}
+
+function contarQuestoesEstudo(filtros = {}) {
+    const { condicoes, parametros, ids } = montarFiltroEstudo(filtros);
+
+    const listaIds = ids.length > 0
+        ? ` AND q.id IN (${ids.map(() => '?').join(', ')})`
+        : '';
+
+    const resultado = db.prepare(`
+        SELECT COUNT(*) AS total
+        FROM questoes q
+        WHERE ${condicoes.join(' AND ')}
+        ${listaIds}
+    `).get(...parametros, ...ids);
+
+    return resultado.total;
+}
+
+function listarFiltrosEstudo() {
+    const linhas = db.prepare(`
+        SELECT
+            q.disciplina,
+            COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral') AS assunto,
+            COUNT(*) AS total
+        FROM questoes q
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+        GROUP BY q.disciplina, assunto
+        ORDER BY q.disciplina, assunto
+    `).all();
+
+    const porDisciplina = new Map();
+
+    for (const linha of linhas) {
+        if (!porDisciplina.has(linha.disciplina)) {
+            porDisciplina.set(linha.disciplina, {
+                disciplina: linha.disciplina,
+                total: 0,
+                assuntos: []
+            });
+        }
+
+        const item = porDisciplina.get(linha.disciplina);
+        item.total += linha.total;
+        item.assuntos.push({
+            assunto: linha.assunto,
+            total: linha.total
+        });
+    }
+
+    return [...porDisciplina.values()];
+}
+
+function buscarQuestoesParaSessao(filtros, limite) {
+    const { condicoes, parametros, ordenacao, ids } = montarFiltroEstudo(filtros);
+
+    const listaIds = ids.length > 0
+        ? ` AND q.id IN (${ids.map(() => '?').join(', ')})`
+        : '';
+
+    const limiteSql = Number.isInteger(limite) && limite > 0
+        ? ' LIMIT ?'
+        : '';
+
+    const params = [...parametros, ...ids];
+
+    if (limiteSql) params.push(limite);
+
+    const questoes = db.prepare(`
+        SELECT
+            q.id,
+            q.disciplina,
+            q.assunto,
+            q.enunciado,
+            q.tipo,
+            q.secao,
+            q.numero_original,
+            q.prova_id,
+            q.imagens,
+            (
+                SELECT a.texto FROM anotacoes a
+                WHERE a.questao_id = q.id
+            ) AS anotacao
+        FROM questoes q
+        WHERE ${condicoes.join(' AND ')}
+        ${listaIds}
+        ORDER BY ${ordenacao}
+        ${limiteSql}
+    `).all(...params);
+
+    const buscarAlternativas = db.prepare(`
+        SELECT letra, texto
+        FROM alternativas
+        WHERE questao_id = ?
+        ORDER BY letra
+    `);
+
+    const buscarTextosBase = db.prepare(`
+        SELECT tb.id, tb.titulo, tb.conteudo
+        FROM textos_base tb
+        JOIN questoes_textos_base qtb ON qtb.texto_base_id = tb.id
+        WHERE qtb.questao_id = ?
+        ORDER BY tb.id
+    `);
+
+    return questoes.map(questao => ({
+        ...questao,
+        assunto: questao.assunto || 'Geral',
+        anotacao: questao.anotacao || '',
+        alternativas: buscarAlternativas.all(questao.id),
+        textos_base: buscarTextosBase.all(questao.id)
+    }));
+}
+
+function iniciarSessao(dados = {}) {
+    const tipo = ['estudo', 'simulado', 'revisao'].includes(dados.tipo)
+        ? dados.tipo
+        : 'estudo';
+
+    const quantidade = Number.isInteger(dados.quantidade) && dados.quantidade > 0
+        ? Math.min(dados.quantidade, 200)
+        : 10;
+
+    const filtros = {
+        modo: dados.modo || (tipo === 'revisao' ? 'revisao' : 'todas'),
+        disciplinas: normalizarLista(dados.disciplinas),
+        assuntos: normalizarLista(dados.assuntos),
+        questaoIds: Array.isArray(dados.questaoIds)
+            ? dados.questaoIds.filter(Number.isInteger)
+            : []
+    };
+
+    const questoes = buscarQuestoesParaSessao(filtros, quantidade);
+
+    if (questoes.length === 0) {
+        throw new Error(
+            'Não há questões disponíveis com esses filtros. '
+            + 'Ajuste as opções ou importe novas questões.'
+        );
+    }
+
+    const resultado = db.prepare(`
+        INSERT INTO sessoes (tipo, configuracao, total_questoes)
+        VALUES (?, ?, ?)
+    `).run(
+        tipo,
+        JSON.stringify(filtros),
+        questoes.length
+    );
+
+    return {
+        sessaoId: Number(resultado.lastInsertRowid),
+        tipo,
+        questoes
+    };
+}
+
+function atualizarRevisao(questaoId, acertou) {
+    const revisaoAtual = db.prepare(`
+        SELECT * FROM revisoes WHERE questao_id = ?
+    `).get(questaoId);
+
+    const acertosSeguidos = acertou
+        ? (revisaoAtual?.acertos_seguidos || 0) + 1
+        : 0;
+
+    const intervalo = acertou
+        ? INTERVALOS_REVISAO[
+            Math.min(acertosSeguidos - 1, INTERVALOS_REVISAO.length - 1)
+        ]
+        : 1;
+
+    db.prepare(`
+        INSERT INTO revisoes (
+            questao_id,
+            proxima_revisao,
+            intervalo_dias,
+            acertos_seguidos,
+            total_revisoes,
+            ultima_revisao
+        ) VALUES (?, ?, ?, ?, 1, datetime('now'))
+        ON CONFLICT(questao_id) DO UPDATE SET
+            proxima_revisao = excluded.proxima_revisao,
+            intervalo_dias = excluded.intervalo_dias,
+            acertos_seguidos = excluded.acertos_seguidos,
+            total_revisoes = revisoes.total_revisoes + 1,
+            ultima_revisao = datetime('now')
+    `).run(
+        questaoId,
+        adicionarDias(intervalo),
+        intervalo,
+        acertosSeguidos
+    );
+
+    return { intervalo, acertosSeguidos };
+}
+
+function responderSessao(dados = {}) {
+    const sessaoId = dados.sessaoId;
+    const questaoId = dados.questaoId;
+    const resposta = typeof dados.resposta === 'string'
+        ? dados.resposta.trim()
+        : '';
+
+    if (!Number.isInteger(sessaoId) || !Number.isInteger(questaoId)) {
+        throw new Error('Sessão ou questão inválida.');
+    }
+
+    const sessao = db.prepare(`
+        SELECT id, tipo, finalizada_em FROM sessoes WHERE id = ?
+    `).get(sessaoId);
+
+    if (!sessao) {
+        throw new Error('Sessão não encontrada.');
+    }
+
+    if (sessao.finalizada_em) {
+        throw new Error('Esta sessão já foi finalizada.');
+    }
+
+    const questao = db.prepare(`
+        SELECT id, gabarito, tipo, status FROM questoes WHERE id = ?
+    `).get(questaoId);
+
+    if (!questao) {
+        throw new Error('Questão não encontrada.');
+    }
+
+    if (
+        questao.status !== 'valida' ||
+        questao.gabarito === null ||
+        questao.gabarito === undefined
+    ) {
+        throw new Error('Esta questão não está disponível para resolução.');
+    }
+
+    if (questao.tipo === 'certo_errado') {
+        if (!['Certo', 'Errado'].includes(resposta)) {
+            throw new Error('Resposta inválida.');
+        }
+    } else {
+        const alternativa = db.prepare(`
+            SELECT 1 FROM alternativas
+            WHERE questao_id = ? AND letra = ?
+        `).get(questaoId, resposta);
+
+        if (!alternativa) {
+            throw new Error('Resposta inválida.');
+        }
+    }
+
+    const jaRespondida = db.prepare(`
+        SELECT 1 FROM sessoes_questoes
+        WHERE sessao_id = ? AND questao_id = ?
+    `).get(sessaoId, questaoId);
+
+    if (jaRespondida) {
+        throw new Error('Esta questão já foi respondida nesta sessão.');
+    }
+
+    const correta = questao.gabarito === resposta;
+
+    const tempoSegundos = Number.isFinite(dados.tempoSegundos)
+        ? Math.max(0, Math.min(3600, Math.round(dados.tempoSegundos)))
+        : null;
+
+    const transacao = db.transaction(() => {
+        db.prepare(`
+            INSERT INTO tentativas (questao_id, resposta, correta)
+            VALUES (?, ?, ?)
+        `).run(questaoId, resposta, correta ? 1 : 0);
+
+        db.prepare(`
+            INSERT INTO sessoes_questoes (
+                sessao_id, questao_id, resposta, correta, tempo_segundos
+            ) VALUES (?, ?, ?, ?, ?)
+        `).run(
+            sessaoId,
+            questaoId,
+            resposta,
+            correta ? 1 : 0,
+            tempoSegundos
+        );
+
+        atualizarRevisao(questaoId, correta);
+    });
+
+    transacao();
+
+    return {
+        correta,
+        gabarito: sessao.tipo === 'simulado' ? null : questao.gabarito
+    };
+}
+
+function finalizarSessao(dados = {}) {
+    const sessaoId = dados.sessaoId;
+
+    if (!Number.isInteger(sessaoId)) {
+        throw new Error('Sessão inválida.');
+    }
+
+    const sessao = db.prepare(`
+        SELECT * FROM sessoes WHERE id = ?
+    `).get(sessaoId);
+
+    if (!sessao) {
+        throw new Error('Sessão não encontrada.');
+    }
+
+    const total = db.prepare(`
+        SELECT
+            COUNT(*) AS respondidas,
+            COALESCE(SUM(correta), 0) AS acertos
+        FROM sessoes_questoes
+        WHERE sessao_id = ?
+    `).get(sessaoId);
+
+    const duracao = Number.isInteger(dados.duracaoSegundos)
+        ? Math.max(0, Math.round(dados.duracaoSegundos))
+        : null;
+
+    if (!sessao.finalizada_em) {
+        db.prepare(`
+            UPDATE sessoes
+            SET duracao_segundos = ?,
+                finalizada_em = CURRENT_TIMESTAMP
+            WHERE id = ?
+        `).run(duracao, sessaoId);
+    }
+
+    const porDisciplina = db.prepare(`
+        SELECT
+            q.disciplina,
+            COUNT(*) AS respondidas,
+            COALESCE(SUM(sq.correta), 0) AS acertos
+        FROM sessoes_questoes sq
+        INNER JOIN questoes q ON q.id = sq.questao_id
+        WHERE sq.sessao_id = ?
+        GROUP BY q.disciplina
+        ORDER BY q.disciplina
+    `).all(sessaoId).map(item => ({
+        ...item,
+        aproveitamento: item.respondidas > 0
+            ? Math.round((100 * item.acertos) / item.respondidas)
+            : 0
+    }));
+
+    return {
+        sessaoId,
+        tipo: sessao.tipo,
+        totalQuestoes: sessao.total_questoes,
+        respondidas: total.respondidas,
+        acertos: total.acertos,
+        erros: total.respondidas - total.acertos,
+        emBranco: Math.max(0, sessao.total_questoes - total.respondidas),
+        aproveitamento: total.respondidas > 0
+            ? Math.round((100 * total.acertos) / total.respondidas)
+            : 0,
+        duracaoSegundos: duracao,
+        porDisciplina
+    };
+}
+
+function obterRevisaoSessao(sessaoId) {
+    if (!Number.isInteger(sessaoId)) {
+        throw new Error('Sessão inválida.');
+    }
+
+    const itens = db.prepare(`
+        SELECT
+            sq.questao_id,
+            sq.resposta,
+            sq.correta,
+            sq.tempo_segundos,
+            (
+                SELECT a.texto FROM anotacoes a
+                WHERE a.questao_id = sq.questao_id
+            ) AS anotacao,
+            q.disciplina,
+            q.assunto,
+            q.enunciado,
+            q.tipo,
+            q.gabarito
+        FROM sessoes_questoes sq
+        INNER JOIN questoes q ON q.id = sq.questao_id
+        WHERE sq.sessao_id = ?
+        ORDER BY sq.id
+    `).all(sessaoId);
+
+    const buscarAlternativas = db.prepare(`
+        SELECT letra, texto FROM alternativas
+        WHERE questao_id = ? ORDER BY letra
+    `);
+
+    return itens.map(item => ({
+        ...item,
+        assunto: item.assunto || 'Geral',
+        alternativas: buscarAlternativas.all(item.questao_id)
+    }));
+}
+
+function calcularSequenciaEstudo() {
+    const dias = db.prepare(`
+        SELECT DISTINCT date(respondida_em, 'localtime') AS dia
+        FROM tentativas
+        ORDER BY dia DESC
+    `).all().map(linha => linha.dia);
+
+    if (dias.length === 0) return 0;
+
+    const hoje = dataLocalISO();
+    const ontem = adicionarDias(-1);
+
+    if (dias[0] !== hoje && dias[0] !== ontem) return 0;
+
+    let sequencia = 1;
+    let referencia = new Date(`${dias[0]}T12:00:00`);
+
+    for (let indice = 1; indice < dias.length; indice++) {
+        const anterior = new Date(referencia);
+        anterior.setDate(anterior.getDate() - 1);
+
+        if (dias[indice] !== dataLocalISO(anterior)) break;
+
+        sequencia++;
+        referencia = anterior;
+    }
+
+    return sequencia;
+}
+
+function obterPainelEstudo() {
+    const estatisticas = obterEstatisticas();
+    const hoje = dataLocalISO();
+
+    const revisoes = db.prepare(`
+        SELECT
+            COUNT(*) AS pendentes,
+            COALESCE(SUM(CASE WHEN ${CONDICAO_REVISAO_PENDENTE} THEN 1 ELSE 0 END), 0) AS hoje
+        FROM revisoes r
+        INNER JOIN questoes q ON q.id = r.questao_id
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+    `).get(hoje);
+
+    const respondidasHoje = db.prepare(`
+        SELECT COUNT(*) AS total FROM tentativas
+        WHERE date(respondida_em, 'localtime') = ?
+    `).get(hoje).total;
+
+    const constancia = db.prepare(`
+        SELECT
+            date(respondida_em, 'localtime') AS dia,
+            COUNT(*) AS total
+        FROM tentativas
+        WHERE date(respondida_em, 'localtime')
+            >= date('now', 'localtime', '-83 day')
+        GROUP BY dia
+        ORDER BY dia
+    `).all();
+
+    const sessoes = db.prepare(`
+        SELECT
+            s.id,
+            s.tipo,
+            s.total_questoes,
+            s.duracao_segundos,
+            s.iniciada_em,
+            s.finalizada_em,
+            COUNT(sq.id) AS respondidas,
+            COALESCE(SUM(sq.correta), 0) AS acertos
+        FROM sessoes s
+        LEFT JOIN sessoes_questoes sq ON sq.sessao_id = s.id
+        GROUP BY s.id
+        ORDER BY s.id DESC
+        LIMIT 8
+    `).all().map(item => ({
+        ...item,
+        aproveitamento: item.respondidas > 0
+            ? Math.round((100 * item.acertos) / item.respondidas)
+            : 0
+    }));
+
+    const pontosFracos = estatisticas.porAssunto
+        .filter(item => item.respondidas >= 2 && item.aproveitamento < 60)
+        .sort((a, b) => a.aproveitamento - b.aproveitamento)
+        .slice(0, 6);
+
+    return {
+        estatisticas,
+        revisoes: {
+            pendentes: revisoes.pendentes,
+            hoje: revisoes.hoje
+        },
+        respondidasHoje,
+        sequencia: calcularSequenciaEstudo(),
+        constancia,
+        sessoes,
+        pontosFracos
+    };
+}
+
+function listarRevisoesPendentes({ incluirFuturas = false } = {}) {
+    const filtroData = incluirFuturas
+        ? ''
+        : `AND ${CONDICAO_REVISAO_PENDENTE}`;
+
+    const params = incluirFuturas ? [] : [dataLocalISO()];
+
+    return db.prepare(`
+        SELECT
+            q.id,
+            q.disciplina,
+            COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral') AS assunto,
+            q.enunciado,
+            q.tipo,
+            q.banca,
+            q.ano,
+            q.secao,
+            r.proxima_revisao,
+            r.intervalo_dias,
+            r.acertos_seguidos,
+            r.total_revisoes,
+            (
+                SELECT t.correta FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC LIMIT 1
+            ) AS ultimo_resultado
+        FROM revisoes r
+        INNER JOIN questoes q ON q.id = r.questao_id
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+        ${filtroData}
+        ORDER BY r.proxima_revisao ASC, q.disciplina
+    `).all(...params);
+}
+
+// ======================================================
+// MATERIAIS DE ESTUDO
+// ======================================================
+
+const TIPOS_MATERIAL = ['livro', 'dicionario', 'manual', 'outro'];
+
+function serializarSumario(sumario) {
+    return JSON.stringify(Array.isArray(sumario) ? sumario : []);
+}
+
+function lerSumario(valor) {
+    try {
+        const lista = JSON.parse(valor || '[]');
+        return Array.isArray(lista) ? lista : [];
+    } catch {
+        return [];
+    }
+}
+
+function cadastrarMaterial(dados) {
+    if (!dados || typeof dados.titulo !== 'string' || !dados.titulo.trim()) {
+        throw new Error('Informe um título para o material.');
+    }
+
+    const tipo = TIPOS_MATERIAL.includes(dados.tipo) ? dados.tipo : 'outro';
+    const paginas = Array.isArray(dados.paginas) ? dados.paginas : [];
+
+    const transacao = db.transaction(() => {
+        const resultado = db.prepare(`
+            INSERT INTO materiais (
+                titulo,
+                tipo,
+                disciplina,
+                nome_arquivo,
+                caminho,
+                total_paginas,
+                sumario
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        `).run(
+            dados.titulo.trim(),
+            tipo,
+            typeof dados.disciplina === 'string' && dados.disciplina.trim()
+                ? dados.disciplina.trim()
+                : null,
+            dados.nome_arquivo || dados.titulo.trim(),
+            dados.caminho || null,
+            paginas.length,
+            serializarSumario(dados.sumario)
+        );
+
+        const id = Number(resultado.lastInsertRowid);
+
+        const inserirPagina = db.prepare(`
+            INSERT INTO material_paginas (material_id, numero, texto)
+            VALUES (?, ?, ?)
+        `);
+
+        paginas.forEach((pagina, indice) => {
+            inserirPagina.run(
+                id,
+                Number(pagina?.numero) || indice + 1,
+                String(pagina?.texto ?? '')
+            );
+        });
+
+        return { id, total_paginas: paginas.length };
+    });
+
+    return transacao();
+}
+
+function listarMateriais() {
+    return db.prepare(`
+        SELECT
+            m.*,
+            (
+                SELECT COUNT(*)
+                FROM material_paginas p
+                WHERE p.material_id = m.id
+                AND TRIM(COALESCE(p.texto, '')) != ''
+            ) AS paginas_com_texto
+        FROM materiais m
+        ORDER BY m.id DESC
+    `).all();
+}
+
+function obterMaterial(id) {
+    const material = db.prepare(`
+        SELECT
+            m.*,
+            (
+                SELECT COUNT(*)
+                FROM material_paginas p
+                WHERE p.material_id = m.id
+                AND TRIM(COALESCE(p.texto, '')) != ''
+            ) AS paginas_com_texto
+        FROM materiais m
+        WHERE m.id = ?
+    `).get(id);
+
+    if (!material) {
+        throw new Error('Material não encontrado.');
+    }
+
+    return {
+        ...material,
+        sumario: lerSumario(material.sumario)
+    };
+}
+
+function obterPaginaMaterial(id, numero) {
+    const material = obterMaterial(id);
+    const pagina = db.prepare(`
+        SELECT numero, texto
+        FROM material_paginas
+        WHERE material_id = ? AND numero = ?
+    `).get(id, numero);
+
+    return {
+        numero,
+        texto: pagina?.texto || '',
+        total_paginas: material.total_paginas,
+        tipo_arquivo: path.extname(material.nome_arquivo || '').toLowerCase()
+    };
+}
+
+function buscarNoMaterial(id, termo) {
+    const busca = String(termo || '').trim();
+
+    if (busca.length < 2) return [];
+
+    return db.prepare(`
+        SELECT numero, texto
+        FROM material_paginas
+        WHERE material_id = ? AND texto LIKE ?
+        ORDER BY numero
+        LIMIT 80
+    `).all(id, `%${busca}%`).map(pagina => ({
+        numero: pagina.numero,
+        texto: pagina.texto || ''
+    }));
+}
+
+function extrairAlternativasDoBloco(bloco) {
+    const regex = /(?:^|\n)\s*(?:\(([A-E])\)|([A-E])\s*[\).\-–—])\s+([\s\S]*?)(?=\n\s*(?:\([A-E]\)|[A-E]\s*[\).\-–—])\s+|$)/gi;
+    const alternativas = [];
+
+    for (const encontrado of String(bloco || '').matchAll(regex)) {
+        const letra = (encontrado[1] || encontrado[2] || '').toUpperCase();
+        const texto = String(encontrado[3] || '').replace(/\s+/g, ' ').trim();
+
+        if (letra && texto) {
+            alternativas.push({ letra, texto });
+        }
+    }
+
+    return alternativas;
+}
+
+function extrairQuestoesMaterial(id) {
+    const material = obterMaterial(id);
+    const paginas = db.prepare(`
+        SELECT numero, texto
+        FROM material_paginas
+        WHERE material_id = ?
+        ORDER BY numero
+    `).all(id);
+
+    const inicios = [];
+    let deslocamento = 0;
+
+    for (const pagina of paginas) {
+        inicios.push({ numero: pagina.numero, inicio: deslocamento });
+        deslocamento += String(pagina.texto || '').length + 1;
+    }
+
+    const texto = paginas
+        .map(pagina => String(pagina.texto || ''))
+        .join('\n');
+
+    const paginaDoIndice = indice => {
+        let numero = paginas[0]?.numero || 1;
+
+        for (const item of inicios) {
+            if (item.inicio <= indice) numero = item.numero;
+        }
+
+        return numero;
+    };
+
+    const marcador = /(?:^|\n)\s*(?:QUEST[ÃA]O|QUESTAO)?\s*(\d{1,3})\s*[\).\-–—]\s+/gi;
+    const marcadores = [...texto.matchAll(marcador)];
+    const questoes = [];
+
+    for (let indice = 0; indice < marcadores.length; indice++) {
+        const atual = marcadores[indice];
+        const inicio = atual.index + atual[0].length;
+        const fim = indice + 1 < marcadores.length
+            ? marcadores[indice + 1].index
+            : texto.length;
+        const bloco = texto.slice(inicio, fim).trim();
+
+        if (bloco.length < 40) continue;
+
+        const alternativas = extrairAlternativasDoBloco(bloco);
+
+        if (alternativas.length < 2) continue;
+
+        const primeiraAlternativa = bloco.search(
+            /\n\s*(?:\([A-E]\)|[A-E]\s*[\).\-–—])\s+/
+        );
+        const enunciado = (primeiraAlternativa >= 0
+            ? bloco.slice(0, primeiraAlternativa)
+            : bloco
+        ).replace(/\s+/g, ' ').trim();
+
+        if (enunciado.length < 20) continue;
+
+        questoes.push({
+            numero: Number(atual[1]),
+            pagina: paginaDoIndice(inicio),
+            enunciado: enunciado.slice(0, 4000),
+            alternativas: alternativas.slice(0, 5)
+        });
+
+        if (questoes.length >= 100) break;
+    }
+
+    return {
+        material: {
+            id: material.id,
+            titulo: material.titulo,
+            disciplina: material.disciplina
+        },
+        questoes
+    };
+}
+
+function criarTrechoMaterial(texto, palavra) {
+    const conteudo = String(texto || '');
+    const indice = conteudo.toLowerCase().indexOf(String(palavra || '').toLowerCase());
+
+    if (indice < 0) return conteudo.slice(0, 220).replace(/\s+/g, ' ').trim();
+
+    const inicio = Math.max(0, indice - 100);
+    const fim = Math.min(conteudo.length, indice + String(palavra).length + 140);
+
+    return `${inicio > 0 ? '…' : ''}${conteudo.slice(inicio, fim).replace(/\s+/g, ' ').trim()}${fim < conteudo.length ? '…' : ''}`;
+}
+
+function mapearDisciplinasMaterial(id, disciplinas) {
+    obterMaterial(id);
+
+    const termos = Array.isArray(disciplinas)
+        ? [...new Set(disciplinas.map(item => String(item || '').trim()).filter(Boolean))]
+            .slice(0, 40)
+        : [];
+    const paginas = db.prepare(`
+        SELECT numero, texto
+        FROM material_paginas
+        WHERE material_id = ?
+        ORDER BY numero
+    `).all(id);
+
+    return termos.map(disciplina => {
+        const palavras = disciplina
+            .split(/\s+/)
+            .map(palavra => palavra.replace(/[^\p{L}\p{N}]/gu, ''))
+            .filter(palavra => palavra.length >= 4);
+        const chaves = palavras.length > 0 ? palavras : [disciplina];
+        const encontradas = [];
+
+        for (const pagina of paginas) {
+            const texto = String(pagina.texto || '');
+            const minusculo = texto.toLowerCase();
+            const chave = chaves.find(palavra =>
+                minusculo.includes(palavra.toLowerCase())
+            );
+
+            if (chave) {
+                encontradas.push({
+                    numero: pagina.numero,
+                    trecho: criarTrechoMaterial(texto, chave)
+                });
+            }
+
+            if (encontradas.length >= 30) break;
+        }
+
+        return { disciplina, paginas: encontradas };
+    }).filter(grupo => grupo.paginas.length > 0);
+}
+
+function atualizarMaterial(id, dados) {
+    const material = obterMaterial(id);
+    const tipo = TIPOS_MATERIAL.includes(dados?.tipo)
+        ? dados.tipo
+        : material.tipo;
+
+    db.prepare(`
+        UPDATE materiais SET
+            titulo = ?,
+            tipo = ?,
+            disciplina = ?
+        WHERE id = ?
+    `).run(
+        typeof dados?.titulo === 'string' && dados.titulo.trim()
+            ? dados.titulo.trim()
+            : material.titulo,
+        tipo,
+        typeof dados?.disciplina === 'string' && dados.disciplina.trim()
+            ? dados.disciplina.trim()
+            : null,
+        id
+    );
+
+    return obterMaterial(id);
+}
+
+function excluirMaterial(id) {
+    const resultado = db.prepare(
+        'DELETE FROM materiais WHERE id = ?'
+    ).run(id);
+
+    if (resultado.changes === 0) {
+        throw new Error('Material não encontrado.');
+    }
+
+    return { id };
+}
+
+function substituirPaginasMaterial(id, paginas, sumario = null) {
+    obterMaterial(id);
+
+    if (!Array.isArray(paginas) || paginas.length === 0) {
+        throw new Error('O material não possui páginas para atualizar.');
+    }
+
+    const transacao = db.transaction(() => {
+        db.prepare(
+            'DELETE FROM material_paginas WHERE material_id = ?'
+        ).run(id);
+
+        const inserirPagina = db.prepare(`
+            INSERT INTO material_paginas (material_id, numero, texto)
+            VALUES (?, ?, ?)
+        `);
+
+        paginas.forEach((pagina, indice) => {
+            inserirPagina.run(
+                id,
+                Number(pagina?.numero) || indice + 1,
+                String(pagina?.texto ?? '')
+            );
+        });
+
+        if (Array.isArray(sumario)) {
+            db.prepare(`
+                UPDATE materiais
+                SET total_paginas = ?, sumario = ?
+                WHERE id = ?
+            `).run(paginas.length, serializarSumario(sumario), id);
+        } else {
+            db.prepare(
+                'UPDATE materiais SET total_paginas = ? WHERE id = ?'
+            ).run(paginas.length, id);
+        }
+
+        return obterMaterial(id);
+    });
+
+    return transacao();
+}
+
+// ======================================================
+// ANOTAÇÕES, EXPORTAÇÃO DE ERROS E BACKUP
+// ======================================================
+
+function salvarAnotacao(questaoId, texto) {
+    if (!Number.isInteger(questaoId)) {
+        throw new Error('Questão inválida.');
+    }
+
+    const limpo = typeof texto === 'string' ? texto.trim() : '';
+
+    if (!limpo) {
+        db.prepare('DELETE FROM anotacoes WHERE questao_id = ?')
+            .run(questaoId);
+
+        return { questaoId, texto: '' };
+    }
+
+    db.prepare(`
+        INSERT INTO anotacoes (questao_id, texto, atualizada_em)
+        VALUES (?, ?, CURRENT_TIMESTAMP)
+        ON CONFLICT(questao_id) DO UPDATE SET
+            texto = excluded.texto,
+            atualizada_em = CURRENT_TIMESTAMP
+    `).run(questaoId, limpo);
+
+    return { questaoId, texto: limpo };
+}
+
+// Questões cuja última tentativa foi um erro.
+function listarQuestoesComErro(limite = 400) {
+    const total = Number.isInteger(limite)
+        ? Math.max(1, Math.min(limite, 1000))
+        : 400;
+
+    const questoes = db.prepare(`
+        SELECT
+            q.id,
+            q.disciplina,
+            COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral') AS assunto,
+            q.enunciado,
+            q.tipo,
+            q.gabarito,
+            q.banca,
+            q.ano,
+            q.secao,
+            (
+                SELECT t.resposta FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC LIMIT 1
+            ) AS ultima_resposta,
+            (
+                SELECT COUNT(*) FROM tentativas t
+                WHERE t.questao_id = q.id AND t.correta = 0
+            ) AS erros
+        FROM questoes q
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+          AND (
+                SELECT t.correta FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC LIMIT 1
+          ) = 0
+        ORDER BY q.disciplina, assunto, q.id
+        LIMIT ?
+    `).all(total);
+
+    const buscarAlternativas = db.prepare(`
+        SELECT letra, texto FROM alternativas
+        WHERE questao_id = ? ORDER BY letra
+    `);
+
+    const buscarAnotacao = db.prepare(
+        'SELECT texto FROM anotacoes WHERE questao_id = ?'
+    );
+
+    return questoes.map(questao => ({
+        ...questao,
+        alternativas: buscarAlternativas.all(questao.id),
+        anotacao: buscarAnotacao.get(questao.id)?.texto || ''
+    }));
+}
+
+function criarBackup(caminho) {
+    if (typeof caminho !== 'string' || !caminho.trim()) {
+        throw new Error('Caminho de backup inválido.');
+    }
+
+    return db.backup(caminho.trim());
+}
+
+module.exports = {
+    initializeDatabase,
+    listarQuestoes,
+    cadastrarQuestao,
+    verificarQuestaoExistente,
+    responderQuestao,
+    obterEstatisticas,
+    cadastrarProva,
+    cadastrarArquivoProva,
+    cadastrarTextoBase,
+    obterOuCriarTextoBase,
+    associarTextoBase,
+    importarProvaCompleta,
+    obterPainelEstudo,
+    listarFiltrosEstudo,
+    contarQuestoesEstudo,
+    iniciarSessao,
+    responderSessao,
+    finalizarSessao,
+    obterRevisaoSessao,
+    listarRevisoesPendentes,
+    atualizarQuestao,
+    excluirQuestao,
+    cadastrarMaterial,
+    listarMateriais,
+    obterMaterial,
+    obterPaginaMaterial,
+    buscarNoMaterial,
+    extrairQuestoesMaterial,
+    mapearDisciplinasMaterial,
+    atualizarMaterial,
+    excluirMaterial,
+    substituirPaginasMaterial,
+    salvarAnotacao,
+    listarQuestoesComErro,
+    criarBackup
+};
+
+// ======================================================
+// ATUALIZAÇÃO E EXCLUSÃO DE QUESTÕES (ADMINISTRAÇÃO)
+// ======================================================
+
+function atualizarQuestao(id, dados) {
+    const questaoExistente = db.prepare(
+        'SELECT id, imagens FROM questoes WHERE id = ?'
+    ).get(id);
+
+    if (!questaoExistente) {
+        throw new Error('Questão não encontrada.');
+    }
+
+    const transacao = db.transaction(() => {
+        const imagensAtualizadas = dados.imagens === undefined
+            ? questaoExistente.imagens
+            : (Array.isArray(dados.imagens)
+                ? JSON.stringify(dados.imagens)
+                : (dados.imagens ?? null));
+
+        db.prepare(`
+            UPDATE questoes SET
+                disciplina = ?,
+                assunto = ?,
+                enunciado = ?,
+                gabarito = ?,
+                tipo = ?,
+                status = ?,
+                imagens = ?
+            WHERE id = ?
+        `).run(
+            dados.disciplina,
+            dados.assunto || '',
+            dados.enunciado,
+            dados.gabarito ?? null,
+            dados.tipo || 'multipla_escolha',
+            dados.status || 'valida',
+            imagensAtualizadas,
+            id
+        );
+
+        db.prepare('DELETE FROM alternativas WHERE questao_id = ?').run(id);
+
+        const inserirAlternativa = db.prepare(`
+            INSERT INTO alternativas (questao_id, letra, texto)
+            VALUES (?, ?, ?)
+        `);
+
+        for (const alternativa of dados.alternativas || []) {
+            inserirAlternativa.run(
+                id,
+                alternativa.letra,
+                alternativa.texto
+            );
+        }
+
+        return { id };
+    });
+
+    return transacao();
+}
+
+function excluirQuestao(id) {
+    const questaoExistente = db.prepare(
+        'SELECT id FROM questoes WHERE id = ?'
+    ).get(id);
+
+    if (!questaoExistente) {
+        throw new Error('Questão não encontrada.');
+    }
+
+    db.prepare('DELETE FROM questoes WHERE id = ?').run(id);
+
+    return { sucesso: true };
+}

@@ -1,0 +1,112 @@
+
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('bancoQuestoes', {
+    listar: () => ipcRenderer.invoke('questoes:listar'),
+
+    cadastrar: (dados) =>
+        ipcRenderer.invoke('questoes:cadastrar', dados),
+
+    atualizar: (dados) =>
+        ipcRenderer.invoke('questoes:atualizar', dados),
+
+    excluir: (id) =>
+        ipcRenderer.invoke('questoes:excluir', id),
+
+    responder: (dados) =>
+        ipcRenderer.invoke('questoes:responder', dados),
+
+    estatisticas: () =>
+        ipcRenderer.invoke('estatisticas:obter'),
+
+    selecionarPDF: () =>
+        ipcRenderer.invoke('importacao:selecionar-pdf'),
+
+    processarPDF: (caminhoPDF) =>
+        ipcRenderer.invoke('importacao:processar-pdf', caminhoPDF),
+
+    processarGabaritoPDF: (caminhoPDF) =>
+        ipcRenderer.invoke('importacao:processar-gabarito', caminhoPDF),
+
+    importarQuestoes: (questoes) =>
+        ipcRenderer.invoke('questoes:importar-lote', questoes),
+
+    importarProvaCompleta: (dados) =>
+        ipcRenderer.invoke('provas:importar-completa', dados),
+
+    painelEstudo: () =>
+        ipcRenderer.invoke('estudo:painel'),
+
+    filtrosEstudo: () =>
+        ipcRenderer.invoke('estudo:filtros'),
+
+    contarQuestoesEstudo: (filtros) =>
+        ipcRenderer.invoke('estudo:contar', filtros),
+
+    iniciarSessao: (dados) =>
+        ipcRenderer.invoke('estudo:iniciar', dados),
+
+    responderSessao: (dados) =>
+        ipcRenderer.invoke('estudo:responder', dados),
+
+    finalizarSessao: (dados) =>
+        ipcRenderer.invoke('estudo:finalizar', dados),
+
+    revisarSessao: (sessaoId) =>
+        ipcRenderer.invoke('estudo:revisar-sessao', sessaoId),
+
+    listarRevisoes: (opcoes) =>
+        ipcRenderer.invoke('estudo:revisoes', opcoes),
+
+    selecionarArquivoMaterial: () =>
+        ipcRenderer.invoke('materiais:selecionar-arquivo'),
+
+    importarMaterial: (dados) =>
+        ipcRenderer.invoke('materiais:importar', dados),
+
+    reprocessarMaterial: (id) =>
+        ipcRenderer.invoke('materiais:reprocessar', id),
+
+    listarMateriais: () =>
+        ipcRenderer.invoke('materiais:listar'),
+
+    obterMaterial: (id) =>
+        ipcRenderer.invoke('materiais:obter', id),
+
+    obterPaginaMaterial: (dados) =>
+        ipcRenderer.invoke('materiais:pagina', dados),
+
+    buscarNoMaterial: (dados) =>
+        ipcRenderer.invoke('materiais:buscar', dados),
+
+    extrairQuestoesMaterial: (id) =>
+        ipcRenderer.invoke('materiais:extrair-questoes', id),
+
+    mapearDisciplinasMaterial: (dados) =>
+        ipcRenderer.invoke('materiais:mapear-disciplinas', dados),
+
+    atualizarMaterial: (dados) =>
+        ipcRenderer.invoke('materiais:atualizar', dados),
+
+    excluirMaterial: (id) =>
+        ipcRenderer.invoke('materiais:excluir', id),
+
+    abrirArquivo: (caminho) =>
+        ipcRenderer.invoke('arquivo:abrir', caminho),
+
+    salvarAnotacao: (dados) =>
+        ipcRenderer.invoke('questoes:salvar-anotacao', dados),
+
+    exportarErros: () =>
+        ipcRenderer.invoke('estudo:exportar-erros'),
+
+    statusSenhaAdmin: () =>
+        ipcRenderer.invoke('admin:senha-status'),
+
+    definirSenhaAdmin: (senha) =>
+        ipcRenderer.invoke('admin:definir-senha', senha),
+
+    verificarSenhaAdmin: (senha) =>
+        ipcRenderer.invoke('admin:verificar-senha', senha)
+});
+

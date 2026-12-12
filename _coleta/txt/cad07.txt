@@ -1,0 +1,103 @@
+CESPE | CEBRASPE – STM – Aplicação: 2018
+• Cada um dos itens das provas objetivas está vinculado ao comando que imediatamente o antecede. De acordo com o comando a que cada um deles esteja vinculado, marque, na Folha de Respostas, para cada item: o campo designado com o código C, caso julgue o item CERTO; ou o campo designado com o código E, caso julgue o item ERRADO. A ausência de marcação ou a marcação de ambos os campos não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a Folha de Respostas, único documento válido para a correção das suas provas objetivas.
+• Nos itens constituídos pela estrutura Situação hipotética: ... seguida de Assertiva: ..., os dados apresentados como situação hipotética deverão ser considerados premissa(s) para o julgamento da assertiva proposta.
+• Nos itens que demandarem conhecimentos de informática, a menos que seja explicitamente informado o contrário, considere que todos os programas mencionados estão em configuração-padrão, em português, e que não há restrições de proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de provas poderão ser utilizados para anotações, rascunhos etc.
+CONHECIMENTOS BÁSICOS
+
+Texto CB4A1AAA
+Narração é diferente de narrativa, uma vez que mantém algo da ideia de acompanhar os fatos à medida que eles acontecem. A narrativa é uma totalidade de acontecimentos encadeados, uma espécie de soma final, e está presente em tudo: na sequência de entrada, prato principal e sobremesa de um jantar; em mitos, romances, contos, novelas, peças, poemas; no Curriculum vitae; na história dos nossos corpos; nas notícias; em relatórios médicos; em conversas, desenhos, sonhos, filmes, fábulas, fotografias. Está nas óperas, nos videoclipes, videogames e jogos de tabuleiro. A narração, por sua vez, é basicamente aquilo que um narrador enuncia.
+Uma contagem de palavras na base de dados do Google mostra uma mudança nos usos de narrativa. A palavra vem sendo cada vez mais empregada nas últimas décadas, mas seu sentido vem mudando.
+A expressão disputa de narrativas, que teve um boom dos anos 80 do século XX para cá, não costuma dizer respeito à acepção mais literária do termo, como narrativa de um romance. Fala antes sobre trazer a público diferentes formas de narrar o mundo, para que narrativas plurais possam ser elaboradas e disputadas. É um uso do termo que talvez aproxime narrativa de narração, porque sugere que toda narrativa histórica e cultural carrega em si um processo e um movimento e que dentro dela há sempre sinais deixados pelas escolhas de um narrador.
+Sofia Nestrovski. Narrativa. Internet: <www.nexojornal.com.br> (com adaptações).
+Com relação às ideias e aos aspectos linguísticos do texto CB4A1AAA, julgue os itens a seguir.
+1 O vocábulo “antes” indica circunstância temporal, no contexto em que se insere: “A expressão disputa de narrativas, que teve um boom dos anos 80 do século XX para cá, não costuma dizer respeito à acepção mais literária do termo, como narrativa de um romance. Fala antes sobre trazer a público diferentes formas de narrar o mundo, para que narrativas plurais possam ser elaboradas e disputadas”.
+2 Há cerca de três décadas, em contextos históricos, culturais e literários, o termo narrativa passou a ser considerado um sinônimo de narração.
+3 Sem prejuízo à correção gramatical e aos sentidos originais do texto, o termo “encadeados” (em “A narrativa é uma totalidade de acontecimentos encadeados, uma espécie de soma final, e está presente em tudo”) poderia ser substituído pela oração que se encadeiam.
+4 Dadas a temática apresentada e a presença de referências temporais, como as expressões “nas últimas décadas” (em “A palavra vem sendo cada vez mais empregada nas últimas décadas, mas seu sentido vem mudando”) e “dos anos 80 do século XX para cá” (em “A expressão disputa de narrativas, que teve um boom dos anos 80 do século XX para cá”), o texto classifica-se como narrativo.
+
+5 O texto pode ser considerado informal pela presença dos vocábulos “videoclipes”, “videogames” e da expressão “jogos de tabuleiro” no primeiro parágrafo.
+6 A autora utiliza o termo “tudo” (em “A narrativa é uma totalidade de acontecimentos encadeados, uma espécie de soma final, e está presente em tudo”) para se referir a uma ampla quantidade de experiências, objetos e produtos que constituem e(ou) comportam uma sequência articulada de eventos.
+Texto CB4A1BBB
+O Zoológico de Sapucaia do Sul abrigou um dia um macaco chamado Alemão. Em um domingo de Sol, Alemão conseguiu abrir o cadeado de sua jaula e escapou. O largo horizonte do mundo estava à sua espera. As árvores do bosque estavam ao alcance de seus dedos. Ele passara a vida tentando abrir aquele cadeado. Quando conseguiu, em vez de mergulhar na liberdade, desconhecida e sem garantias, Alemão caminhou até o restaurante lotado de visitantes. Pegou uma cerveja e ficou bebericando no balcão.
+Um zoológico serve para muitas coisas, algumas delas edificantes. Mas um zoológico serve, principalmente, para que o homem tenha a chance de, diante da jaula do outro, certificar-se de sua liberdade e da superioridade de sua espécie. Ele pode então voltar para o apartamento financiado em quinze anos satisfeito com sua vida. Pode abrir as grades da porta contente com seu molho de chaves e se aboletar no sofá em frente à TV; acordar na segunda-feira feliz para o batente.
+Há duas maneiras de se visitar um zoológico: com ou sem inocência. A primeira é a mais fácil e a única com satisfação garantida. A outra pode ser uma jornada sombria para dentro do espelho, sem glamour e também sem volta.
+Os tigres-de-bengala são reis de fantasia. Têm voz, possuem músculos, são magníficos. Mas, nascidos em cativeiro, já chegaram ao mundo sem essência. São um desejo que nunca se tornará realidade. Adivinham as selvas úmidas da Ásia, mas nem sequer reconhecem as estrelas. Quando o Sol escorrega sobre a região metropolitana, são trancafiados em furnas de pedra, claustrofóbicas. De nada servem as presas a caçadores que comem carne de cavalo abatido em frigorífico. De nada serve a sanha a quem dorme enrodilhado, exilado não do que foi, mas do que poderia ter sido.
+Eliane Brum. O cativeiro. In: A vida que ninguém vê. Porto Alegre: Arquipélago, 2006, p. 53-4 (com adaptações).
+Com relação aos sentidos e aos aspectos gramaticais do texto CB4A1BBB, julgue os itens que se seguem.
+7 Ao narrar a história do macaco Alemão e ao comentar a vida dos tigres-de-bengala nascidos em cativeiro, a autora remete à perspectiva de visitar zoológicos que ela classifica como “sem inocência”.
+
+8 No trecho “O Zoológico de Sapucaia do Sul abrigou um dia um macaco chamado Alemão. Em um domingo de Sol, Alemão conseguiu abrir o cadeado de sua jaula e escapou. O largo horizonte do mundo estava à sua espera. As árvores do bosque estavam ao alcance de seus dedos. Ele passara a vida tentando abrir aquele cadeado”, a forma verbal “passara” denota um fato ocorrido antes de duas outras ações também já concluídas, as quais são descritas nos dois períodos imediatamente anteriores ao período em que ela se insere.
+9 Sem prejudicar a correção gramatical tampouco alterar o sentido do trecho “Um zoológico serve para muitas coisas, algumas delas edificantes”, a expressão “serve para” poderia ser substituída por convém à.
+10 A correção gramatical e o sentido original do texto seriam preservados caso o período “Ele pode então voltar para o apartamento financiado em quinze anos satisfeito com sua vida” fosse assim reescrito: Para o apartamento financiado em quinze anos, pode ele voltar então, contente com sua vida.
+11 Ao mencionar o “que poderia ter sido” (em “De nada serve a sanha a quem dorme enrodilhado, exilado não do que foi, mas do que poderia ter sido”), a autora refere-se a uma vida de liberdade, na natureza, na qual, entre outras ações, os tigres-de-bengala poderiam caçar sua própria comida.
+Brasília, X de novembro de 20XX.
+Assunto: Convite para cerimônia de posse do presidente do Superior Tribunal Militar
+Senhor Juiz-Auditor titular da 12.a Circunscrição Judiciária Militar,
+Convido-o para a cerimônia de posse do presidente do Superior Tribunal Militar, a realizar-se na sede do órgão, em Brasília, no dia 1.o de março de 20XX.
+Por favor, confirme sua presença até o dia 1.o de fevereiro de 20XX.
+Considerando o trecho de documento hipotético apresentado anteriormente, julgue os itens a seguir.
+12 Considerando-se o emprego dos pronomes de tratamento na referida correspondência oficial, estaria correta a substituição do trecho Convido-o por Convido Vossa Excelência.
+13 O documento apresentado é um memorando, já que visa à comunicação interna ao Poder Judiciário, de modo que o assunto deveria suceder o vocativo.
+14 Caso o documento hipotético em questão tenha sido enviado pela Assessoria de Cerimonial da Presidência do Superior Tribunal Militar, no documento de confirmação enviado à autoridade emissora, deverá ser empregado o pronome de tratamento Vossa Senhoria.
+15 A linguagem empregada no texto é inadequada à correspondência oficial, por sua informalidade e simplicidade.
+
+CESPE | CEBRASPE – STM – Aplicação: 2018
+Text CB5A2AAA
+Software methods attempt to improve software quality by providing a systematic approach to software production. A method prescribes a precise sequence of processes, together with outcomes produced by each process. Usually these outcomes are models representing a specific aspect of the problem, and concentrate on the analysis and design phases of a system. Preparing all the models (i.e. following all the processes defined in the method) contributes to our understanding of the problem.
+There is no single universal method, as different methods are optimized for solving different problems. The Booch method, for example, is optimized for developing object-oriented software systems, while Structured Analysis/Structured Design (SA/SD) is optimized for building more traditional systems (e.g., COBOL or C). However, abstracting away the details of these methods reveals they are focused on essentially the same processes and outcomes. It’s not that I think the details of a method are unimportant. However, the details of a method are not important for a broad conceptual understanding of methods.
+Luke Hohmann. Journey of the software professional: a sociology of software development. Upper Saddle River, N.J.: Prentice Hall PTR, 1997, p. 11-2 (adapted).
+Judge the following items considering the ideas of text CB5A2AAA and the vocabulary used in it.
+16 Software methods constitute attempts to make software better.
+17 Outcomes are broad representations of problems existing outside a system.
+18 Different methods should be as optimistic as possible for good problem-solving.
+19 The author of the text considers that the details of a method are irrelevant for a wide conceptual understanding of methods.
+20 In “However, abstracting away the details of these methods reveals they are focused on essentially the same processes and outcomes”, “abstracting away” entails the idea of removing something from somewhere.
+À luz do Regimento Interno do Superior Tribunal Militar, julgue os itens a seguir.
+21 Nas sessões administrativas do Superior Tribunal Militar, seu presidente não participará das discussões nem proferirá voto.
+22 Se o pedido de reconsideração sobre o ato de um servidor do Superior Tribunal Militar for indeferido, o interessado poderá apresentar recurso administrativo ao presidente do tribunal, que proferirá decisão irrecorrível.
+23 Nos dias em que houver sessão no Superior Tribunal Militar, a Bandeira Nacional e o estandarte do tribunal terão, ambos, de ser hasteados às oito horas e arriados às dezoito horas.
+24 O oficial-general das Forças Armadas que for nomeado como ministro do Superior Tribunal Militar pelo presidente da República, ao tomar posse nesse cargo, deixará, automaticamente, o serviço ativo da respectiva instituição.
+25 Os prazos processuais no Superior Tribunal Militar correm da publicação do ato ou do aviso no Diário da Justiça Eletrônico ou da ciência ou intimação das partes, nos casos previstos em lei ou no próprio regimento do tribunal, devendo todas as intimações e notificações ser feitas por meio eletrônico.
+Com base na Lei n.º 8.457/1992 e suas alterações, que dispõem sobre a Organização Judiciária Militar, julgue os próximos itens.
+26 A antiguidade entre os ministros do Superior Tribunal Militar é contada a partir da posse, porém, caso dois ministros militares tenham tomado posse no mesmo dia, deverá ser adotado, para esse cálculo, o critério da antiguidade na carreira militar.
+27 Durante as férias forenses, o presidente do Superior Tribunal Militar poderá conceder liminar em habeas corpus, sendo-lhe facultado ouvir previamente o Ministério Público.
+
+Acerca da ética e da moral e das disposições do Código de Ética dos Servidores da Justiça Militar da União, julgue os seguintes itens.
+28 Os servidores da justiça militar da União têm o dever fundamental de representar contra comprometimento indevido da estrutura da administração pública, independentemente da hierarquia a que estejam subordinados.
+29 Enquanto a ética é pautada pela universalidade, apresentando cunho filosófico, a moral é influenciada por fatores sociais e históricos, constituindo um conjunto de normas de conduta destinadas a ordenar o comportamento humano.
+30 O relativismo moral opõe-se ao etnocentrismo, na medida em que reconhece que a pluralidade e a heterogeneidade das culturas influenciam as regras morais de cada grupo social.
+Conforme a Lei de Improbidade Administrativa — Lei n.º 8.429/1992 —,
+31 se um agente público regularmente processado e condenado por ter causado lesão ao patrimônio público vier a falecer antes de submeter-se às penalidades que lhe tiverem sido impostas, estas não poderão afetar os seus sucessores, tampouco atingir a herança.
+Considerando o disposto no Estatuto da Pessoa com Deficiência e na Resolução CNJ n.º 230/2016, julgue os itens a seguir.
+32 Os serviços de saúde pública destinados a pessoas com deficiência devem assegurar atendimento psicológico, inclusive para os seus familiares.
+33 Nos serviços de emergência, o direito da pessoa com deficiência a receber atendimento prioritário será condicionado aos protocolos de atendimento médico.
+34 A colocação competitiva da pessoa com deficiência em igualdade de oportunidade com as demais pessoas no seu local de trabalho constitui uma forma de discriminação e exclusão.
+35 A deficiência afeta a plena capacidade civil da pessoa, inclusive para o exercício do direito à adoção.
+Julgue os itens seguintes, relativos aos direitos e garantias fundamentais, ao meio ambiente e à organização político-administrativa.
+36 Em caso de iminente perigo e em tempo de guerra, compete privativamente à União legislar sobre requisições militares.
+37 Constitui regra de garantia do direito humano fundamental ao meio ambiente a possibilidade de qualquer cidadão ser legitimado a propor ação popular visando à anulação de ato lesivo ao meio ambiente.
+Em relação aos direitos e deveres fundamentais, à nacionalidade e ao Poder Judiciário, julgue os itens a seguir.
+38 Situação hipotética: Com a pretensão de candidatar-se a cargo eletivo, determinado militar, com cinco anos de serviço, fez, de forma regular, o pedido de registro de sua candidatura. Assertiva: Nessa situação, após ser eleito, o militar deverá afastar-se de sua atividade pelo período do mandato eletivo, devendo retornar ao serviço após o seu término.
+39 De acordo com o princípio constitucional da reserva legal, as normas que preveem os crimes militares são taxativas, devendo tais crimes estar tipificados em dispositivo próprio e específico.
+
+CESPE | CEBRASPE – STM – Aplicação: 2018
+Em relação à organização administrativa e à licitação administrativa, julgue os itens a seguir.
+40 Ao contratar serviços ou obras visando à promoção de baixo impacto sobre recursos naturais, a administração pública atende ao princípio do desenvolvimento nacional sustentável.
+41 Por ser dotada de personalidade jurídica de direito público e integrar a administração pública indireta, a empresa pública não pode explorar atividade econômica.
+Acerca do acesso à informação, dos servidores públicos e do processo administrativo no âmbito federal, julgue os itens que se seguem.
+42 Caso edite ato administrativo que remova, de ofício, um servidor público federal e, posteriormente, pretenda revogar esse ato administrativo, a autoridade pública deverá explicitar os motivos de sua segunda decisão, com a indicação dos fatos e dos fundamentos jurídicos.
+43 Se sofrer um acidente que o leve à incapacidade física, o servidor público federal poderá ser readaptado em cargo de atribuições e responsabilidades compatíveis com as suas limitações, ficando em disponibilidade até a vacância do cargo adequado.
+44 Caso determinado órgão público recuse o acesso imediato a informação disponível, o interessado deverá interpor recurso dirigido diretamente à autoridade que proferir a decisão de indeferimento.
+Técnicos de um órgão da administração pública consideram que a execução de serviços administrativos é mais importante que o atendimento ao público. Por isso, o atendimento é realizado em sistema de revezamento e rotineiramente, sendo necessário repor atendentes devido a conflitos com clientes e ausências de servidores nos dias da escala de trabalho.
+Nessa situação hipotética,
+45 o relacionamento entre os servidores que se ausentam nos dias das escalas e aqueles que suprem as ausências pode tornar-se conflituoso em razão das diferenças dos comportamentos interpessoais e da quebra da confiança.
+46 as ausências das escalas são atitudes que passam desapercebidas pela opinião pública; por isso, é dispensável qualquer tipo de intervenção do gestor responsável pelo setor em que os servidores faltosos estiverem lotados.
+47 estão evidenciados o comportamento defensivo dos servidores que se ausentam nos dias das escalas e o comportamento receptivo em relação ao atendimento ao cliente.
+Uma pesquisa de qualidade no atendimento em um órgão da administração pública demonstrou discrepância entre as avaliações, quando foram comparados os atendimentos prestados por servidores mais experientes e por servidores mais novos. A análise dos motivos mostrou que os mais novos se consideravam autossuficientes e ignoravam o conhecimento dos mais experientes. Por outro lado, os mais experientes consideravam que os mais novos eram arrogantes e omitiam informações importantes sobre o atendimento.
+Nessa situação hipotética,
+48 proatividade, simpatia e saber ouvir são comportamentos que favorecerão a melhoria da interação entre os grupos de servidores.
+49 a inflexibilidade comportamental de ambos os grupos prejudica o trabalho em equipe e deve ser trabalhada para melhoria dos serviços prestados.
+50 a divulgação dos resultados da pesquisa de qualidade no atendimento será suficiente para se promover a eficácia nas relações interpessoais dos servidores de ambos os grupos.
+
+

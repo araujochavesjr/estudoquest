@@ -1,0 +1,46 @@
+
+{
+  "instituicao": "IFRN",
+  "banca": "FUNCERN",
+  "cargo": "Professor EBTT - Língua Portuguesa e Literatura Brasileira",
+  "edital": "01/2025",
+  "data_prova": "20/07/2025",
+  "caderno": "P15",
+  "tipo": "gabarito oficial definitivo",
+  "secoes": {
+    "legislacao": [
+      {"questao": 1, "gabarito": "B", "status": "valida"},
+      {"questao": 2, "gabarito": null, "status": "anulada"},
+      {"questao": 3, "gabarito": "A", "status": "valida"},
+      {"questao": 4, "gabarito": "D", "status": "valida"},
+      {"questao": 5, "gabarito": "B", "status": "valida"}
+    ],
+    "conhecimentos_especificos": [
+      {"questao": 1, "numero_oficial": 6, "gabarito": "D"},
+      {"questao": 2, "numero_oficial": 7, "gabarito": "D"},
+      {"questao": 3, "numero_oficial": 8, "gabarito": "B"},
+      {"questao": 4, "numero_oficial": 9, "gabarito": "D"},
+      {"questao": 5, "numero_oficial": 10, "gabarito": "A"},
+      {"questao": 6, "numero_oficial": 11, "gabarito": "B"},
+      {"questao": 7, "numero_oficial": 12, "gabarito": "B"},
+      {"questao": 8, "numero_oficial": 13, "gabarito": "A"},
+      {"questao": 9, "numero_oficial": 14, "gabarito": "B"},
+      {"questao": 10, "numero_oficial": 15, "gabarito": "C"},
+      {"questao": 11, "numero_oficial": 16, "gabarito": "C"},
+      {"questao": 12, "numero_oficial": 17, "gabarito": "A"},
+      {"questao": 13, "numero_oficial": 18, "gabarito": "A"},
+      {"questao": 14, "numero_oficial": 19, "gabarito": "C"},
+      {"questao": 15, "numero_oficial": 20, "gabarito": "C"},
+      {"questao": 16, "numero_oficial": 21, "gabarito": "D"},
+      {"questao": 17, "numero_oficial": 22, "gabarito": "D"},
+      {"questao": 18, "numero_oficial": 23, "gabarito": "C"},
+      {"questao": 19, "numero_oficial": 24, "gabarito": "A"},
+      {"questao": 20, "numero_oficial": 25, "gabarito": "A"},
+      {"questao": 21, "numero_oficial": 26, "gabarito": "D"},
+      {"questao": 22, "numero_oficial": 27, "gabarito": "B"},
+      {"questao": 23, "numero_oficial": 28, "gabarito": "B"},
+      {"questao": 24, "numero_oficial": 29, "gabarito": "C"},
+      {"questao": 25, "numero_oficial": 30, "gabarito": "B"}
+    ]
+  }
+}

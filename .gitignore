@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+backups/
+admin-senha.json
+dist/
+*.log
+Local State
+Cache/
+GPUCache/

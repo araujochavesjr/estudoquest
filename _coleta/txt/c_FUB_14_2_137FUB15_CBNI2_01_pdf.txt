@@ -1,0 +1,245 @@
+||137FUB15_CBNI2_01N231304||
+
+CESPE | CEBRASPE – FUB – Aplicação: 2015
+
+• De acordo com o comando a que cada um dos itens a seguir se refira, marque, na folha de respostas, para cada item: o campo designado com o código C, caso julgue o item CERTO; ou o campo designado com o código E, caso julgue o item ERRADO. A ausência de marcação ou a marcação de ambos os campos não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a folha de respostas, único documento válido para a correção das suas provas objetivas.
+• Nos itens que avaliam noções de informática, a menos que seja explicitamente informado o contrário, considere que todos os programas mencionados estão em configuração-padrão, em português, e que não há restrições de proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+
+CONHECIMENTOS BÁSICOS
+
+1
+
+Sustentabilidade, crise econômica mundial, mudanças
+
+climáticas, escassez de mão de obra, inovação — essas são as
+
+palavras-chaves que compõem o vocabulário das mudanças
+
+4 pelas quais passa o mundo e que, inevitavelmente, impõem a
+
+cada um de nós a busca por um novo modelo de vida no
+
+planeta. Nesse cenário, a educação tem peso de ouro e as
+
+7 universidades passam a assumir um papel fundamental no
+
+processo reflexivo da sociedade.
+
+Internet: <www.techoje.com.br> (com adaptações).
+
+Julgue os itens a seguir, relativos à tipologia e aos aspectos linguísticos do texto acima.
+
+1 A flexão do infinitivo em “passam a assumir” (R.7) — passam a assumirem — mantém a correção gramatical do texto.
+2 Predomina no texto o tipo textual narrativo.
+3 No início do texto (R. 1 e 2), as vírgulas são utilizadas para isolar elementos de mesma função sintática que compõem uma enumeração.
+4 Estaria também correto o emprego de sinal indicativo de crase em “a cada” (R. 4 e 5).
+5 A correção gramatical e os sentidos do texto seriam mantidos, caso se substituísse a expressão “peso de ouro” (R.6), que tem natureza metafórica, por muita importância ou muito valor.
+
+1
+
+A entrada da iniciativa privada no ensino superior
+
+deu-se primeiramente por meio de uma ampliação das
+
+atividades que os empresários da educação já exerciam na
+
+4 esfera do ensino básico. Assim, a mesma mentalidade
+
+organizacional que fez as empresas de ensino fundamental e
+
+médio expandirem e se consolidarem passou a reger as
+
+7 iniciativas privadas no ensino universitário. A ideia era trazer
+
+a eficiência empresarial, que já era comprovada no ensino
+
+básico, para o ensino universitário e marcar, também nesse
+
+10 nível, a superioridade organizacional da empresa particular.
+
+Franklin Leopoldo e Silva. Internet: <www.scielo.br> (com adaptações).
+
+Julgue os próximos itens, no que se refere aos sentidos e aos aspectos linguísticos do texto acima.
+
+6 Nas linhas 8 e 9, as vírgulas são utilizadas para separar oração de natureza explicativa — “que já era comprovada no ensino básico”.
+7 A expressão “nesse nível” (R. 9 e 10) é elemento coesivo que retoma o antecedente “ensino básico” (R. 8 e 9).
+8 A substituição de “deu-se” (R.2) por ocorreu prejudicaria a correção gramatical e o sentido original do texto.
+9 Mantém-se o sentido original do texto ao se substituir “na esfera” (R. 3 e 4) por no âmbito.
+10 Na linha 3, a forma verbal “exerciam” está no plural porque concorda com “atividades”.
+
+1
+
+Por não estar limitada pelas injunções do mercado é
+
+que a universidade pública pode cumprir o seu papel histórico
+
+e social de produção e disseminação do conhecimento. Pode
+
+4 também manter com a cultura uma relação intrínseca que se
+
+manifesta numa possibilidade de reflexão alheia aos moldes do
+
+compromisso imediatamente definido pelas pressões de
+
+7 demanda e de consumo. As universidades públicas que
+
+atingiram altos padrões de ensino e pesquisa foram aquelas que
+
+optaram pela valorização da dedicação exclusiva e da pesquisa
+
+10 básica, isto é, exatamente aquelas que mantêm, em meio a
+
+todas as dificuldades, um grau elevado de independência em
+
+relação às injunções imediatas do mercado.
+
+Idem, ibidem.
+
+Em relação às ideias e às estruturas linguísticas do fragmento de texto acima, julgue os itens que se seguem.
+11 Infere-se das informações do texto que a valorização da dedicação exclusiva e da pesquisa básica fortalece a independência da universidade em relação às demandas do mercado.
+12 O acento indicativo de crase em “às injunções” (R.12) justifica-se pela regência de “independência” (R.11), que exige complemento regido pela preposição “a”, e pela presença de artigo definido feminino plural antes de “injunções”.
+13 Depreende-se das ideias do texto que as pressões do mercado não devem influenciar as decisões internas relativas ao projeto de formação profissional e de pesquisa das universidades públicas.
+14 Sem prejuízo para as ideias e a correção gramatical, o primeiro período do texto poderia ser reescrito da seguinte forma: A universidade pública, por não estar limitada pelas injunções do mercado, pode cumprir o seu papel histórico e social de produção e disseminação do conhecimento.
+15 A substituição de “é que” (R. 1 e 2) por vírgula prejudicaria a correção gramatical do período.
+16 Seria mantido o sentido original do texto caso se substituísse a palavra “moldes” (R.5) por modelo.
+
+Conhecimentos Básicos para o Cargo 8
+
+– 1 –
+
+||137FUB15_CBNI2_01N231304||
+
+1
+
+A autonomia da universidade, requisito para a
+
+realização da ideia de universalidade, não significa que a
+
+instituição se afasta do contexto social no qual está inserida. A
+
+4 independência, como distanciamento crítico, possibilita, ao
+
+contrário, que esse contexto possa ser pensado como um polo
+
+de relações que não se confunde com qualquer conjunto de
+
+7 interesses particulares, sejam eles mercadológicos,
+
+empresariais ou políticos. O afastamento ocorreria
+
+precisamente se a universidade servisse imediatamente a
+
+10 determinados interesses, com exclusão de todos os outros que
+
+integram uma sociedade complexa e contraditória.
+
+Idem, ibidem.
+
+CESPE | CEBRASPE – FUB – Aplicação: 2015
+
+23 A forma verbal “é” (R.6) está no singular porque concorda com “expressão verbal” (R. 5 e 6).
+24 Predomina no fragmento o tipo textual injuntivo ou prescritivo, visto que o texto tem como objetivo oferecer orientações ao futuro funcionário.
+25 Mantém-se a correção gramatical do texto se o trecho “Ser capaz de redigir corretamente relatórios e textos é um atributo valorizado pelos empregadores” (R. 8 e 9) estiver reescrito da seguinte forma: Redigir corretamente relatórios e textos são atributos valorizados pelos empregadores.
+
+Carta n.º 01/11
+
+Brasília, 03 de outubro de 2011.
+
+Em relação ao fragmento de texto acima, julgue os itens subsequentes.
+
+17 O segmento “que integram uma sociedade complexa e contraditória” (R. 10 e 11) constitui oração de natureza restritiva.
+18 A substituição de “no qual” (R.3) por em que prejudica a correção gramatical do texto.
+19 A forma verbal “confunde” (R.6) está no singular porque concorda com “contexto” (R.5).
+20 Na linha 9, o termo “se” é de natureza condicional.
+
+1
+
+De acordo com pesquisas realizadas em vários países,
+
+inclusive no Brasil, especialistas em recursos humanos
+
+identificaram os atributos que um funcionário, ou candidato a
+
+4 emprego, deve ter para agradar os superiores e ter sucesso em
+
+sua carreira profissional. Excelência na escrita e na expressão
+
+verbal é obrigatório. Saber se comunicar de forma clara e
+
+7 precisa, tanto na modalidade escrita quanto na falada, faz toda
+
+a diferença. Ser capaz de redigir corretamente relatórios e
+
+textos é um atributo valorizado pelos empregadores. Hoje em
+
+10 dia, saber lidar com os computadores também é um item
+
+essencial. Na maioria das empresas, saber usar um processador
+
+de textos, acessar a Internet, enviar e receber emails, operar
+
+13 acessórios eletrônicos inteligentes, são pré-requisitos
+
+necessários tanto para contratação quanto para permanência no
+
+cargo, e, naturalmente, para eventuais promoções.
+
+Alberto Grimm. Internet: <www.mundosimples.com.br> (com adaptações).
+
+No que se refere à tipologia textual e às estruturas linguísticas do texto acima, julgue os itens de 21 a 25.
+
+21 Mantém-se a correção gramatical do primeiro período do texto ao se substituir “agradar os superiores” (R.4) por agradar aos superiores.
+22 Ao se substituir “De acordo com” (R.1) por Conforme, mantêm-se a correção gramatical e os sentidos do texto.
+Conhecimentos Básicos para o Cargo 8
+
+Ao Prof. Dr. Gabriel da Silva Reitor da Universidade de Brasília Assunto: Convite para X Congresso de Física da Universidade de Brasília
+Magnífico Reitor,
+Venho, por meio desta, convidar Vossa Senhoria para participardes do evento de abertura do X Congresso de Física da Universidade de Brasília, no dia 13 de outubro de 2011, das 10h às 12h, no Auditório do Instituto de Ciências.
+Saudações universitárias,
+Profa. Dra. Maria Silva Chefe do Departamento de Física no exercício da chefia
+Tendo como referência a comunicação hipotética acima, julgue os seguintes itens à luz das Normas para Padronização de Documentos da Universidade de Brasília.
+26 A numeração do documento está incorretamente grafada no texto acima.
+27 O verbo “participar” está corretamente empregado no texto acima, uma vez que está relacionado ao pronome de tratamento Vossa Senhoria.
+28 Por se tratar de um convite interno à universidade, a carta é o documento oficial adequado.
+29 Caso o reitor envie um memorando para a chefe do Departamento de Física, ele deve mencionar o cargo que a professora ocupa, haja vista que não se deve iniciar o texto com um vocativo.
+30 Por ser um convite destinado ao reitor, o fecho adequado para a correspondência seria Atenciosamente.
+– 2 –
+
+||137FUB15_CBNI2_01N231304||
+Ainda não é a casa dos Jetsons, mas a recente reformulação dos eletrodomésticos trouxe o “futuro” aos lares. Não basta à geladeira gelar, ela precisa se ligar à rede. Da cozinha ao quarto, novos aparelhos ganharam conexão — e alguns, “inteligência”. Os tablets e smartphones estão no controle de tudo. Abrem a porta, regulam a iluminação e a temperatura, transferem conteúdo para TVs e sistemas de som. É o início de uma revolução.
+O Globo. 18/1/2015, p. 40 (com adaptações).
+Considerando as inúmeras implicações do tema abordado no fragmento de texto acima, julgue os itens a seguir.
+31 O texto sugere que o avanço da Internet e dos serviços digitais impôs desafios a velhos equipamentos de uso doméstico, os quais tiveram de ser reinventados para atrair a atenção do consumidor do século XXI.
+32 Para que sejam atendidas as novas demandas de uma sociedade em constante transformação, a educação avança e aprimora-se a passos largos, fenômeno hoje visível em todos os continentes e países.
+33 A denominada Revolução Industrial tem-se mostrado um processo que, há mais de dois séculos, transforma o sistema produtivo e altera a vida das sociedades.
+34 Uma das principais características da economia contemporânea é a crescente aplicação do conhecimento científico na produção industrial, assinalada pelas contínuas inovações tecnológicas.
+35 O fenômeno da globalização permite que as novidades produzidas pela indústria, como as mencionadas no texto, sejam simetricamente incorporadas pelo mundo inteiro.
+Depois de quase esgotar o seu potencial hidrelétrico na última década de 90, o Nordeste ressurge como a grande sensação da energia alternativa. Até 2023, a geração de novas fontes renováveis — como eólica e solar — vai representar 60% da matriz energética da região. Juntas, as usinas vão somar 22 mil megawatts de potência instalada, mais que o dobro da atual capacidade hídrica do Nordeste e quase metade da geração alternativa prevista para o país.
+O Estado de S.Paulo. 11/1/2015, p. B6 (com adaptações).
+Tendo o fragmento de texto acima como referência, julgue os itens de 36 a 40, considerando os diversos aspectos relativos ao tema tratado.
+36 Desde o segundo semestre de 2014, a população de algumas áreas do território brasileiro, como a região Sudeste, veem seus reservatórios de água cair a níveis preocupantes, com graves implicações para o abastecimento da população e para a geração de energia.
+37 A grande vantagem das usinas hidrelétricas, se comparadas a outras fontes de energia, como a solar e a eólica, é o quase inexistente impacto ambiental por elas causado.
+38 Mesmo diante do baixo potencial solar da região Nordeste, a instalação de parques eólicos na área é economicamente atrativa.
+Conhecimentos Básicos para o Cargo 8
+
+CESPE | CEBRASPE – FUB – Aplicação: 2015
+39 Um possível benefício dos parques eólicos a que o texto remete é que, quando instalados em áreas pouco desenvolvidas economicamente, eles podem melhorar a renda da população cujas opções de emprego são precárias.
+40 A descoberta de petróleo na camada do pré-sal é considerada a redenção econômica da região Nordeste, fato que se deve, sobretudo, ao baixo custo de extração do petróleo nessa camada.
+Acerca do sistema operacional Windows, da planilha Excel 2013 e das ferramentas utilizadas em redes de computadores, julgue os próximos itens.
+41 Ao se digitar ipconfig no prompt de comando do Windows 8.1 de um computador em rede, serão exibidos dados da rede TCP/IP, tais como o endereço IP e a máscara de sub-rede.
+42 Por se tratar de um software proprietário, o Windows foi projetado de modo que todas as operações sejam executadas por meio de um único componente do sistema operacional, conhecido como módulo de sistema.
+43 O Excel 2013, ao ser inicializado, apresenta ao usuário modelos de planilhas que facilitam o trabalho, como, por exemplo, planilhas de orçamentos e calendários.
+44 O recurso Recomendações de Gráfico, disponível no Excel 2013, fornece um conjunto personalizado de gráficos com base em uma análise dos dados contidos na planilha. Para ter acesso a esse recurso, deve-se selecionar a aba Dados e, em seguida, clicar o botão Gráficos Recomendados.
+Julgue os itens seguintes, no que se refere ao programa de navegação Mozilla Firefox, aos sítios de busca e pesquisa na Internet, bem como aos conceitos de organização e de gerenciamento de arquivos e pastas.
+45 Uma pasta do Windows 8.1 pode ser compactada usando-se o comando compact, executado no prompt de comando.
+46 Para realizar uma pesquisa rápida em uma página do
+navegador Mozilla Firefox, o usuário deve pressionar a tecla
+a fim de que a barra de pesquisa rápida seja aberta.
+47 O Firefox oferece um recurso denominado senha mestra, por meio do qual o usuário pode acessar, com uma única senha, diversos sistemas da Web, o que elimina a necessidade de memorização de diversas senhas.
+48 Desde que todas as configurações necessárias tenham sido realizadas previamente, um arquivo pode ser enviado diretamente por email a partir do explorador de arquivos do Windows 8.1.
+Acerca dos procedimentos e dos aplicativos de segurança, julgue os itens subsequentes.
+49 Devido ao grau de sigilo, os procedimentos que possibilitam a proteção da informação em uma organização não devem ser documentados.
+50 O Windows Defender é um antivírus nativo do Windows 8.1 que protege o computador contra alguns tipos específicos de vírus, contudo ele é ineficaz contra os spywares.
+– 3 –
+
+

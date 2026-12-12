@@ -1,0 +1,1010 @@
+{
+  "arquivo": "prova_teste.pdf",
+  "total_paginas": 13,
+  "total_questoes": 30,
+  "total_gabaritos": 30,
+  "questoes": [
+    {
+      "numero": 1,
+      "instituicao": "EBSERH",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "As frases listadas a seguir mostram objetividade. Assinale a frase em que o acréscimo feito tem valor subjetivo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os pais dos alunos se opuseram ao fechamento da escola / Os pais dos alunos se opuseram, através dos jornais, ao fechamento da escola."
+        },
+        {
+          "letra": "B",
+          "texto": "Tóquio, assim como Londres, possui mais de cinco milhões de habitantes / Tóquio, assim como Londres, possui na atualidade mais de cinco milhões de habitantes."
+        },
+        {
+          "letra": "C",
+          "texto": "O governo nigeriano não pretende aumentar os impostos / o governo nigeriano não pretende mais aumentar os impostos este ano."
+        },
+        {
+          "letra": "D",
+          "texto": "O réu foi condenado à prisão perpétua após o julgamento / o réu, finalmente, foi condenado à prisão perpétua após o julgamento."
+        },
+        {
+          "letra": "E",
+          "texto": "As tarifas telefônicas vão ter aumento de 50% / as tarifas telefônicas vão ter aumento, assim como os Correios, de 50%."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 2,
+      "instituicao": "CFC",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "As frases listadas nas opções a seguir foram reescritas de forma a eliminar-se o “que”, com substituição do verbo por um substantivo semanticamente correlato. Assinale a frase em que a substituição foi feita de forma adequada.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Cabral, que descobriu o Brasil, merece homenagens. / Cabral, o criador do Brasil, merece homenagens."
+        },
+        {
+          "letra": "B",
+          "texto": "Caminha, que escreveu a carta, registrou o fato. / Caminha, o redator da carta, registrou o fato."
+        },
+        {
+          "letra": "C",
+          "texto": "As caravelas, que atravessaram o oceano, resistiram a tempestades. / As caravelas, navegadoras do oceano, resistiram a tempestades."
+        },
+        {
+          "letra": "D",
+          "texto": "A descoberta do Brasil, que ocorreu em 1500, ficou na história. / A descoberta do Brasil, ocorrente em 1500, ficou na história."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "B",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 3,
+      "instituicao": "Pref. Brusque/SC",
+      "banca": "FEPESE",
+      "ano": 2025,
+      "enunciado": "Analise a frase em que a crase foi usada de maneira correta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Não fale esse disparate à outras pessoas."
+        },
+        {
+          "letra": "B",
+          "texto": "À rua, naquela noite, estava cheia de pedintes."
+        },
+        {
+          "letra": "C",
+          "texto": "Dia à dia vou remando contra a maré de azar da minha vida."
+        },
+        {
+          "letra": "D",
+          "texto": "Houve uma sugestão anterior àquela que você deu."
+        },
+        {
+          "letra": "E",
+          "texto": "Faça o bem e não olhe à quem."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 4,
+      "instituicao": "CREF16/ES",
+      "banca": "QUADRIX",
+      "ano": 2025,
+      "enunciado": "A correta conjugação verbal é essencial para a norma-padrão da Língua Portuguesa, garantindo que o verbo concorde em pessoa, número e tempo com o sujeito da oração. Analise as alternativas abaixo e assinale aquela em que o verbo está corretamente conjugado de acordo com a norma culta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Nós fomos ao parque ontem."
+        },
+        {
+          "letra": "B",
+          "texto": "Eu sabo a resposta."
+        },
+        {
+          "letra": "C",
+          "texto": "Ela faze o trabalho sozinha."
+        },
+        {
+          "letra": "D",
+          "texto": "Eles vamo à escola."
+        },
+        {
+          "letra": "E",
+          "texto": "Tu dorme cedo ontem."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "A",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 5,
+      "instituicao": "Pref. Canaã dos Carajás/PA",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "Assinale a opção em que a pergunta é respondida com sim ou não.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Quando você chega?"
+        },
+        {
+          "letra": "B",
+          "texto": "Onde você mora?"
+        },
+        {
+          "letra": "C",
+          "texto": "Como você vem à festa?"
+        },
+        {
+          "letra": "D",
+          "texto": "Quem é aquele professor?"
+        },
+        {
+          "letra": "E",
+          "texto": "Você mora aqui?"
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "E",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 6,
+      "instituicao": "Pref. Santa Bárbara/MG",
+      "banca": "FRONTE",
+      "ano": 2025,
+      "enunciado": "Em relação ao uso da crase, analise as frases a seguir e assinale a alternativa em que o emprego do acento indicativo de crase está correto.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Entregou o documento à ele, mesmo sem autorização expressa."
+        },
+        {
+          "letra": "B",
+          "texto": "Assistiremos à apresentação dos alunos premiados na feira de ciências."
+        },
+        {
+          "letra": "C",
+          "texto": "Sempre foi contrário à medidas radicais durante sua gestão."
+        },
+        {
+          "letra": "D",
+          "texto": "Referiu -se à pessoas desconhecidas como se fossem próximas."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "B",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 7,
+      "instituicao": "Pref. Santa Bárbara/MG",
+      "banca": "FRONTE",
+      "ano": 2025,
+      "enunciado": "Assinale a alternativa em que o uso do pronome oblíquo átono está de acordo com as normas gramaticais da língua portuguesa.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Nada o impediu de continuar com os planos."
+        },
+        {
+          "letra": "B",
+          "texto": "Me disseram que o projeto será cancelado."
+        },
+        {
+          "letra": "C",
+          "texto": "Entreg arão-se rapidamente os formulários exigidos pela banca."
+        },
+        {
+          "letra": "D",
+          "texto": "Te entregarei os relatórios pela manhã, conforme o combinado."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "A",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 8,
+      "instituicao": "Pref. Santa Bárbara/MG",
+      "banca": "FRONTE",
+      "ano": 2025,
+      "enunciado": "Em relação às regras de concordância nominal e verbal, assinale a alternativa em que a concordância está incorreta.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Os relatórios foram entregues assinados e revisados pelos coordenadores."
+        },
+        {
+          "letra": "B",
+          "texto": "Fazem dois meses que o novo sistema foi implementado na instituição."
+        },
+        {
+          "letra": "C",
+          "texto": "As provas objetivas e discursivas foram aplicadas com sucesso no último domingo."
+        },
+        {
+          "letra": "D",
+          "texto": "Todos os candidatos estavam atentos e preparados para o início da entrevista."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "B",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 9,
+      "instituicao": "ELETROCAR",
+      "banca": "OBJETIVA CONCURSOS",
+      "ano": 2025,
+      "enunciado": "Considerando as regras de regência verbal, assinalar a alternativa INCORRETA.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ele chega aos ombros do irmão mais velho."
+        },
+        {
+          "letra": "B",
+          "texto": "Isso implica mudanças significativas no projeto."
+        },
+        {
+          "letra": "C",
+          "texto": "Aquela garota vive implicando comigo."
+        },
+        {
+          "letra": "D",
+          "texto": "Fui no hospital realizar exames."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 10,
+      "instituicao": "MSGás",
+      "banca": "IESES Concursos",
+      "ano": 2025,
+      "enunciado": "Analise atentamente as frases abaixo, todas relacionadas a energia renovável, considerando o uso do acento indicativo de crase. Em qual delas o emprego da crase está INCORRETO?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "É necessário atenção constante à manutenção das instalações eólicas e solares, prevenindo perdas de eficiência e danos ambientais."
+        },
+        {
+          "letra": "B",
+          "texto": "Durante a última década, diversas empresas chegaram à investir de forma estratégica em parques eólicos, aproveitando incentivos governamentais e avanços tecnológicos."
+        },
+        {
+          "letra": "C",
+          "texto": "A conferência debateu soluções sustentáveis, dando destaque especial à integração de diferentes fontes renováveis na matriz energética."
+        },
+        {
+          "letra": "D",
+          "texto": "Os incentivos fiscais foram aplicados à implementação de usinas de biomassa em pequenas propriedades rurais, promovendo energia sustentável e renda local."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "B",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 11,
+      "instituicao": "Pref. Canaã dos Carajás/PA",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "Assinale a palavra que se refere a uma coisa concreta e não a uma realidade abstrata.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Biblioteca."
+        },
+        {
+          "letra": "B",
+          "texto": "Amizade."
+        },
+        {
+          "letra": "C",
+          "texto": "Orgulho."
+        },
+        {
+          "letra": "D",
+          "texto": "Saudade."
+        },
+        {
+          "letra": "E",
+          "texto": "Amor."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "A",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 12,
+      "instituicao": "Pref. Camboriú/SC",
+      "banca": "FURB",
+      "ano": 2025,
+      "enunciado": "Leia o excerto que segue e complete as lacunas: \"Quando __________, e depois ____________, fui ____________ em muitas coisas. Em sentir um ambiente, por exemplo, em aprender a atmosfera íntima de uma pessoa.\" (Clarice Lispector, Aprendendo a viver. Editora Rocco: 2004, p. 25.)",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Criança − adolescente − precoce."
+        },
+        {
+          "letra": "B",
+          "texto": "Criança − adolessente − precoci."
+        },
+        {
+          "letra": "C",
+          "texto": "Criança − adolecente − precosce."
+        },
+        {
+          "letra": "D",
+          "texto": "Criansa − adolescente − precoce."
+        },
+        {
+          "letra": "E",
+          "texto": "Crianssa − adolecente − precosse."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "A",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 13,
+      "instituicao": "Pref. Camboriú/SC",
+      "banca": "FURB",
+      "ano": 2025,
+      "enunciado": "Leia o texto que segue e complete as lacunas: Aquário − 18 de Agosto Estudos e trocas culturais ou filosóficas __________favorecidos. É um bom dia para planejar algo a longo prazo ou dar um passo além num projeto mais ambicioso. Converse com quem costuma trazer outros pontos de vista para a mesa. Afinal, ideias _________ _________ abrir novos caminhos. (Disponível em: https://www.uol.com.br/universa/horoscopo/aquario/horoscopo-do-dia/. Acesso em 18 ago. 2025. Adaptado.)",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Estão − diferentes − podem."
+        },
+        {
+          "letra": "B",
+          "texto": "Está − diferentes − podem."
+        },
+        {
+          "letra": "C",
+          "texto": "Estão − diferentes − pode."
+        },
+        {
+          "letra": "D",
+          "texto": "Está − diferente − pode."
+        },
+        {
+          "letra": "E",
+          "texto": "Estão − diferente − pode."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "A",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 14,
+      "instituicao": "ELETROCAR",
+      "banca": "OBJETIVA CONCURSOS",
+      "ano": 2025,
+      "enunciado": "Assinalar a alternativa em que o verbo sublinhado está no modo imperativo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Ligarei assim que possível."
+        },
+        {
+          "letra": "B",
+          "texto": "Ele foi à escola mesmo doente."
+        },
+        {
+          "letra": "C",
+          "texto": "Pare com essa brincadeira!"
+        },
+        {
+          "letra": "D",
+          "texto": "Você ouviu isso?"
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "C",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 15,
+      "instituicao": "Pref. Camboriú/SC",
+      "banca": "FURB",
+      "ano": 2025,
+      "enunciado": "Leia o texto que segue: Áries − 18 de Agosto Hoje será _________ transformar uma ideia em ação, desde que você tenha _______. O céu favorece parcerias e a dica _____ ouvir antes de agir. Afinal, um ________ bem colocado pode resolver o que parecia travado. Aproveite para alinhar planos com quem caminha ao seu lado. (Disponível em: https://www.uol.com.br/universa/horoscopo/aries/horoscopo-do-dia/. Acesso em 18 ago. 2025. Adaptado.)",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Possível − estrategia − e − dialogo."
+        },
+        {
+          "letra": "B",
+          "texto": "Possivel − estrategia − é − diálogo."
+        },
+        {
+          "letra": "C",
+          "texto": "Possível − estratégia − é − diálogo."
+        },
+        {
+          "letra": "D",
+          "texto": "Possível − estratêgia − é − dialogo."
+        },
+        {
+          "letra": "E",
+          "texto": "Possivel − estratégia − e − diálogo."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "C",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 16,
+      "instituicao": "Pref. Canaã dos Carajás/PA",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "Nas opções a seguir há um substantivo e um adjetivo que tiveram sua posição trocada. Assinale a opção em que a troca de posição mudou o sentido.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "caminho extenso / extenso caminho."
+        },
+        {
+          "letra": "B",
+          "texto": "folhas verdes / verdes folhas."
+        },
+        {
+          "letra": "C",
+          "texto": "homem pobre / pobre homem."
+        },
+        {
+          "letra": "D",
+          "texto": "casa bonita / bonita casa."
+        },
+        {
+          "letra": "E",
+          "texto": "livro interessante / interessante livro."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "C",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 17,
+      "instituicao": "Pref. Vermelho Novo/MG",
+      "banca": "INSTITUTO CONSULPLAN",
+      "ano": 2025,
+      "enunciado": "As ações verbais destacadas se referem a um fato ocorrido no passado, mas que não foi completamente terminado, expressando, assim, uma ideia de continuidade e de duração no tempo. Assinale a alternativa em que tal fato NÃO ocorre.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "“Moravam debaixo da ponte.” (1º§)"
+        },
+        {
+          "letra": "B",
+          "texto": "“Problema de lixo não tinham; [...]” (1º§)"
+        },
+        {
+          "letra": "C",
+          "texto": "“Não reclamavam contra falta d’água, [...]” (1º§)"
+        },
+        {
+          "letra": "D",
+          "texto": "“Debaixo da ponte os três prepararam comida.” (5º§)"
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 18,
+      "instituicao": "Pref. Canaã dos Carajás/PA",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "Leia a frase a seguir. A pessoa altamente intelectualizada estuda bastante e reflete sobre ideias novas. Nessa frase, o advérbio altamente se refere a:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "pessoa."
+        },
+        {
+          "letra": "B",
+          "texto": "intelectualizada."
+        },
+        {
+          "letra": "C",
+          "texto": "bastante."
+        },
+        {
+          "letra": "D",
+          "texto": "ideias."
+        },
+        {
+          "letra": "E",
+          "texto": "novas."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "B",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 19,
+      "instituicao": "Pref. Joaçaba/SC",
+      "banca": "FEPESE",
+      "ano": 2025,
+      "enunciado": "Com base nas regras gramaticais referentes ao uso da crase, assinale a alternativa que reescreve corretamente o trecho em itálico e apresenta justificativa adequada para o emprego (ou não) do acento:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "tão somente sujeita as leis da natureza / Mantém-se sem crase, porque o sujeito não exige preposição antes de seu complemento, já que leis da natureza funciona como adjunto adverbial."
+        },
+        {
+          "letra": "B",
+          "texto": "cantando a beira dos caminhos / Não se usa crase, pois a expressão a beira é uma locução verbal e, portanto, não admite artigo feminino."
+        },
+        {
+          "letra": "C",
+          "texto": "e desejo sofrer à vida ainda / Emprega-se a crase porque o verbo sofrer exige, invariavelmente, complemento introduzido por preposição, e vida é substantivo feminino."
+        },
+        {
+          "letra": "D",
+          "texto": "à noite para, em sono, o corpo descansar / O uso da crase é obrigatório, pois ocorre a fusão da preposição a, que introduz o adjunto adverbial de tempo, com o artigo feminino a que determina o substantivo noite."
+        },
+        {
+          "letra": "E",
+          "texto": "gozasse à natureza, à liberdade e o amor / Utiliza-se a crase antes de todos os substantivos, pois a crase é obrigatória em enumerações coordenadas, independentemente do gênero das palavras."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 20,
+      "instituicao": "Pref. Calumbi/PE",
+      "banca": "IGEDUC",
+      "ano": 2025,
+      "enunciado": "No trecho \"A incerteza e o medo do desconhecido fazem parte do cotidiano de muitos\", a palavra \"incerteza\" exerce qual função morfológica e como se classifica o artigo que a acompanha?",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "\"Incerteza\" é substantivo concreto, e o artigo \"A\" é indefinido, generalizando a ideia."
+        },
+        {
+          "letra": "B",
+          "texto": "\"Incerteza\" é pronome substantivo, e o artigo \"A\" é definido, sugerindo uma situação determinada."
+        },
+        {
+          "letra": "C",
+          "texto": "\"Incerteza\" é substantivo abstrato, e o artigo \"A\" é definido, referindo-se a uma ideia específica."
+        },
+        {
+          "letra": "D",
+          "texto": "\"Incerteza\" é substantivo concreto, e o artigo \"A\" é definido, determinando um sentido generalizado."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "C",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 21,
+      "instituicao": "ALE/AM",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "Entre as frases abaixo, retiradas do livro O Mulato , de Aluísio Azevedo, aquela que mostra a expressão “é que” com valor sintático, ou seja, não tendo valor de ênfase, é a seguinte:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "“— Ah!... volveu terrível o Freitas, é que ela hoje é outra coisa!... Hoje não se compara! — há muito mais luxo, mas muito!”"
+        },
+        {
+          "letra": "B",
+          "texto": "“— O que lhe posso afiançar, doutor, é que não há criança que, nessa tarde, não tenha a sua pratinha amarrada na ponta do lenço.”"
+        },
+        {
+          "letra": "C",
+          "texto": "“Só depois de cinquenta e seis anos, é que o governador Joaquim de Melo e Póvoas mandou abrir uma boa estrada, a qual vem a ser hoje a nossa pitoresca Rua dos Remédios.”"
+        },
+        {
+          "letra": "D",
+          "texto": "“— Meu caro senhor Mundico, hoj’em dia já não se acredita em coisa alguma!... por isso é que os tempos estão como estão — cheios de febres, de bexigas, de tísicas e de paralisias, que nem mesmo os doutores de carta sabem o que aquilo é!”"
+        },
+        {
+          "letra": "E",
+          "texto": "“— Credo, minha Nossa Senhora! que inferno não irá por esse mundão de esconjurados! Por isso é que agora está se vendo o que se vê, benza -me Deus!”"
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "C",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 22,
+      "instituicao": "Pref. Cerquilho/SP",
+      "banca": "AVANÇA SP",
+      "ano": 2025,
+      "enunciado": "“Podem falar à vontade: estou com a consciência tranquila.” Mantendo -se o mesmo sentido no período acima, os dois -pontos podem ser substituídos corretamente por:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "“para”."
+        },
+        {
+          "letra": "B",
+          "texto": "“ou”."
+        },
+        {
+          "letra": "C",
+          "texto": "“pois.”"
+        },
+        {
+          "letra": "D",
+          "texto": "“embora”."
+        },
+        {
+          "letra": "E",
+          "texto": "“portanto”."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "C",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 23,
+      "instituicao": "Pref. Canaã dos Carajás/PA",
+      "banca": "FGV",
+      "ano": 2025,
+      "enunciado": "Assinale o substantivo com valor de coletivo.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Barulho."
+        },
+        {
+          "letra": "B",
+          "texto": "Cachorrada."
+        },
+        {
+          "letra": "C",
+          "texto": "Bananada."
+        },
+        {
+          "letra": "D",
+          "texto": "Pacote."
+        },
+        {
+          "letra": "E",
+          "texto": "Colégio."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "B",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 24,
+      "instituicao": "Pref. Cerquilho/SP",
+      "banca": "AVANÇA SP",
+      "ano": 2025,
+      "enunciado": "Assinale a alternativa que se apresenta totalmente de acordo com a norma -padrão da Língua Portuguesa.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Vêm -se resultados satisfatórios naquela pesquisa."
+        },
+        {
+          "letra": "B",
+          "texto": "Vêem -se resultados satisfatórios naquela pesquisa."
+        },
+        {
+          "letra": "C",
+          "texto": "Vem -se resultados satisfatórios naquela pesquisa."
+        },
+        {
+          "letra": "D",
+          "texto": "Vê -se resultados satisfatórios naquela pesquisa."
+        },
+        {
+          "letra": "E",
+          "texto": "Veem -se resultados satisfatórios naquela pesquisa."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "E",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 25,
+      "instituicao": "Pref. Trombudo Central/SC",
+      "banca": "Pref. Trombudo Central/SC",
+      "ano": 2025,
+      "enunciado": "Leia o trecho em português e a frase correspondente em inglês. Depois, assinale a alternativa que apresenta a tradução correta e o uso adequado do tempo verbal e pronome: Português: \"Ela estuda inglês todos os dias.\" Inglês:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "She studying English every day."
+        },
+        {
+          "letra": "B",
+          "texto": "She studies English every day."
+        },
+        {
+          "letra": "C",
+          "texto": "She study English every day."
+        },
+        {
+          "letra": "D",
+          "texto": "She is study English every day."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "B",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 26,
+      "instituicao": "Pref. de Jequitaí/MG",
+      "banca": "FADENOR",
+      "ano": 2025,
+      "enunciado": "Em “Se eu fosse movido a medo, há muito teria me mudado para um mosteiro no alto de uma montanha [...]”, a palavra “se” foi usada indicando uma",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "causa."
+        },
+        {
+          "letra": "B",
+          "texto": "comparação."
+        },
+        {
+          "letra": "C",
+          "texto": "finalidade."
+        },
+        {
+          "letra": "D",
+          "texto": "hipótese."
+        },
+        {
+          "letra": "E",
+          "texto": "proporção."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 27,
+      "instituicao": "Pref. Cerquilho/SP",
+      "banca": "AVANÇA SP",
+      "ano": 2025,
+      "enunciado": "Assinale a alternativa que se encontra totalmente correta em relação ao emprego do pronome de tratamento.",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Vossa Excelência e vossos ministros passarás por uma análise de procedimento ético."
+        },
+        {
+          "letra": "B",
+          "texto": "Vossa Excelência e seus ministros passarás por uma análise de procedimento ético."
+        },
+        {
+          "letra": "C",
+          "texto": "Vossa Excelência e seus ministros passareis por uma análise de procedimento ético."
+        },
+        {
+          "letra": "D",
+          "texto": "Vossa Excelência e vossos ministros passareis por uma análise de procedimento ético."
+        },
+        {
+          "letra": "E",
+          "texto": "Vossa Excelência e seus ministros passarão por uma análise de procedimento ético."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "E",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 28,
+      "instituicao": "Pref. Santa Bárbara/MG",
+      "banca": "FRONTE",
+      "ano": 2025,
+      "enunciado": "Leia o trecho do texto: “Correu até a esquina e teve tempo de vê-lo ao longe, caminhando cabisbaixo ao longo do muro. A trouxa, que arrastava no chão, ia deixando pelo caminho alguns de seus pertences.” No contexto, a palavra destacada (“que”) exerce a função de:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "Pronome pessoal"
+        },
+        {
+          "letra": "B",
+          "texto": "Conjunção integrante"
+        },
+        {
+          "letra": "C",
+          "texto": "Artigo definido"
+        },
+        {
+          "letra": "D",
+          "texto": "Pronome relativo"
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 29,
+      "instituicao": "Pref. de Maravilha",
+      "banca": "Unochapecó Organizadora",
+      "ano": 2025,
+      "enunciado": "A Time Out \"descreve\" a Barra Funda como a alma alternativa de São Paulo. De acordo com as regras de regência verbal, o verbo destacado nesta frase funciona como verbo:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "intransitivo, pois tem sentido completo e dispensa complementos."
+        },
+        {
+          "letra": "B",
+          "texto": "bitransitivo, pois exige dois complementos, um direto e outro indireto, ambos indispensáveis ao sentido."
+        },
+        {
+          "letra": "C",
+          "texto": "transitivo indireto, pois exige complemento regido por preposição para completar o sentido."
+        },
+        {
+          "letra": "D",
+          "texto": "transitivo direto, pois exige um objeto direto, ou seja, um complemento que não exige preposição."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "D",
+      "avisos": [],
+      "status": "conferir"
+    },
+    {
+      "numero": 30,
+      "instituicao": "Pref. Içara/SC",
+      "banca": "UNESC",
+      "ano": 2025,
+      "enunciado": "Conjugando o verbo destacado no pretérito mais que perfeito do indicativo, tem-se:",
+      "alternativas": [
+        {
+          "letra": "A",
+          "texto": "O nutriente também desempenhasse papel significativo no neurodesenvolvimento humano."
+        },
+        {
+          "letra": "B",
+          "texto": "O nutriente também desempenhava papel significativo no neurodesenvolvimento humano."
+        },
+        {
+          "letra": "C",
+          "texto": "O nutriente também desempenharia papel significativo no neurodesenvolvimento humano."
+        },
+        {
+          "letra": "D",
+          "texto": "O nutriente também desempenhou papel significativo no neurodesenvolvimento humano."
+        },
+        {
+          "letra": "E",
+          "texto": "O nutriente também desempenhara papel significativo no neurodesenvolvimento humano."
+        }
+      ],
+      "disciplina": "Português",
+      "assunto": "Gramática",
+      "tipo": "multipla_escolha",
+      "gabarito": "E",
+      "avisos": [],
+      "status": "conferir"
+    }
+  ]
+}

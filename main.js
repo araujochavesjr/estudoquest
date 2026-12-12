@@ -1,0 +1,1091 @@
+
+const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
+
+const { execFile } = require('child_process');
+const { promisify } = require('util');
+
+const executarArquivo = promisify(execFile);
+
+const {
+    initializeDatabase,
+    listarQuestoes,
+    cadastrarQuestao,
+    cadastrarProva,
+    verificarQuestaoExistente,
+    responderQuestao,
+    obterEstatisticas,
+    importarProvaCompleta,
+    obterPainelEstudo,
+    listarFiltrosEstudo,
+    contarQuestoesEstudo,
+    iniciarSessao,
+    responderSessao,
+    finalizarSessao,
+    obterRevisaoSessao,
+    listarRevisoesPendentes,
+    obterOuCriarTextoBase,
+    associarTextoBase,
+    atualizarQuestao,
+    excluirQuestao,
+    cadastrarMaterial,
+    listarMateriais,
+    obterMaterial,
+    obterPaginaMaterial,
+    buscarNoMaterial,
+    extrairQuestoesMaterial,
+    mapearDisciplinasMaterial,
+    atualizarMaterial,
+    excluirMaterial,
+    salvarAnotacao,
+    listarQuestoesComErro,
+    criarBackup,
+    substituirPaginasMaterial
+} = require('./database/database');
+
+function arquivoSenhaAdmin() {
+    return path.join(app.getPath('userData'), 'admin-senha.json');
+}
+
+function hashSenhaAdmin(senha, sal) {
+    return crypto.scryptSync(String(senha), sal, 32).toString('hex');
+}
+
+function criarJanela() {
+    const janela = new BrowserWindow({
+        width: 1280,
+        height: 800,
+        minWidth: 900,
+        minHeight: 650,
+        title: 'Banco Pessoal de Questões',
+        webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true,
+            plugins: true
+        }
+    });
+
+    janela.loadFile(path.join(__dirname, 'src', 'index.html'));
+}
+
+// Copia o banco uma vez por dia e mantém os 7 backups mais recentes.
+async function fazerBackupDiario() {
+    try {
+        const pasta = path.join(app.getPath('userData'), 'backups');
+        fs.mkdirSync(pasta, { recursive: true });
+
+        const agora = new Date();
+        const nome = [
+            'questoes',
+            agora.getFullYear(),
+            String(agora.getMonth() + 1).padStart(2, '0'),
+            String(agora.getDate()).padStart(2, '0')
+        ].join('-') + '.db';
+
+        const destino = path.join(pasta, nome);
+
+        if (!fs.existsSync(destino)) {
+            await criarBackup(destino);
+        }
+
+        const arquivos = fs.readdirSync(pasta)
+            .filter(arquivo => arquivo.endsWith('.db'))
+            .sort();
+
+        while (arquivos.length > 7) {
+            fs.unlinkSync(path.join(pasta, arquivos.shift()));
+        }
+    } catch (erro) {
+        console.error('Falha no backup diário:', erro);
+    }
+}
+
+function formatarExportacaoErros(questoes) {
+    const linhas = [
+        'LISTA DE ERROS - EstudoQuest',
+        `Gerada em ${new Date().toLocaleString('pt-BR')}`,
+        `${questoes.length} questões com a última resposta errada`,
+        ''
+    ];
+
+    for (const questao of questoes) {
+        linhas.push('='.repeat(72));
+        linhas.push(
+            `[${questao.id}] ${questao.disciplina} - ${questao.assunto}`
+        );
+
+        const meta = [questao.banca, questao.ano, questao.secao]
+            .filter(Boolean)
+            .join(' · ');
+
+        if (meta) linhas.push(meta);
+        linhas.push('');
+        linhas.push(String(questao.enunciado || '').trim());
+        linhas.push('');
+
+        if (questao.alternativas.length > 0) {
+            for (const alternativa of questao.alternativas) {
+                linhas.push(`${alternativa.letra}) ${alternativa.texto}`);
+            }
+        } else {
+            linhas.push('Certo / Errado');
+        }
+
+        linhas.push('');
+        linhas.push(
+            `Gabarito: ${questao.gabarito}   `
+            + `Sua última resposta: ${questao.ultima_resposta ?? '-'}   `
+            + `Erros: ${questao.erros}`
+        );
+
+        if (questao.anotacao) {
+            linhas.push('');
+            linhas.push(`Anotação: ${questao.anotacao}`);
+        }
+
+        linhas.push('');
+    }
+
+    return linhas.join('\r\n');
+}
+
+app.whenReady().then(() => {
+    initializeDatabase(app.getPath('userData'));
+    fazerBackupDiario();
+
+        ipcMain.handle('importacao:selecionar-pdf', async () => {
+        const resultado = await dialog.showOpenDialog({
+            title: 'Selecionar arquivo da prova',
+            properties: ['openFile'],
+            filters: [
+                {
+                    name: 'Provas (PDF, TXT, MD, DOCX, ODT)',
+                    extensions: ['pdf', 'txt', 'md', 'markdown', 'docx', 'odt']
+                },
+                {
+                    name: 'Todos os arquivos',
+                    extensions: ['*']
+                }
+            ]
+        });
+
+        if (resultado.canceled || resultado.filePaths.length === 0) {
+            return null;
+        }
+
+        return resultado.filePaths[0];
+    });
+
+    async function executarImportadorPython(argumentos) {
+        const python = path.join(
+            __dirname,
+            '.venv',
+            'Scripts',
+            'python.exe'
+        );
+
+        const script = path.join(
+            __dirname,
+            'importador',
+            'servico_importacao.py'
+        );
+
+        try {
+            const resultado = await executarArquivo(
+                python,
+                [script, ...argumentos],
+                {
+                    cwd: __dirname,
+                    windowsHide: true,
+                    maxBuffer: 50 * 1024 * 1024,
+                    encoding: 'utf8',
+                    env: {
+                        ...process.env,
+                        PYTHONIOENCODING: 'utf-8'
+                    }
+                }
+            );
+
+            return JSON.parse(resultado.stdout);
+
+        } catch (erro) {
+            console.error('Erro na importação:', erro);
+
+            if (erro.stdout) {
+                try {
+                    const resposta = JSON.parse(erro.stdout);
+
+                    if (resposta.erro) {
+                        throw new Error(resposta.erro);
+                    }
+                } catch (erroJSON) {
+                    if (erroJSON.message !== erro.message) {
+                        throw erroJSON;
+                    }
+                }
+            }
+
+            throw new Error(
+                erro.stderr?.trim() ||
+                erro.message ||
+                'Não foi possível processar o arquivo.'
+            );
+        }
+    }
+
+    async function executarServicoMateriais(argumentos) {
+        const python = path.join(
+            __dirname,
+            '.venv',
+            'Scripts',
+            'python.exe'
+        );
+
+        const script = path.join(
+            __dirname,
+            'importador',
+            'servico_materiais.py'
+        );
+
+        try {
+            const resultado = await executarArquivo(
+                python,
+                [script, ...argumentos],
+                {
+                    cwd: __dirname,
+                    windowsHide: true,
+                    maxBuffer: 80 * 1024 * 1024,
+                    encoding: 'utf8',
+                    env: {
+                        ...process.env,
+                        PYTHONIOENCODING: 'utf-8'
+                    }
+                }
+            );
+
+            return JSON.parse(resultado.stdout);
+
+        } catch (erro) {
+            if (erro.stdout) {
+                try {
+                    const resposta = JSON.parse(erro.stdout);
+
+                    if (resposta.erro) {
+                        throw new Error(resposta.erro);
+                    }
+                } catch (erroJSON) {
+                    if (erroJSON.message && erroJSON.message !== erro.message) {
+                        throw erroJSON;
+                    }
+                }
+            }
+
+            throw new Error(
+                erro.stderr?.trim() ||
+                erro.message ||
+                'Não foi possível processar o material.'
+            );
+        }
+    }
+
+    function validarCaminhoMaterial(caminho) {
+        if (typeof caminho !== 'string' || !caminho.trim()) {
+            throw new Error('Selecione um arquivo válido.');
+        }
+
+        const resolvido = path.resolve(caminho);
+        const extensao = path.extname(resolvido).toLowerCase();
+
+        if (!['.pdf', '.txt', '.md', '.markdown'].includes(extensao)) {
+            throw new Error(
+                'Formato não suportado. Use PDF, TXT, MD ou Markdown.'
+            );
+        }
+
+        if (!fs.existsSync(resolvido)) {
+            throw new Error('Arquivo não encontrado no computador.');
+        }
+
+        return { caminho: resolvido, extensao };
+    }
+
+    function dividirTextoEmPaginas(conteudo) {
+        const texto = String(conteudo || '')
+            .replace(/\r\n/g, '\n')
+            .replace(/\r/g, '\n');
+
+        const partes = texto
+            .split('\f')
+            .map(parte => parte.trim())
+            .filter(Boolean);
+
+        const paginas = [];
+
+        for (const parte of partes.length ? partes : [texto]) {
+            let restante = parte;
+
+            while (restante.length > 4500) {
+                let corte = restante.lastIndexOf('\n', 4500);
+
+                if (corte < 2000) corte = 4500;
+
+                paginas.push(restante.slice(0, corte).trim());
+                restante = restante.slice(corte).trimStart();
+            }
+
+            if (restante.trim()) paginas.push(restante.trim());
+        }
+
+        return paginas.map((pagina, indice) => ({
+            numero: indice + 1,
+            texto: pagina
+        }));
+    }
+
+    const EXTENSOES_PROVA = ['.pdf', '.txt', '.md', '.markdown', '.docx', '.odt'];
+
+    function validarCaminhoPDF(caminhoPDF) {
+        if (typeof caminhoPDF !== 'string' || !caminhoPDF.trim()) {
+            throw new Error('Arquivo da prova inválido.');
+        }
+
+        const resolvido = path.resolve(caminhoPDF);
+        const extensao = path.extname(resolvido).toLowerCase();
+
+        if (!EXTENSOES_PROVA.includes(extensao)) {
+            throw new Error(
+                'Formato não suportado. Use PDF, TXT, MD, DOCX ou ODT.'
+            );
+        }
+
+        if (!fs.existsSync(resolvido)) {
+            throw new Error('Arquivo não encontrado no computador.');
+        }
+
+        return resolvido;
+    }
+
+    ipcMain.handle('importacao:processar-pdf', async (event, caminhoPDF) => {
+        const caminho = validarCaminhoPDF(caminhoPDF);
+
+        return executarImportadorPython([caminho]);
+    });
+
+    ipcMain.handle('importacao:processar-gabarito', async (event, caminhoPDF) => {
+        if (
+            typeof caminhoPDF !== 'string' ||
+            path.extname(caminhoPDF).toLowerCase() !== '.pdf' ||
+            !fs.existsSync(path.resolve(caminhoPDF))
+        ) {
+            throw new Error('O gabarito em arquivo separado só pode ser um PDF.');
+        }
+
+        return executarImportadorPython([path.resolve(caminhoPDF), '--gabarito']);
+    });
+
+    ipcMain.handle('materiais:selecionar-arquivo', async () => {
+        const resultado = await dialog.showOpenDialog({
+            title: 'Selecionar material de estudo',
+            properties: ['openFile'],
+            filters: [
+                {
+                    name: 'Materiais (PDF, TXT, MD)',
+                    extensions: ['pdf', 'txt', 'md', 'markdown']
+                }
+            ]
+        });
+
+        if (resultado.canceled || resultado.filePaths.length === 0) {
+            return null;
+        }
+
+        const caminho = resultado.filePaths[0];
+
+        return {
+            caminho,
+            nome_arquivo: path.basename(caminho),
+            titulo: path.parse(caminho).name
+        };
+    });
+
+    ipcMain.handle('materiais:importar', async (event, dados) => {
+        const { caminho, extensao } = validarCaminhoMaterial(dados?.caminho);
+        const nomeArquivo = path.basename(caminho);
+        let paginas = [];
+        let sumario = [];
+
+        if (extensao === '.pdf') {
+            const extraido = await executarServicoMateriais([caminho]);
+
+            if (!Array.isArray(extraido.paginas)) {
+                throw new Error('Não foi possível extrair o conteúdo do PDF.');
+            }
+
+            paginas = extraido.paginas;
+            sumario = Array.isArray(extraido.sumario) ? extraido.sumario : [];
+        } else {
+            const conteudo = await fs.promises.readFile(caminho, 'utf8');
+            paginas = dividirTextoEmPaginas(conteudo);
+        }
+
+        if (paginas.length === 0) {
+            throw new Error('O material não possui páginas para importar.');
+        }
+
+        const titulo = typeof dados?.titulo === 'string' && dados.titulo.trim()
+            ? dados.titulo.trim()
+            : path.parse(nomeArquivo).name;
+
+        return cadastrarMaterial({
+            titulo,
+            tipo: dados?.tipo,
+            disciplina: dados?.disciplina,
+            nome_arquivo: nomeArquivo,
+            caminho,
+            paginas,
+            sumario
+        });
+    });
+
+    ipcMain.handle('materiais:reprocessar', async (event, id) => {
+        if (!Number.isInteger(id)) {
+            throw new Error('Material inválido.');
+        }
+
+        const material = obterMaterial(id);
+
+        if (!material.caminho) {
+            throw new Error(
+                'O arquivo original deste material não está mais registrado.'
+            );
+        }
+
+        const { caminho, extensao } = validarCaminhoMaterial(material.caminho);
+        let paginas = [];
+        let sumario = [];
+
+        if (extensao === '.pdf') {
+            const extraido = await executarServicoMateriais([caminho]);
+
+            if (!Array.isArray(extraido.paginas)) {
+                throw new Error('Não foi possível extrair o conteúdo do PDF.');
+            }
+
+            paginas = extraido.paginas;
+            sumario = Array.isArray(extraido.sumario) ? extraido.sumario : [];
+        } else {
+            const conteudo = await fs.promises.readFile(caminho, 'utf8');
+            paginas = dividirTextoEmPaginas(conteudo);
+        }
+
+        if (paginas.length === 0) {
+            throw new Error('O material não possui páginas para importar.');
+        }
+
+        return substituirPaginasMaterial(id, paginas, sumario);
+    });
+
+    ipcMain.handle('materiais:listar', () => {
+        return listarMateriais();
+    });
+
+    ipcMain.handle('materiais:obter', (event, id) => {
+        return obterMaterial(id);
+    });
+
+    ipcMain.handle('materiais:pagina', (event, dados) => {
+        if (!dados || !Number.isInteger(dados.id) || !Number.isInteger(dados.numero)) {
+            throw new Error('Página inválida.');
+        }
+
+        return obterPaginaMaterial(dados.id, dados.numero);
+    });
+
+    ipcMain.handle('materiais:buscar', (event, dados) => {
+        if (!dados || !Number.isInteger(dados.id)) {
+            throw new Error('Material inválido.');
+        }
+
+        return buscarNoMaterial(dados.id, dados.termo);
+    });
+
+    ipcMain.handle('materiais:extrair-questoes', (event, id) => {
+        if (!Number.isInteger(id)) {
+            throw new Error('Material inválido.');
+        }
+
+        return extrairQuestoesMaterial(id);
+    });
+
+    ipcMain.handle('materiais:mapear-disciplinas', (event, dados) => {
+        if (!dados || !Number.isInteger(dados.id)) {
+            throw new Error('Material inválido.');
+        }
+
+        return mapearDisciplinasMaterial(dados.id, dados.disciplinas);
+    });
+
+    ipcMain.handle('materiais:atualizar', (event, dados) => {
+        if (!dados || !Number.isInteger(dados.id)) {
+            throw new Error('Material inválido.');
+        }
+
+        return atualizarMaterial(dados.id, dados);
+    });
+
+    ipcMain.handle('materiais:excluir', (event, id) => {
+        if (!Number.isInteger(id)) {
+            throw new Error('Material inválido.');
+        }
+
+        return excluirMaterial(id);
+    });
+
+    ipcMain.handle('questoes:listar', () => {
+        return listarQuestoes();
+    });
+
+    ipcMain.handle('questoes:cadastrar', (event, dados) => {
+        if (
+            !dados ||
+            typeof dados.disciplina !== 'string' ||
+            typeof dados.enunciado !== 'string' ||
+            typeof dados.gabarito !== 'string' ||
+            !dados.disciplina.trim() ||
+            !dados.enunciado.trim()
+        ) {
+            throw new Error('Preencha os campos obrigatórios.');
+        }
+
+        const tipo = dados.tipo;
+
+        if (!['multipla_escolha', 'certo_errado'].includes(tipo)) {
+            throw new Error('Tipo de questão inválido.');
+        }
+
+        if (tipo === 'multipla_escolha') {
+            if (!['A', 'B', 'C', 'D', 'E'].includes(dados.gabarito)) {
+                throw new Error('Gabarito inválido.');
+            }
+
+            if (!Array.isArray(dados.alternativas) ||
+                ![4, 5].includes(dados.alternativas.length) ||
+                dados.alternativas.some(a =>
+                    !a || typeof a.texto !== 'string' || !a.texto.trim()
+                )) {
+                throw new Error('Preencha ao menos quatro alternativas.');
+            }
+
+            dados.alternativas.forEach((a, i) => {
+                a.letra = String.fromCharCode(65 + i);
+                a.texto = a.texto.trim();
+            });
+        } else if (!['Certo', 'Errado'].includes(dados.gabarito)) {
+            throw new Error('Gabarito inválido.');
+        }
+
+        return cadastrarQuestao({
+            disciplina: dados.disciplina.trim(),
+            assunto: typeof dados.assunto === 'string'
+                ? dados.assunto.trim()
+                : '',
+            enunciado: dados.enunciado.trim(),
+            tipo,
+            gabarito: dados.gabarito,
+            alternativas: tipo === 'multipla_escolha'
+                ? dados.alternativas
+                : []
+        });
+    });
+
+    
+    ipcMain.handle('questoes:atualizar', (event, dados) => {
+        if (
+            !dados ||
+            !Number.isInteger(dados.id) ||
+            typeof dados.disciplina !== 'string' ||
+            typeof dados.enunciado !== 'string' ||
+            !dados.disciplina.trim() ||
+            !dados.enunciado.trim()
+        ) {
+            throw new Error('Dados inválidos.');
+        }
+
+        const tipo = dados.tipo || 'multipla_escolha';
+
+        if (!['multipla_escolha', 'certo_errado'].includes(tipo)) {
+            throw new Error('Tipo de questão inválido.');
+        }
+
+        if (tipo === 'multipla_escolha') {
+            if (!['A', 'B', 'C', 'D', 'E'].includes(dados.gabarito)) {
+                throw new Error('Gabarito inválido.');
+            }
+        } else if (!['Certo', 'Errado'].includes(dados.gabarito)) {
+            throw new Error('Gabarito inválido.');
+        }
+
+        let alternativas = [];
+
+        if (tipo === 'multipla_escolha') {
+            if (!Array.isArray(dados.alternativas) || dados.alternativas.length < 4) {
+                throw new Error('Informe ao menos quatro alternativas.');
+            }
+
+            alternativas = dados.alternativas.map((a, i) => ({
+                letra: String.fromCharCode(65 + i),
+                texto: String(a?.texto ?? a ?? '').trim()
+            }));
+
+            if (alternativas.some(a => !a.texto)) {
+                throw new Error('Todas as alternativas devem ter texto.');
+            }
+        }
+
+        return atualizarQuestao(dados.id, {
+            disciplina: dados.disciplina.trim(),
+            assunto: typeof dados.assunto === 'string' ? dados.assunto.trim() : '',
+            enunciado: dados.enunciado.trim(),
+            tipo,
+            gabarito: dados.gabarito,
+            status: dados.status || 'valida',
+            alternativas,
+            imagens: dados.imagens
+        });
+    });
+
+    ipcMain.handle('questoes:excluir', (event, id) => {
+        if (!Number.isInteger(id)) {
+            throw new Error('ID inválido.');
+        }
+
+        return excluirQuestao(id);
+    });
+
+    ipcMain.handle('questoes:importar-lote', (event, payload) => {
+    const questoes = Array.isArray(payload) ? payload : payload?.questoes;
+    const textosBase = Array.isArray(payload?.textos_base)
+        ? payload.textos_base
+        : [];
+
+    if (!Array.isArray(questoes) || questoes.length === 0) {
+        throw new Error('Nenhuma questão foi enviada para importação.');
+    }
+
+    // Instituição, banca e ano vêm dos campos da importação em massa e
+    // identificam a prova que recebe as questões importadas.
+    const dadosProva = payload?.prova && typeof payload.prova === 'object'
+        ? payload.prova
+        : {};
+    const instituicaoProva = typeof dadosProva.instituicao === 'string'
+        ? dadosProva.instituicao.trim()
+        : '';
+    const bancaProva = typeof dadosProva.banca === 'string'
+        ? dadosProva.banca.trim()
+        : '';
+    const anoProva = Number.parseInt(dadosProva.ano, 10);
+
+    // A prova só é criada quando a primeira questão é aceita, para não
+    // deixar prova vazia no banco quando tudo for rejeitado.
+    let provaId = null;
+    let provaAvaliada = false;
+
+    const obterProvaId = () => {
+        if (provaAvaliada) return provaId;
+
+        provaAvaliada = true;
+
+        if (instituicaoProva || bancaProva || Number.isFinite(anoProva)) {
+            provaId = cadastrarProva({
+                instituicao: instituicaoProva || null,
+                banca: bancaProva || null,
+                ano: Number.isFinite(anoProva) ? anoProva : null
+            }).id;
+        }
+
+        return provaId;
+    };
+
+    const idsTextos = new Map();
+
+    for (const texto of textosBase) {
+        if (
+            !texto ||
+            typeof texto.identificador !== 'string' ||
+            !texto.identificador.trim() ||
+            typeof texto.conteudo !== 'string' ||
+            !texto.conteudo.trim()
+        ) {
+            continue;
+        }
+
+        const resultado = obterOuCriarTextoBase({
+            identificador: texto.identificador.trim(),
+            titulo: typeof texto.titulo === 'string'
+                ? texto.titulo.trim()
+                : null,
+            conteudo: texto.conteudo.trim()
+        });
+
+        idsTextos.set(texto.identificador.trim(), resultado.id);
+    }
+
+    const resultados = [];
+    let importadas = 0;
+    let rejeitadas = 0;
+
+    for (const questao of questoes) {
+        try {
+            if (!questao || typeof questao !== 'object') {
+                throw new Error('Dados da questão inválidos.');
+            }
+
+            if (
+                typeof questao.disciplina !== 'string' ||
+                !questao.disciplina.trim()
+            ) {
+                throw new Error('Disciplina não informada.');
+            }
+
+            if (
+                typeof questao.enunciado !== 'string' ||
+                !questao.enunciado.trim()
+            ) {
+                throw new Error('Enunciado vazio.');
+            }
+
+            if (
+                typeof questao.gabarito !== 'string' ||
+                !questao.gabarito.trim()
+            ) {
+                throw new Error('Gabarito não informado.');
+            }
+
+            if (!['multipla_escolha', 'certo_errado'].includes(questao.tipo)) {
+                throw new Error('Tipo de questão inválido.');
+            }
+
+            let alternativas = [];
+
+            if (questao.tipo === 'multipla_escolha') {
+                if (
+                    !Array.isArray(questao.alternativas) ||
+                    ![4, 5].includes(questao.alternativas.length)
+                ) {
+                    throw new Error('A questão deve ter quatro ou cinco alternativas.');
+                }
+
+                alternativas = questao.alternativas.map((alternativa, indice) => {
+                    if (
+                        !alternativa ||
+                        typeof alternativa.texto !== 'string' ||
+                        !alternativa.texto.trim()
+                    ) {
+                        throw new Error('Existe alternativa sem texto.');
+                    }
+
+                    return {
+                        letra: String.fromCharCode(65 + indice),
+                        texto: alternativa.texto.trim()
+                    };
+                });
+
+                const letras = alternativas.map(a => a.letra);
+
+                if (!letras.includes(questao.gabarito)) {
+                    throw new Error('Gabarito incompatível com as alternativas.');
+                }
+            } else {
+                if (!['Certo', 'Errado'].includes(questao.gabarito)) {
+                    throw new Error('Gabarito inválido.');
+                }
+            }
+
+            const existente = verificarQuestaoExistente({
+                disciplina: questao.disciplina.trim(),
+                enunciado: questao.enunciado.trim(),
+                gabarito: questao.gabarito,
+                alternativas
+            });
+
+            if (existente) {
+                throw new Error(
+                    `Questão já cadastrada no banco (ID ${existente.id}).`
+                );
+            }
+            
+            const resultado = cadastrarQuestao({
+                disciplina: questao.disciplina.trim(),
+                assunto: typeof questao.assunto === 'string'
+                    ? questao.assunto.trim()
+                    : '',
+                enunciado: questao.enunciado.trim(),
+                tipo: questao.tipo,
+                gabarito: questao.gabarito,
+                prova_id: obterProvaId(),
+                alternativas,
+                numero_original: questao.numero != null
+                    ? String(questao.numero)
+                    : null,
+                secao: typeof questao.secao === 'string' && questao.secao.trim()
+                    ? questao.secao.trim()
+                    : null,
+                imagens: Array.isArray(questao.imagens)
+                    ? questao.imagens
+                    : (questao.imagens ? questao.imagens : undefined)
+            });
+
+            if (Array.isArray(questao.textos_base)) {
+                questao.textos_base.forEach(identificador => {
+                    const textoId = idsTextos.get(identificador);
+
+                    if (textoId) {
+                        associarTextoBase(resultado.id, textoId);
+                    }
+                });
+            }
+
+            importadas++;
+
+            resultados.push({
+                sucesso: true,
+                numero: questao.numero,
+                id: resultado.id
+            });
+
+        } catch (erro) {
+            rejeitadas++;
+
+            resultados.push({
+                sucesso: false,
+                numero: questao?.numero,
+                erro: erro.message
+            });
+        }
+    }
+
+    return {
+        importadas,
+        rejeitadas,
+        resultados
+    };
+});
+
+    ipcMain.handle('provas:importar-completa', (event, dados) => {
+    if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+        throw new Error('Dados da prova inválidos.');
+    }
+
+    return importarProvaCompleta(dados);
+});
+
+    ipcMain.handle('questoes:responder', (event, dados) => {
+        if (
+            !dados ||
+            !Number.isInteger(dados.id) ||
+            typeof dados.resposta !== 'string'
+        ) {
+            throw new Error('Resposta inválida.');
+        }
+
+        return responderQuestao(dados.id, dados.resposta);
+    });
+
+    ipcMain.handle('estatisticas:obter', () => {
+        return obterEstatisticas();
+    });
+
+    ipcMain.handle('estudo:painel', () => {
+        return obterPainelEstudo();
+    });
+
+    ipcMain.handle('estudo:filtros', () => {
+        return listarFiltrosEstudo();
+    });
+
+    ipcMain.handle('estudo:contar', (event, filtros) => {
+        return contarQuestoesEstudo(filtros || {});
+    });
+
+    ipcMain.handle('estudo:iniciar', (event, dados) => {
+        if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {
+            throw new Error('Dados da sessão inválidos.');
+        }
+
+        return iniciarSessao(dados);
+    });
+
+    ipcMain.handle('estudo:responder', (event, dados) => {
+        if (!dados || typeof dados !== 'object') {
+            throw new Error('Resposta inválida.');
+        }
+
+        return responderSessao(dados);
+    });
+
+    ipcMain.handle('estudo:finalizar', (event, dados) => {
+        if (!dados || typeof dados !== 'object') {
+            throw new Error('Dados da sessão inválidos.');
+        }
+
+        return finalizarSessao(dados);
+    });
+
+    ipcMain.handle('estudo:revisar-sessao', (event, sessaoId) => {
+        return obterRevisaoSessao(sessaoId);
+    });
+
+    ipcMain.handle('estudo:revisoes', (event, opcoes) => {
+        return listarRevisoesPendentes(opcoes || {});
+    });
+
+    ipcMain.handle('questoes:salvar-anotacao', (event, dados) => {
+        if (!dados || !Number.isInteger(dados.questaoId)) {
+            throw new Error('Questão inválida.');
+        }
+
+        return salvarAnotacao(dados.questaoId, dados.texto);
+    });
+
+    ipcMain.handle('admin:senha-status', () => {
+        const arquivo = arquivoSenhaAdmin();
+
+        if (!fs.existsSync(arquivo)) return false;
+
+        try {
+            const dados = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+
+            if (!dados ||
+                typeof dados.sal !== 'string' ||
+                typeof dados.hash !== 'string') {
+                throw new Error('invalido');
+            }
+
+            return true;
+        } catch (erro) {
+            try { fs.unlinkSync(arquivo); } catch (erroLimpeza) {}
+            return false;
+        }
+    });
+
+    ipcMain.handle('admin:definir-senha', (event, senha) => {
+        if (typeof senha !== 'string' || senha.trim().length < 4) {
+            throw new Error('A senha deve ter pelo menos 4 caracteres.');
+        }
+
+        const arquivo = arquivoSenhaAdmin();
+
+        if (fs.existsSync(arquivo)) {
+            try {
+                const dados = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+
+                if (dados && typeof dados.hash === 'string') {
+                    throw new Error(
+                        'A senha já foi definida. Apague admin-senha.json para redefinir.'
+                    );
+                }
+            } catch (erro) {
+                if (erro.message && erro.message.includes('já foi definida')) {
+                    throw erro;
+                }
+            }
+        }
+
+        const sal = crypto.randomBytes(16).toString('hex');
+        const temporario = arquivo + '.tmp';
+
+        fs.writeFileSync(
+            temporario,
+            JSON.stringify({ sal, hash: hashSenhaAdmin(senha, sal) }),
+            'utf8'
+        );
+
+        fs.renameSync(temporario, arquivo);
+
+        return true;
+    });
+
+    ipcMain.handle('admin:verificar-senha', (event, senha) => {
+        try {
+            const dados = JSON.parse(fs.readFileSync(arquivoSenhaAdmin(), 'utf8'));
+
+            return typeof senha === 'string'
+                && dados.hash === hashSenhaAdmin(senha, dados.sal);
+        } catch (erro) {
+            return false;
+        }
+    });
+
+    ipcMain.handle('estudo:exportar-erros', async () => {
+        const questoes = listarQuestoesComErro();
+
+        if (questoes.length === 0) {
+            throw new Error('Nenhuma questão com erro para exportar.');
+        }
+
+        const resultado = await dialog.showSaveDialog({
+            title: 'Exportar lista de erros',
+            defaultPath: path.join(
+                app.getPath('documents'),
+                `erros-${new Date().toISOString().slice(0, 10)}.txt`
+            ),
+            filters: [{ name: 'Texto', extensions: ['txt'] }]
+        });
+
+        if (resultado.canceled || !resultado.filePath) {
+            return { cancelado: true };
+        }
+
+        fs.writeFileSync(
+            resultado.filePath,
+            formatarExportacaoErros(questoes),
+            'utf8'
+        );
+
+        return {
+            caminho: resultado.filePath,
+            total: questoes.length
+        };
+    });
+
+    criarJanela();
+
+    ipcMain.handle('arquivo:abrir', async (event, nomeOuCaminho) => {
+        if (typeof nomeOuCaminho !== 'string' || !nomeOuCaminho.trim()) {
+            throw new Error('Arquivo inválido.');
+        }
+
+        const nome = nomeOuCaminho.trim();
+        let caminho = path.isAbsolute(nome) ? nome : path.join(__dirname, nome);
+
+        if (!fs.existsSync(caminho)) {
+            const base = path.basename(nome);
+            const alternativo = path.join(__dirname, base);
+            if (fs.existsSync(alternativo)) caminho = alternativo;
+        }
+
+        if (!fs.existsSync(caminho)) {
+            throw new Error('Arquivo não encontrado: ' + nome);
+        }
+
+        const resultado = await shell.openPath(caminho);
+        if (resultado) {
+            throw new Error(resultado);
+        }
+        return true;
+    });
+
+    app.on('activate', () => {
+        if (BrowserWindow.getAllWindows().length === 0) {
+            criarJanela();
+        }
+    });
+});
+
+app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') app.quit();
+});

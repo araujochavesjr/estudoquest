@@ -1,0 +1,265 @@
+||277_PCGO_CB1_01N133425||
+
+CESPE | CEBRASPE – PC/GO – Aplicação: 2016
+
+• Nas questões a seguir, marque, para cada uma, a única opção correta, de acordo com o respectivo comando. A ausência de marcação ou a marcação de mais de um campo não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a folha de respostas, único documento válido para a correção das suas respostas.
+• Em seu caderno de provas, caso haja opção constituída pela estrutura Situação hipotética: ... seguida de Assertiva: ..., os dados apresentados como situação hipotética devem ser considerados como premissa(s) para o julgamento da assertiva proposta.
+• Nas questões que demandem conhecimentos de informática, a menos que seja explicitamente informado o contrário, considere que todos os programas mencionados estão em configuração-padrão, em português, e que não há restrições de proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+• Sempre que utilizadas, as siglas subsequentes devem ser interpretadas de acordo com a significação associada a cada uma delas, da seguinte forma: CDC = Código de Defesa do Consumidor; CP = Código Penal; ECA = Estatuto da Criança e do Adolescente; IP = inquérito policial; LEG = Lei Estadual de Goiás; LEP = Lei de Execução Penal; LO-PC/GO = Lei Orgânica da Polícia Civil do Estado de Goiás; MP = Ministério Público; MPF = Ministério Público Federal; ONU = Organização das Nações Unidas; PC/GO = Polícia Civil do Estado de Goiás; RDD = regime disciplinar diferenciado.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de provas poderão ser utilizados para anotações, rascunhos etc.
+CONHECIMENTOS BÁSICOS
+
+Texto CB1A1AAA
+
+QUESTÃO 2
+
+1
+
+Na Idade Média, durante o período feudal, o príncipe
+
+era detentor de um poder conhecido como jus politiae —
+
+direito de polícia —, que designava tudo o que era necessário
+
+4 à boa ordem da sociedade civil sob a autoridade do Estado, em
+
+contraposição à boa ordem moral e religiosa, de competência
+
+exclusiva da autoridade eclesiástica.
+
+7
+
+Atualmente, no Brasil, por meio da Constituição
+
+Federal de 1988, das leis e de outros atos normativos,
+
+é conferida aos cidadãos uma série de direitos, entre os quais
+
+10 os direitos à liberdade e à propriedade, cujo exercício deve ser
+
+compatível com o bem-estar social e com as normas de direito
+
+público. Para tanto, essas normas especificam limitações
+
+13 administrativas à liberdade e à propriedade, de modo que, a
+
+cada restrição de direito individual — expressa ou implícita na
+
+norma legal —, corresponde equivalente poder de polícia
+
+16 administrativa à administração pública, para torná-la efetiva e
+
+fazê-la obedecida por todos.
+
+!FimDoTexto!
+QUESTÃO 1
+
+Internet: <www.ambito-juridico.com.br> (com adaptações).
+
+De acordo com o texto CB1A1AAA,
+
+No que se refere aos aspectos linguísticos do texto CB1A1AAA, assinale a opção correta.
+A A supressão da vírgula empregada logo após “normativos” (R.8) manteria a coesão e a correção textual, uma vez que, no contexto dado, seu emprego é facultativo.
+B A coesão textual seria mantida se a expressão “os quais” (R.9) fosse substituída por aqueles.
+C No primeiro parágrafo, a substituição do par de travessões por um par de parênteses preservaria a coesão textual.
+D A substituição de “sob” (R.4) por pela manteria a coesão textual.
+E O elemento “à”, nas linhas 4 e 5, introduz complementos da forma verbal “designava” (R.3).
+QUESTÃO 3
+
+A o poder de polícia refere-se à faculdade de que dispõe a administração pública para tornar efetiva e fazer obedecida cada restrição de direitos e liberdades individuais, em consonância com o bem-estar social.
+B a autoridade administrativa, sob a invocação do poder de polícia, poderá anular as liberdades públicas ou aniquilar os direitos fundamentais do indivíduo previstos na Constituição Federal de 1988.
+C o fato de a Constituição, as leis e outros atos normativos conferirem aos cidadãos os direitos à liberdade e à propriedade pressupõe a existência de direito público subjetivo absoluto no Estado moderno, desde que seja respeitada a boa ordem da sociedade civil.
+D o mecanismo denominado como poder de polícia, usado pela administração pública para deter os abusos no exercício do direito individual, é restrito à atuação da administração no âmbito federal.
+E o denominado jus politiae que o príncipe detinha na Idade Média equivale, nos dias atuais, ao poder de polícia conferido à administração pública.
+
+Com referência aos mecanismos de coesão e aos tempos e modos verbais empregados no texto CB1A1AAA, assinale a opção correta.
+A A substituição da forma verbal “designava” (R.3) por chamava manteria a coesão e o sentido original do texto.
+B O antecedente do pronome “cujo” (R.10) pode ser o vocábulo “direitos”, do trecho “uma série de direitos” (R.9), ou a expressão “os direitos à liberdade e à propriedade” (R.10).
+C A coesão textual seria mantida caso a expressão “Para tanto” (R.12) fosse substituída pelo vocábulo Porquanto.
+D Nas linhas 16 e 17, as formas pronominais em “torná-la” e “fazê-la” referem-se ao termo “administração pública”.
+E A substituição da forma verbal “era” (R.2) pela forma verbal foi geraria problema no sequenciamento textual, uma vez que tais formas verbais de passado possuem funções diferentes.
+
+||277_PCGO_CB1_01N133425||
+
+CESPE | CEBRASPE – PC/GO – Aplicação: 2016
+
+QUESTÃO 4
+Quanto aos termos empregados no texto CB1A1AAA, às ideias nele contidas e à ortografia oficial da língua portuguesa, assinale a opção correta.
+
+A O sentido original do texto seria preservado e as normas da ortografia oficial da língua portuguesa seriam respeitadas caso se substituísse o trecho “é conferida aos cidadãos uma série de direitos” (R.9) por aos cidadões confere-se muitos direitos.
+B O emprego do hífen no vocábulo “bem-estar” justifica-se pela mesma regra ortográfica que justifica a grafia do antônimo desse vocábulo: mal-estar.
+C As formas verbais “torná-la” e “fazê-la” (R. 16 e 17) recebem acentuação gráfica porque se devem acentuar todas as formas verbais combinadas a pronome enclítico.
+D A mesma regra de acentuação justifica o emprego de acento em “à” (R.4) e “é” (R.9).
+E O vocábulo “período” é acentuado em razão da regra que determina que se acentuem palavras paroxítonas com vogal tônica i formadora de hiato.
+Texto CB1A2AAA
+
+1
+
+Em linhas gerais, há na literatura econômica duas
+
+explicações para a educação ser tida como um fator de redução
+
+da criminalidade. A primeira é que a educação muda as
+
+4 preferências intertemporais, levando o indivíduo a ter menos
+
+preferência pelo presente e a valorizar mais o futuro, isto é,
+
+a ter aversão a riscos e a ter mais paciência. A segunda
+
+7 explicação é que a educação contribui para o combate à
+
+criminalidade porque ensina valores morais, tais como
+
+disciplina e cooperação, tornando o indivíduo menos suscetível
+
+10 a praticar atos violentos e crimes.
+
+Há outras razões pelas quais se podem associar
+
+educação e redução da criminalidade. Quanto maior o nível de
+
+13 escolaridade do indivíduo, maior será para ele o retorno do
+
+trabalho lícito (isto é, o salário), e isso eleva o custo de
+
+oportunidade de se cometer crime. Além disso, há uma questão
+
+16 relacionada à possibilidade do estado de dependência do crime:
+
+a probabilidade de se cometerem crimes no presente está
+
+relacionada à quantidade de crimes que já se cometeram. Dessa
+
+19 forma, manter as crianças na escola, ocupadas durante o dia,
+
+contribuiria a longo prazo para a redução da criminalidade.
+
+Acredita-se, por essa razão, que haja uma relação entre maior
+
+22 nível de escolaridade e redução da criminalidade. A
+
+criminalidade é uma externalidade negativa com enormes
+
+custos sociais e, se a educação consegue diminuir a violência,
+
+25 o retorno social pode ser ainda maior que o retorno privado.
+
+R. A. Duenhas, F. O. Gonçalves e E. Gelinski Jr. Educação, segurança pública e violência nos municípios brasileiros: uma análise de painel dinâmico de dados. UEPG Ci. Soc. Apl., Ponta Grossa, 22 (2):179-91, jul.-dez./2014. Internet: <www.revistas2.uepg.br> (com adaptações).
+!FimDoTexto!
+
+QUESTÃO 5
+Nas opções a seguir, constam propostas de reescrita do trecho “Há outras razões pelas quais se podem associar educação e redução da criminalidade.” (R. 11 e 12). Assinale a opção em que a proposta apresentada mantém o sentido original, a formalidade e a correção gramatical do texto CB1A2AAA.
+A Outras razões existem porque é plausível associar educação e redução da criminalidade.
+B Existe outras razões em que é possível associar educação e redução da criminalidade.
+C Há outras razões em quais pode se associar educação à redução da criminalidade.
+D Existem outras razões por que é possível associar educação e redução da criminalidade.
+E Tem outras razões que é possível associar educação e redução da criminalidade.
+QUESTÃO 6
+No texto CB1A2AAA, a palavra “aversão” (R.6) foi empregada no sentido de
+A pavor. B repugnância. C intolerância. D indiferença. E atração.
+QUESTÃO 7
+A oração “que já se cometeram” (R.18)
+A equivale, sintática e semanticamente, a que foi cometida. B está coordenada à expressão “quantidade de crimes” (R.18). C explica o termo “crimes” (R.18). D complementa o substantivo “quantidade” (R.18). E restringe o sentido do termo “crimes” (R.18).
+QUESTÃO 8
+As opções subsequentes apresentam propostas de reescrita do seguinte período do texto CB1A2AAA: “Acredita-se, por essa razão, que haja uma relação entre maior nível de escolaridade e redução da criminalidade.” (R. 21 e 22). Assinale a opção que apresenta proposta de reescrita que preserva a correção gramatical e o sentido original do texto.
+A Acredita-se que haja, por essa razão, uma relação, entre maior nível de escolaridade e redução da criminalidade.
+B Acredita-se por essa razão, que haja uma relação entre maior nível de escolaridade e redução da criminalidade.
+C Por essa razão, acredita-se, que haja uma relação entre maior nível de escolaridade e redução da criminalidade.
+D Acredita-se que haja por essa razão, uma relação, entre maior nível de escolaridade e redução da criminalidade.
+E Por essa razão, acredita-se que haja uma relação entre maior nível de escolaridade e redução da criminalidade.
+
+||277_PCGO_CB1_01N133425||
+
+CESPE | CEBRASPE – PC/GO – Aplicação: 2016
+
+QUESTÃO 9
+Durante a Idade Moderna, prevaleceram na Europa as práticas econômicas mercantilistas, voltadas para o fortalecimento dos Estados nacionais e o enriquecimento de seus empreendedores. Em larga medida, o entesouramento de metais preciosos era o objetivo mais evidente, o que explica o grande interesse na descoberta e na exploração desses metais nas colônias do Novo Mundo. Nesse contexto se processou a ocupação das áreas interioranas da América portuguesa, que, no caso específico de Goiás, deu-se, sobretudo, a partir do século XVII. A respeito do desbravamento do território goiano e de aspectos relacionados a esse desbravamento, assinale a opção correta.
+A A Guerra dos Emboabas, ocorrida nas Minas Gerais, interrompeu a marcha dos desbravadores paulistas em direção ao Centro-Oeste, retardando em muito a ocupação e a exploração econômica das terras goianas.
+B O declínio da extração aurífera em Goiás ocorreu na primeira metade do século passado, quando a multiplicação de indústrias alterou radicalmente o panorama econômico de toda a região central do país.
+C Fundada por Bartolomeu Bueno da Silva, o primeiro Anhanguera, a sede inicial da capitania goiana recebeu desse bandeirante o nome de Goiás, homenagem aos habitantes de extensa região que margeava o rio Tietê.
+D O desbravamento de Goiás deveu-se à ação dos bandeirantes que, a partir de São Paulo, embrenharam-se pelos denominados sertões em busca de, além de ouro e pedras preciosas, índios para serem escravizados.
+E A ação dos desbravadores foi severamente punida pela metrópole portuguesa, receosa de que as riquezas eventualmente encontradas no interior da colônia fossem contrabandeadas e escapassem ao fisco lusitano.
+QUESTÃO 10
+Relativamente à modernização da agricultura, à urbanização e à demografia do território goiano, e ao atual panorama econômico do estado de Goiás, assinale a opção correta.
+A O alto nível de desenvolvimento econômico da região norte de Goiás foi decisivo para o desmembramento que deu origem ao estado do Tocantins.
+B Graças à crescente importância do agronegócio na economia do estado de Goiás, a população goiana é majoritariamente rural.
+C Com o declínio da mineração, a economia goiana voltou-se para a agricultura de exportação, com produção destinada ao mercado exterior.
+D A partir das últimas décadas do século passado, a economia goiana viu o agronegócio expandir-se e ampliou seu parque industrial.
+E Atualmente, o setor de serviços desempenha reduzido papel na composição do produto interno bruto de Goiás.
+
+QUESTÃO 11
+Acerca dos aspectos relacionados ao contexto econômico e político que justifica a construção, na década de 30 do século XX, de uma nova capital para o estado de Goiás, assinale a opção correta.
+A Os primeiros registros do desejo de mudança da capital de Goiás datam da década de 30 do século passado, em decorrência da necessidade de promover o desenvolvimento econômico do estado.
+B A mineração, atividade econômica que sustentava a cidade de Goiás no século XVIII, era suficientemente rentável para justificar a manutenção do seu status de capital do estado e a oposição ao projeto de transferência da capital na década de 30 do século passado.
+C Em termos políticos, a construção de Goiânia insere-se na conjuntura da Revolução de 1930, que pretendia, entre outros objetivos, enfraquecer o poder das oligarquias regionais sobre as instâncias políticas e administrativas.
+D A fundação da nova capital deveu-se a Pedro Ludovico Teixeira, agente do governo de Getúlio Vargas sem conexões políticas no estado, que conseguiu êxito no projeto graças à sua posição de interventor federal em Goiás.
+E A necessidade de desenvolver a economia regional justificou a fundação da nova capital goiana, cujo urbanismo, entretanto, não superou o traçado barroco da arquitetura colonial, símbolo do atraso econômico.
+QUESTÃO 12
+A respeito do povoamento do estado de Goiás, assinale a opção correta.
+A O arraial de Catalão foi fundado na primeira metade do século XIX, pelo interesse de um particular em atrair povoadores para as suas terras.
+B Anápolis integra o grupo de cidades goianas cujas origens estão nos arraiais da mineração do ouro.
+C A famosa bandeira do Anhanguera ao sertão dos goyazes — século XVIII — tinha por objetivo o apresamento de quilombolas para empregá-los como mão de obra nas fazendas paulistas.
+D A atual cidade de Goiás teve suas origens no arraial de Santana, um assentamento de portugueses que chegaram ao rio Vermelho em busca de ouro, no final do século XVI.
+E O assentamento populacional em Jaraguá decorreu da expansão dos engenhos de açúcar da região de Pirenópolis.
+QUESTÃO 13
+No que se refere ao estado de Goiás no contexto brasileiro do século XX, assinale a opção correta.
+A A ocupação do Mato Grosso goiano, entre as décadas de 40 e 60, fez parte de um movimento amplo de expansão da fronteira e de grandes investimentos agropecuários.
+B No começo da década de 60, o Plano de Desenvolvimento do governo de Mauro Borges pretendia fortalecer a economia rural de Goiás.
+C Durante a ditadura militar, foram criados planos nacionais de desenvolvimento voltados à superação da dependência econômica do agronegócio, os quais beneficiaram Goiás.
+D A partir da Proclamação da República, o poder do governo federal se sobrepôs ao poder das oligarquias goianas no panorama regional.
+E A fundação da Estrada de Ferro Goiás, no início do século XX, objetivava facilitar as comunicações entre a capital da província e o Rio de Janeiro.
+
+||277_PCGO_CB1_01N133425||
+
+CESPE | CEBRASPE – PC/GO – Aplicação: 2016
+
+QUESTÃO 14
+A respeito do bioma cerrado no estado de Goiás e de sua ocupação nas últimas décadas, assinale a opção correta.
+A As formas de relevo pertinentes ao cerrado são um fator favorável a sua conservação, já que dificultam a prática da agricultura e, por consequência, a erosão dos solos.
+B Os mananciais presentes no cerrado são essenciais para a economia do estado de Goiás e abastecem grandes bacias hidrográficas do país.
+C A biodiversidade do cerrado é pouco abundante se comparada à dos demais biomas brasileiros; entretanto, sua preservação deve ser meta em todos os níveis do governo.
+D A introdução de novas pastagens e a expansão das áreas de pecuária extensiva contribuíram para o aumento da diversidade de espécies vegetais e para a preservação dos solos do cerrado.
+E As unidades de conservação criadas no estado de Goiás, como parques e reservas, não alcançaram seus objetivos de preservação ambiental em virtude dos constantes incêndios no período de estiagem.
+QUESTÃO 15
+Para o correto funcionamento de determinado ambiente computacional, é necessário que o programa xpto, gravado no diretório /home/fulano/, seja executado simultaneamente aos outros programas do sistema operacional Linux que estejam em execução.
+A respeito dessa situação, é correto afirmar que a execução do programa xpto
+A pode ser verificada por meio do comando ls xpto| /sys/proc.
+B não ocorrerá, pois o programa se encontra no diretório /home, onde o Linux não permite gravação de arquivos binários.
+C pode ser verificada por meio do comando ps –ef | grep xpto.
+D pode ser verificada por meio do comando ls /home/fulano/xpto| proc.
+E pode ser verificada por meio do comando ls process xpto| /sys/proc.
+QUESTÃO 16
+Acerca da inserção de seções em planilhas e textos criados no Microsoft Office, assinale a opção correta.
+A Em um documento Word, as seções podem ser utilizadas para que, em uma mesma página, parte do texto esteja em uma coluna e outra parte, em duas colunas.
+B No Word, as seções são utilizadas como meio padrão para se inserir rodapé e cabeçalho no documento.
+C No Excel, as seções são utilizadas para separar figuras de um texto que estejam em quadros.
+D A inserção de índices analíticos no Word implica a inserção de seções entre as páginas, em todo o documento.
+E No Excel, as seções são utilizadas para separar gráficos e valores em uma mesma planilha.
+
+QUESTÃO 17
+Assinale a opção que apresenta procedimento correto para se fazer becape do conteúdo da pasta Meus Documentos, localizada em uma estação de trabalho que possui o Windows 10 instalado e que esteja devidamente conectada à Internet.
+A Deve-se instalar e configurar um programa para sincronizar os arquivos da referida pasta, bem como seus subdiretórios, em uma cloud storage.
+B Deve-se permitir acesso compartilhado externo à pasta e configurar o Thunderbird para sincronizar, por meio da sua função becape externo, os arquivos da referida pasta com a nuvem da Mozilla.
+C Depois de permitir acesso compartilhado externo à pasta, deve-se configurar o Facebook para que tenha seus arquivos e subpastas sincronizados com a cloud storage privada que cada conta do Facebook possui.
+D Os arquivos devem ser copiados para a área de trabalho, pois nessa área o sistema operacional, por padrão, faz becapes diários e os envia para o OneDrive.
+E O Outlook Express deve ser configurado para anexar diariamente todos os arquivos da referida pasta por meio da função becape, que automaticamente compacta e anexa todos os arquivos e os envia para uma conta de email previamente configurada.
+QUESTÃO 18
+Os mecanismos de proteção aos ambientes computacionais destinados a garantir a segurança da informação incluem
+A controle de acesso físico, token e keyloggers. B assinatura digital, política de chaves e senhas, e honeypots. C política de segurança, criptografia e rootkit. D firewall, spyware e antivírus. E adware, bloqueador de pop-ups e bloqueador de cookies.
+QUESTÃO 19
+O cavalo de Troia (trojan)
+A impede que o sistema operacional se inicie ou seja executado corretamente.
+B aumenta o tráfego na Internet e gera um grande volume de dados de caixas postais de correio eletrônico.
+C pode ser instalado por vírus, phishing ou outros programas, com a finalidade de abrir um backdoor.
+D também é conhecido como vírus de macro, por utilizar os arquivos do MS Office.
+E não pode ser combatido por meio de firewall.
+QUESTÃO 20
+Com relação aos procedimentos de becape, assinale a opção correta.
+A O becape incremental deve ser feito depois de realizada cópia completa de todos os arquivos de interesse.
+B A cópia completa deve ser feita periodicamente, para copiar os arquivos que sofreram alguma modificação na última cópia incremental.
+C Na cópia incremental, não é necessário especificar os intervalos de tempo em que houve alterações nos arquivos.
+D O becape incremental não utiliza dados recuperados das cópias completas.
+E Na cópia incremental, os arquivos copiados anteriormente são recopiados, independentemente do ponto de recuperação definido.
+
+

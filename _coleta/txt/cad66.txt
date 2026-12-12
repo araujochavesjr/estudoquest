@@ -1,0 +1,268 @@
+||373_SSPMA_APC_CG4_01N408156||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+• Nas questões a seguir, marque, para cada uma, a única opção correta, de acordo com o respectivo comando. A ausência de marcação, a marcação de duas ou mais opções ou a marcação de opção em discordância com o gabarito oficial definitivo não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a Folha de Respostas, único documento válido para a correção das suas respostas.
+• Nas questões que demandarem conhecimentos de informática, a menos que seja explicitamente informado o contrário, considere que todos os programas mencionados estão em configuração-padrão, em português, e que não há restrições de proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de provas poderão ser utilizados para anotações, rascunhos etc.
+
+CONHECIMENTOS GERAIS
+
+Texto 1A1AAA
+
+Texto 1A1BBB
+
+1
+
+O ano de 2017 foi o mais seguro da história da
+
+aviação comercial, de acordo com a organização holandesa
+
+Aviation Safety Network (ASN). Foram dez acidentes —
+
+4 nenhum deles envolvendo linhas comerciais regulares —, com
+
+79 mortos, 44 entre passageiros e tripulantes e outras
+
+35 pessoas que estavam em terra.
+
+7
+
+Em 2016, foram registrados 16 acidentes, com
+
+303 vítimas fatais, e o último episódio, com um avião de
+
+passageiros de maiores proporções: a queda do Avro RJ85,
+
+10 operado pela empresa LaMia, próximo de Medellín, na
+
+Colômbia. O desastre, que completou um ano no último dia 28
+
+de novembro, matou 71 pessoas, em sua maior parte atletas do
+
+13 time brasileiro da Chapecoense.
+
+“Desde 1997 a média de acidentes tem caído de forma
+
+contínua e persistente”, disse o presidente da ASN, destacando
+
+16 os esforços da Organização Internacional da Aviação Civil e da
+
+Fundação de Segurança no Voo para melhorar os padrões de
+
+segurança da indústria de aviação.
+
+BBC. 2017, o ano mais seguro da história da aviação. Internet: <www.bbc.com> (com adaptações).
+
+QUESTÃO 1
+A pontuação empregada no texto 1A1AAA permaneceria correta se,
+I no primeiro parágrafo, o segundo travessão fosse eliminado. II na linha 1, fosse inserida vírgula logo após “2017”. III na linha 14, fosse inserida vírgula logo após ‘1997’. IV na linha 15, a vírgula logo após ‘persistente’ fosse eliminada.
+Assinale a opção correta.
+A Nenhum item está certo. B Apenas o item III está certo. C Apenas o item IV está certo. D Apenas os itens I e II estão certos. E Todos os itens estão certos.
+
+1
+
+Se, nos Estados Unidos da América, surgem mais e
+
+mais casos de assédio sexual em ambientes profissionais —
+
+como os que envolvem produtores e atores de cinema —, no
+
+4 Brasil, o número de processos desse tipo caiu 7,5% entre 2015
+
+e 2016.
+
+Até setembro de 2017, foram registradas 4.040 ações
+
+7 judiciais sobre assédio sexual no trabalho, considerando-se só
+
+a primeira instância.
+
+Os números mostram que o tema ainda é tabu por
+
+10 aqui, analisa o consultor Renato Santos, que atua auxiliando
+
+empresas a criarem canais de denúncia anônima. “As pessoas
+
+não falam por medo de serem culpabilizadas ou até de
+
+13 represálias”.
+
+Segundo Santos, os canais de denúncia para coibir
+
+corrupção nas corporações já recebem queixas de assédio e
+
+16 ajudam a identificar eventuais predadores. Para ele,
+
+“o anonimato ajuda, já que as pessoas se sentem mais
+
+protegidas para falar”.
+
+19
+
+A lei só tipifica o crime quando há chantagem de um
+
+superior sobre um subordinado para tentar obter vantagem
+
+sexual. Se um colega constrange o outro, em tese, não há
+
+22 crime, embora tal comportamento possa dar causa a reparação
+
+por dano moral.
+
+QUESTÃO 2
+
+Anna Rangel. Medo de represálias inibe queixas de assédio sexual no trabalho. Internet: <www1.folha.uol.com.br> (com adaptações).
+
+As opções a seguir apresentam propostas de reescrita do período “Se um colega constrange o outro, em tese, não há crime, embora tal comportamento possa dar causa a reparação por dano moral.” (R. 21 a 23). Assinale a opção que apresenta proposta de reescrita que, além de manter o sentido original da informação, preserva a correção gramatical do texto.
+
+A Caso um colega constrange o outro, em tese, não é crime, mas pode gerar reparação por dano moral.
+B Hipoteticamente, à medida que um colega constrange o outro, não há crime, logo não pode haver reparação por dano moral.
+C Teoricamente, se um colega constrange o outro, há vantagem sexual, o que pode causar reparação por dano moral.
+D Em tese, embora não seja crime, o fato de um colega constranger o outro pode justificar reparação por dano moral.
+E Quando um colega molesta o outro é crime, ou seja, esse ato pode ensejar reparação por dano moral.
+
+||373_SSPMA_APC_CG4_01N408156||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+QUESTÃO 3
+No texto 1A1BBB, o trecho “4.040 ações judiciais sobre assédio sexual no trabalho” (R. 6 e 7) tem a mesma função sintática de
+
+QUESTÃO 7
+Acerca da administração pública, julgue os itens a seguir, com base na CF.
+
+A ‘mais protegidas para falar’ (R. 17 e 18). B “chantagem de um superior sobre um subordinado”
+(R. 19 e 20). C “queixas de assédio” (R.15). D ‘por medo de serem culpabilizadas’ (R.12). E “mais e mais casos de assédio sexual ” (R. 1 e 2).
+QUESTÃO 4
+No texto 1A1BBB, a correção gramatical e o sentido do trecho ‘O anonimato ajuda, já que as pessoas se sentem mais protegidas para falar’ (R. 17 e 18) seriam preservados caso se substituísse o termo “já que” por
+A uma vez que. B logo que. C a fim de que. D ainda que. E contanto que.
+QUESTÃO 5
+Com base na Lei n.º 8.508/2006 — Estatuto da Polícia Civil do Estado do Maranhão —, cometerá infração de natureza grave o servidor que
+
+I A vedação de acúmulo remunerado de cargos, empregos ou funções públicas não se estende às sociedades de economia mista.
+II O prazo de validade do concurso público será de até dois anos, podendo-se prorrogá-lo por igual período, enquanto houver cadastro de reserva.
+III Havendo compatibilidade de horários, é permitida a acumulação remunerada de dois cargos ou empregos privativos de profissionais de saúde, com profissões regulamentadas.
+IV O servidor público da administração direta que for afastado para o exercício de mandato eletivo não terá esse tempo contado para o fim de promoção por merecimento.
+Estão certos apenas os itens
+A I e III. B II e IV. C III e IV. D I, II e III. E I, II e IV.
+QUESTÃO 8
+As polícias civis, dirigidas por delegados de polícia de carreira, subordinam-se
+
+A prejudicar investigações mediante a divulgação de assuntos policiais.
+B praticar abuso de autoridade ou abuso de poder. C ofender os bons costumes com palavras, atos ou gestos. D utilizar ou permitir que alguém use objetos apreendidos pela
+polícia. E se prevalecer abusivamente da condição de servidor policial.
+QUESTÃO 6
+De acordo com a Lei n.º 6.107/1994, que dispõe sobre o Regime Jurídico Único dos Servidores Públicos Civis do Estado do Maranhão, a reintegração ocorrerá em decorrência
+
+A somente ao governador do Distrito Federal e dos territórios. B ao governador do Distrito Federal e aos governadores de
+estado e dos territórios. C à União e ao governador do Distrito Federal e dos territórios. D somente aos governadores de estado. E aos governadores de estado e à União.
+QUESTÃO 9
+Túlio ofereceu suborno para André, perito da polícia civil, no intuito de que este fizesse afirmação falsa em laudo pericial de sua responsabilidade. André aceitou a proposta e elaborou o laudo falso, o que foi determinante para a sentença absolutória de Túlio.
+
+A da elevação do servidor de uma classe para outra imediatamente superior, no mesmo cargo, dentro da mesma carreira.
+B da inabilitação do servidor em estágio probatório relativo a outro cargo.
+C da investidura do servidor estável em cargo de atribuições compatíveis com a limitação que tenha sofrido em sua capacidade física ou mental.
+D do retorno à atividade de servidor aposentado por invalidez, quando forem declarados insubsistentes os motivos da aposentadoria.
+E da reinvestidura do servidor estável no cargo anteriormente ocupado, quando invalidada a sua demissão por decisão judicial.
+
+Nessa situação hipotética,
+A André poderá declarar a verdade quando for processado pelo crime que cometeu, hipótese em que o fato deixará de ser punível.
+B a pena base prevista para Túlio será maior que a de André, porque sua conduta é considerada mais grave.
+C penalmente, é irrelevante o fato de a falsa perícia ter sido utilizada em processo criminal.
+D os crimes se consumaram no momento do pagamento do suborno, ainda que tenha sido efetivado posteriormente à elaboração da perícia.
+E Túlio e André responderão pelo mesmo crime, no caso, falso testemunho ou falsa perícia, em coautoria.
+
+||373_SSPMA_APC_CG4_01N408156||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+QUESTÃO 10
+Mário, ao envolver-se em uma briga, lesionou Júlio.
+Nessa situação hipotética, Mário responderá por lesão corporal de natureza grave se tiver
+A provocado em Júlio debilidade permanente de função, como, por exemplo, a redução da capacidade mastigatória pela perda dentária.
+B ofendido a integridade corporal de Júlio, causando-lhe diversas escoriações no corpo.
+C causado a morte de Júlio, ainda que em circunstâncias que evidenciem que Mário não queria matá-lo.
+D causado a morte de Júlio em circunstâncias que evidenciem que Mário assumiu o risco de produzir o resultado.
+E provocado a incapacitação de Júlio para ocupações habituais, como, por exemplo, o trabalho e o estudo, por quinze dias.
+QUESTÃO 11
+A respeito do inquérito policial, assinale a opção correta.
+A O inquérito policial poderá ser iniciado apenas com base em denúncia anônima que indique a ocorrência do fato criminoso e a sua provável autoria, ainda que sem a verificação prévia da procedência das informações.
+B Contra o despacho da autoridade policial que indeferir a instauração do inquérito policial a requerimento do ofendido caberá reclamação ao Ministério Público.
+C Sendo o inquérito policial a base da denúncia, o Ministério Público não poderá alterar a classificação do crime definida pela autoridade policial.
+D O inquérito policial pode ser definido como um procedimento administrativo pré-processual destinado à apuração das infrações penais e da sua autoria.
+E Por ser instrumento de informação pré-processual, o inquérito policial é imprescindível ao oferecimento da denúncia.
+QUESTÃO 12
+No tocante à ação penal, conforme determina a lei processual, assinale a opção correta.
+A Nos crimes de ação privada ou de ação pública condicionada à representação do ofendido, se este falecer no curso da lide, o juiz terá de nomear substituto processual para prosseguir com a ação.
+B Depois de iniciada a ação penal condicionada à representação, o processo será extinto se o ofendido, a qualquer tempo, desistir do seu prosseguimento.
+C A queixa-crime oferecida pelo ofendido nos crimes de ação penal privada não poderá ser aditada pelo Ministério Público, que atuará no processo apenas como fiscal da lei.
+D Nos crimes de ação privada, se vários forem os autores da ofensa, o ofendido poderá escolher contra quem oferecerá a denúncia.
+E A própria vítima do crime, ou seu representante legal, poderá propor a ação nos casos de ação pública incondicionada, se o Ministério Público não apresentar a denúncia no prazo legal.
+
+QUESTÃO 13
+Considerando as principais perícias elencadas no Código de Processo Penal, assinale a opção correta.
+A O exame de corpo de delito indireto só poderá ser elaborado a partir de prova testemunhal.
+B O exame pericial deverá ser feito por dois peritos nomeados pelo juiz, caso haja vestígios em caso de crime contra a propriedade imaterial sujeito à ação penal privada.
+C O exame de corpo de delito observa limitações temporais, devendo ser realizado em dias e horários especialmente designados.
+D O exame grafotécnico será válido como prova somente se for realizado com padrões comparativos fornecidos de próprio punho pelo investigado.
+E O exame de corpo de delito realizado antes do decurso de trinta dias da prática do crime, para o reconhecimento da gravidade da lesão com vistas ao fundamento de incapacidade para as ocupações habituais, é considerado válido.
+QUESTÃO 14
+Com relação a local de crime e a exame pericial, assinale a opção correta.
+A O exame pericial de local destina-se, precipuamente, a determinar a causa da morte da vítima.
+B A vítima de homicídio, em regra, deve ser individualizada ainda no local do crime e antes do exame pericial.
+C Local relacionado abrange o corpo de delito, seu entorno e espaços que contenham vestígios materiais do crime.
+D O local do crime é dividido, para efeitos de preservação, apenas em local imediato e em local relacionado.
+E Em casos de morte violenta, o exame perinecroscópico deve ser realizado pelo perito criminal ainda no local do crime.
+QUESTÃO 15
+Assinale a opção correta acerca das responsabilidades do perito oficial e das exigências técnicas e procedimentais inerentes ao exercício desse cargo.
+A Os peritos oficiais, em cada laudo elaborado, terão de consignar o compromisso de bem e desempenhar fielmente o encargo.
+B O laudo pericial, nos termos da legislação processual penal, deverá ser elaborado no prazo máximo de trinta dias, prorrogável por igual período.
+C A intimação de peritos para oitiva em juízo deverá ser feita com antecedência mínima de dez dias em relação à data do procedimento judicial.
+D No âmbito da investigação policial, o perito oficial deve se subordinar técnica e funcionalmente à autoridade policial que presidir o inquérito policial.
+E A elaboração de laudo pericial por profissional sem a devida habilitação legal tornará nula a prova somente se ficar demonstrada a ocorrência de prejuízo à parte interessada.
+
+||373_SSPMA_APC_CG4_01N408156||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+QUESTÃO 16
+Ao utilizar um computador no qual está instalado o sistema operacional Windows 8, um usuário efetuou com o mouse um clique duplo no ícone do aplicativo X. Alguns segundos após ter sido aberto, o aplicativo apresentou a informação de que não estava respondendo.
+Nessa situação hipotética, para que o aplicativo X seja encerrado, o usuário deverá
+A inicializar o aplicativo Gerenciador de Tarefas, localizar na janela deste o aplicativo X, clicar sobre ele com o botão da direita e, então, selecionar a opção Finalizar tarefa.
+B pressionar, no teclado, a tecla µ para encerrar de forma
+forçada o aplicativo X. C efetuar novamente um clique duplo no ícone do aplicativo X
+para abri-lo corretamente, pois esta ação fechará a janela que não estava respondendo. D inicializar outro aplicativo, por meio de clique duplo, já que, ao se abrir um novo aplicativo, a janela de X, que não estava respondendo, será finalizada automaticamente.
+E pressionar simultaneamente a tecla do Windows e a tecla f,
+para exibir em segundo plano a lista de programas que estão travando o sistema e, nela, localizar e encerrar o aplicativo X.
+QUESTÃO 17
+Ao produzir um texto utilizando o programa Microsoft Word 2016, um usuário realizou, de modo sucessivo, os seguintes procedimentos:
+• selecionou parte do texto e, logo em seguida, acionou o atalho
+formado pelas teclas § e x;
+• digitou algumas palavras;
+• acionou o atalho formado pelas teclas § e v;
+• digitou mais algumas palavras.
+Caso, a seguir, o usuário pretenda inserir, novamente, por meio do
+atalho formado pelas teclas § e v, o texto selecionado no
+início do procedimento descrito,
+A será exibida uma caixa de diálogo contendo a parte do texto inicialmente selecionada para a área de transferência.
+B aparecerá uma mensagem de erro, pois o Word 2016 não possibilita a execução reiterada de procedimentos.
+C o texto selecionado no primeiro procedimento será inserido a partir do ponto em que o cursor estiver posicionado.
+D o documento não sofrerá alteração, pois não há texto na área de transferência em virtude de o usuário já ter acionado o atalho
+formado pelas teclas § e v anteriormente.
+E nada ocorrerá, pois o trecho selecionado mediante as teclas
+§ e x já foi usado; nesse caso, o usuário deverá
+selecionar o texto novamente e acionar o atalho formado pelas
+teclas § e c.
+
+QUESTÃO 18
+Na situação hipotética descrita no texto CG4A2AAA, a temperatura do corpo da jovem no instante em que os peritos a auferiram pela primeira vez era de
+A 16 ºC. B 18 ºC. C 20 ºC. D 25 ºC. E 32 ºC.
+QUESTÃO 19
+Considerando-se que 4,2 e 2,8 sejam, respectivamente, os valores de log218,5 e log27 e sabendo-se que a temperatura do corpo de uma pessoa viva é de 36,5 ºC, é correto afirmar que, de acordo com a situação hipotética descrita no texto CG4A2AAA, a jovem faleceu
+A menos de 1 h antes de o transeunte avisar a polícia. B entre 1 h e 2 h antes de o transeunte avisar a polícia. C mais de 2 h antes de o transeunte avisar a polícia. D em algum momento após o transeunte ter avisado a polícia. E no instante em que o transeunte avisou a polícia.
+QUESTÃO 20
+Se 8 peritos criminais estivessem disponíveis para atender à situação descrita no texto CG4A2AAA, então a quantidade de maneiras distintas de se selecionar três desses peritos para a realização dos trabalhos de perícia seria igual a
+A 336. B 56. C 24. D 11. E 8. Espaço Livre
+
+

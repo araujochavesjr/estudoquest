@@ -1,0 +1,278 @@
+||373_SSPMA_APC_CG2_01N918923||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+• Nas questões a seguir, marque, para cada uma, a única opção correta, de acordo com o respectivo comando. A ausência de marcação, a marcação de duas ou mais opções ou a marcação de opção em discordância com o gabarito oficial definitivo não serão apenadas, ou seja, não receberão pontuação negativa. Para as devidas marcações, use a Folha de Respostas, único documento válido para a correção das suas respostas.
+• Nas questões que demandarem conhecimentos de informática, a menos que seja explicitamente informado o contrário, considere que todos os programas mencionados estão em configuração-padrão, em português, e que não há restrições de proteção, de funcionamento e de uso em relação aos programas, arquivos, diretórios, recursos e equipamentos mencionados.
+• Eventuais espaços livres — identificados ou não pela expressão “Espaço livre” — que constarem deste caderno de provas poderão ser utilizados para anotações, rascunhos etc.
+
+CONHECIMENTOS GERAIS
+
+Texto 1A1AAA
+
+QUESTÃO 2
+
+1
+
+O ano de 2017 foi o mais seguro da história da
+
+aviação comercial, de acordo com a organização holandesa
+
+Aviation Safety Network (ASN). Foram dez acidentes —
+
+4 nenhum deles envolvendo linhas comerciais regulares —, com
+
+79 mortos, 44 entre passageiros e tripulantes e outras
+
+35 pessoas que estavam em terra.
+
+7
+
+Em 2016, foram registrados 16 acidentes, com
+
+303 vítimas fatais, e o último episódio, com um avião de
+
+passageiros de maiores proporções: a queda do Avro RJ85,
+
+10 operado pela empresa LaMia, próximo de Medellín, na
+
+Colômbia. O desastre, que completou um ano no último dia 28
+
+de novembro, matou 71 pessoas, em sua maior parte atletas do
+
+13 time brasileiro da Chapecoense.
+
+“Desde 1997 a média de acidentes tem caído de forma
+
+contínua e persistente”, disse o presidente da ASN, destacando
+
+16 os esforços da Organização Internacional da Aviação Civil e da
+
+Fundação de Segurança no Voo para melhorar os padrões de
+
+segurança da indústria de aviação.
+
+QUESTÃO 1
+
+BBC. 2017, o ano mais seguro da história da aviação. Internet: <www.bbc.com> (com adaptações).
+
+Com relação a aspectos linguísticos do texto 1A1AAA, assinale a opção correta.
+
+A A correção gramatical do texto seria preservada caso se substituísse a forma verbal “Foram” (R.3) por Houveram.
+B O sentido do segundo período do segundo parágrafo seria preservado caso as vírgulas que sucedem as palavras “desastre” (R.11) e “novembro” (R.12) fossem suprimidas.
+C A correção gramatical do texto seria mantida se a expressão “foram registrados” (R.7) fosse substituída por registrou-se.
+D O vocábulo “deles” (R.4) remete à expressão “dez acidentes” (R.3).
+E A substituição do termo “que” (R.11) por o qual prejudicaria a correção gramatical do texto.
+
+A pontuação empregada no texto 1A1AAA permaneceria correta se,
+
+I no primeiro parágrafo, o segundo travessão fosse eliminado. II na linha 1, fosse inserida vírgula logo após “2017”. III na linha 14, fosse inserida vírgula logo após ‘1997’. IV na linha 15, a vírgula logo após ‘persistente’ fosse eliminada.
+
+Assinale a opção correta.
+
+A Nenhum item está certo. B Apenas o item III está certo. C Apenas o item IV está certo. D Apenas os itens I e II estão certos. E Todos os itens estão certos.
+Texto 1A1BBB
+
+1
+
+Se, nos Estados Unidos da América, surgem mais e
+
+mais casos de assédio sexual em ambientes profissionais —
+
+como os que envolvem produtores e atores de cinema —, no
+
+4 Brasil, o número de processos desse tipo caiu 7,5% entre 2015
+
+e 2016.
+
+Até setembro de 2017, foram registradas 4.040 ações
+
+7 judiciais sobre assédio sexual no trabalho, considerando-se só
+
+a primeira instância.
+
+Os números mostram que o tema ainda é tabu por
+
+10 aqui, analisa o consultor Renato Santos, que atua auxiliando
+
+empresas a criarem canais de denúncia anônima. “As pessoas
+
+não falam por medo de serem culpabilizadas ou até de
+
+13 represálias”.
+
+Segundo Santos, os canais de denúncia para coibir
+
+corrupção nas corporações já recebem queixas de assédio e
+
+16 ajudam a identificar eventuais predadores. Para ele,
+
+“o anonimato ajuda, já que as pessoas se sentem mais
+
+protegidas para falar”.
+
+19
+
+A lei só tipifica o crime quando há chantagem de um
+
+superior sobre um subordinado para tentar obter vantagem
+
+sexual. Se um colega constrange o outro, em tese, não há
+
+22 crime, embora tal comportamento possa dar causa a reparação
+
+por dano moral.
+
+Anna Rangel. Medo de represálias inibe queixas de assédio sexual no trabalho. Internet: <www1.folha.uol.com.br> (com adaptações).
+
+||373_SSPMA_APC_CG2_01N918923||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+QUESTÃO 3
+As opções a seguir apresentam propostas de reescrita do período “Se um colega constrange o outro, em tese, não há crime, embora tal comportamento possa dar causa a reparação por dano moral.” (R. 21 a 23). Assinale a opção que apresenta proposta de reescrita que, além de manter o sentido original da informação, preserva a correção gramatical do texto.
+A Teoricamente, se um colega constrange o outro, há vantagem sexual, o que pode causar reparação por dano moral.
+B Em tese, embora não seja crime, o fato de um colega constranger o outro pode justificar reparação por dano moral.
+C Quando um colega molesta o outro é crime, ou seja, esse ato pode ensejar reparação por dano moral.
+D Caso um colega constrange o outro, em tese, não é crime, mas pode gerar reparação por dano moral.
+E Hipoteticamente, à medida que um colega constrange o outro, não há crime, logo não pode haver reparação por dano moral.
+QUESTÃO 4
+No texto 1A1BBB, o trecho “4.040 ações judiciais sobre assédio sexual no trabalho” (R. 6 e 7) tem a mesma função sintática de
+A “chantagem de um superior sobre um subordinado” (R. 19 e 20).
+B “queixas de assédio” (R.15). C ‘por medo de serem culpabilizadas’ (R.12). D “mais e mais casos de assédio sexual ” (R. 1 e 2). E ‘mais protegidas para falar’ (R. 17 e 18).
+QUESTÃO 5
+No texto 1A1BBB, a correção gramatical e o sentido do trecho ‘O anonimato ajuda, já que as pessoas se sentem mais protegidas para falar’ (R. 17 e 18) seriam preservados caso se substituísse o termo “já que” por
+A uma vez que. B logo que. C a fim de que. D ainda que. E contanto que.
+
+QUESTÃO 6
+Tendo em vista que o alcance dos objetivos organizacionais passa pela condição básica de adequadas estruturação e implementação das funções da administração: planejamento, organização, direção e controle, julgue os itens a seguir, relativos a essas funções.
+I A avaliação da capacitação dos servidores e das condições de trabalho no âmbito de uma secretaria de segurança e o levantamento dos principais locais de ocorrência de furtos a residência no estado relacionam-se à função planejamento e caracterizam ações de análise situacional.
+II A definição da missão organizacional, o estabelecimento de objetivos de longo prazo, a escolha dos caminhos mais adequados para o alcance dos objetivos e a divisão de responsabilidades entre unidades organizacionais são ações relacionadas à função planejamento e, mais especificamente, ao planejamento estratégico.
+III A coordenação das diversas atividades de uma organização, a solução de excessos de conflito, a delegação de competências e o uso do poder para a tomada de decisão são ações pertinentes à função direção.
+IV A avaliação do desempenho organizacional, a mensuração da eficiência na utilização dos recursos corporativos, o grau de alcance dos objetivos de longo prazo e a verificação dos índices de absenteísmo e das taxas de rotatividade são ações relacionadas à função controle no nível estratégico.
+Estão certos apenas os itens
+A I e II. B I e III. C II e IV. D I, III e IV. E II, III e IV.
+QUESTÃO 7
+Em uma delegacia de polícia, Aldo, delegado titular, sempre estimula sua equipe para o exercício do melhor trabalho, e ela, em contrapartida, o respeita e o considera uma pessoa justa, de caráter admirável e com grandes qualidades éticas. Paulo, agente de polícia na mesma delegacia, procura sempre cumprir com suas obrigações, e isso requer que, muitas vezes, assuma o comando de equipes compostas por outros agentes de polícia, os quais, apesar de seguirem suas orientações por vê-lo como um servidor com grande conhecimento acerca do serviço, não possuem uma grande admiração por ele.
+Nessa situação hipotética, de acordo com os conceitos de poder e liderança,
+A Paulo apresenta os poderes de coerção e de competência. B Aldo apresenta os poderes de recompensa e de competência. C Aldo apresenta os poderes legítimo e de referência. D Aldo apresenta os poderes de competência e de referência. E Paulo apresenta os poderes de coerção e de referência.
+
+||373_SSPMA_APC_CG2_01N918923||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+QUESTÃO 8
+No exercício do cargo, o servidor público, quando decide entre o honesto e o desonesto, vincula sua decisão à
+A ética. B impessoalidade. C conveniência. D eficiência. E legalidade.
+QUESTÃO 9
+Julgue os itens que se seguem, a respeito das atitudes do servidor público no desempenho das suas funções.
+I O fato de um servidor público deixar qualquer pessoa à espera de solução que compete ao setor em que ele exerça suas funções, acarretando atraso na prestação do serviço, caracteriza atitude contra a ética, mas não grave dano moral ao usuário dos serviços públicos.
+II Tratar mal uma pessoa que paga seus próprios tributos significa, direta ou indiretamente, causar-lhe dano moral.
+III Os repetidos erros, o descaso e o acúmulo de desvios por parte do servidor público tornam-se, às vezes, difíceis de corrigir e podem caracterizar negligência no desempenho da função pública, mas não imprudência.
+IV Toda ausência injustificada do servidor de seu local de trabalho é fator de desmoralização do serviço público.
+Estão certos apenas os itens
+A I e II. B I e III. C II e IV. D I, III e IV. E II, III e IV.
+QUESTÃO 10
+Do ponto de vista atitudinal, o servidor público, no desempenho das suas atribuições,
+A deve respeitar a hierarquia, tomando cuidado ao representar contra determinados comprometimentos indevidos da estrutura em que se funda o poder estatal.
+B poderá, usando a própria faculdade, exercer as prerrogativas funcionais que lhe sejam atribuídas, desde que sua atuação tenha foco no objetivo no bem comum.
+C poderá exercer sua função com finalidade estranha ao interesse público, desde que sua atuação satisfaça interesse legítimo do destinatário da prestação de serviço.
+D deve comunicar imediatamente a seus superiores todo e qualquer ato contrário ao interesse público e exigir as providências cabíveis.
+E deve escolher sempre, quando estiver diante de duas opções, a melhor e a mais vantajosa para a administração pública.
+
+QUESTÃO 11
+No Brasil, muitos trabalhadores estão submetidos a relações e condições de trabalho, se não iguais, análogas àquelas estabelecidas pelo antigo sistema escravista, embora a escravidão tenha sido oficialmente abolida há mais de cem anos. Atualmente, o trabalho caracterizado como forçado ou escravo é uma prática que afeta
+A o prestígio brasileiro no sistema internacional, pois tais condições de trabalho, diante das demais nações industrializadas, são uma particularidade do país.
+B os pré-adolescentes do sexo masculino e semialfabetizados, principal mão de obra utilizada no setor agrícola.
+C os imigrantes bolivianos residentes em São Paulo, explorados pela indústria têxtil e de confecções.
+D o Estado, carente de recursos para identificar os empregadores que usam o trabalho escravo e prejudicam a economia.
+E o setor privado, não alcançando os serviços ou projetos desenvolvidos pelo setor público.
+QUESTÃO 12
+Em 2017, houve uma série de rebeliões de detentos em Roraima, em Minas Gerais, em Santa Catarina, no Amazonas, no Paraná e no Rio Grande do Norte. Essas ocorrências demonstram a séria crise do sistema prisional brasileiro. A respeito desse assunto, julgue os itens a seguir.
+I A população carcerária brasileira é composta em sua totalidade por detentos que cumprem penas já sentenciadas pela justiça.
+II Um dos problemas dos presídios brasileiros é a superlotação, resultante de políticas de segurança ineficazes e da falta de celeridade da justiça.
+III As referidas rebeliões ocorreram devido às precárias condições e falhas do sistema carcerário, não guardando relação com disputas entre grupos do crime organizado de outras regiões do país.
+IV Para assegurar o controle do sistema carcerário, a privatização ou terceirização dos presídios tem sido apresentada como opção para solucionar a atual crise desse sistema.
+Estão certos apenas os itens
+A I e III. B II e IV. C III e IV. D I, II e III. E I, II e IV.
+
+||373_SSPMA_APC_CG2_01N918923||
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018
+
+QUESTÃO 13
+Ao utilizar um computador no qual está instalado o sistema operacional Windows 8, um usuário efetuou com o mouse um clique duplo no ícone do aplicativo X. Alguns segundos após ter sido aberto, o aplicativo apresentou a informação de que não estava respondendo.
+
+QUESTÃO 15
+Ao se clicar com o botão direito do mouse sobre uma guia do programa de navegação Google Chrome, em sua versão mais recente, contendo determinada página da Internet, e selecionar a opção Fixar guia, na lista exibida, será possível
+
+Nessa situação hipotética, para que o aplicativo X seja encerrado, o usuário deverá
+A inicializar outro aplicativo, por meio de clique duplo, já que, ao se abrir um novo aplicativo, a janela de X, que não estava respondendo, será finalizada automaticamente.
+B pressionar simultaneamente a tecla do Windows e a tecla f,
+para exibir em segundo plano a lista de programas que estão travando o sistema e, nela, localizar e encerrar o aplicativo X. C inicializar o aplicativo Gerenciador de Tarefas, localizar na janela deste o aplicativo X, clicar sobre ele com o botão da direita e, então, selecionar a opção Finalizar tarefa.
+D pressionar, no teclado, a tecla µ para encerrar de forma
+forçada o aplicativo X. E efetuar novamente um clique duplo no ícone do aplicativo X
+para abri-lo corretamente, pois esta ação fechará a janela que não estava respondendo.
+QUESTÃO 14
+Ao produzir um texto utilizando o programa Microsoft Word 2016, um usuário realizou, de modo sucessivo, os seguintes procedimentos:
+• selecionou parte do texto e, logo em seguida, acionou o atalho
+formado pelas teclas § e x;
+• digitou algumas palavras;
+• acionou o atalho formado pelas teclas § e v;
+• digitou mais algumas palavras.
+Caso, a seguir, o usuário pretenda inserir, novamente, por meio do
+atalho formado pelas teclas § e v, o texto selecionado no
+início do procedimento descrito,
+A nada ocorrerá, pois o trecho selecionado mediante as teclas
+§ e x já foi usado; nesse caso, o usuário deverá
+selecionar o texto novamente e acionar o atalho formado pelas
+teclas § e c.
+B será exibida uma caixa de diálogo contendo a parte do texto inicialmente selecionada para a área de transferência.
+C aparecerá uma mensagem de erro, pois o Word 2016 não possibilita a execução reiterada de procedimentos.
+D o texto selecionado no primeiro procedimento será inserido a partir do ponto em que o cursor estiver posicionado.
+E o documento não sofrerá alteração, pois não há texto na área de transferência em virtude de o usuário já ter acionado o atalho
+formado pelas teclas § e v anteriormente.
+
+A criar na área de trabalho do computador um ícone de atalho, o qual, ao ser selecionado, abrirá a página exibida.
+B transformar a guia do navegador em uma nova janela. C adicionar a página exibida pela guia à lista de páginas
+favoritas. D duplicar a guia aberta, criando-se, assim, uma cópia da página
+exibida. E criar um ícone no canto superior esquerdo do navegador, o
+qual permitirá o acesso direto à página exibida.
+QUESTÃO 16
+Um usuário, utilizando o Windows 8, executou o procedimento adequado para compactar oito arquivos, com extensões identificadoras de diversos tipos de aplicativos, em um único arquivo com a extensão zip. Um dos oito arquivos, denominado aula.pptx, estava aberto durante o procedimento de compactação.
+Nesse caso,
+A os arquivos não terão sido compactados, pois só arquivos com a mesma extensão podem ser compactados em conjunto.
+B todos os oito arquivos terão sido compactados. C todos os arquivos terão sido compactados, com exceção do
+arquivo aula.pptx. D o arquivo zip terá sido gerado, mas não conterá nenhum
+arquivo compactado. E o arquivo aula.pptx não terá sido compactado, pois a
+compactação em zip restringe-se a arquivos de texto.
+QUESTÃO 17
+Determinado tipo de vírus eletrônico é ativado quando um documento por ele infectado é aberto, podendo então, nesse momento, infectar não apenas outros documentos, mas também um gabarito padrão de documento, de modo que cada novo documento criado sob esse gabarito seja infectado. Tal vírus, cuja propagação ocorre quando documentos por ele infectados são remetidos por correio eletrônico para outros usuários, é conhecido como
+A vírus de programa. B vírus de macro. C backdoor. D hoax. E vírus de setor de carga (boot sector).
+
+||373_SSPMA_APC_CG2_01N918923|| Proposição CG1A5AAA
+
+CESPE | CEBRASPE – SSP/MA – APC – Aplicação: 2018 Espaço livre
+
+A qualidade da educação dos jovens sobe ou a sensação de segurança da sociedade diminui.
+QUESTÃO 18
+A quantidade de linhas da tabela-verdade correspondente à proposição CG1A5AAA é igual a
+
+A 32. B 2. C 4. D 8. E 16.
+QUESTÃO 19
+Assinale a opção que apresenta uma proposição que constitui uma negação da proposição CG1A5AAA.
+
+A A qualidade da educação dos jovens não sobe ou a sensação de segurança da sociedade não diminui.
+B A qualidade da educação dos jovens sobe e a sensação de segurança da sociedade diminui.
+C A qualidade da educação dos jovens diminui ou a sensação de segurança da sociedade sobe.
+D A qualidade da educação dos jovens não sobe e a sensação de segurança da sociedade não diminui.
+E A qualidade da educação dos jovens desce ou a sensação de segurança da sociedade aumenta.
+QUESTÃO 20
+Assinale a opção que apresenta uma proposição equivalente à proposição CG1A5AAA.
+A Se a qualidade da educação dos jovens não sobe, então a sensação de segurança da sociedade diminui.
+B Se qualidade da educação dos jovens sobe, então a sensação de segurança da sociedade diminui.
+C Se a qualidade da educação dos jovens não sobe, então a sensação de segurança da sociedade não diminui.
+D Se a sensação de segurança da sociedade diminui, então a qualidade da educação dos jovens sobe.
+E Se a sensação de segurança da sociedade não diminui, então a qualidade da educação dos jovens não sobe.
+
+
