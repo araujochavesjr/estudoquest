@@ -48,6 +48,7 @@ const {
     obterTempoMedioBanca,
     normalizarDisciplinasExistentes,
     buscarQuestoesTexto,
+    exportarQuestoesParaCSV,
     importarProvaCompleta,
     obterPainelEstudo,
     listarFiltrosEstudo,
@@ -976,6 +977,25 @@ app.whenReady().then(() => {
 
     ipcMain.handle('banco:buscar-texto', (event, termo) => {
         return buscarQuestoesTexto(termo);
+    });
+
+    ipcMain.handle('banco:exportar-selecionadas', async (event, ids) => {
+        const csv = exportarQuestoesParaCSV(ids);
+
+        const resultado = await dialog.showSaveDialog({
+            title: 'Exportar questões',
+            defaultPath: path.join(
+                app.getPath('documents'),
+                'questoes.csv'
+            ),
+            filters: [{ name: 'CSV', extensions: ['csv'] }]
+        });
+
+        if (resultado.canceled || !resultado.filePath) return false;
+
+        fs.writeFileSync(resultado.filePath, csv, 'utf8');
+
+        return true;
     });
 
     ipcMain.handle('estudo:painel', () => {

@@ -2353,6 +2353,22 @@ filtrosBanco.forEach(id => {
 $('btnModoDetalhado').addEventListener('click', () => definirModoBanco('detalhado'));
 $('btnModoCompacto').addEventListener('click', () => definirModoBanco('compacto'));
 
+$('btnExportarFiltradas')?.addEventListener('click', async () => {
+    const ids = questoesFiltradasBanco().map(q => q.id);
+
+    if (ids.length === 0) {
+        alert('Nenhuma questão filtrada.');
+        return;
+    }
+
+    try {
+        const ok = await API.exportarSelecionadas(ids);
+        if (ok) alert('Questões exportadas.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
+
 $('btnLimparFiltros').addEventListener('click', () => {
     ['bancoBusca', 'bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao'].forEach(id => {
         const n = $(id);

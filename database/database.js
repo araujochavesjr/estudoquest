@@ -2869,6 +2869,39 @@ function buscarQuestoesTexto(termo, limite = 50) {
     `).all(...ids);
 }
 
+function exportarQuestoesParaCSV(ids) {
+    if (!Array.isArray(ids) || ids.length === 0) return '';
+
+    const placeholders = ids.map(() => '?').join(',');
+    const questoes = db.prepare(`
+        SELECT id, disciplina, assunto, enunciado, gabarito, tipo,
+               banca, ano, status
+        FROM questoes
+        WHERE id IN (${placeholders})
+    `).all(...ids);
+
+    const linhas = ['id;disciplina;assunto;enunciado;gabarito;tipo;banca;ano;status'];
+
+    questoes.forEach(q => {
+        const enunciado = String(q.enunciado || '')
+            .replace(/\r?\n/g, ' ')
+            .replace(/;/g, ',');
+        linhas.push([
+            q.id,
+            q.disciplina || '',
+            q.assunto || '',
+            enunciado,
+            q.gabarito || '',
+            q.tipo || '',
+            q.banca || '',
+            q.ano || '',
+            q.status || ''
+        ].join(';'));
+    });
+
+    return linhas.join('\n');
+}
+
 function normalizarDisciplinasExistentes() {
     const questoes = db.prepare(
         'SELECT id, disciplina FROM questoes'
@@ -2903,6 +2936,7 @@ module.exports = {
     obterTempoMedioBanca,
     normalizarDisciplinasExistentes,
     buscarQuestoesTexto,
+    exportarQuestoesParaCSV,
     cadastrarProva,
     cadastrarArquivoProva,
     cadastrarTextoBase,
