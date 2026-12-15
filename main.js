@@ -1078,15 +1078,77 @@ app.whenReady().then(() => {
         return true;
     });
 
-    ipcMain.handle('admin:verificar-senha', (event, senha) => {
-        try {
-            const dados = JSON.parse(fs.readFileSync(arquivoSenhaAdmin(), 'utf8'));
+    function arquivoTentativasAdmin() {
+        return path.join(app.getPath('userData'), 'admin-tentativas.json');
+    }
 
-            return typeof senha === 'string'
-                && dados.hash === hashSenhaAdmin(senha, dados.sal);
+    function lerTentativasAdmin() {
+        try {
+            return JSON.parse(
+                fs.readFileSync(arquivoTentativasAdmin(), 'utf8')
+            );
         } catch (erro) {
+            return { falhas: 0, bloqueadoAte: null, historico: [] };
+        }
+    }
+
+    function salvarTentativasAdmin(dados) {
+        try {
+            fs.writeFileSync(
+                arquivoTentativasAdmin(),
+                JSON.stringify(dados),
+                'utf8'
+            );
+        } catch (erro) {}
+    }
+
+    ipcMain.handle('admin:verificar-senha', (event, senha) => {
+        const estadoTentativas = lerTentativasAdmin();
+        const agora = Date.now();
+
+        if (estadoTentativas.bloqueadoAte &&
+            agora < estadoTentativas.bloqueadoAte) {
             return false;
         }
+
+        let valido = false;
+
+        try {
+            const dados = JSON.parse(
+                fs.readFileSync(arquivoSenhaAdmin(), 'utf8')
+            );
+
+            valido = typeof senha === 'string'
+                && dados.hash === hashSenhaAdmin(senha, dados.sal);
+        } catch (erro) {
+            valido = false;
+        }
+
+        estadoTentativas.historico = estadoTentativas.historico || [];
+        estadoTentativas.historico.push({
+            em: new Date(agora).toISOString(),
+            sucesso: valido
+        });
+
+        if (estadoTentativas.historico.length > 50) {
+            estadoTentativas.historico =
+                estadoTentativas.historico.slice(-50);
+        }
+
+        if (valido) {
+            estadoTentativas.falhas = 0;
+            estadoTentativas.bloqueadoAte = null;
+        } else {
+            estadoTentativas.falhas = (estadoTentativas.falhas || 0) + 1;
+
+            if (estadoTentativas.falhas >= 5) {
+                estadoTentativas.bloqueadoAte = agora + 5 * 60 * 1000;
+            }
+        }
+
+        salvarTentativasAdmin(estadoTentativas);
+
+        return valido;
     });
 
     ipcMain.handle('backup:listar', () => {
