@@ -1019,6 +1019,16 @@ function exibirRetornoEstudo(questao, resposta) {
     retorno.hidden = false;
     retorno.className = `retorno ${resposta.correta ? 'acerto' : 'erro'}`;
 
+    const revisao = resposta.revisao;
+    let textoRevisao = '';
+
+    if (revisao) {
+        const motivo = resposta.correta
+            ? `Acertou: intervalo aumenta para ${revisao.intervalo} dia(s).`
+            : 'Errou: a questão volta em 1 dia.';
+        textoRevisao = `${motivo} Próxima revisão em ${formatarData(revisao.proximaRevisao)}.`;
+    }
+
     retorno.append(
         el('div', {
             class: 'retorno-titulo',
@@ -1029,6 +1039,9 @@ function exibirRetornoEstudo(questao, resposta) {
                 ? `Você marcou ${resposta.resposta}.`
                 : `Você marcou ${resposta.resposta}. A resposta correta é ${resposta.gabarito}.`
         }),
+        textoRevisao
+            ? el('p', { class: 'texto-apoio', text: textoRevisao })
+            : null,
         criarAnotacaoQuestao(questao),
         el('div', { class: 'acoes-cartao' },
             el('button', {
@@ -1147,7 +1160,8 @@ $('btnConfirmarEstudo').addEventListener('click', async () => {
         exibirRetornoEstudo(questao, {
             resposta: selecionada.value,
             correta: resultado.correta,
-            gabarito: resultado.gabarito ?? questao.gabarito
+            gabarito: resultado.gabarito ?? questao.gabarito,
+            revisao: resultado.revisao
         });
 
         carregarPainel();

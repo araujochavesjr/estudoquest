@@ -1925,7 +1925,11 @@ function atualizarRevisao(questaoId, acertou) {
         acertosSeguidos
     );
 
-    return { intervalo, acertosSeguidos };
+    return {
+        intervalo,
+        acertosSeguidos,
+        proximaRevisao: adicionarDias(intervalo)
+    };
 }
 
 function responderSessao(dados = {}) {
@@ -2015,14 +2019,16 @@ function responderSessao(dados = {}) {
             tempoSegundos
         );
 
-        atualizarRevisao(questaoId, correta);
+        const revisao = atualizarRevisao(questaoId, correta);
+        dados._revisao = revisao;
     });
 
     transacao();
 
     return {
         correta,
-        gabarito: sessao.tipo === 'simulado' ? null : questao.gabarito
+        gabarito: sessao.tipo === 'simulado' ? null : questao.gabarito,
+        revisao: dados._revisao || null
     };
 }
 
