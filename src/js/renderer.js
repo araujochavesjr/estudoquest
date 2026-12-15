@@ -1111,6 +1111,19 @@ function exibirRetornoEstudo(questao, resposta) {
                 text: `Flashcards relacionados: ${topicos.join(', ')}.`
             });
         })(),
+        (() => {
+            const materiais = estado.materiais?.lista || [];
+            const relacionados = materiais.filter(m =>
+                m.disciplina === questao.disciplina
+            );
+
+            if (relacionados.length === 0) return null;
+
+            return el('p', {
+                class: 'texto-apoio',
+                text: `Material de estudo sugerido: ${relacionados[0].titulo}.`
+            });
+        })(),
         criarAnotacaoQuestao(questao),
         el('div', { class: 'acoes-cartao' },
             el('button', {
