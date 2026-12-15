@@ -5113,6 +5113,52 @@ document.addEventListener('keydown', (evento) => {
 
 $('dataProva')?.addEventListener('change', atualizarPlanoProva);
 
+$('btnSelecionarCSV')?.addEventListener('click', async () => {
+    btnSelecionarCSV.disabled = true;
+    definirMensagem(mensagemImportacao, 'Aguardando seleção do arquivo...');
+
+    try {
+        const caminho = await API.selecionarPDF();
+
+        if (!caminho) {
+            definirMensagem(mensagemImportacao, 'Seleção cancelada.');
+            return;
+        }
+
+        definirMensagem(mensagemImportacao, 'Processando CSV. Aguarde...');
+
+        const resultado = await API.processarCSV(caminho);
+
+        if (resultado.erro) {
+            throw new Error(resultado.erro);
+        }
+
+        estado.importadas = resultado.questoes || [];
+        estado.importadas.forEach(q => { q.selecionada = false; });
+        aplicarPadroesImportacao();
+
+        definirMensagem(
+            mensagemImportacao,
+            `CSV processado: ${resultado.total_questoes} questões.`,
+            'sucesso'
+        );
+
+        const painelPrevia = $('painelPrevia');
+        if (estado.importadas.length > 0) {
+            painelPrevia.hidden = false;
+            renderizarListaImportadas();
+            atualizarContadorSelecao();
+        } else {
+            painelPrevia.hidden = true;
+        }
+    } catch (erro) {
+        console.error(erro);
+        definirMensagem(mensagemImportacao, `Erro no processamento: ${erro.message}`, 'erro');
+    } finally {
+        btnSelecionarCSV.disabled = false;
+    }
+});
+
 $('btnRestaurarBackup')?.addEventListener('click', async () => {
     const caminho = $('adminBackupSelect')?.value;
 

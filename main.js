@@ -429,6 +429,110 @@ app.whenReady().then(() => {
         return resolvido;
     }
 
+    function parseCSV(texto) {
+        const linhas = [];
+        let campo = '';
+        let linha = [];
+        let entreAspas = false;
+
+        for (let i = 0; i < texto.length; i++) {
+            const c = texto[i];
+
+            if (entreAspas) {
+                if (c === '"' && texto[i + 1] === '"') {
+                    campo += '"';
+                    i++;
+                } else if (c === '"') {
+                    entreAspas = false;
+                } else {
+                    campo += c;
+                }
+            } else {
+                if (c === '"') {
+                    entreAspas = true;
+                } else if (c === ',') {
+                    linha.push(campo);
+                    campo = '';
+                } else if (c === '\n') {
+                    linha.push(campo);
+                    linhas.push(linha);
+                    linha = [];
+                    campo = '';
+                } else if (c === '\r') {
+                    // ignora
+                } else {
+                    campo += c;
+                }
+            }
+        }
+
+        if (campo !== '' || linha.length > 0) {
+            linha.push(campo);
+            linhas.push(linha);
+        }
+
+        return linhas.filter(l => l.some(v => String(v).trim() !== ''));
+    }
+
+    ipcMain.handle('importacao:processar-csv', async (event, caminhoCSV) => {
+        if (
+            typeof caminhoCSV !== 'string' ||
+            !fs.existsSync(path.resolve(caminhoCSV))
+        ) {
+            throw new Error('Arquivo CSV inválido.');
+        }
+
+        const texto = fs.readFileSync(path.resolve(caminhoCSV), 'utf8');
+        const linhas = parseCSV(texto);
+
+        if (linhas.length < 2) {
+            return { erro: 'CSV vazio ou sem cabeçalho.' };
+        }
+
+        const cabecalho = linhas[0].map(v => String(v).trim().toLowerCase());
+        const indice = (nome) => cabecalho.indexOf(nome);
+
+        const questoes = [];
+
+        for (let i = 1; i < linhas.length; i++) {
+            const linha = linhas[i];
+            const get = (nome) => {
+                const idx = indice(nome);
+                return idx >= 0 ? (linha[idx] || '').trim() : '';
+            };
+
+            const enunciado = get('enunciado');
+            if (!enunciado) continue;
+
+            const alternativas = [];
+            ['a', 'b', 'c', 'd', 'e'].forEach(letra => {
+                const textoAlt = get(letra);
+                if (textoAlt) {
+                    alternativas.push({ letra: letra.toUpperCase(), texto: textoAlt });
+                }
+            });
+
+            questoes.push({
+                disciplina: get('disciplina') || '',
+                assunto: get('assunto') || '',
+                enunciado,
+                alternativas,
+                gabarito: get('gabarito') || null,
+                tipo: get('tipo') || 'multipla_escolha',
+                banca: get('banca') || '',
+                ano: get('ano') ? Number(get('ano')) : null,
+                secao: get('secao') || ''
+            });
+        }
+
+        return {
+            questoes,
+            total_questoes: questoes.length,
+            total_paginas: 1,
+            ocr: false
+        };
+    });
+
     ipcMain.handle('importacao:processar-pdf', async (event, caminhoPDF, paginas) => {
         const caminho = validarCaminhoPDF(caminhoPDF);
         const argumentos = [caminho];

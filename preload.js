@@ -43,6 +43,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     processarPDF: (caminhoPDF, paginas) =>
         ipcRenderer.invoke('importacao:processar-pdf', caminhoPDF, paginas),
 
+    processarCSV: (caminhoCSV) =>
+        ipcRenderer.invoke('importacao:processar-csv', caminhoCSV),
+
     processarGabaritoPDF: (caminhoPDF) =>
         ipcRenderer.invoke('importacao:processar-gabarito', caminhoPDF),
 
