@@ -22,6 +22,13 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     exportarBanco: () =>
         ipcRenderer.invoke('banco:exportar'),
 
+    criarSnapshot: () =>
+        ipcRenderer.invoke('banco:criar-snapshot'),
+    listarSnapshots: () =>
+        ipcRenderer.invoke('banco:listar-snapshots'),
+    restaurarSnapshot: (nome) =>
+        ipcRenderer.invoke('banco:restaurar-snapshot', nome),
+
     importarBanco: () =>
         ipcRenderer.invoke('banco:importar'),
 

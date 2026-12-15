@@ -4398,12 +4398,61 @@ async function carregarBackupsAdmin() {
     }
 }
 
+async function carregarSnapshotsAdmin() {
+    const container = $('listaSnapshots');
+    if (!container) return;
+
+    container.replaceChildren();
+
+    try {
+        const snapshots = await API.listarSnapshots();
+
+        if (snapshots.length === 0) {
+            container.append(el('p', {
+                class: 'texto-apoio',
+                text: 'Nenhum snapshot criado ainda.'
+            }));
+            return;
+        }
+
+        snapshots.forEach(s => {
+            const linha = el('div', { class: 'linha-simples' },
+                el('div', {},
+                    el('div', { class: 'titulo', text: s.nome }),
+                    el('div', { class: 'detalhe', text: new Date(s.criadoEm).toLocaleString() })
+                ),
+                el('button', {
+                    class: 'botao secundario',
+                    text: 'Restaurar',
+                    onclick: async () => {
+                        if (!confirm('Restaurar este snapshot? O app reiniciará.')) return;
+                        try {
+                            await API.restaurarSnapshot(s.nome);
+                            alert('Snapshot restaurado. Recarregando...');
+                            location.reload();
+                        } catch (erro) {
+                            alert(erro.message);
+                        }
+                    }
+                })
+            );
+            container.append(linha);
+        });
+    } catch (erro) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: erro.message
+        }));
+    }
+}
+
 function exibirAdminConteudo() {
     $('adminPortao').hidden = true;
     $('adminConteudo').hidden = false;
     trocarAbaAdmin(estado.admin.aba || 'questoes');
     renderizarAdmin();
     carregarBackupsAdmin();
+    carregarSnapshotsAdmin();
 }
 
 function trocarAbaAdmin(aba) {
@@ -5367,6 +5416,16 @@ $('btnNormalizarDisciplinas')?.addEventListener('click', async () => {
         await recarregarTudo();
     } catch (erro) {
         definirMensagem($('adminNormalizarMensagem'), erro.message, 'erro');
+    }
+});
+
+$('btnCriarSnapshot')?.addEventListener('click', async () => {
+    try {
+        await API.criarSnapshot();
+        await carregarSnapshotsAdmin();
+        alert('Snapshot criado.');
+    } catch (erro) {
+        alert(erro.message);
     }
 });
 

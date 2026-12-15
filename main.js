@@ -1469,6 +1469,80 @@ app.whenReady().then(() => {
             }));
     });
 
+    ipcMain.handle('banco:criar-snapshot', async () => {
+        const userDataPath = app.getPath('userData');
+        const banco = path.join(
+            userDataPath, 'database', 'questoes.db'
+        );
+        const pasta = path.join(userDataPath, 'versoes');
+
+        if (!fs.existsSync(pasta)) {
+            fs.mkdirSync(pasta, { recursive: true });
+        }
+
+        try {
+            db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+        } catch (erro) {}
+
+        const nome = `snapshot-${new Date().toISOString().replace(/[:.]/g, '-')}.db`;
+        const destino = path.join(pasta, nome);
+
+        fs.copyFileSync(banco, destino);
+
+        return nome;
+    });
+
+    ipcMain.handle('banco:listar-snapshots', async () => {
+        const pasta = path.join(app.getPath('userData'), 'versoes');
+
+        if (!fs.existsSync(pasta)) return [];
+
+        return fs.readdirSync(pasta)
+            .filter(f => f.endsWith('.db'))
+            .map(f => {
+                const stat = fs.statSync(path.join(pasta, f));
+                return {
+                    nome: f,
+                    tamanho: stat.size,
+                    criadoEm: stat.mtime.toISOString()
+                };
+            })
+            .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
+    });
+
+    ipcMain.handle('banco:restaurar-snapshot', async (event, nome) => {
+        if (typeof nome !== 'string' || !nome.endsWith('.db')) {
+            throw new Error('Snapshot inválido.');
+        }
+
+        const userDataPath = app.getPath('userData');
+        const pasta = path.join(userDataPath, 'versoes');
+        const origem = path.join(pasta, nome);
+
+        if (!fs.existsSync(origem)) {
+            throw new Error('Snapshot não encontrado.');
+        }
+
+        const banco = path.join(
+            userDataPath, 'database', 'questoes.db'
+        );
+
+        encerrarBanco();
+
+        try {
+            fs.rmSync(banco + '-wal', { force: true });
+            fs.rmSync(banco + '-shm', { force: true });
+            fs.copyFileSync(origem, banco);
+        } catch (erro) {
+            initializeDatabase(userDataPath);
+            throw erro;
+        }
+
+        initializeDatabase(userDataPath);
+
+        return true;
+    });
+
     ipcMain.handle('banco:exportar', async (event) => {
         const resultado = await dialog.showSaveDialog({
             title: 'Exportar banco de questões',
