@@ -817,6 +817,56 @@ function obterEstatisticas() {
         ORDER BY q.disciplina, assunto
     `).all();
 
+    // Desempenho por banca.
+    const porBanca = db.prepare(`
+        ${ultimaTentativa}
+        SELECT
+            COALESCE(NULLIF(TRIM(q.banca), ''), 'Sem banca') AS banca,
+            COUNT(DISTINCT q.id) AS totalQuestoes,
+            COUNT(t.id) AS respondidas,
+            COALESCE(SUM(t.correta), 0) AS acertos,
+            COUNT(t.id) - COALESCE(SUM(t.correta), 0) AS erros,
+            COALESCE(
+                ROUND(
+                    100.0 * SUM(t.correta) /
+                    NULLIF(COUNT(t.id), 0),
+                    1
+                ),
+                0
+            ) AS aproveitamento
+        FROM questoes q
+        LEFT JOIN ultima_tentativa t
+            ON t.questao_id = q.id
+        WHERE ${filtroQuestoes}
+        GROUP BY COALESCE(NULLIF(TRIM(q.banca), ''), 'Sem banca')
+        ORDER BY banca
+    `).all();
+
+    // Desempenho por ano.
+    const porAno = db.prepare(`
+        ${ultimaTentativa}
+        SELECT
+            COALESCE(q.ano, 0) AS ano,
+            COUNT(DISTINCT q.id) AS totalQuestoes,
+            COUNT(t.id) AS respondidas,
+            COALESCE(SUM(t.correta), 0) AS acertos,
+            COUNT(t.id) - COALESCE(SUM(t.correta), 0) AS erros,
+            COALESCE(
+                ROUND(
+                    100.0 * SUM(t.correta) /
+                    NULLIF(COUNT(t.id), 0),
+                    1
+                ),
+                0
+            ) AS aproveitamento
+        FROM questoes q
+        LEFT JOIN ultima_tentativa t
+            ON t.questao_id = q.id
+        WHERE ${filtroQuestoes}
+        GROUP BY COALESCE(q.ano, 0)
+        ORDER BY ano
+    `).all();
+
     const aproveitamento = geral.respondidas > 0
         ? Number(
             (100 * geral.acertos / geral.respondidas).toFixed(1)
@@ -828,7 +878,9 @@ function obterEstatisticas() {
         total: geral.respondidas,
         aproveitamento,
         porDisciplina,
-        porAssunto
+        porAssunto,
+        porBanca,
+        porAno
     };
 }
 

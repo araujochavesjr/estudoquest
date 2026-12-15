@@ -349,6 +349,8 @@ async function carregarPainel() {
         renderizarPontosFracos(dados.pontosFracos);
         renderizarConstancia(dados.constancia);
         renderizarDesempenho(estatisticas.porDisciplina);
+        renderizarDesempenhoBanca(estatisticas.porBanca);
+        renderizarDesempenhoAno(estatisticas.porAno);
         renderizarSessoes(dados.sessoes);
 
     } catch (erro) {
@@ -475,6 +477,54 @@ function renderizarDesempenho(lista) {
     lista.forEach(item => {
         container.append(criarIndicadorDesempenho(
             item.disciplina,
+            item.aproveitamento,
+            item.respondidas,
+            item.acertos,
+            item.erros
+        ));
+    });
+}
+
+function renderizarDesempenhoBanca(lista) {
+    const container = $('desempenhoBancas');
+    if (!container) return;
+    container.replaceChildren();
+
+    if (!lista || lista.length === 0) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Nenhuma questão cadastrada ainda.'
+        }));
+        return;
+    }
+
+    lista.forEach(item => {
+        container.append(criarIndicadorDesempenho(
+            item.banca,
+            item.aproveitamento,
+            item.respondidas,
+            item.acertos,
+            item.erros
+        ));
+    });
+}
+
+function renderizarDesempenhoAno(lista) {
+    const container = $('desempenhoAnos');
+    if (!container) return;
+    container.replaceChildren();
+
+    if (!lista || lista.length === 0) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Nenhuma questão cadastrada ainda.'
+        }));
+        return;
+    }
+
+    lista.forEach(item => {
+        container.append(criarIndicadorDesempenho(
+            item.ano === 0 ? 'Sem ano' : String(item.ano),
             item.aproveitamento,
             item.respondidas,
             item.acertos,
@@ -1321,6 +1371,37 @@ $('btnIniciarSimulado').addEventListener('click', () => {
     iniciarSimulado();
 });
 
+$('btnContinuarSimulado')?.addEventListener('click', () => {
+    const salvo = carregarSimuladoLocal();
+
+    if (!salvo) return;
+
+    pararCronometroSimulado();
+
+    estado.simulado = {
+        id: salvo.id,
+        questoes: salvo.questoes,
+        indice: salvo.indice || 0,
+        respostas: new Map(salvo.respostas || []),
+        inicio: Date.now() - (salvo.duracaoSegundos - (salvo.restante || 0)) * 1000,
+        duracaoSegundos: salvo.duracaoSegundos,
+        restante: salvo.restante || 0,
+        cronometro: null,
+        finalizado: false,
+        finalizando: false,
+        resumo: null
+    };
+
+    $('simuladoConfig').hidden = true;
+    $('simuladoResultado').hidden = true;
+    $('simuladoSessao').hidden = false;
+    $('btnFinalizarSimulado').disabled = false;
+
+    iniciarCronometroSimulado();
+    renderizarQuestaoSimulado();
+    salvarSimuladoLocal();
+});
+
 async function iniciarSimulado() {
     const disciplinas = [...document.querySelectorAll('[data-simulado="disciplina"]:checked')]
         .map(input => input.value);
@@ -1379,6 +1460,7 @@ function abrirSimulado(dados, minutos) {
 
     iniciarCronometroSimulado();
     renderizarQuestaoSimulado();
+    salvarSimuladoLocal();
 }
 
 function iniciarCronometroSimulado() {
@@ -1415,12 +1497,52 @@ function pararCronometroSimulado() {
     }
 }
 
+function salvarSimuladoLocal() {
+    const simulado = estado.simulado;
+
+    if (!simulado || simulado.finalizado) return;
+
+    const dados = {
+        id: simulado.id,
+        questoes: simulado.questoes,
+        indice: simulado.indice,
+        respostas: Array.from(simulado.respostas.entries()),
+        inicio: simulado.inicio,
+        duracaoSegundos: simulado.duracaoSegundos,
+        restante: simulado.restante
+    };
+
+    try {
+        localStorage.setItem('simuladoSalvo', JSON.stringify(dados));
+    } catch (erro) {}
+}
+
+function carregarSimuladoLocal() {
+    try {
+        const texto = localStorage.getItem('simuladoSalvo');
+        return texto ? JSON.parse(texto) : null;
+    } catch (erro) {
+        return null;
+    }
+}
+
+function limparSimuladoLocal() {
+    try {
+        localStorage.removeItem('simuladoSalvo');
+    } catch (erro) {}
+}
+
 function prepararViewSimulado() {
     const simulado = estado.simulado;
 
     $('simuladoConfig').hidden = Boolean(simulado && !simulado.finalizado);
     $('simuladoSessao').hidden = !(simulado && !simulado.finalizado);
     $('simuladoResultado').hidden = !(simulado && simulado.finalizado);
+
+    const btnContinuar = $('btnContinuarSimulado');
+    if (btnContinuar) {
+        btnContinuar.hidden = !carregarSimuladoLocal() || Boolean(simulado && !simulado.finalizado);
+    }
 
     preencherFiltrosSimulado();
 }
@@ -1463,6 +1585,7 @@ function renderizarQuestaoSimulado() {
             onchange: () => {
                 simulado.respostas.set(questao.id, valor);
                 atualizarGradeSimulado();
+                salvarSimuladoLocal();
             }
         });
 
@@ -1568,6 +1691,7 @@ async function finalizarSimulado(automatico) {
 
     simulado.finalizando = true;
     pararCronometroSimulado();
+    limparSimuladoLocal();
     $('btnFinalizarSimulado').disabled = true;
 
     try {
@@ -3775,6 +3899,19 @@ btnSelecionarPDF.addEventListener('click', async () => {
 });
 
 const btnReprocessarPaginas = $('btnReprocessarPaginas');
+
+const btnTema = $('btnTema');
+
+function aplicarTema(escuro) {
+    document.body.classList.toggle('tema-escuro', escuro);
+    localStorage.setItem('temaEscuro', escuro ? '1' : '0');
+}
+
+aplicarTema(localStorage.getItem('temaEscuro') === '1');
+
+btnTema?.addEventListener('click', () => {
+    aplicarTema(!document.body.classList.contains('tema-escuro'));
+});
 
 btnReprocessarPaginas?.addEventListener('click', async () => {
     const caminhoPDF = estado.importacao.caminhoPDF;

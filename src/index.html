@@ -49,6 +49,9 @@
 
         <div class="sidebar-rodape">
             <p id="sidebarResumo">— questões no banco</p>
+            <button type="button" class="botao secundario" id="btnTema" style="margin-top:8px">
+                Alternar tema
+            </button>
             <small>Dados salvos localmente neste computador.</small>
         </div>
     </aside>
@@ -151,6 +154,20 @@
                     <h2>Desempenho por disciplina</h2>
                 </div>
                 <div id="desempenhoDisciplinas" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Desempenho por banca</h2>
+                </div>
+                <div id="desempenhoBancas" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Desempenho por ano</h2>
+                </div>
+                <div id="desempenhoAnos" class="lista-desempenho"></div>
             </article>
 
             <article class="cartao">
@@ -410,6 +427,9 @@
                 <div class="selecao-disciplinas" id="simuladoDisciplinas"></div>
 
                 <div class="acoes-cartao">
+                    <button type="button" class="botao secundario" id="btnContinuarSimulado" hidden>
+                        Continuar simulado salvo
+                    </button>
                     <button type="button" class="botao" id="btnIniciarSimulado">
                         Iniciar simulado
                     </button>

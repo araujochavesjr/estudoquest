@@ -2157,3 +2157,20 @@ input:focus, textarea:focus, select:focus {
         overflow-x: auto;
     }
 }
+
+body.tema-escuro {
+    --fundo: #1a1d23;
+    --superficie: #242831;
+    --borda: #3a3f4b;
+    --texto: #e6e8ec;
+    --texto-suave: #a0a6b3;
+    --primaria: #6fa3d6;
+    --primaria-escura: #5a8fc4;
+    --primaria-suave: #2a3a4d;
+    --sucesso: #5cb88a;
+    --sucesso-suave: #1f3a2e;
+    --erro: #e07a7a;
+    --erro-suave: #3a2222;
+    --alerta: #d4a85a;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+}
