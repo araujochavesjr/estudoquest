@@ -5183,6 +5183,24 @@ document.addEventListener('keydown', (evento) => {
 
 $('dataProva')?.addEventListener('change', atualizarPlanoProva);
 
+$('btnExportarAnki')?.addEventListener('click', async () => {
+    const flashcards = window.FLASHCARDS || [];
+    const linhas = ['"Frente";"Verso"'];
+
+    flashcards.forEach(fc => {
+        const frente = String(fc.frente || '').replace(/"/g, '""');
+        const verso = String(fc.verso?.resumo || '').replace(/"/g, '""');
+        linhas.push(`"${frente}";"${verso}"`);
+    });
+
+    try {
+        await API.salvarTexto('flashcards-anki.csv', linhas.join('\n'));
+        alert('Exportado para Anki.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
+
 $('btnFocoEstudo')?.addEventListener('click', () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen?.();

@@ -1119,6 +1119,22 @@ app.whenReady().then(() => {
         return obterTempoEstudo();
     });
 
+    ipcMain.handle('arquivo:salvar-texto', async (event, nome, conteudo) => {
+        const resultado = await dialog.showSaveDialog({
+            title: 'Salvar arquivo',
+            defaultPath: path.join(
+                app.getPath('documents'),
+                nome || 'arquivo.txt'
+            )
+        });
+
+        if (resultado.canceled || !resultado.filePath) return false;
+
+        fs.writeFileSync(resultado.filePath, conteudo, 'utf8');
+
+        return true;
+    });
+
     ipcMain.handle('banco:exportar-selecionadas', async (event, ids) => {
         const csv = exportarQuestoesParaCSV(ids);
 

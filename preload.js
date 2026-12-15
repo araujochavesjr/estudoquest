@@ -37,6 +37,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     exportarSelecionadas: (ids) =>
         ipcRenderer.invoke('banco:exportar-selecionadas', ids),
 
+    salvarTexto: (nome, conteudo) =>
+        ipcRenderer.invoke('arquivo:salvar-texto', nome, conteudo),
+
     tempoEstudo: () =>
         ipcRenderer.invoke('estatisticas:tempo-estudo'),
 
