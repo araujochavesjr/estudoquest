@@ -1789,6 +1789,21 @@ function montarFiltroEstudo(filtros = {}) {
         parametros.push(dataLocalISO());
     }
 
+    if (modo === 'adaptativo') {
+        // Prioriza assuntos com menor aproveitamento e revisoes pendentes.
+        ordenacao = `
+            (
+                SELECT COALESCE(
+                    100.0 * SUM(t.correta) / NULLIF(COUNT(t.id), 0),
+                    50
+                )
+                FROM tentativas t
+                WHERE t.questao_id = q.id
+            ) ASC,
+            RANDOM()
+        `;
+    }
+
     let ordenacao = 'RANDOM()';
 
     if (modo === 'revisao') {
