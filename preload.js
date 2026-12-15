@@ -37,6 +37,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     exportarSelecionadas: (ids) =>
         ipcRenderer.invoke('banco:exportar-selecionadas', ids),
 
+    exportarPDF: (html) =>
+        ipcRenderer.invoke('simulado:exportar-pdf', html),
+
     selecionarPDF: () =>
         ipcRenderer.invoke('importacao:selecionar-pdf'),
 

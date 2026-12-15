@@ -1083,6 +1083,37 @@ app.whenReady().then(() => {
         return buscarQuestoesTexto(termo);
     });
 
+    ipcMain.handle('simulado:exportar-pdf', async (event, html) => {
+        const resultado = await dialog.showSaveDialog({
+            title: 'Exportar resultado em PDF',
+            defaultPath: path.join(
+                app.getPath('documents'),
+                'resultado-simulado.pdf'
+            ),
+            filters: [{ name: 'PDF', extensions: ['pdf'] }]
+        });
+
+        if (resultado.canceled || !resultado.filePath) return false;
+
+        const janela = new BrowserWindow({
+            show: false,
+            webPreferences: { sandbox: true }
+        });
+
+        await janela.loadURL(
+            'data:text/html;charset=utf-8,' + encodeURIComponent(html)
+        );
+
+        const pdf = await janela.webContents.printToPDF({
+            printBackground: true
+        });
+
+        fs.writeFileSync(resultado.filePath, pdf);
+        janela.close();
+
+        return true;
+    });
+
     ipcMain.handle('banco:exportar-selecionadas', async (event, ids) => {
         const csv = exportarQuestoesParaCSV(ids);
 

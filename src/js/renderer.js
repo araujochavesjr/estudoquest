@@ -1887,6 +1887,28 @@ $('btnNovoSimulado').addEventListener('click', () => {
     preencherDisciplinasSimulado();
 });
 
+$('btnExportarPDFSimulado')?.addEventListener('click', async () => {
+    const nota = $('simuladoNota')?.textContent || '';
+    const acertos = $('simuladoAcertos')?.textContent || '';
+    const erros = $('simuladoErros')?.textContent || '';
+    const branco = $('simuladoBranco')?.textContent || '';
+    const tempo = $('simuladoTempoTotal')?.textContent || '';
+
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Resultado</title></head><body>
+        <h1>Resultado do Simulado</h1>
+        <p>Nota: ${nota}</p>
+        <p>Acertos: ${acertos} | Erros: ${erros} | Em branco: ${branco}</p>
+        <p>Tempo total: ${tempo}</p>
+    </body></html>`;
+
+    try {
+        const ok = await API.exportarPDF(html);
+        if (ok) alert('PDF exportado.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
+
 
 // ------------------------------------------------------
 // REVISÕES
