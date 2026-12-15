@@ -2284,6 +2284,7 @@ function obterRevisaoSessao(sessaoId) {
                 ORDER BY COUNT(*) DESC
                 LIMIT 1
             ) AS alternativa_mais_errada
+        FROM sessoes_questoes sq
         INNER JOIN questoes q ON q.id = sq.questao_id
         WHERE sq.sessao_id = ?
         ORDER BY sq.id
