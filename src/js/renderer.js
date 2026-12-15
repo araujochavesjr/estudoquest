@@ -5288,10 +5288,16 @@ const FONTES_FLASHCARD = {
 };
 
 function fonteDoFlashcard(item) {
-    return item.fonte || FONTES_FLASHCARD[item.area] || 'material de estudo';
+    if (item && Object.prototype.hasOwnProperty.call(item, 'fonte')) {
+        return item.fonte; // pode ser null (sem fonte confiável)
+    }
+    return FONTES_FLASHCARD[item.area] || 'material de estudo';
 }
 
 function criarFonteFlashcard(texto, bloco) {
+    if (texto === null || texto === undefined || texto === '') {
+        return el('span', { class: 'texto-apoio', text: 'Fonte: material de estudo' });
+    }
     const container = el(bloco ? 'div' : 'div', { class: bloco ? 'flash-fonte' : 'flashcard-fonte' });
     const nomes = String(texto || '').split(';').map(s => s.trim()).filter(Boolean);
     nomes.forEach((nome, idx) => {
