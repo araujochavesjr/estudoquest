@@ -83,10 +83,41 @@ function hashSenhaAdmin(senha, sal) {
     return crypto.scryptSync(String(senha), sal, 32).toString('hex');
 }
 
+function arquivoJanela() {
+    return path.join(app.getPath('userData'), 'janela.json');
+}
+
+function carregarBoundsJanela() {
+    try {
+        const dados = JSON.parse(fs.readFileSync(arquivoJanela(), 'utf8'));
+
+        if (dados && Number.isFinite(dados.width) && Number.isFinite(dados.height)) {
+            return dados;
+        }
+    } catch (erro) {}
+
+    return { width: 1280, height: 800 };
+}
+
+function salvarBoundsJanela(janela) {
+    try {
+        const bounds = janela.getBounds();
+        fs.writeFileSync(
+            arquivoJanela(),
+            JSON.stringify(bounds),
+            'utf8'
+        );
+    } catch (erro) {}
+}
+
 function criarJanela() {
+    const bounds = carregarBoundsJanela();
+
     const janela = new BrowserWindow({
-        width: 1280,
-        height: 800,
+        width: bounds.width,
+        height: bounds.height,
+        x: bounds.x,
+        y: bounds.y,
         minWidth: 900,
         minHeight: 650,
         title: 'Banco Pessoal de Questões',
@@ -100,6 +131,8 @@ function criarJanela() {
     });
 
     janela.loadFile(path.join(__dirname, 'src', 'index.html'));
+
+    janela.on('close', () => salvarBoundsJanela(janela));
 }
 
 // Copia o banco uma vez por dia e mantém os 7 backups mais recentes.
