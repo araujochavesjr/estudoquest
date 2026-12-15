@@ -1556,6 +1556,41 @@ app.whenReady().then(() => {
             .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
     });
 
+    ipcMain.handle('backup:sincronizar-nuvem', async () => {
+        const userDataPath = app.getPath('userData');
+        const origem = path.join(userDataPath, 'backups');
+
+        if (!fs.existsSync(origem)) return { ok: false, motivo: 'Sem backups.' };
+
+        const home = app.getPath('home');
+        const candidatos = [
+            path.join(home, 'OneDrive'),
+            path.join(home, 'Google Drive'),
+            path.join(home, 'Dropbox'),
+            path.join(home, 'iCloudDrive')
+        ];
+
+        const destinoBase = candidatos.find(p => fs.existsSync(p));
+        if (!destinoBase) {
+            return { ok: false, motivo: 'Nenhuma pasta de nuvem encontrada.' };
+        }
+
+        const destino = path.join(destinoBase, 'EstudoQuest-Backups');
+        if (!fs.existsSync(destino)) {
+            fs.mkdirSync(destino, { recursive: true });
+        }
+
+        const arquivos = fs.readdirSync(origem);
+        arquivos.forEach(f => {
+            fs.copyFileSync(
+                path.join(origem, f),
+                path.join(destino, f)
+            );
+        });
+
+        return { ok: true, destino };
+    });
+
     ipcMain.handle('banco:restaurar-snapshot', async (event, nome) => {
         if (typeof nome !== 'string' || !nome.endsWith('.db')) {
             throw new Error('Snapshot inválido.');

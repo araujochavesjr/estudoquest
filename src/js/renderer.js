@@ -5609,6 +5609,27 @@ $('btnSelecionarCSV')?.addEventListener('click', async () => {
     }
 });
 
+$('btnSincronizarNuvem')?.addEventListener('click', async () => {
+    try {
+        const res = await API.sincronizarNuvem();
+        if (res.ok) {
+            definirMensagem(
+                $('adminBackupMensagem'),
+                `Sincronizado em ${res.destino}.`,
+                'sucesso'
+            );
+        } else {
+            definirMensagem(
+                $('adminBackupMensagem'),
+                res.motivo,
+                'erro'
+            );
+        }
+    } catch (erro) {
+        definirMensagem($('adminBackupMensagem'), erro.message, 'erro');
+    }
+});
+
 $('btnRestaurarBackup')?.addEventListener('click', async () => {
     const caminho = $('adminBackupSelect')?.value;
 

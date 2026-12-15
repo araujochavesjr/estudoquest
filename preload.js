@@ -26,6 +26,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
         ipcRenderer.invoke('banco:criar-snapshot'),
     listarSnapshots: () =>
         ipcRenderer.invoke('banco:listar-snapshots'),
+
+    sincronizarNuvem: () =>
+        ipcRenderer.invoke('backup:sincronizar-nuvem'),
     restaurarSnapshot: (nome) =>
         ipcRenderer.invoke('banco:restaurar-snapshot', nome),
 
