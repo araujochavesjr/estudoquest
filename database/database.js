@@ -454,6 +454,11 @@ function initializeDatabase(userDataPath) {
         throw new Error('Falha na verificação de integridade do banco.');
     }
 
+    // Recria o trigger de FTS5 para disparar só quando o enunciado muda.
+    try {
+        db.exec('DROP TRIGGER IF EXISTS questoes_fts_au');
+    } catch (erro) {}
+
     // Índice de texto completo (FTS5) para busca no enunciado.
     try {
         db.exec(`
@@ -473,7 +478,7 @@ function initializeDatabase(userDataPath) {
                 VALUES ('delete', old.id, old.enunciado);
             END;
 
-            CREATE TRIGGER IF NOT EXISTS questoes_fts_au AFTER UPDATE ON questoes BEGIN
+            CREATE TRIGGER IF NOT EXISTS questoes_fts_au AFTER UPDATE OF enunciado ON questoes BEGIN
                 INSERT INTO questoes_fts(questoes_fts, rowid, enunciado)
                 VALUES ('delete', old.id, old.enunciado);
                 INSERT INTO questoes_fts(rowid, enunciado)
@@ -481,7 +486,15 @@ function initializeDatabase(userDataPath) {
             END;
         `);
 
-        // Reindexa se necessário.
+        // Reindexa se necessário ou se o índice estiver corrompido.
+        try {
+            db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('integrity-check');");
+        } catch (erro) {
+            try {
+                db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('rebuild');");
+            } catch (erro2) {}
+        }
+
         const total = db.prepare(
             'SELECT COUNT(*) AS n FROM questoes'
         ).get().n;
