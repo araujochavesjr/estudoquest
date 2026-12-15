@@ -53,6 +53,13 @@ function initializeDatabase(userDataPath) {
     db.pragma('journal_mode = WAL');
     db.pragma('foreign_keys = ON');
 
+    // Migração: coluna de tags.
+    try {
+        db.exec('ALTER TABLE questoes ADD COLUMN tags TEXT');
+    } catch (erro) {
+        // coluna já existe
+    }
+
     // --------------------------------------------------
     // Criação das tabelas
     // --------------------------------------------------
@@ -501,6 +508,7 @@ function listarQuestoes() {
             q.ordem,
             q.created_at,
             q.imagens,
+            q.tags,
 
             COALESCE(p.banca, q.banca) AS banca,
             COALESCE(p.instituicao, q.orgao) AS instituicao,
@@ -579,8 +587,9 @@ function cadastrarQuestao(dados) {
             pagina_inicio,
             pagina_fim,
             ordem,
-            imagens
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            imagens,
+            tags
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     const inserirAlternativa = db.prepare(`
@@ -618,7 +627,8 @@ function cadastrarQuestao(dados) {
             dados.ordem ?? null,
             Array.isArray(dados.imagens)
                 ? JSON.stringify(dados.imagens)
-                : (dados.imagens ?? null)
+                : (dados.imagens ?? null),
+            dados.tags || null
         );
 
         const id = Number(resultado.lastInsertRowid);

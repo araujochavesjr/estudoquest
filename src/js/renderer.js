@@ -2160,6 +2160,7 @@ function preencherSecoesBanco() {
 
 function questoesFiltradasBanco() {
     const busca = $('bancoBusca').value.trim().toLowerCase();
+    const tags = $('bancoTags')?.value.trim().toLowerCase() || '';
     const disciplina = $('bancoDisciplina').value;
     const assunto = $('bancoAssunto').value;
     const tipo = $('bancoTipo').value;
@@ -2179,6 +2180,11 @@ function questoesFiltradasBanco() {
         if (banca && questao.banca !== banca) return false;
         if (ano && String(questao.ano || '') !== ano) return false;
         if (secao && (questao.secao || 'Sem origem') !== secao) return false;
+
+        if (tags) {
+            const questaoTags = String(questao.tags || '').toLowerCase();
+            if (!questaoTags.includes(tags)) return false;
+        }
 
         if (busca && estado.buscaTextoTermo !== busca
             && !questao.enunciado.toLowerCase().includes(busca)) {
@@ -2322,6 +2328,11 @@ function renderizarBanco() {
 
 let buscaTextoTimer = null;
 
+$('bancoTags')?.addEventListener('input', () => {
+    estado.banco.limite = 30;
+    renderizarBanco();
+});
+
 $('bancoBusca').addEventListener('input', () => {
     const termo = $('bancoBusca').value.trim();
 
@@ -2349,7 +2360,7 @@ $('bancoBusca').addEventListener('input', () => {
     }
 });
 
-const filtrosBanco = ['bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao', 'bancoStatus', 'bancoOrdenacao'];
+const filtrosBanco = ['bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao', 'bancoStatus', 'bancoOrdenacao', 'bancoTags'];
 filtrosBanco.forEach(id => {
     const elNode = $(id);
     if (!elNode) return;
