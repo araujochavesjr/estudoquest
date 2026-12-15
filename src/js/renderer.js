@@ -1788,15 +1788,19 @@ async function finalizarSimulado(automatico) {
 function renderizarResultadoSimulado(resumo, revisao) {
     const nota = $('simuladoNota');
 
+    const corte = Number($('simuladoNotaCorte')?.value) || 60;
+
     nota.textContent = `${resumo.aproveitamento}%`;
     nota.className = resumo.respondidas === 0
         ? ''
-        : resumo.aproveitamento >= 60 ? 'positivo' : 'negativo';
+        : resumo.aproveitamento >= corte ? 'positivo' : 'negativo';
 
     $('simuladoNotaTexto').textContent =
         resumo.respondidas === 0
             ? 'nenhuma questão respondida'
-            : `acertos em ${resumo.respondidas} questões respondidas`;
+            : (resumo.aproveitamento >= corte
+                ? `Aprovado (corte ${corte}%) — acertos em ${resumo.respondidas} questões`
+                : `Reprovado (corte ${corte}%) — acertos em ${resumo.respondidas} questões`);
 
     $('simuladoAcertos').textContent = resumo.acertos;
     $('simuladoErros').textContent = resumo.erros;
