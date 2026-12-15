@@ -1086,6 +1086,112 @@ app.whenReady().then(() => {
         return buscarQuestoesTexto(termo);
     });
 
+    let cacheSemantico = null;
+
+    function tokenizarSemantico(texto) {
+        return String(texto || '')
+            .toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .split(/\s+/)
+            .filter(t => t.length > 2);
+    }
+
+    function obterCacheSemantico() {
+        if (cacheSemantico) return cacheSemantico;
+
+        const questoes = db.prepare(
+            'SELECT id, enunciado FROM questoes'
+        ).all();
+
+        const docs = questoes.map(q => {
+            const tokens = tokenizarSemantico(q.enunciado);
+            const freq = {};
+
+            tokens.forEach(t => {
+                freq[t] = (freq[t] || 0) + 1;
+            });
+
+            return { id: q.id, freq, total: tokens.length };
+        });
+
+        // IDF
+        const df = {};
+        docs.forEach(d => {
+            Object.keys(d.freq).forEach(t => {
+                df[t] = (df[t] || 0) + 1;
+            });
+        });
+
+        const N = docs.length;
+        const idf = {};
+        Object.keys(df).forEach(t => {
+            idf[t] = Math.log((N + 1) / (df[t] + 1)) + 1;
+        });
+
+        docs.forEach(d => {
+            d.vec = {};
+            Object.keys(d.freq).forEach(t => {
+                d.vec[t] = (d.freq[t] / d.total) * idf[t];
+            });
+        });
+
+        cacheSemantico = { docs, idf };
+        return cacheSemantico;
+    }
+
+    ipcMain.handle('banco:busca-semantica', (event, consulta) => {
+        const { docs, idf } = obterCacheSemantico();
+        const tokens = tokenizarSemantico(consulta);
+
+        if (tokens.length === 0) return [];
+
+        const freq = {};
+        tokens.forEach(t => { freq[t] = (freq[t] || 0) + 1; });
+        const total = tokens.length;
+        const qvec = {};
+        Object.keys(freq).forEach(t => {
+            const idfVal = idf[t] || 1;
+            qvec[t] = (freq[t] / total) * idfVal;
+        });
+
+        const resultados = docs.map(d => {
+            let dot = 0;
+            let na = 0;
+            let nb = 0;
+
+            const termos = new Set([
+                ...Object.keys(qvec),
+                ...Object.keys(d.vec)
+            ]);
+
+            termos.forEach(t => {
+                const a = qvec[t] || 0;
+                const b = d.vec[t] || 0;
+                dot += a * b;
+                na += a * a;
+                nb += b * b;
+            });
+
+            const sim = (na && nb)
+                ? dot / (Math.sqrt(na) * Math.sqrt(nb))
+                : 0;
+
+            return { id: d.id, similaridade: sim };
+        });
+
+        resultados.sort((a, b) => b.similaridade - a.similaridade);
+
+        const top = resultados.slice(0, 20).map(r => r.id);
+        const placeholders = top.map(() => '?').join(',');
+
+        if (top.length === 0) return [];
+
+        return db.prepare(
+            `SELECT * FROM questoes WHERE id IN (${placeholders})`
+        ).all(...top);
+    });
+
     ipcMain.handle('simulado:exportar-pdf', async (event, html) => {
         const resultado = await dialog.showSaveDialog({
             title: 'Exportar resultado em PDF',

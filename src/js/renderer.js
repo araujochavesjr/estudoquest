@@ -2449,6 +2449,14 @@ $('bancoTags')?.addEventListener('input', () => {
     renderizarBanco();
 });
 
+$('bancoBuscaSemantica')?.addEventListener('change', () => {
+    const termo = $('bancoBusca').value.trim();
+    if (termo.length >= 3) {
+        estado.buscaTextoTermo = '';
+        $('bancoBusca').dispatchEvent(new Event('input'));
+    }
+});
+
 $('bancoBusca').addEventListener('input', () => {
     const termo = $('bancoBusca').value.trim();
 
@@ -2459,7 +2467,10 @@ $('bancoBusca').addEventListener('input', () => {
     if (termo.length >= 3) {
         buscaTextoTimer = setTimeout(async () => {
             try {
-                const resultados = await API.buscarTexto(termo);
+                const semantica = $('bancoBuscaSemantica')?.checked;
+                const resultados = semantica
+                    ? await API.buscaSemantica(termo)
+                    : await API.buscarTexto(termo);
                 estado.buscaTexto = resultados || [];
                 estado.buscaTextoTermo = termo;
             } catch (erro) {

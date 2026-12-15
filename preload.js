@@ -34,6 +34,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     buscarTexto: (termo) =>
         ipcRenderer.invoke('banco:buscar-texto', termo),
 
+    buscaSemantica: (consulta) =>
+        ipcRenderer.invoke('banco:busca-semantica', consulta),
+
     exportarSelecionadas: (ids) =>
         ipcRenderer.invoke('banco:exportar-selecionadas', ids),
 
