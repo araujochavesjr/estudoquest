@@ -1660,6 +1660,56 @@ def extrair_questoes(linhas):
     encerrar_questao()
     encerrar_texto()
 
+    # Pós-processamento: garante que toda questão de um grupo receba o
+    # texto de apoio correspondente, mesmo quando o vínculo não foi feito
+    # durante a leitura (por exemplo, itens "julgue" ou questões criadas
+    # antes do texto fechar).
+    # Mapa de código (ex.: CB1A1AAA) -> identificador do texto.
+    codigo_para_texto = {}
+    for texto in textos:
+        titulo = (texto.get("titulo") or "").upper()
+        # Extrai o código após "TEXTO".
+        m = re.search(r"TEXTO\s+(.+)$", titulo)
+        if m:
+            codigo = m.group(1).strip()
+            codigo_para_texto.setdefault(codigo, texto["identificador"])
+
+    ativo = None
+    for questao in questoes:
+        tb = questao.get("textos_base") or []
+        tb = [x for x in tb if x]
+
+        if not tb:
+            en = (questao.get("enunciado") or "").upper()
+            # 1) Referência explícita a um código de texto.
+            m = re.search(r"TEXTO\s+([A-Z0-9]+)", en)
+            if m and m.group(1) in codigo_para_texto:
+                tb = [codigo_para_texto[m.group(1)]]
+            else:
+                # 2) Referência a texto precedente/acima/anterior: herda do
+                #    último texto ativo.
+                if re.search(
+                    r"TEXTO\s+(PRECEDENTE|ACIMA|ABAIXO|ANTERIOR)", en
+                ):
+                    if ativo:
+                        tb = [ativo]
+                else:
+                    # 3) Sem referência explícita: usa o texto ativo se a
+                    #    questão claramente depende de um texto (menção a
+                    #    "o texto" / "as ideias do texto").
+                    if re.search(r"\bDO TEXTO\b|\bO TEXTO\b", en) and ativo:
+                        tb = [ativo]
+
+        if not tb and ativo and re.search(
+            r"aspectos lingu|ideias do texto|construções ling", en
+        ):
+            tb = [ativo]
+
+        questao["textos_base"] = tb
+
+        if tb:
+            ativo = tb[0]
+
     preparadas = []
     sem_alternativas = []
     vistos = set()
