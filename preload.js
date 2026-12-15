@@ -31,6 +31,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     normalizarDisciplinas: () =>
         ipcRenderer.invoke('admin:normalizar-disciplinas'),
 
+    buscarTexto: (termo) =>
+        ipcRenderer.invoke('banco:buscar-texto', termo),
+
     selecionarPDF: () =>
         ipcRenderer.invoke('importacao:selecionar-pdf'),
 

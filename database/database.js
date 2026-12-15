@@ -433,6 +433,48 @@ function initializeDatabase(userDataPath) {
         throw new Error('Falha na verificação de integridade do banco.');
     }
 
+    // Índice de texto completo (FTS5) para busca no enunciado.
+    try {
+        db.exec(`
+            CREATE VIRTUAL TABLE IF NOT EXISTS questoes_fts USING fts5(
+                enunciado,
+                content='questoes',
+                content_rowid='id'
+            );
+
+            CREATE TRIGGER IF NOT EXISTS questoes_fts_ai AFTER INSERT ON questoes BEGIN
+                INSERT INTO questoes_fts(rowid, enunciado)
+                VALUES (new.id, new.enunciado);
+            END;
+
+            CREATE TRIGGER IF NOT EXISTS questoes_fts_ad AFTER DELETE ON questoes BEGIN
+                INSERT INTO questoes_fts(questoes_fts, rowid, enunciado)
+                VALUES ('delete', old.id, old.enunciado);
+            END;
+
+            CREATE TRIGGER IF NOT EXISTS questoes_fts_au AFTER UPDATE ON questoes BEGIN
+                INSERT INTO questoes_fts(questoes_fts, rowid, enunciado)
+                VALUES ('delete', old.id, old.enunciado);
+                INSERT INTO questoes_fts(rowid, enunciado)
+                VALUES (new.id, new.enunciado);
+            END;
+        `);
+
+        // Reindexa se necessário.
+        const total = db.prepare(
+            'SELECT COUNT(*) AS n FROM questoes'
+        ).get().n;
+        const indexado = db.prepare(
+            'SELECT COUNT(*) AS n FROM questoes_fts'
+        ).get().n;
+
+        if (indexado < total) {
+            db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('rebuild');");
+        }
+    } catch (erro) {
+        // FTS5 pode não estar disponível; ignora.
+    }
+
     return databasePath;
 }
 
@@ -2795,6 +2837,38 @@ function encerrarBanco() {
     db = null;
 }
 
+function buscarQuestoesTexto(termo, limite = 50) {
+    const limpo = String(termo || '').trim();
+
+    if (!limpo) return [];
+
+    let ids = [];
+
+    try {
+        ids = db.prepare(`
+            SELECT rowid AS id
+            FROM questoes_fts
+            WHERE questoes_fts MATCH ?
+            LIMIT ?
+        `).all(limpo + '*', limite).map(linha => linha.id);
+    } catch (erro) {
+        // Fallback para LIKE.
+        ids = db.prepare(`
+            SELECT id FROM questoes
+            WHERE enunciado LIKE ?
+            LIMIT ?
+        `).all('%' + limpo + '%', limite).map(linha => linha.id);
+    }
+
+    if (ids.length === 0) return [];
+
+    const placeholders = ids.map(() => '?').join(',');
+
+    return db.prepare(`
+        SELECT * FROM questoes WHERE id IN (${placeholders})
+    `).all(...ids);
+}
+
 function normalizarDisciplinasExistentes() {
     const questoes = db.prepare(
         'SELECT id, disciplina FROM questoes'
@@ -2828,6 +2902,7 @@ module.exports = {
     obterEstatisticas,
     obterTempoMedioBanca,
     normalizarDisciplinasExistentes,
+    buscarQuestoesTexto,
     cadastrarProva,
     cadastrarArquivoProva,
     cadastrarTextoBase,

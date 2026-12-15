@@ -47,6 +47,7 @@ const {
     obterEstatisticas,
     obterTempoMedioBanca,
     normalizarDisciplinasExistentes,
+    buscarQuestoesTexto,
     importarProvaCompleta,
     obterPainelEstudo,
     listarFiltrosEstudo,
@@ -971,6 +972,10 @@ app.whenReady().then(() => {
 
     ipcMain.handle('admin:normalizar-disciplinas', () => {
         return normalizarDisciplinasExistentes();
+    });
+
+    ipcMain.handle('banco:buscar-texto', (event, termo) => {
+        return buscarQuestoesTexto(termo);
     });
 
     ipcMain.handle('estudo:painel', () => {

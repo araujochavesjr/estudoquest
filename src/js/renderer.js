@@ -27,6 +27,8 @@ const estado = {
     importadas: [],
     textosBase: new Map(),
     importacao: { caminhoPDF: null, paginasFalhas: [] },
+    buscaTexto: [],
+    buscaTextoTermo: '',
     materiais: {
         lista: [],
         atual: null,
@@ -2152,7 +2154,11 @@ function questoesFiltradasBanco() {
     const secao = $('bancoSecao').value;
     const status = $('bancoStatus').value;
 
-    let lista = estado.questoes.filter(questao => {
+    const baseLista = (busca && estado.buscaTextoTermo === busca)
+        ? estado.buscaTexto
+        : estado.questoes;
+
+    let lista = baseLista.filter(questao => {
         if (disciplina && questao.disciplina !== disciplina) return false;
         if (assunto && (questao.assunto || 'Geral') !== assunto) return false;
         if (tipo && questao.tipo !== tipo) return false;
@@ -2160,7 +2166,8 @@ function questoesFiltradasBanco() {
         if (ano && String(questao.ano || '') !== ano) return false;
         if (secao && (questao.secao || 'Sem origem') !== secao) return false;
 
-        if (busca && !questao.enunciado.toLowerCase().includes(busca)) {
+        if (busca && estado.buscaTextoTermo !== busca
+            && !questao.enunciado.toLowerCase().includes(busca)) {
             return false;
         }
 
@@ -2299,9 +2306,33 @@ function renderizarBanco() {
     $('btnCarregarMais').hidden = filtradas.length <= estado.banco.limite;
 }
 
+let buscaTextoTimer = null;
+
 $('bancoBusca').addEventListener('input', () => {
+    const termo = $('bancoBusca').value.trim();
+
     estado.banco.limite = 30;
-    renderizarBanco();
+
+    if (buscaTextoTimer) clearTimeout(buscaTextoTimer);
+
+    if (termo.length >= 3) {
+        buscaTextoTimer = setTimeout(async () => {
+            try {
+                const resultados = await API.buscarTexto(termo);
+                estado.buscaTexto = resultados || [];
+                estado.buscaTextoTermo = termo;
+            } catch (erro) {
+                estado.buscaTexto = [];
+                estado.buscaTextoTermo = '';
+            }
+
+            renderizarBanco();
+        }, 300);
+    } else {
+        estado.buscaTexto = [];
+        estado.buscaTextoTermo = '';
+        renderizarBanco();
+    }
 });
 
 const filtrosBanco = ['bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao', 'bancoStatus', 'bancoOrdenacao'];
