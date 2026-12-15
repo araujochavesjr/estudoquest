@@ -2624,6 +2624,23 @@ function renderizarBanco() {
                     seloDificuldade ? ' ' : null,
                     seloDificuldade,
                     ' ',
+                    el('span', { class: 'status-pill', text: 'dif:' },
+                        ...[1, 2, 3, 4, 5].map(n =>
+                            el('button', {
+                                class: 'botao texto',
+                                style: 'padding:0 4px;min-width:auto',
+                                text: String(n),
+                                onclick: async (e) => {
+                                    e.stopPropagation();
+                                    await API.avaliarDificuldade(questao.id, n);
+                                    if (!estado.dificuldade) estado.dificuldade = {};
+                                    const taxa = n >= 4 ? 0.2 : n >= 3 ? 0.5 : 0.8;
+                                    estado.dificuldade[questao.id] = taxa >= 0.7 ? 'facil' : taxa >= 0.4 ? 'media' : 'dificil';
+                                    renderizarBanco();
+                                }
+                            })
+                        )
+                    ),
                     el('span', {
                         class: 'status-pill',
                         text: respondida ? `resposta: ${questao.ultima_resposta}` : 'sem tentativa'
