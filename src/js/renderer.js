@@ -738,6 +738,29 @@ function renderizarTempoEstudo(lista) {
 
 $('btnContinuarEstudo').addEventListener('click', () => mostrarView('estudar'));
 
+document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+
+    const sessaoAtiva = estado.sessao && !estado.sessao.finalizada;
+    if (!sessaoAtiva) return;
+
+    const tecla = e.key.toLowerCase();
+
+    if (['a', 'b', 'c', 'd', 'e'].includes(tecla)) {
+        const idx = 'abcde'.indexOf(tecla);
+        const opcoes = document.querySelectorAll('.sessao .opcao:not(.desabilitada)');
+        if (opcoes[idx]) {
+            opcoes[idx].click();
+            e.preventDefault();
+        }
+    }
+
+    if (tecla === 'enter') {
+        const btn = document.querySelector('.sessao .botao.primario, .sessao button[data-acao="confirmar"]');
+        if (btn) { btn.click(); e.preventDefault(); }
+    }
+});
+
 $('btnExportarFicha')?.addEventListener('click', async () => {
     try {
         const diario = await API.diarioErros();
