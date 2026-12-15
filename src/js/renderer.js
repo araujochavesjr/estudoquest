@@ -381,6 +381,13 @@ function renderizarPontosFracos(itens) {
         return;
     }
 
+    const sugestao = itens[0];
+    container.append(el('p', {
+        class: 'texto-apoio',
+        text: `Sugestão: revise ${sugestao.disciplina} — ${sugestao.assunto} `
+            + `(${sugestao.aproveitamento}% de acerto).`
+    }));
+
     itens.forEach(item => {
         container.append(el('div', { class: 'linha-simples' },
             el('div', {},
