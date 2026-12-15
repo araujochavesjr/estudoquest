@@ -387,6 +387,8 @@ async function carregarPainel() {
             renderizarHeatmap(ativ);
         } catch (erro) {}
 
+        renderizarContagemProva();
+
     } catch (erro) {
         console.error('Erro ao carregar painel:', erro);
     }
@@ -685,6 +687,32 @@ function renderizarHeatmap(lista) {
         });
         container.append(celula);
     }
+}
+
+function renderizarContagemProva() {
+    const container = $('contagemProva');
+    if (!container) return;
+    container.replaceChildren();
+
+    const dataProva = localStorage.getItem('dataProva');
+    if (!dataProva) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Defina a data da prova no plano de estudo.'
+        }));
+        return;
+    }
+
+    const hoje = new Date();
+    const prova = new Date(dataProva + 'T00:00:00');
+    const dias = Math.ceil((prova - hoje) / (1000 * 60 * 60 * 24));
+
+    container.append(el('div', { class: 'linha-simples' },
+        el('div', {},
+            el('div', { class: 'titulo', text: dias >= 0 ? `${dias} dias restantes` : 'Prova passou' }),
+            el('div', { class: 'detalhe', text: `Data: ${dataProva}` })
+        )
+    ));
 }
 
 function renderizarErrosPorTipo(lista) {
