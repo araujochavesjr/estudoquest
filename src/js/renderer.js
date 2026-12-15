@@ -5152,6 +5152,14 @@ document.addEventListener('keydown', (evento) => {
 
 $('dataProva')?.addEventListener('change', atualizarPlanoProva);
 
+$('btnFocoEstudo')?.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+    } else {
+        document.exitFullscreen?.();
+    }
+});
+
 $('btnSelecionarCSV')?.addEventListener('click', async () => {
     btnSelecionarCSV.disabled = true;
     definirMensagem(mensagemImportacao, 'Aguardando seleção do arquivo...');
