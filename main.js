@@ -1,5 +1,5 @@
 
-const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, Notification } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -1441,6 +1441,18 @@ app.whenReady().then(() => {
     });
 
     criarJanela();
+
+    try {
+        const painel = obterPainelEstudo();
+        const pendentes = painel?.revisoes?.hoje || 0;
+
+        if (pendentes > 0 && Notification.isSupported()) {
+            new Notification({
+                title: 'EstudoQuest',
+                body: `Você tem ${pendentes} revisão(ões) pendente(s) hoje.`
+            }).show();
+        }
+    } catch (erro) {}
 
     ipcMain.handle('arquivo:abrir', async (event, nomeOuCaminho) => {
         if (typeof nomeOuCaminho !== 'string' || !nomeOuCaminho.trim()) {
