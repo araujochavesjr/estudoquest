@@ -3126,7 +3126,7 @@ def _extrair_pdf(caminho, paginas=None):
     return textos, textos_simples, imagens_por_numero
 
 
-def importar_pdf(caminho, paginas=None):
+def importar_pdf(caminho, paginas=None, forcar_ocr=False):
     caminho = Path(caminho)
 
     if not caminho.exists():
@@ -3140,6 +3140,15 @@ def importar_pdf(caminho, paginas=None):
             caminho, paginas
         )
         textos = remover_paginas_de_instrucoes(textos)
+
+        if forcar_ocr and ocr_disponivel():
+            try:
+                textos_ocr = extrair_textos_ocr(caminho)
+                if textos_ocr and any(t.strip() for t in textos_ocr):
+                    textos = textos_ocr
+                    textos_simples = textos_ocr
+            except Exception:
+                pass
     else:
         # Arquivo de texto ou de documento: uma "pagina" com o texto
         # inteiro. Não há imagens nem colunas nesta leitura.
@@ -3405,6 +3414,12 @@ def main():
         help="Lista de paginas (1-based) separadas por virgula, para reprocessar"
     )
 
+    parser.add_argument(
+        "--forcar-ocr",
+        action="store_true",
+        help="Forca OCR em todas as paginas"
+    )
+
     args = parser.parse_args()
 
     paginas = None
@@ -3412,7 +3427,11 @@ def main():
         paginas = [int(p.strip()) for p in args.paginas.split(",") if p.strip()]
 
     try:
-        resultado = importar_pdf(args.pdf, paginas=paginas)
+        resultado = importar_pdf(
+            args.pdf,
+            paginas=paginas,
+            forcar_ocr=args.forcar_ocr
+        )
     except Exception as erro:
         print(json.dumps({"erro": str(erro)}, ensure_ascii=False))
         raise SystemExit(1)
