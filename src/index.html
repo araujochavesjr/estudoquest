@@ -188,6 +188,23 @@
 
             <article class="cartao">
                 <div class="cartao-cabecalho">
+                    <h2>Diário de erros</h2>
+                </div>
+                <div id="diarioErros" class="lista-desempenho"></div>
+                <button type="button" class="botao secundario" id="btnExportarFicha">
+                    Exportar ficha de estudo (PDF)
+                </button>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Atividade (90 dias)</h2>
+                </div>
+                <div id="heatmapAtividade" style="display:flex;flex-wrap:wrap;gap:3px"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
                     <h2>Sessões recentes</h2>
                 </div>
                 <div id="sessoesRecentes"></div>
@@ -300,8 +317,10 @@
                     </div>
                     <div class="sessao-acoes">
                         <span class="cronometro" id="estudoTimer">00:00</span>
+                        <span class="cronometro" id="pomodoroTimer" hidden>25:00</span>
                         <button type="button" class="botao texto" id="btnFocoEstudo">Foco</button>
                         <button type="button" class="botao texto" id="btnProvaReal">Prova real</button>
+                        <button type="button" class="botao texto" id="btnPomodoro">Pomodoro</button>
                         <button type="button" class="botao texto" id="btnEncerrarEstudo">
                             Encerrar sessão
                         </button>

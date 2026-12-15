@@ -377,6 +377,16 @@ async function carregarPainel() {
             renderizarErrosPorTipo(erros);
         } catch (erro) {}
 
+        try {
+            const diario = await API.diarioErros();
+            renderizarDiarioErros(diario);
+        } catch (erro) {}
+
+        try {
+            const ativ = await API.atividadeDiaria();
+            renderizarHeatmap(ativ);
+        } catch (erro) {}
+
     } catch (erro) {
         console.error('Erro ao carregar painel:', erro);
     }
@@ -622,6 +632,61 @@ function renderizarSessoes(sessoes) {
     });
 }
 
+function renderizarDiarioErros(lista) {
+    const container = $('diarioErros');
+    if (!container) return;
+    container.replaceChildren();
+
+    if (!lista || lista.length === 0) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Nenhum erro registrado ainda.'
+        }));
+        return;
+    }
+
+    const agrupado = {};
+    lista.forEach(q => {
+        const chave = `${q.disciplina} — ${q.assunto}`;
+        if (!agrupado[chave]) agrupado[chave] = 0;
+        agrupado[chave]++;
+    });
+
+    Object.entries(agrupado).forEach(([chave, total]) => {
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', {},
+                el('div', { class: 'titulo', text: chave }),
+                el('div', { class: 'detalhe', text: `${total} erro(s)` })
+            )
+        ));
+    });
+}
+
+function renderizarHeatmap(lista) {
+    const container = $('heatmapAtividade');
+    if (!container) return;
+    container.replaceChildren();
+
+    const mapa = {};
+    (lista || []).forEach(i => { mapa[i.dia] = i.total; });
+
+    const hoje = new Date();
+    for (let i = 89; i >= 0; i--) {
+        const d = new Date(hoje);
+        d.setDate(d.getDate() - i);
+        const iso = d.toISOString().slice(0, 10);
+        const total = mapa[iso] || 0;
+        const intensidade = total === 0 ? 0
+            : total < 5 ? 1 : total < 15 ? 2 : 3;
+        const cores = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e'];
+        const celula = el('div', {
+            title: `${iso}: ${total} questões`,
+            style: `width:12px;height:12px;border-radius:2px;background:${cores[intensidade]}`
+        });
+        container.append(celula);
+    }
+}
+
 function renderizarErrosPorTipo(lista) {
     const container = $('errosPorTipo');
     if (!container) return;
@@ -673,6 +738,33 @@ function renderizarTempoEstudo(lista) {
 
 $('btnContinuarEstudo').addEventListener('click', () => mostrarView('estudar'));
 
+$('btnExportarFicha')?.addEventListener('click', async () => {
+    try {
+        const diario = await API.diarioErros();
+        const grupos = {};
+        (diario || []).forEach(q => {
+            const chave = `${q.disciplina} — ${q.assunto}`;
+            if (!grupos[chave]) grupos[chave] = 0;
+            grupos[chave]++;
+        });
+
+        const linhas = Object.entries(grupos)
+            .sort((a, b) => b[1] - a[1])
+            .map(([chave, total]) => `<li>${chave}: ${total} erro(s)</li>`)
+            .join('');
+
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Ficha</title></head><body>
+            <h1>Ficha de estudo — pontos fracos</h1>
+            <ul>${linhas}</ul>
+        </body></html>`;
+
+        const ok = await API.exportarPDF(html);
+        if (ok) alert('Ficha exportada.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
+
 $('btnRevisarHoje').addEventListener('click', () => {
     mostrarView('revisoes');
     iniciarRevisao();
@@ -685,6 +777,20 @@ $('btnRevisarHoje').addEventListener('click', () => {
 
 async function carregarQuestoes() {
     estado.questoes = await API.listar();
+
+    try {
+        const difs = await API.dificuldadeQuestoes();
+        estado.dificuldade = {};
+        difs.forEach(d => {
+            const taxa = d.total > 0 ? d.acertos / d.total : 1;
+            estado.dificuldade[d.questao_id] = taxa >= 0.7
+                ? 'facil'
+                : taxa >= 0.4 ? 'media' : 'dificil';
+        });
+    } catch (erro) {
+        estado.dificuldade = {};
+    }
+
     $('sidebarResumo').textContent =
         `${estado.questoes.length} questões no banco`;
     preencherAssuntosBanco();
@@ -1125,6 +1231,27 @@ function exibirRetornoEstudo(questao, resposta) {
                         : '')
             })
             : null,
+        el('button', {
+            class: 'botao texto',
+            text: 'Questões parecidas',
+            onclick: async () => {
+                try {
+                    const parecidas = await API.maisParecidas(questao.id);
+                    if (!parecidas || parecidas.length === 0) {
+                        alert('Nenhuma questão parecida encontrada.');
+                        return;
+                    }
+                    const dados = await API.iniciarSessao({
+                        tipo: 'estudo',
+                        questaoIds: parecidas.map(q => q.id)
+                    });
+                    mostrarView('estudar');
+                    abrirSessaoEstudo(dados);
+                } catch (erro) {
+                    alert(erro.message);
+                }
+            }
+        }),
         !resposta.correta
             ? el('div', { class: 'campo', style: 'margin-top:8px' },
                 el('label', { text: 'Tipo de erro' }),
@@ -2374,6 +2501,14 @@ function renderizarBanco() {
             });
         }
 
+        const dificuldade = estado.dificuldade?.[questao.id];
+        const seloDificuldade = dificuldade
+            ? el('span', {
+                class: `status-pill ${dificuldade === 'facil' ? 'acerto' : dificuldade === 'dificil' ? 'erro' : ''}`,
+                text: dificuldade
+            })
+            : null;
+
         const alternativas = el('div', { class: 'alternativas' });
 
         const altsExibir = questao.tipo === 'certo_errado'
@@ -2415,6 +2550,8 @@ function renderizarBanco() {
                 el('span', { text: `${questao.disciplina} — ${questao.assunto || 'Geral'}` }),
                 el('span', {},
                     selo,
+                    seloDificuldade ? ' ' : null,
+                    seloDificuldade,
                     ' ',
                     el('span', {
                         class: 'status-pill',
@@ -5329,6 +5466,43 @@ $('btnProvaReal')?.addEventListener('click', () => {
 if (localStorage.getItem('provaReal') === '1') {
     document.body.classList.add('prova-real');
 }
+
+let pomodoroIntervalo = null;
+let pomodoroSegundos = 25 * 60;
+let pomodoroModo = 'estudo';
+
+$('btnPomodoro')?.addEventListener('click', () => {
+    const span = $('pomodoroTimer');
+    if (pomodoroIntervalo) {
+        clearInterval(pomodoroIntervalo);
+        pomodoroIntervalo = null;
+        span.hidden = true;
+        return;
+    }
+
+    span.hidden = false;
+    pomodoroSegundos = 25 * 60;
+    pomodoroModo = 'estudo';
+
+    pomodoroIntervalo = setInterval(() => {
+        pomodoroSegundos--;
+        const m = String(Math.floor(pomodoroSegundos / 60)).padStart(2, '0');
+        const s = String(pomodoroSegundos % 60).padStart(2, '0');
+        span.textContent = `${m}:${s}`;
+
+        if (pomodoroSegundos <= 0) {
+            if (pomodoroModo === 'estudo') {
+                alert('Hora da pausa de 5 minutos!');
+                pomodoroModo = 'pausa';
+                pomodoroSegundos = 5 * 60;
+            } else {
+                alert('Pausa encerrada. Volte a estudar!');
+                pomodoroModo = 'estudo';
+                pomodoroSegundos = 25 * 60;
+            }
+        }
+    }, 1000);
+});
 
 $('btnFocoEstudo')?.addEventListener('click', () => {
     if (!document.fullscreenElement) {

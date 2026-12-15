@@ -2972,6 +2972,29 @@ function classificarErro(questaoId, tipoErro) {
     return true;
 }
 
+function obterAtividadeDiaria(dias = 90) {
+    return db.prepare(`
+        SELECT
+            date(respondida_em, 'localtime') AS dia,
+            COUNT(*) AS total
+        FROM tentativas
+        WHERE respondida_em >= datetime('now', '-${Number(dias)} days')
+        GROUP BY date(respondida_em, 'localtime')
+        ORDER BY dia
+    `).all();
+}
+
+function obterDificuldadeQuestoes() {
+    return db.prepare(`
+        SELECT
+            questao_id,
+            COUNT(*) AS total,
+            SUM(correta) AS acertos
+        FROM tentativas
+        GROUP BY questao_id
+    `).all();
+}
+
 function obterErrosPorTipo() {
     return db.prepare(`
         SELECT
@@ -3034,6 +3057,8 @@ module.exports = {
     exportarQuestoesParaCSV,
     obterTempoEstudo,
     obterErrosPorTipo,
+    obterDificuldadeQuestoes,
+    obterAtividadeDiaria,
     classificarErro,
     cadastrarProva,
     cadastrarArquivoProva,

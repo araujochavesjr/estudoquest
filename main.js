@@ -51,6 +51,8 @@ const {
     exportarQuestoesParaCSV,
     obterTempoEstudo,
     obterErrosPorTipo,
+    obterDificuldadeQuestoes,
+    obterAtividadeDiaria,
     classificarErro,
     importarProvaCompleta,
     obterPainelEstudo,
@@ -1140,6 +1142,37 @@ app.whenReady().then(() => {
         return cacheSemantico;
     }
 
+    ipcMain.handle('banco:mais-parecidas', (event, id) => {
+        const { docs } = obterCacheSemantico();
+        const alvo = docs.find(d => d.id === id);
+        if (!alvo) return [];
+
+        const resultados = docs
+            .filter(d => d.id !== id)
+            .map(d => {
+                let dot = 0; let na = 0; let nb = 0;
+                const termos = new Set([
+                    ...Object.keys(alvo.vec),
+                    ...Object.keys(d.vec)
+                ]);
+                termos.forEach(t => {
+                    const a = alvo.vec[t] || 0;
+                    const b = d.vec[t] || 0;
+                    dot += a * b; na += a * a; nb += b * b;
+                });
+                const sim = (na && nb) ? dot / (Math.sqrt(na) * Math.sqrt(nb)) : 0;
+                return { id: d.id, similaridade: sim };
+            });
+
+        resultados.sort((a, b) => b.similaridade - a.similaridade);
+        const top = resultados.slice(0, 5).map(r => r.id);
+        if (top.length === 0) return [];
+        const placeholders = top.map(() => '?').join(',');
+        return db.prepare(
+            `SELECT * FROM questoes WHERE id IN (${placeholders})`
+        ).all(...top);
+    });
+
     ipcMain.handle('banco:busca-semantica', (event, consulta) => {
         const { docs, idf } = obterCacheSemantico();
         const tokens = tokenizarSemantico(consulta);
@@ -1229,6 +1262,14 @@ app.whenReady().then(() => {
 
     ipcMain.handle('estatisticas:erros-por-tipo', () => {
         return obterErrosPorTipo();
+    });
+
+    ipcMain.handle('estatisticas:dificuldade', () => {
+        return obterDificuldadeQuestoes();
+    });
+
+    ipcMain.handle('estatisticas:atividade', () => {
+        return obterAtividadeDiaria(90);
     });
 
     ipcMain.handle('estudo:classificar-erro', (event, questaoId, tipoErro) => {
@@ -1617,6 +1658,10 @@ app.whenReady().then(() => {
         initializeDatabase(userDataPath);
 
         return true;
+    });
+
+    ipcMain.handle('estudo:diario-erros', () => {
+        return listarQuestoesComErro(100);
     });
 
     ipcMain.handle('estudo:exportar-erros', async () => {

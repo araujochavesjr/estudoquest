@@ -44,6 +44,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     buscaSemantica: (consulta) =>
         ipcRenderer.invoke('banco:busca-semantica', consulta),
 
+    maisParecidas: (id) =>
+        ipcRenderer.invoke('banco:mais-parecidas', id),
+
     exportarSelecionadas: (ids) =>
         ipcRenderer.invoke('banco:exportar-selecionadas', ids),
 
@@ -55,6 +58,12 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
 
     errosPorTipo: () =>
         ipcRenderer.invoke('estatisticas:erros-por-tipo'),
+
+    dificuldadeQuestoes: () =>
+        ipcRenderer.invoke('estatisticas:dificuldade'),
+
+    atividadeDiaria: () =>
+        ipcRenderer.invoke('estatisticas:atividade'),
 
     classificarErro: (questaoId, tipoErro) =>
         ipcRenderer.invoke('estudo:classificar-erro', questaoId, tipoErro),
@@ -145,6 +154,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
 
     exportarErros: () =>
         ipcRenderer.invoke('estudo:exportar-erros'),
+
+    diarioErros: () =>
+        ipcRenderer.invoke('estudo:diario-erros'),
 
     statusSenhaAdmin: () =>
         ipcRenderer.invoke('admin:senha-status'),
