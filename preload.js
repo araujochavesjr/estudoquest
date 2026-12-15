@@ -28,6 +28,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     tempoMedioBanca: (banca) =>
         ipcRenderer.invoke('estatisticas:tempo-medio-banca', banca),
 
+    normalizarDisciplinas: () =>
+        ipcRenderer.invoke('admin:normalizar-disciplinas'),
+
     selecionarPDF: () =>
         ipcRenderer.invoke('importacao:selecionar-pdf'),
 

@@ -46,6 +46,7 @@ const {
     responderQuestao,
     obterEstatisticas,
     obterTempoMedioBanca,
+    normalizarDisciplinasExistentes,
     importarProvaCompleta,
     obterPainelEstudo,
     listarFiltrosEstudo,
@@ -966,6 +967,10 @@ app.whenReady().then(() => {
 
     ipcMain.handle('estatisticas:tempo-medio-banca', (event, banca) => {
         return obterTempoMedioBanca(banca);
+    });
+
+    ipcMain.handle('admin:normalizar-disciplinas', () => {
+        return normalizarDisciplinasExistentes();
     });
 
     ipcMain.handle('estudo:painel', () => {

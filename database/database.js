@@ -9,6 +9,38 @@ let db;
 // INICIALIZAÇÃO DO BANCO DE DADOS
 // ======================================================
 
+const VARIANTE_DISCIPLINA = {
+    'portugues': 'Língua Portuguesa',
+    'lingua portuguesa': 'Língua Portuguesa',
+    'portugues e literatura': 'Língua Portuguesa',
+    'matematica': 'Matemática',
+    'mat': 'Matemática',
+    'conhecimentos gerais': 'Conhecimentos Gerais',
+    'conh gerais': 'Conhecimentos Gerais',
+    'direito constitucional': 'Direito Constitucional',
+    'dir constitucional': 'Direito Constitucional',
+    'informatica': 'Informática',
+    'ti': 'Informática',
+    'raciocinio logico': 'Raciocínio Lógico',
+    'rl': 'Raciocínio Lógico'
+};
+
+function normalizarDisciplina(nome) {
+    if (typeof nome !== 'string') return nome;
+
+    const limpo = nome.trim().replace(/\s+/g, ' ');
+
+    if (!limpo) return limpo;
+
+    const chave = limpo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    if (VARIANTE_DISCIPLINA[chave]) {
+        return VARIANTE_DISCIPLINA[chave];
+    }
+
+    return limpo;
+}
+
 function initializeDatabase(userDataPath) {
     const databaseFolder = path.join(userDataPath, 'database');
 
@@ -530,7 +562,7 @@ function cadastrarQuestao(dados) {
     const transacao = db.transaction(() => {
 
         const resultado = inserir.run(
-            dados.disciplina,
+            normalizarDisciplina(dados.disciplina),
             dados.assunto || '',
             dados.enunciado,
             dados.gabarito ?? null,
@@ -2763,6 +2795,30 @@ function encerrarBanco() {
     db = null;
 }
 
+function normalizarDisciplinasExistentes() {
+    const questoes = db.prepare(
+        'SELECT id, disciplina FROM questoes'
+    ).all();
+
+    const atualizar = db.prepare(
+        'UPDATE questoes SET disciplina = ? WHERE id = ?'
+    );
+
+    const transacao = db.transaction(() => {
+        questoes.forEach(item => {
+            const novo = normalizarDisciplina(item.disciplina);
+
+            if (novo !== item.disciplina) {
+                atualizar.run(novo, item.id);
+            }
+        });
+    });
+
+    transacao();
+
+    return true;
+}
+
 module.exports = {
     initializeDatabase,
     listarQuestoes,
@@ -2771,6 +2827,7 @@ module.exports = {
     responderQuestao,
     obterEstatisticas,
     obterTempoMedioBanca,
+    normalizarDisciplinasExistentes,
     cadastrarProva,
     cadastrarArquivoProva,
     cadastrarTextoBase,
@@ -2834,7 +2891,7 @@ function atualizarQuestao(id, dados) {
                 imagens = ?
             WHERE id = ?
         `).run(
-            dados.disciplina,
+            normalizarDisciplina(dados.disciplina),
             dados.assunto || '',
             dados.enunciado,
             dados.gabarito ?? null,

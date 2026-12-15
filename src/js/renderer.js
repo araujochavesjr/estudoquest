@@ -5073,6 +5073,20 @@ $('btnRestaurarBackup')?.addEventListener('click', async () => {
     }
 });
 
+$('btnNormalizarDisciplinas')?.addEventListener('click', async () => {
+    try {
+        await API.normalizarDisciplinas();
+        definirMensagem(
+            $('adminNormalizarMensagem'),
+            'Disciplinas padronizadas.',
+            'sucesso'
+        );
+        await recarregarTudo();
+    } catch (erro) {
+        definirMensagem($('adminNormalizarMensagem'), erro.message, 'erro');
+    }
+});
+
 $('btnExportarBanco')?.addEventListener('click', async () => {
     try {
         const ok = await API.exportarBanco();
