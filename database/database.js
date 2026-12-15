@@ -3017,6 +3017,18 @@ function atualizarTagsQuestao(id, tags) {
     return true;
 }
 
+function obterQuestoesPorIds(ids) {
+    if (!ids || ids.length === 0) return [];
+    const placeholders = ids.map(() => '?').join(',');
+    return db.prepare(
+        `SELECT * FROM questoes WHERE id IN (${placeholders})`
+    ).all(...ids);
+}
+
+function listarQuestoesParaSemantica() {
+    return db.prepare('SELECT id, enunciado FROM questoes').all();
+}
+
 function obterDificuldadeQuestoes() {
     return db.prepare(`
         SELECT
@@ -3091,6 +3103,8 @@ module.exports = {
     obterTempoEstudo,
     obterErrosPorTipo,
     obterDificuldadeQuestoes,
+    listarQuestoesParaSemantica,
+    obterQuestoesPorIds,
     atualizarTagsQuestao,
     avaliarDificuldadeQuestao,
     obterAtividadeDiaria,

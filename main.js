@@ -52,6 +52,8 @@ const {
     obterTempoEstudo,
     obterErrosPorTipo,
     obterDificuldadeQuestoes,
+    listarQuestoesParaSemantica,
+    obterQuestoesPorIds,
     atualizarTagsQuestao,
     avaliarDificuldadeQuestao,
     obterAtividadeDiaria,
@@ -1104,9 +1106,7 @@ app.whenReady().then(() => {
     function obterCacheSemantico() {
         if (cacheSemantico) return cacheSemantico;
 
-        const questoes = db.prepare(
-            'SELECT id, enunciado FROM questoes'
-        ).all();
+        const questoes = listarQuestoesParaSemantica();
 
         const docs = questoes.map(q => {
             const tokens = tokenizarSemantico(q.enunciado);
@@ -1169,10 +1169,7 @@ app.whenReady().then(() => {
         resultados.sort((a, b) => b.similaridade - a.similaridade);
         const top = resultados.slice(0, 5).map(r => r.id);
         if (top.length === 0) return [];
-        const placeholders = top.map(() => '?').join(',');
-        return db.prepare(
-            `SELECT * FROM questoes WHERE id IN (${placeholders})`
-        ).all(...top);
+        return obterQuestoesPorIds(top);
     });
 
     ipcMain.handle('banco:busca-semantica', (event, consulta) => {
@@ -1218,13 +1215,10 @@ app.whenReady().then(() => {
         resultados.sort((a, b) => b.similaridade - a.similaridade);
 
         const top = resultados.slice(0, 20).map(r => r.id);
-        const placeholders = top.map(() => '?').join(',');
 
         if (top.length === 0) return [];
 
-        return db.prepare(
-            `SELECT * FROM questoes WHERE id IN (${placeholders})`
-        ).all(...top);
+        return obterQuestoesPorIds(top);
     });
 
     ipcMain.handle('simulado:exportar-pdf', async (event, html) => {
