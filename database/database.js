@@ -2984,6 +2984,11 @@ function obterAtividadeDiaria(dias = 90) {
     `).all();
 }
 
+function atualizarTagsQuestao(id, tags) {
+    db.prepare('UPDATE questoes SET tags = ? WHERE id = ?').run(tags, id);
+    return true;
+}
+
 function obterDificuldadeQuestoes() {
     return db.prepare(`
         SELECT
@@ -3058,6 +3063,7 @@ module.exports = {
     obterTempoEstudo,
     obterErrosPorTipo,
     obterDificuldadeQuestoes,
+    atualizarTagsQuestao,
     obterAtividadeDiaria,
     classificarErro,
     cadastrarProva,

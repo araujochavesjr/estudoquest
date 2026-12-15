@@ -5593,6 +5593,54 @@ $('btnNormalizarDisciplinas')?.addEventListener('click', async () => {
     }
 });
 
+$('btnGerarTags')?.addEventListener('click', async () => {
+    const stop = new Set([
+        'a', 'o', 'e', 'de', 'da', 'do', 'das', 'dos', 'em', 'no', 'na',
+        'nos', 'nas', 'para', 'por', 'com', 'sem', 'que', 'qual', 'quais',
+        'como', 'sobre', 'entre', 'ate', 'apos', 'ante', 'perante',
+        'uma', 'um', 'umas', 'uns', 'ao', 'aos', 'pela', 'pelo',
+        'esta', 'este', 'estas', 'estes', 'essa', 'esse', 'essas', 'esses',
+        'ser', 'ter', 'estar', 'foi', 'sao', 'era', 'sua', 'seu',
+        'mais', 'menos', 'muito', 'pouco', 'todo', 'toda', 'todos',
+        'todas', 'qualquer', 'cada', 'outro', 'outra', 'outros', 'outras'
+    ]);
+
+    let processadas = 0;
+    for (const q of estado.questoes) {
+        if (q.tags) continue;
+
+        const texto = `${q.enunciado || ''} ${q.disciplina || ''} ${q.assunto || ''}`
+            .toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9\s]/g, ' ');
+
+        const contagem = {};
+        texto.split(/\s+/).forEach(p => {
+            if (p.length < 4) return;
+            if (stop.has(p)) return;
+            contagem[p] = (contagem[p] || 0) + 1;
+        });
+
+        const tags = Object.entries(contagem)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5)
+            .map(([p]) => p)
+            .join(', ');
+
+        if (tags) {
+            await API.atualizarTags(q.id, tags);
+            q.tags = tags;
+            processadas++;
+        }
+    }
+
+    definirMensagem(
+        $('adminTagsMensagem'),
+        `${processadas} questão(ões) taggeada(s).`,
+        'sucesso'
+    );
+});
+
 $('btnCriarSnapshot')?.addEventListener('click', async () => {
     try {
         await API.criarSnapshot();
