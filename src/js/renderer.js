@@ -372,6 +372,11 @@ async function carregarPainel() {
             renderizarTempoEstudo(tempo);
         } catch (erro) {}
 
+        try {
+            const erros = await API.errosPorTipo();
+            renderizarErrosPorTipo(erros);
+        } catch (erro) {}
+
     } catch (erro) {
         console.error('Erro ao carregar painel:', erro);
     }
@@ -613,6 +618,29 @@ function renderizarSessoes(sessoes) {
                     ? `${sessao.aproveitamento}%`
                     : 'sem respostas'
             })
+        ));
+    });
+}
+
+function renderizarErrosPorTipo(lista) {
+    const container = $('errosPorTipo');
+    if (!container) return;
+    container.replaceChildren();
+
+    if (!lista || lista.length === 0) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Nenhum erro classificado ainda.'
+        }));
+        return;
+    }
+
+    lista.forEach(item => {
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', {},
+                el('div', { class: 'titulo', text: item.tipo }),
+                el('div', { class: 'detalhe', text: `${item.total} erro(s)` })
+            )
         ));
     });
 }
@@ -1096,6 +1124,22 @@ function exibirRetornoEstudo(questao, resposta) {
                         ? ` (média da banca: ${resposta.tempoMedioBanca}s)`
                         : '')
             })
+            : null,
+        !resposta.correta
+            ? el('div', { class: 'campo', style: 'margin-top:8px' },
+                el('label', { text: 'Tipo de erro' }),
+                (() => {
+                    const select = el('select', {
+                        onchange: (e) => {
+                            API.classificarErro(questao.id, e.target.value);
+                        }
+                    });
+                    ['conceitual', 'calculo', 'leitura', 'atencao', 'outro'].forEach(tipo => {
+                        select.append(el('option', { value: tipo, text: tipo }));
+                    });
+                    return select;
+                })()
+            )
             : null,
         (() => {
             const flashcards = window.FLASHCARDS || [];

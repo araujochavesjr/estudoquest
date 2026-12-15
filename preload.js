@@ -43,6 +43,12 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     tempoEstudo: () =>
         ipcRenderer.invoke('estatisticas:tempo-estudo'),
 
+    errosPorTipo: () =>
+        ipcRenderer.invoke('estatisticas:erros-por-tipo'),
+
+    classificarErro: (questaoId, tipoErro) =>
+        ipcRenderer.invoke('estudo:classificar-erro', questaoId, tipoErro),
+
     exportarPDF: (html) =>
         ipcRenderer.invoke('simulado:exportar-pdf', html),
 

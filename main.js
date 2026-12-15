@@ -50,6 +50,8 @@ const {
     buscarQuestoesTexto,
     exportarQuestoesParaCSV,
     obterTempoEstudo,
+    obterErrosPorTipo,
+    classificarErro,
     importarProvaCompleta,
     obterPainelEstudo,
     listarFiltrosEstudo,
@@ -1117,6 +1119,14 @@ app.whenReady().then(() => {
 
     ipcMain.handle('estatisticas:tempo-estudo', () => {
         return obterTempoEstudo();
+    });
+
+    ipcMain.handle('estatisticas:erros-por-tipo', () => {
+        return obterErrosPorTipo();
+    });
+
+    ipcMain.handle('estudo:classificar-erro', (event, questaoId, tipoErro) => {
+        return classificarErro(questaoId, tipoErro);
     });
 
     ipcMain.handle('arquivo:salvar-texto', async (event, nome, conteudo) => {

@@ -60,6 +60,13 @@ function initializeDatabase(userDataPath) {
         // coluna já existe
     }
 
+    // Migração: tipo de erro na tentativa.
+    try {
+        db.exec('ALTER TABLE tentativas ADD COLUMN tipo_erro TEXT');
+    } catch (erro) {
+        // coluna já existe
+    }
+
     // --------------------------------------------------
     // Criação das tabelas
     // --------------------------------------------------
@@ -735,7 +742,7 @@ function verificarQuestaoExistente(dados) {
 // REGISTRO DE RESPOSTAS
 // ======================================================
 
-function responderQuestao(id, resposta) {
+function responderQuestao(id, resposta, tipoErro = null) {
     const questao = db.prepare(`
         SELECT
             id,
@@ -791,9 +798,15 @@ function responderQuestao(id, resposta) {
         INSERT INTO tentativas (
             questao_id,
             resposta,
-            correta
-        ) VALUES (?, ?, ?)
-    `).run(id, resposta, correta ? 1 : 0);
+            correta,
+            tipo_erro
+        ) VALUES (?, ?, ?, ?)
+    `).run(
+        id,
+        resposta,
+        correta ? 1 : 0,
+        tipoErro || null
+    );
 
     return {
         correta,
@@ -2113,10 +2126,19 @@ function responderSessao(dados = {}) {
         : null;
 
     const transacao = db.transaction(() => {
+        const tipoErro = typeof dados.tipoErro === 'string'
+            ? dados.tipoErro.trim()
+            : null;
+
         db.prepare(`
-            INSERT INTO tentativas (questao_id, resposta, correta)
-            VALUES (?, ?, ?)
-        `).run(questaoId, resposta, correta ? 1 : 0);
+            INSERT INTO tentativas (questao_id, resposta, correta, tipo_erro)
+            VALUES (?, ?, ?, ?)
+        `).run(
+            questaoId,
+            resposta,
+            correta ? 1 : 0,
+            tipoErro
+        );
 
         db.prepare(`
             INSERT INTO sessoes_questoes (
@@ -2935,6 +2957,33 @@ function exportarQuestoesParaCSV(ids) {
     return linhas.join('\n');
 }
 
+function classificarErro(questaoId, tipoErro) {
+    db.prepare(`
+        UPDATE tentativas
+        SET tipo_erro = ?
+        WHERE id = (
+            SELECT id FROM tentativas
+            WHERE questao_id = ?
+            ORDER BY id DESC
+            LIMIT 1
+        )
+    `).run(tipoErro, questaoId);
+
+    return true;
+}
+
+function obterErrosPorTipo() {
+    return db.prepare(`
+        SELECT
+            COALESCE(tipo_erro, 'nao_classificado') AS tipo,
+            COUNT(*) AS total
+        FROM tentativas
+        WHERE correta = 0
+        GROUP BY COALESCE(tipo_erro, 'nao_classificado')
+        ORDER BY total DESC
+    `).all();
+}
+
 function obterTempoEstudo() {
     return db.prepare(`
         SELECT
@@ -2984,6 +3033,8 @@ module.exports = {
     buscarQuestoesTexto,
     exportarQuestoesParaCSV,
     obterTempoEstudo,
+    obterErrosPorTipo,
+    classificarErro,
     cadastrarProva,
     cadastrarArquivoProva,
     cadastrarTextoBase,
