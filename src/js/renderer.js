@@ -5258,6 +5258,18 @@ $('btnExportarAnki')?.addEventListener('click', async () => {
     }
 });
 
+$('btnProvaReal')?.addEventListener('click', () => {
+    document.body.classList.toggle('prova-real');
+    localStorage.setItem(
+        'provaReal',
+        document.body.classList.contains('prova-real') ? '1' : '0'
+    );
+});
+
+if (localStorage.getItem('provaReal') === '1') {
+    document.body.classList.add('prova-real');
+}
+
 $('btnFocoEstudo')?.addEventListener('click', () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen?.();
