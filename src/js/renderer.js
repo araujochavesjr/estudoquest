@@ -1066,6 +1066,20 @@ function exibirRetornoEstudo(questao, resposta) {
                         : '')
             })
             : null,
+        (() => {
+            const flashcards = window.FLASHCARDS || [];
+            const relacionados = flashcards
+                .filter(f => f.area === questao.disciplina)
+                .map(f => f.topico);
+            const topicos = [...new Set(relacionados)].slice(0, 3);
+
+            if (topicos.length === 0) return null;
+
+            return el('p', {
+                class: 'texto-apoio',
+                text: `Flashcards relacionados: ${topicos.join(', ')}.`
+            });
+        })(),
         criarAnotacaoQuestao(questao),
         el('div', { class: 'acoes-cartao' },
             el('button', {
