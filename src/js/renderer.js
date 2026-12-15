@@ -887,22 +887,24 @@ function abrirSessaoEstudo(dados) {
     $('estudoResumo').hidden = true;
     $('estudoSessao').hidden = false;
 
-    iniciarCronometroEstudo();
     renderizarQuestaoEstudo();
 }
 
-function iniciarCronometroEstudo() {
+function iniciarCronometroQuestaoEstudo() {
     pararCronometroEstudo();
+
+    const sessao = estado.sessao;
+    if (!sessao) return;
 
     const atualizar = () => {
         if (!estado.sessao) return;
 
-        const segundos = Math.floor((Date.now() - estado.sessao.inicio) / 1000);
+        const segundos = Math.floor((Date.now() - sessao.inicioQuestao) / 1000);
         $('estudoTimer').textContent = formatarTempo(segundos);
     };
 
     atualizar();
-    estado.sessao.cronometro = setInterval(atualizar, 1000);
+    sessao.cronometro = setInterval(atualizar, 1000);
 }
 
 function pararCronometroEstudo() {
@@ -952,6 +954,8 @@ function renderizarQuestaoEstudo() {
     submissao.hidden = false;
     $('btnConfirmarEstudo').disabled = true;
     sessao.inicioQuestao = Date.now();
+
+    iniciarCronometroQuestaoEstudo();
 
     renderizarAlternativasSelecionaveis(container, questao);
 }
@@ -1048,6 +1052,15 @@ function exibirRetornoEstudo(questao, resposta) {
         }),
         textoRevisao
             ? el('p', { class: 'texto-apoio', text: textoRevisao })
+            : null,
+        (resposta.tempoSegundos != null)
+            ? el('p', {
+                class: 'texto-apoio',
+                text: `Tempo: ${resposta.tempoSegundos}s`
+                    + (resposta.tempoMedioBanca
+                        ? ` (média da banca: ${resposta.tempoMedioBanca}s)`
+                        : '')
+            })
             : null,
         criarAnotacaoQuestao(questao),
         el('div', { class: 'acoes-cartao' },
@@ -1164,11 +1177,17 @@ $('btnConfirmarEstudo').addEventListener('click', async () => {
             gabarito: resultado.gabarito ?? questao.gabarito
         });
 
+        const tempoMedioBanca = await API.tempoMedioBanca(questao.banca);
+
         exibirRetornoEstudo(questao, {
             resposta: selecionada.value,
             correta: resultado.correta,
             gabarito: resultado.gabarito ?? questao.gabarito,
-            revisao: resultado.revisao
+            revisao: resultado.revisao,
+            tempoSegundos: selecionada.value ? (sessao.inicioQuestao
+                ? Math.round((Date.now() - sessao.inicioQuestao) / 1000)
+                : null) : null,
+            tempoMedioBanca
         });
 
         carregarPainel();

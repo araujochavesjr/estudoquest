@@ -884,6 +884,18 @@ function obterEstatisticas() {
     };
 }
 
+function obterTempoMedioBanca(banca) {
+    const linha = db.prepare(`
+        SELECT AVG(sq.tempo_segundos) AS media
+        FROM sessoes_questoes sq
+        INNER JOIN questoes q ON q.id = sq.questao_id
+        WHERE q.banca = ?
+          AND sq.tempo_segundos IS NOT NULL
+    `).get(banca || '');
+
+    return linha && linha.media ? Math.round(linha.media) : null;
+}
+
 // ======================================================
 // CADASTRO DE PROVAS
 // ======================================================
@@ -2758,6 +2770,7 @@ module.exports = {
     verificarQuestaoExistente,
     responderQuestao,
     obterEstatisticas,
+    obterTempoMedioBanca,
     cadastrarProva,
     cadastrarArquivoProva,
     cadastrarTextoBase,

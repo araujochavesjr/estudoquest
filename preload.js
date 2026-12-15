@@ -19,6 +19,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     estatisticas: () =>
         ipcRenderer.invoke('estatisticas:obter'),
 
+    tempoMedioBanca: (banca) =>
+        ipcRenderer.invoke('estatisticas:tempo-medio-banca', banca),
+
     selecionarPDF: () =>
         ipcRenderer.invoke('importacao:selecionar-pdf'),
 

@@ -45,6 +45,7 @@ const {
     verificarQuestaoExistente,
     responderQuestao,
     obterEstatisticas,
+    obterTempoMedioBanca,
     importarProvaCompleta,
     obterPainelEstudo,
     listarFiltrosEstudo,
@@ -928,6 +929,10 @@ app.whenReady().then(() => {
 
     ipcMain.handle('estatisticas:obter', () => {
         return obterEstatisticas();
+    });
+
+    ipcMain.handle('estatisticas:tempo-medio-banca', (event, banca) => {
+        return obterTempoMedioBanca(banca);
     });
 
     ipcMain.handle('estudo:painel', () => {
