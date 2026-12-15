@@ -119,10 +119,12 @@
                     <div class="barra">
                         <div class="barra-preenchimento" id="metaBarra" style="width:0%"></div>
                     </div>
-                    <p class="texto-apoio">
-                        Responda 20 questões por dia para manter o ritmo.
-                        A constância vale mais do que sessões longas e esporádicas.
-                    </p>
+                    <div class="campo" style="margin-top:8px">
+                        <label for="metaDiariaInput">Meta diária (questões)</label>
+                        <input id="metaDiariaInput" type="number" min="1" max="200" step="1"
+                            value="20" style="max-width:120px">
+                    </div>
+                    <p class="texto-apoio" id="metaAviso"></p>
                 </article>
 
                 <article class="cartao">

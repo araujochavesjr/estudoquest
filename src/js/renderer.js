@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 
 const API = window.bancoQuestoes;
 
-const META_DIARIA = 20;
+let META_DIARIA = Number(localStorage.getItem('metaDiaria')) || 20;
 
 const ROTULOS_TIPO = {
     estudo: 'Estudo',
@@ -330,10 +330,20 @@ async function carregarPainel() {
         }
 
         const meta = Math.min(100, (dados.respondidasHoje / META_DIARIA) * 100);
+        const faltam = Math.max(0, META_DIARIA - dados.respondidasHoje);
 
         $('metaBarra').style.width = `${meta}%`;
         $('metaTexto').textContent =
             `${dados.respondidasHoje} / ${META_DIARIA} questões`;
+
+        const aviso = $('metaAviso');
+        if (aviso) {
+            if (faltam === 0) {
+                aviso.textContent = 'Meta do dia concluída. Parabéns!';
+            } else {
+                aviso.textContent = `Faltam ${faltam} questões hoje.`;
+            }
+        }
 
         const hora = new Date().getHours();
         const saudacao = hora < 12
@@ -3912,6 +3922,20 @@ aplicarTema(localStorage.getItem('temaEscuro') === '1');
 btnTema?.addEventListener('click', () => {
     aplicarTema(!document.body.classList.contains('tema-escuro'));
 });
+
+const metaDiariaInput = $('metaDiariaInput');
+if (metaDiariaInput) {
+    metaDiariaInput.value = META_DIARIA;
+    metaDiariaInput.addEventListener('change', () => {
+        const valor = Number(metaDiariaInput.value);
+
+        if (Number.isFinite(valor) && valor > 0) {
+            META_DIARIA = valor;
+            localStorage.setItem('metaDiaria', String(valor));
+            carregarPainel();
+        }
+    });
+}
 
 btnReprocessarPaginas?.addEventListener('click', async () => {
     const caminhoPDF = estado.importacao.caminhoPDF;
