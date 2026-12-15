@@ -1167,6 +1167,58 @@ app.whenReady().then(() => {
             }));
     });
 
+    ipcMain.handle('banco:exportar', async (event) => {
+        const resultado = await dialog.showSaveDialog({
+            title: 'Exportar banco de questões',
+            defaultPath: path.join(
+                app.getPath('documents'),
+                'bancoquestoes.db'
+            ),
+            filters: [{ name: 'Banco SQLite', extensions: ['db'] }]
+        });
+
+        if (resultado.canceled || !resultado.filePath) return false;
+
+        try {
+            db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
+        } catch (erro) {}
+
+        const origem = path.join(
+            app.getPath('userData'), 'database', 'questoes.db'
+        );
+        fs.copyFileSync(origem, resultado.filePath);
+
+        return true;
+    });
+
+    ipcMain.handle('banco:importar', async (event) => {
+        const resultado = await dialog.showOpenDialog({
+            title: 'Importar banco de questões',
+            properties: ['openFile'],
+            filters: [{ name: 'Banco SQLite', extensions: ['db'] }]
+        });
+
+        if (resultado.canceled || resultado.filePaths.length === 0) {
+            return false;
+        }
+
+        const origem = resultado.filePaths[0];
+        const destino = path.join(
+            app.getPath('userData'), 'database', 'questoes.db'
+        );
+
+        try {
+            db.close();
+        } catch (erro) {}
+
+        fs.copyFileSync(origem, destino);
+
+        app.relaunch();
+        app.quit();
+
+        return true;
+    });
+
     ipcMain.handle('backup:restaurar', async (event, caminho) => {
         if (typeof caminho !== 'string' || !fs.existsSync(caminho)) {
             throw new Error('Backup inválido.');

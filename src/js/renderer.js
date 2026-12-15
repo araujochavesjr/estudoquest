@@ -5073,6 +5073,36 @@ $('btnRestaurarBackup')?.addEventListener('click', async () => {
     }
 });
 
+$('btnExportarBanco')?.addEventListener('click', async () => {
+    try {
+        const ok = await API.exportarBanco();
+        definirMensagem(
+            $('adminBancoMensagem'),
+            ok ? 'Banco exportado com sucesso.' : 'Exportação cancelada.',
+            ok ? 'sucesso' : 'erro'
+        );
+    } catch (erro) {
+        definirMensagem($('adminBancoMensagem'), erro.message, 'erro');
+    }
+});
+
+$('btnImportarBanco')?.addEventListener('click', async () => {
+    if (!confirm('Importar um banco substitui o atual. Continuar?')) {
+        return;
+    }
+
+    try {
+        const ok = await API.importarBanco();
+        if (ok) {
+            definirMensagem($('adminBancoMensagem'), 'Banco importado. Reiniciando...', 'sucesso');
+        } else {
+            definirMensagem($('adminBancoMensagem'), 'Importação cancelada.', 'erro');
+        }
+    } catch (erro) {
+        definirMensagem($('adminBancoMensagem'), erro.message, 'erro');
+    }
+});
+
 // Carga inicial dos dados ao abrir o app.
 recarregarTudo().catch(erro => console.error('Erro na inicialização:', erro));
 
