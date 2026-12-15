@@ -124,6 +124,17 @@
 
                 <article class="cartao">
                     <div class="cartao-cabecalho">
+                        <h2>Plano até a prova</h2>
+                    </div>
+                    <div class="campo">
+                        <label for="dataProva">Data da prova</label>
+                        <input type="date" id="dataProva">
+                    </div>
+                    <p class="texto-apoio" id="planoProvaTexto">Defina a data da prova para ver o plano.</p>
+                </article>
+
+                <article class="cartao">
+                    <div class="cartao-cabecalho">
                         <h2>Pontos de atenção</h2>
                     </div>
                     <div id="pontosFracos" class="lista-simples">
@@ -1026,6 +1037,13 @@
 
             <div id="adminLista" class="lista-banco"></div>
 
+            <div class="cartao" style="margin-top:16px">
+                <h3>Backups</h3>
+                <select id="adminBackupSelect" style="min-width:280px"></select>
+                <button type="button" class="botao" id="btnRestaurarBackup">Restaurar</button>
+                <p class="texto-apoio" id="adminBackupMensagem" role="status"></p>
+            </div>
+
             <div class="acoes-cartao">
                 <button type="button" class="botao secundario" id="btnAdminCarregarMais" hidden>
                     Carregar mais questões
@@ -1164,6 +1182,14 @@
                 </p>
 
                 <p class="mensagem" id="mensagemImportacao" role="status"></p>
+
+                <div id="paginasFalhasPainel" hidden style="margin-top:12px">
+                    <h3>Páginas que falharam</h3>
+                    <ul id="paginasFalhasLista" class="lista-simples"></ul>
+                    <button type="button" class="botao secundario" id="btnReprocessarPaginas">
+                        Reprocessar páginas que falharam
+                    </button>
+                </div>
             </article>
 
             <article class="cartao" id="painelPrevia" hidden>

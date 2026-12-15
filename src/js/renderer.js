@@ -26,6 +26,7 @@ const estado = {
     flashcards: { lista: [], indice: 0, virado: false, area: '', topico: '', busca: '' },
     importadas: [],
     textosBase: new Map(),
+    importacao: { caminhoPDF: null, paginasFalhas: [] },
     materiais: {
         lista: [],
         atual: null,
@@ -570,9 +571,41 @@ async function carregarFiltros() {
     preencherDisciplinasBanco();
 }
 
+function atualizarPlanoProva() {
+    const input = $('dataProva');
+    const texto = $('planoProvaTexto');
+    if (!input || !texto) return;
+
+    const salvo = localStorage.getItem('dataProva');
+    if (salvo && !input.value) input.value = salvo;
+
+    const dataStr = input.value;
+    if (!dataStr) {
+        texto.textContent = 'Defina a data da prova para ver o plano.';
+        return;
+    }
+
+    localStorage.setItem('dataProva', dataStr);
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    const prova = new Date(dataStr + 'T00:00:00');
+    const dias = Math.ceil((prova - hoje) / (1000 * 60 * 60 * 24));
+
+    if (dias < 0) {
+        texto.textContent = 'A data da prova já passou.';
+        return;
+    }
+
+    const pendentes = Number($('statPendentes')?.textContent || 0);
+    const porDia = dias > 0 ? Math.ceil(pendentes / dias) : pendentes;
+    texto.textContent = `Faltam ${dias} dia(s). Sugestão: ${porDia} questões por dia para cobrir ${pendentes} pendentes.`;
+}
+
 async function recarregarTudo() {
     await Promise.all([carregarQuestoes(), carregarFiltros()]);
     await carregarPainel();
+    atualizarPlanoProva();
 
     if (document.querySelector('.view.ativa')?.dataset.panel === 'banco') {
         renderizarBanco();
@@ -3627,6 +3660,8 @@ btnSelecionarPDF.addEventListener('click', async () => {
             return;
         }
 
+        estado.importacao.caminhoPDF = caminhoPDF;
+
         definirMensagem(mensagemImportacao, 'Processando arquivo. Aguarde...');
 
         const resultado = await API.processarPDF(caminhoPDF);
@@ -3711,11 +3746,107 @@ btnSelecionarPDF.addEventListener('click', async () => {
         renderizarListaImportadas();
         atualizarContadorSelecao();
 
+        estado.importacao.paginasFalhas = resultado.paginas_falhas || [];
+        const painelFalhas = $('paginasFalhasPainel');
+        const listaFalhas = $('paginasFalhasLista');
+
+        if (painelFalhas && listaFalhas) {
+            if (estado.importacao.paginasFalhas.length > 0) {
+                listaFalhas.innerHTML = '';
+
+                estado.importacao.paginasFalhas.forEach(falha => {
+                    const item = document.createElement('li');
+                    item.textContent = `Página ${falha.pagina}: ${falha.motivo}`;
+                    listaFalhas.appendChild(item);
+                });
+
+                painelFalhas.hidden = false;
+            } else {
+                painelFalhas.hidden = true;
+            }
+        }
+
     } catch (erro) {
         console.error(erro);
         definirMensagem(mensagemImportacao, `Erro no processamento: ${erro.message}`, 'erro');
     } finally {
         btnSelecionarPDF.disabled = false;
+    }
+});
+
+const btnReprocessarPaginas = $('btnReprocessarPaginas');
+
+btnReprocessarPaginas?.addEventListener('click', async () => {
+    const caminhoPDF = estado.importacao.caminhoPDF;
+    const paginas = (estado.importacao.paginasFalhas || []).map(
+        falha => falha.pagina
+    );
+
+    if (!caminhoPDF || paginas.length === 0) {
+        definirMensagem(
+            mensagemImportacao,
+            'Nenhuma página para reprocessar.',
+            'erro'
+        );
+        return;
+    }
+
+    btnReprocessarPaginas.disabled = true;
+    definirMensagem(mensagemImportacao, 'Reprocessando páginas...');
+
+    try {
+        const resultado = await API.processarPDF(caminhoPDF, paginas);
+
+        if (resultado.erro) {
+            throw new Error(resultado.erro);
+        }
+
+        const novas = resultado.questoes || [];
+
+        if (novas.length > 0) {
+            novas.forEach(questao => {
+                questao.selecionada = false;
+            });
+
+            estado.importadas = estado.importadas.concat(novas);
+            renderizarListaImportadas();
+            atualizarContadorSelecao();
+        }
+
+        estado.importacao.paginasFalhas = resultado.paginas_falhas || [];
+        const painelFalhas = $('paginasFalhasPainel');
+        const listaFalhas = $('paginasFalhasLista');
+
+        if (painelFalhas && listaFalhas) {
+            if (estado.importacao.paginasFalhas.length > 0) {
+                listaFalhas.innerHTML = '';
+
+                estado.importacao.paginasFalhas.forEach(falha => {
+                    const item = document.createElement('li');
+                    item.textContent = `Página ${falha.pagina}: ${falha.motivo}`;
+                    listaFalhas.appendChild(item);
+                });
+
+                painelFalhas.hidden = false;
+            } else {
+                painelFalhas.hidden = true;
+            }
+        }
+
+        definirMensagem(
+            mensagemImportacao,
+            `Reprocessamento concluído: ${novas.length} questões recuperadas.`,
+            'sucesso'
+        );
+    } catch (erro) {
+        console.error(erro);
+        definirMensagem(
+            mensagemImportacao,
+            `Erro no reprocessamento: ${erro.message}`,
+            'erro'
+        );
+    } finally {
+        btnReprocessarPaginas.disabled = false;
     }
 });
 
@@ -3842,11 +3973,31 @@ btnImportarSelecionadas.addEventListener('click', async () => {
 
 let adminEditandoId = null;
 
+async function carregarBackupsAdmin() {
+    const select = $('adminBackupSelect');
+    if (!select) return;
+
+    try {
+        const backups = await API.listarBackups();
+        select.innerHTML = '';
+
+        for (const backup of backups) {
+            const option = document.createElement('option');
+            option.value = backup.caminho;
+            option.textContent = backup.nome;
+            select.appendChild(option);
+        }
+    } catch (erro) {
+        definirMensagem($('adminBackupMensagem'), erro.message, 'erro');
+    }
+}
+
 function exibirAdminConteudo() {
     $('adminPortao').hidden = true;
     $('adminConteudo').hidden = false;
     trocarAbaAdmin(estado.admin.aba || 'questoes');
     renderizarAdmin();
+    carregarBackupsAdmin();
 }
 
 function trocarAbaAdmin(aba) {
@@ -4689,6 +4840,29 @@ document.addEventListener('keydown', (evento) => {
     if (evento.key === 'Enter' || evento.key === 'ArrowRight') {
         evento.preventDefault();
         avancarEstudo();
+    }
+});
+
+$('dataProva')?.addEventListener('change', atualizarPlanoProva);
+
+$('btnRestaurarBackup')?.addEventListener('click', async () => {
+    const caminho = $('adminBackupSelect')?.value;
+
+    if (!caminho) {
+        definirMensagem($('adminBackupMensagem'), 'Selecione um backup.', 'erro');
+        return;
+    }
+
+    if (!confirm('Restaurar este backup? O banco atual será substituído.')) {
+        return;
+    }
+
+    try {
+        await API.restaurarBackup(caminho);
+        definirMensagem($('adminBackupMensagem'), 'Backup restaurado. Recarregando...', 'sucesso');
+        await recarregarTudo();
+    } catch (erro) {
+        definirMensagem($('adminBackupMensagem'), erro.message, 'erro');
     }
 });
 

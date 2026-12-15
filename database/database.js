@@ -2679,6 +2679,20 @@ function criarBackup(caminho) {
     return db.backup(caminho.trim());
 }
 
+function encerrarBanco() {
+    if (!db) return;
+
+    try {
+        db.pragma('wal_checkpoint(TRUNCATE)');
+    } catch (erro) {}
+
+    try {
+        db.close();
+    } catch (erro) {}
+
+    db = null;
+}
+
 module.exports = {
     initializeDatabase,
     listarQuestoes,
@@ -2714,7 +2728,8 @@ module.exports = {
     substituirPaginasMaterial,
     salvarAnotacao,
     listarQuestoesComErro,
-    criarBackup
+    criarBackup,
+    encerrarBanco
 };
 
 // ======================================================

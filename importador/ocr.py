@@ -373,6 +373,142 @@ def _texto_da_pagina(pagina):
     return "\n".join(linhas_esquerda) + "\n" + "\n".join(linhas_direita)
 
 
+def normalizar_letra_ocr(letra):
+    """Corrige confusões comuns do OCR em letras de gabarito (A-E)."""
+
+    texto = str(letra or "").strip().upper()
+
+    if len(texto) != 1:
+        return texto
+
+    mapa = {
+        "I": "A",
+        "L": "A",
+        "1": "A",
+        "O": "D",
+        "0": "D",
+        "G": "C",
+    }
+
+    return mapa.get(texto, texto)
+
+
+def extrair_blocos_gabarito_ocr(caminho):
+    """Extrai blocos de gabarito de PDFs digitalizados/sem mapa Unicode.
+
+    O layout do gabarito do Cespe/PCI costuma ser uma grade: o número da
+    questão fica numa linha e a letra logo abaixo, na mesma coluna. O OCR
+    genérico lê por linha e perde o pareamento; esta função pareia por
+    proximidade vertical/horizontal.
+    """
+
+    if not ocr_disponivel():
+        return []
+
+    with tempfile.TemporaryDirectory(prefix="bancoquestoes-ocr-") as temporario:
+        total = _renderizar_paginas(caminho, temporario)
+
+        if total == 0:
+            return []
+
+        dados = _executar_ocr_windows(temporario)
+        paginas = dados.get("paginas") or []
+
+        if isinstance(paginas, dict):
+            paginas = [paginas]
+
+        paginas = sorted(
+            paginas, key=lambda item: int(item.get("pagina", 0))
+        )
+
+        blocos = []
+
+        for pagina in paginas:
+            palavras = []
+
+            for linha in pagina.get("linhas") or []:
+                for palavra in linha.get("palavras") or []:
+                    palavras.append(palavra)
+
+            usados = set()
+            pares = []
+
+            for indice, palavra in enumerate(palavras):
+                bruto = str(palavra.get("texto") or "").strip()
+                numero_texto = bruto
+
+                if bruto in ("I", "l", "|"):
+                    numero_texto = "1"
+
+                if not numero_texto.isdigit():
+                    continue
+
+                try:
+                    numero = int(numero_texto)
+                except ValueError:
+                    continue
+
+                melhor = None
+
+                for j, outra in enumerate(palavras):
+                    if j in usados or j == indice:
+                        continue
+
+                    texto_letra = str(
+                        outra.get("texto") or ""
+                    ).strip().upper()
+                    letra = normalizar_letra_ocr(texto_letra)
+
+                    if letra not in "ABCDE" and texto_letra not in (
+                        "X", "x"
+                    ):
+                        continue
+
+                    if texto_letra in ("X", "x"):
+                        letra = "X"
+
+                    try:
+                        dx = abs(
+                            float(outra.get("x0", 0))
+                            - float(palavra.get("x0", 0))
+                        )
+                        dy = float(outra.get("y0", 0)) - float(
+                            palavra.get("y0", 0)
+                        )
+                    except (TypeError, ValueError):
+                        continue
+
+                    if dx <= 35 and 15 <= dy <= 80:
+                        if melhor is None or dy < melhor[0]:
+                            melhor = (dy, j, letra)
+
+                if melhor is not None:
+                    usados.add(melhor[1])
+                    pares.append({"numero": numero, "letra": melhor[2]})
+
+            if len(pares) < 3:
+                continue
+
+            titulo = ""
+
+            for linha in pagina.get("linhas") or []:
+                texto_linha = str(linha.get("texto") or "")
+
+                if "DISCIPLINA" in texto_linha.upper() or (
+                    "GABARITO" in texto_linha.upper()
+                    and len(texto_linha) < 80
+                ):
+                    titulo = texto_linha.strip()
+                    break
+
+            if not titulo:
+                titulo = f"Gabarito - página {pagina.get('pagina')}"
+
+            blocos.append({"titulo": titulo, "respostas": pares})
+
+        return blocos
+
+
 def extrair_textos_ocr(caminho):
     """Renderiza o PDF e devolve uma lista de textos, uma por página."""
 

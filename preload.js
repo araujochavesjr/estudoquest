@@ -22,8 +22,8 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     selecionarPDF: () =>
         ipcRenderer.invoke('importacao:selecionar-pdf'),
 
-    processarPDF: (caminhoPDF) =>
-        ipcRenderer.invoke('importacao:processar-pdf', caminhoPDF),
+    processarPDF: (caminhoPDF, paginas) =>
+        ipcRenderer.invoke('importacao:processar-pdf', caminhoPDF, paginas),
 
     processarGabaritoPDF: (caminhoPDF) =>
         ipcRenderer.invoke('importacao:processar-gabarito', caminhoPDF),
@@ -107,6 +107,12 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
         ipcRenderer.invoke('admin:definir-senha', senha),
 
     verificarSenhaAdmin: (senha) =>
-        ipcRenderer.invoke('admin:verificar-senha', senha)
+        ipcRenderer.invoke('admin:verificar-senha', senha),
+
+    listarBackups: () =>
+        ipcRenderer.invoke('backup:listar'),
+
+    restaurarBackup: (caminho) =>
+        ipcRenderer.invoke('backup:restaurar', caminho)
 });
 

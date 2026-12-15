@@ -9,6 +9,34 @@ const { promisify } = require('util');
 
 const executarArquivo = promisify(execFile);
 
+function obterCaminhoPython() {
+    const raizVenv = path.join(__dirname, '.venv');
+
+    if (process.platform === 'win32') {
+        const candidato = path.join(raizVenv, 'Scripts', 'python.exe');
+
+        if (fs.existsSync(candidato)) {
+            return candidato;
+        }
+
+        return 'python';
+    }
+
+    const candidatoUnix = path.join(raizVenv, 'bin', 'python');
+
+    if (fs.existsSync(candidatoUnix)) {
+        return candidatoUnix;
+    }
+
+    const candidatoUnix3 = path.join(raizVenv, 'bin', 'python3');
+
+    if (fs.existsSync(candidatoUnix3)) {
+        return candidatoUnix3;
+    }
+
+    return 'python3';
+}
+
 const {
     initializeDatabase,
     listarQuestoes,
@@ -42,7 +70,8 @@ const {
     salvarAnotacao,
     listarQuestoesComErro,
     criarBackup,
-    substituirPaginasMaterial
+    substituirPaginasMaterial,
+    encerrarBanco
 } = require('./database/database');
 
 function arquivoSenhaAdmin() {
@@ -153,6 +182,10 @@ function formatarExportacaoErros(questoes) {
     return linhas.join('\r\n');
 }
 
+app.on('will-quit', () => {
+    try { encerrarBanco(); } catch (erro) { console.error(erro); }
+});
+
 app.whenReady().then(() => {
     initializeDatabase(app.getPath('userData'));
     fazerBackupDiario();
@@ -181,12 +214,7 @@ app.whenReady().then(() => {
     });
 
     async function executarImportadorPython(argumentos) {
-        const python = path.join(
-            __dirname,
-            '.venv',
-            'Scripts',
-            'python.exe'
-        );
+        const python = obterCaminhoPython();
 
         const script = path.join(
             __dirname,
@@ -238,12 +266,7 @@ app.whenReady().then(() => {
     }
 
     async function executarServicoMateriais(argumentos) {
-        const python = path.join(
-            __dirname,
-            '.venv',
-            'Scripts',
-            'python.exe'
-        );
+        const python = obterCaminhoPython();
 
         const script = path.join(
             __dirname,
@@ -369,10 +392,18 @@ app.whenReady().then(() => {
         return resolvido;
     }
 
-    ipcMain.handle('importacao:processar-pdf', async (event, caminhoPDF) => {
+    ipcMain.handle('importacao:processar-pdf', async (event, caminhoPDF, paginas) => {
         const caminho = validarCaminhoPDF(caminhoPDF);
+        const argumentos = [caminho];
 
-        return executarImportadorPython([caminho]);
+        if (Array.isArray(paginas) && paginas.length > 0) {
+            argumentos.push(
+                '--paginas',
+                paginas.map(numero => String(numero)).join(',')
+            );
+        }
+
+        return executarImportadorPython(argumentos);
     });
 
     ipcMain.handle('importacao:processar-gabarito', async (event, caminhoPDF) => {
@@ -1018,6 +1049,46 @@ app.whenReady().then(() => {
         } catch (erro) {
             return false;
         }
+    });
+
+    ipcMain.handle('backup:listar', () => {
+        const pasta = path.join(app.getPath('userData'), 'backups');
+
+        if (!fs.existsSync(pasta)) return [];
+
+        return fs.readdirSync(pasta)
+            .filter(arquivo => arquivo.endsWith('.db'))
+            .sort()
+            .reverse()
+            .map(arquivo => ({
+                nome: arquivo,
+                caminho: path.join(pasta, arquivo),
+                tamanho: fs.statSync(path.join(pasta, arquivo)).size
+            }));
+    });
+
+    ipcMain.handle('backup:restaurar', async (event, caminho) => {
+        if (typeof caminho !== 'string' || !fs.existsSync(caminho)) {
+            throw new Error('Backup inválido.');
+        }
+
+        const userDataPath = app.getPath('userData');
+        const banco = path.join(userDataPath, 'database', 'questoes.db');
+
+        encerrarBanco();
+
+        try {
+            fs.rmSync(banco + '-wal', { force: true });
+            fs.rmSync(banco + '-shm', { force: true });
+            fs.copyFileSync(caminho, banco);
+        } catch (erro) {
+            initializeDatabase(userDataPath);
+            throw erro;
+        }
+
+        initializeDatabase(userDataPath);
+
+        return true;
     });
 
     ipcMain.handle('estudo:exportar-erros', async () => {

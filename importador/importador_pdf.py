@@ -9,9 +9,17 @@ import pdfplumber
 from PIL import Image
 
 try:
-    from ocr import extrair_textos_ocr, ocr_disponivel
+    from ocr import (
+        extrair_textos_ocr,
+        extrair_blocos_gabarito_ocr,
+        ocr_disponivel,
+    )
 except ImportError:  # importação como pacote (importador.importador_pdf)
-    from .ocr import extrair_textos_ocr, ocr_disponivel
+    from .ocr import (
+        extrair_textos_ocr,
+        extrair_blocos_gabarito_ocr,
+        ocr_disponivel,
+    )
 
 
 # ========================================================
@@ -50,7 +58,7 @@ RE_QUESTAO_NUMERO = re.compile(
 # Numeração solta no começo da linha: "12 Em todas as frases..." (FGV).
 # Só é aceita em sequência, para não confundir anos, tabelas e gabarito.
 RE_QUESTAO_NUMERO_SIMPLES = re.compile(
-    r"^(\d{1,3})\s+([„“”']?[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ].*)$"
+    r"^(\d{1,3})\s+(.+)$"
 )
 
 # Alternativa no início da linha: "(A) ..." ou "A) ...".
@@ -91,8 +99,28 @@ RE_TITULO_GABARITO = re.compile(
 
 RESPOSTAS_ANULADAS = {"anulada", "anulado", "nula", "nulo", "x"}
 
+
+def normalizar_letra_ocr(letra):
+    """Corrige confusões comuns do OCR em letras de gabarito (A-E)."""
+
+    texto = str(letra or "").strip().upper()
+
+    if len(texto) != 1:
+        return texto
+
+    mapa = {
+        "I": "A",
+        "L": "A",
+        "1": "A",
+        "O": "D",
+        "0": "D",
+        "G": "C",
+    }
+
+    return mapa.get(texto, texto)
+
 RE_PARES_GABARITO = re.compile(
-    r"(\d{1,4})\s*[-–—:.)]?\s*([A-E]|anulada|nula|x)\b",
+    r"(\d{1,4})\s*[-–—:.)]?\s*([A-EILOG]|anulada|nula|x)\b",
     re.IGNORECASE
 )
 
@@ -363,7 +391,7 @@ def avaliar_divisao_palavras(palavras, posicao):
     )
     direita = len(palavras) - esquerda
 
-    if esquerda < len(palavras) * 0.2 or direita < len(palavras) * 0.2:
+    if esquerda < 5 or direita < 5:
         return False
 
     return True
@@ -372,13 +400,59 @@ def avaliar_divisao_palavras(palavras, posicao):
 def encontrar_divisao_colunas(pagina, linhas, palavras):
     """Retorna o x da calha entre as colunas, se houver duas colunas."""
 
+    # Cabeçalho e rodapé ocupam a largura toda e atrapalham a detecção:
+    # trabalhamos só com o corpo da página.
+    corpo_palavras = [
+        palavra for palavra in palavras
+        if pagina.height * 0.08 <= palavra.get("top", 0) <= pagina.height * 0.92
+    ]
+
+    if len(corpo_palavras) < 40:
+        return None
+
     if len(palavras) < 40:
         return None
 
     largura = pagina.width
     meio = largura / 2
 
+    palavras = corpo_palavras
+    linhas = [
+        grupo for grupo in linhas
+        if grupo and any(
+            pagina.height * 0.08 <= palavra.get("top", 0)
+            <= pagina.height * 0.92
+            for palavra in grupo
+        )
+    ]
+
     faixa = faixa_vazia_central(palavras, largura, pagina.height)
+
+    # Prefere a calha que contém o meio da página, quando ela estiver vazia:
+    # evita escolher uma lacuna interna de uma coluna larga.
+    meio_int = int(largura / 2)
+    bins = int(largura) + 1
+    contagem = [0] * bins
+    corpo = [
+        palavra for palavra in palavras
+        if pagina.height * 0.08 <= palavra.get("top", 0)
+        <= pagina.height * 0.92
+    ]
+
+    for palavra in corpo:
+        inicio = max(0, int(palavra["x0"]))
+        fim = min(bins - 1, int(palavra["x1"]))
+
+        for x in range(inicio, fim + 1):
+            contagem[x] += 1
+
+    tolerancia = max(2, int(len(corpo) * 0.015))
+
+    if meio_int >= 0 and meio_int < bins and contagem[meio_int] <= tolerancia:
+        posicao = float(meio_int)
+
+        if avaliar_divisao_palavras(palavras, posicao):
+            return posicao
 
     if faixa:
         posicao = (faixa[0] + faixa[1]) / 2
@@ -1100,9 +1174,13 @@ def detectar_questao(linha, proximo_numero=None):
         numero = int(encontrado.group(1))
         resto = (encontrado.group(2) or "").strip()
 
+        # Evita tratar anos ("2013.") como número de questão.
+        if not resto and numero > 200:
+            return None
+
         # Evita confundir referências como "121) e aquelas..." com
         # uma nova questão: o enunciado começa com maiúscula.
-        if not comeca_com_maiuscula(resto):
+        if resto and not comeca_com_maiuscula(resto):
             return None
 
         banca, texto = separar_banca(resto)
@@ -1732,8 +1810,12 @@ def extrair_gabarito(textos):
                 combinar()
                 continue
 
-            if re.fullmatch(r"[A-E](?:\s+[A-E])+", limpa):
-                respostas_pendentes[:] = limpa.split()
+            limpa_normalizada = " ".join(
+                normalizar_letra_ocr(t) for t in limpa.split()
+            )
+
+            if re.fullmatch(r"[A-E](?:\s+[A-E])+", limpa_normalizada):
+                respostas_pendentes[:] = limpa_normalizada.split()
                 combinar()
                 continue
 
@@ -1768,7 +1850,7 @@ def pares_da_linha(linha):
         return None
 
     return [
-        (int(item.group(1)), item.group(2).upper())
+        (int(item.group(1)), normalizar_letra_ocr(item.group(2)))
         for item in encontrados
         if item.group(2).lower() not in RESPOSTAS_ANULADAS
     ]
@@ -1783,7 +1865,7 @@ def pares_tabela_gabarito(linha_numeros, linha_letras):
     """
 
     nums = linha_numeros.split()
-    lets = linha_letras.split()
+    lets = [normalizar_letra_ocr(t) for t in linha_letras.split()]
 
     if len(nums) < 5 or len(nums) != len(lets):
         return None
@@ -1791,10 +1873,10 @@ def pares_tabela_gabarito(linha_numeros, linha_letras):
     if not all(re.fullmatch(r"\d{1,3}", t) for t in nums):
         return None
 
-    if not all(re.fullmatch(r"[A-Ea-e]", t) for t in lets):
+    if not all(re.fullmatch(r"[A-EX]", t) for t in lets):
         return None
 
-    return [(int(n), l.upper()) for n, l in zip(nums, lets)]
+    return [(int(n), l) for n, l in zip(nums, lets)]
 
 
 def eh_titulo_de_bloco(linha):
@@ -1914,7 +1996,49 @@ def importar_gabarito_pdf(caminho):
     with pdfplumber.open(caminho) as pdf:
         paginas = [pagina.extract_text() or "" for pagina in pdf.pages]
 
-    if sum(len(pagina.strip()) for pagina in paginas) < 30:
+    texto_total = "\n".join(paginas)
+
+    # PDF com fonte sem mapa Unicode: o texto vira "(cid:n)". Nesse caso
+    # tenta o OCR nativo do Windows para recuperar o gabarito.
+    precisa_ocr = (
+        sum(len(pagina.strip()) for pagina in paginas) < 30
+        or "(cid:" in texto_total
+    )
+
+    if precisa_ocr and ocr_disponivel():
+        try:
+            blocos_ocr = extrair_blocos_gabarito_ocr(caminho)
+
+            if blocos_ocr and any(
+                len(bloco.get("respostas", [])) >= 3
+                for bloco in blocos_ocr
+            ):
+                return {
+                    "arquivo": caminho.name,
+                    "total_paginas": len(paginas),
+                    "blocos": [
+                        {
+                            "titulo": bloco["titulo"] or "Gabarito",
+                            "total": len(bloco["respostas"]),
+                            "respostas": bloco["respostas"],
+                        }
+                        for bloco in blocos_ocr
+                    ],
+                }
+        except Exception:
+            pass
+
+        try:
+            paginas_ocr = extrair_textos_ocr(caminho)
+            if paginas_ocr and any(
+                str(pagina).strip() for pagina in paginas_ocr
+            ):
+                paginas = paginas_ocr
+                texto_total = "\n".join(paginas)
+        except Exception:
+            pass
+
+    if sum(len(str(pagina).strip()) for pagina in paginas) < 30:
         raise ValueError(
             "Este PDF não possui texto selecionável (provavelmente é uma "
             "digitalização)."
@@ -2963,14 +3087,27 @@ def ler_texto_arquivo(caminho):
 
 
 
-def _extrair_pdf(caminho):
-    """Extrai as paginas de texto, a versao simples e as imagens de um PDF."""
+def _extrair_pdf(caminho, paginas=None):
+    """Extrai as paginas de texto, a versao simples e as imagens de um PDF.
+
+    Quando `paginas` for uma lista de numeros (1-based), extrai apenas
+    essas paginas, o que permite reprocessar paginas que falharam.
+    """
     textos = []
     textos_simples = []
     imagens_por_numero = {}
 
     with pdfplumber.open(caminho) as pdf:
-        for pagina in pdf.pages:
+        paginas_alvo = (
+            [numero - 1 for numero in paginas]
+            if paginas else list(range(len(pdf.pages)))
+        )
+
+        for indice in paginas_alvo:
+            if indice < 0 or indice >= len(pdf.pages):
+                continue
+
+            pagina = pdf.pages[indice]
             # Só relê a página quando ela pode conter uma tabela de gabarito.
             texto_pagina = extrair_texto_pagina(pagina)
             texto_simples = ""
@@ -2989,14 +3126,19 @@ def _extrair_pdf(caminho):
     return textos, textos_simples, imagens_por_numero
 
 
-def importar_pdf(caminho):
+def importar_pdf(caminho, paginas=None):
     caminho = Path(caminho)
 
     if not caminho.exists():
         raise FileNotFoundError(f"Arquivo nao encontrado: {caminho}")
 
+    if paginas is not None:
+        paginas = [int(numero) for numero in paginas]
+
     if caminho.suffix.lower() == ".pdf":
-        textos, textos_simples, imagens_por_numero = _extrair_pdf(caminho)
+        textos, textos_simples, imagens_por_numero = _extrair_pdf(
+            caminho, paginas
+        )
         textos = remover_paginas_de_instrucoes(textos)
     else:
         # Arquivo de texto ou de documento: uma "pagina" com o texto
@@ -3017,14 +3159,20 @@ def importar_pdf(caminho):
     eh_pdf = caminho.suffix.lower() == ".pdf"
 
     # O OCR de numeração CID só faz sentido em PDF (precisa do pdfplumber).
+    # Só corrige se o OCR conseguiu ler o primeiro número: caso contrário
+    # a substituição criaria numeração falsa e corromperia a prova.
     if eh_pdf and marcadores_cid >= 3:
         inicio_cid = primeiro_numero_do_ocr(caminho)
-        corrigidos, trocas = substituir_numeracao_cid(
-            textos, inicio_cid or 1
-        )
 
-        if trocas:
-            textos = corrigidos
+        if inicio_cid is not None:
+            corrigidos, trocas = substituir_numeracao_cid(
+                textos, inicio_cid
+            )
+
+            if trocas:
+                textos = corrigidos
+        else:
+            marcadores_cid = 0
 
     caracteres = sum(len(texto.strip()) for texto in textos)
     total_paginas = max(1, len(textos))
@@ -3214,6 +3362,13 @@ def importar_pdf(caminho):
         if imagens:
             questao["imagens"] = imagens
 
+    paginas_falhas = [
+        {"pagina": indice + 1, "motivo": "sem texto extraido"}
+        for indice, texto in enumerate(textos)
+        if not str(texto or "").strip()
+        or len(str(texto or "").strip()) < 50
+    ]
+
     return {
         "arquivo": caminho.name,
         "total_paginas": len(textos),
@@ -3225,7 +3380,9 @@ def importar_pdf(caminho):
         "ocr": ocr_usado,
         "total_textos_base": len(textos_base),
         "textos_base": textos_base,
-        "questoes": questoes
+        "questoes": questoes,
+        "paginas_falhas": paginas_falhas,
+        "paginas_processadas": list(range(1, len(textos) + 1))
     }
 
 
@@ -3242,10 +3399,20 @@ def main():
         help="Nome do arquivo JSON de saida"
     )
 
+    parser.add_argument(
+        "--paginas",
+        default=None,
+        help="Lista de paginas (1-based) separadas por virgula, para reprocessar"
+    )
+
     args = parser.parse_args()
 
+    paginas = None
+    if args.paginas:
+        paginas = [int(p.strip()) for p in args.paginas.split(",") if p.strip()]
+
     try:
-        resultado = importar_pdf(args.pdf)
+        resultado = importar_pdf(args.pdf, paginas=paginas)
     except Exception as erro:
         print(json.dumps({"erro": str(erro)}, ensure_ascii=False))
         raise SystemExit(1)

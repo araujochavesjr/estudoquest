@@ -6,8 +6,30 @@ from importador_pdf import importar_gabarito_pdf, importar_pdf
 
 
 def main():
-    argumentos = [arg for arg in sys.argv[1:] if arg != "--gabarito"]
-    somente_gabarito = "--gabarito" in sys.argv[1:]
+    argv = sys.argv[1:]
+    somente_gabarito = "--gabarito" in argv
+
+    paginas = None
+    if "--paginas" in argv:
+        indice = argv.index("--paginas")
+        if indice + 1 < len(argv):
+            paginas = [
+                int(p.strip())
+                for p in argv[indice + 1].split(",")
+                if p.strip()
+            ]
+
+    argumentos = []
+    ignorar_proximo = False
+    for arg in argv:
+        if ignorar_proximo:
+            ignorar_proximo = False
+            continue
+        if arg in ("--gabarito", "--paginas"):
+            if arg == "--paginas":
+                ignorar_proximo = True
+            continue
+        argumentos.append(arg)
 
     if len(argumentos) != 1:
         print(
@@ -27,11 +49,10 @@ def main():
                 "O gabarito em arquivo separado só pode ser um PDF."
             )
 
-        resultado = (
-            importar_gabarito_pdf(caminho)
-            if somente_gabarito
-            else importar_pdf(caminho)
-        )
+        if somente_gabarito:
+            resultado = importar_gabarito_pdf(caminho)
+        else:
+            resultado = importar_pdf(caminho, paginas=paginas)
 
         print(
             json.dumps(
