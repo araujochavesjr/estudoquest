@@ -367,6 +367,11 @@ async function carregarPainel() {
         renderizarDesempenhoAno(estatisticas.porAno);
         renderizarSessoes(dados.sessoes);
 
+        try {
+            const tempo = await API.tempoEstudo();
+            renderizarTempoEstudo(tempo);
+        } catch (erro) {}
+
     } catch (erro) {
         console.error('Erro ao carregar painel:', erro);
     }
@@ -608,6 +613,32 @@ function renderizarSessoes(sessoes) {
                     ? `${sessao.aproveitamento}%`
                     : 'sem respostas'
             })
+        ));
+    });
+}
+
+function renderizarTempoEstudo(lista) {
+    const container = $('tempoEstudo');
+    if (!container) return;
+    container.replaceChildren();
+
+    if (!lista || lista.length === 0) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Nenhum tempo registrado ainda.'
+        }));
+        return;
+    }
+
+    lista.forEach(item => {
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', {},
+                el('div', { class: 'titulo', text: item.dia }),
+                el('div', {
+                    class: 'detalhe',
+                    text: formatarTempo(item.segundos || 0)
+                })
+            )
         ));
     });
 }

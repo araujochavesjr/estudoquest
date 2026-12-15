@@ -49,6 +49,7 @@ const {
     normalizarDisciplinasExistentes,
     buscarQuestoesTexto,
     exportarQuestoesParaCSV,
+    obterTempoEstudo,
     importarProvaCompleta,
     obterPainelEstudo,
     listarFiltrosEstudo,
@@ -1112,6 +1113,10 @@ app.whenReady().then(() => {
         janela.close();
 
         return true;
+    });
+
+    ipcMain.handle('estatisticas:tempo-estudo', () => {
+        return obterTempoEstudo();
     });
 
     ipcMain.handle('banco:exportar-selecionadas', async (event, ids) => {

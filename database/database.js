@@ -2920,6 +2920,19 @@ function exportarQuestoesParaCSV(ids) {
     return linhas.join('\n');
 }
 
+function obterTempoEstudo() {
+    return db.prepare(`
+        SELECT
+            date(iniciada_em, 'localtime') AS dia,
+            COALESCE(SUM(duracao_segundos), 0) AS segundos
+        FROM sessoes
+        WHERE finalizada_em IS NOT NULL
+          AND iniciada_em >= datetime('now', '-7 days')
+        GROUP BY date(iniciada_em, 'localtime')
+        ORDER BY dia
+    `).all();
+}
+
 function normalizarDisciplinasExistentes() {
     const questoes = db.prepare(
         'SELECT id, disciplina FROM questoes'
@@ -2955,6 +2968,7 @@ module.exports = {
     normalizarDisciplinasExistentes,
     buscarQuestoesTexto,
     exportarQuestoesParaCSV,
+    obterTempoEstudo,
     cadastrarProva,
     cadastrarArquivoProva,
     cadastrarTextoBase,
