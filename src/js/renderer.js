@@ -259,6 +259,8 @@ function anexarTextosBase(container, questao) {
 // ------------------------------------------------------
 
 function mostrarView(nome) {
+    try { localStorage.setItem('ultimaView', nome); } catch (erro) {}
+
     document.querySelectorAll('.nav-item').forEach(botao => {
         botao.classList.toggle('ativo', botao.dataset.view === nome);
     });
@@ -5073,3 +5075,11 @@ $('btnRestaurarBackup')?.addEventListener('click', async () => {
 
 // Carga inicial dos dados ao abrir o app.
 recarregarTudo().catch(erro => console.error('Erro na inicialização:', erro));
+
+// Restaura a última view visitada.
+try {
+    const ultima = localStorage.getItem('ultimaView');
+    if (ultima && ultima !== 'inicio') {
+        mostrarView(ultima);
+    }
+} catch (erro) {}
