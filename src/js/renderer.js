@@ -1267,8 +1267,8 @@ function exibirRetornoEstudo(questao, resposta) {
         }),
         el('p', {
             text: resposta.correta
-                ? `Você marcou ${resposta.resposta}.`
-                : `Você marcou ${resposta.resposta}. A resposta correta é ${resposta.gabarito}.`
+                ? `Você marcou ${resposta.resposta || '(em branco)'}.`
+                : `Você marcou ${resposta.resposta || '(em branco)'}. A resposta correta é ${resposta.gabarito || '—'}.`
         }),
         textoRevisao
             ? el('p', { class: 'texto-apoio', text: textoRevisao })
@@ -1293,10 +1293,17 @@ function exibirRetornoEstudo(questao, resposta) {
                         onclick: () => {
                             API.avaliarDificuldade(questao.id, n);
                             questao.dificuldade_usuario = n;
+                            alert(`Dificuldade ${n} registrada.`);
                         }
                     })
                 )
-            )
+            ),
+            questao.dificuldade_usuario
+                ? el('p', {
+                    class: 'texto-apoio',
+                    text: `Dificuldade atual: ${questao.dificuldade_usuario}`
+                })
+                : null
         ),
         el('button', {
             class: 'botao texto',
