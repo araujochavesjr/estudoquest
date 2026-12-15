@@ -2216,8 +2216,16 @@ function obterRevisaoSessao(sessaoId) {
             q.assunto,
             q.enunciado,
             q.tipo,
-            q.gabarito
-        FROM sessoes_questoes sq
+            q.gabarito,
+            (
+                SELECT sq2.resposta
+                FROM sessoes_questoes sq2
+                WHERE sq2.questao_id = sq.questao_id
+                  AND sq2.correta = 0
+                GROUP BY sq2.resposta
+                ORDER BY COUNT(*) DESC
+                LIMIT 1
+            ) AS alternativa_mais_errada
         INNER JOIN questoes q ON q.id = sq.questao_id
         WHERE sq.sessao_id = ?
         ORDER BY sq.id

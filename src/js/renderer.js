@@ -1349,6 +1349,12 @@ function criarItemRevisao(item) {
                 text: `Tempo nesta questão: ${item.tempo_segundos} s`
             })
             : null,
+        item.alternativa_mais_errada && item.alternativa_mais_errada !== item.resposta
+            ? el('p', {
+                class: 'resposta-dada',
+                text: `Alternativa mais escolhida errada: ${item.alternativa_mais_errada}`
+            })
+            : null,
         item.anotacao
             ? el('p', { class: 'anotacao-salva', text: item.anotacao })
             : null
