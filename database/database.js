@@ -67,6 +67,13 @@ function initializeDatabase(userDataPath) {
         // coluna já existe
     }
 
+    // Migração: dificuldade avaliada pelo usuário.
+    try {
+        db.exec('ALTER TABLE questoes ADD COLUMN dificuldade_usuario INTEGER');
+    } catch (erro) {
+        // coluna já existe
+    }
+
     // --------------------------------------------------
     // Criação das tabelas
     // --------------------------------------------------
@@ -2984,6 +2991,13 @@ function obterAtividadeDiaria(dias = 90) {
     `).all();
 }
 
+function avaliarDificuldadeQuestao(id, nivel) {
+    db.prepare(
+        'UPDATE questoes SET dificuldade_usuario = ? WHERE id = ?'
+    ).run(nivel, id);
+    return true;
+}
+
 function atualizarTagsQuestao(id, tags) {
     db.prepare('UPDATE questoes SET tags = ? WHERE id = ?').run(tags, id);
     return true;
@@ -3064,6 +3078,7 @@ module.exports = {
     obterErrosPorTipo,
     obterDificuldadeQuestoes,
     atualizarTagsQuestao,
+    avaliarDificuldadeQuestao,
     obterAtividadeDiaria,
     classificarErro,
     cadastrarProva,

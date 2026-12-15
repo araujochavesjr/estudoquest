@@ -53,6 +53,7 @@ const {
     obterErrosPorTipo,
     obterDificuldadeQuestoes,
     atualizarTagsQuestao,
+    avaliarDificuldadeQuestao,
     obterAtividadeDiaria,
     classificarErro,
     importarProvaCompleta,
@@ -1271,6 +1272,10 @@ app.whenReady().then(() => {
 
     ipcMain.handle('banco:atualizar-tags', (event, id, tags) => {
         return atualizarTagsQuestao(id, tags);
+    });
+
+    ipcMain.handle('banco:avaliar-dificuldade', (event, id, nivel) => {
+        return avaliarDificuldadeQuestao(id, nivel);
     });
 
     ipcMain.handle('estatisticas:atividade', () => {

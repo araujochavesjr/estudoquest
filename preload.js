@@ -68,6 +68,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     atualizarTags: (id, tags) =>
         ipcRenderer.invoke('banco:atualizar-tags', id, tags),
 
+    avaliarDificuldade: (id, nivel) =>
+        ipcRenderer.invoke('banco:avaliar-dificuldade', id, nivel),
+
     atividadeDiaria: () =>
         ipcRenderer.invoke('estatisticas:atividade'),
 

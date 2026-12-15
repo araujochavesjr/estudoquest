@@ -1282,6 +1282,18 @@ function exibirRetornoEstudo(questao, resposta) {
                         : '')
             })
             : null,
+        el('div', { class: 'campo', style: 'margin-top:8px' },
+            el('label', { text: 'Dificuldade (1-5)' }),
+            el('div', { class: 'acoes-cartao' },
+                ...[1, 2, 3, 4, 5].map(n =>
+                    el('button', {
+                        class: 'botao texto',
+                        text: String(n),
+                        onclick: () => API.avaliarDificuldade(questao.id, n)
+                    })
+                )
+            )
+        ),
         el('button', {
             class: 'botao texto',
             text: 'Copiar para IA',
