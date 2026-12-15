@@ -536,6 +536,7 @@ function listarQuestoes() {
             q.created_at,
             q.imagens,
             q.tags,
+            q.dificuldade_usuario,
 
             COALESCE(p.banca, q.banca) AS banca,
             COALESCE(p.instituicao, q.orgao) AS instituicao,

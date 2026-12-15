@@ -1287,9 +1287,13 @@ function exibirRetornoEstudo(questao, resposta) {
             el('div', { class: 'acoes-cartao' },
                 ...[1, 2, 3, 4, 5].map(n =>
                     el('button', {
-                        class: 'botao texto',
+                        class: questao.dificuldade_usuario === n
+                            ? 'botao' : 'botao texto',
                         text: String(n),
-                        onclick: () => API.avaliarDificuldade(questao.id, n)
+                        onclick: () => {
+                            API.avaliarDificuldade(questao.id, n);
+                            questao.dificuldade_usuario = n;
+                        }
                     })
                 )
             )
@@ -2627,12 +2631,14 @@ function renderizarBanco() {
                     el('span', { class: 'status-pill', text: 'dif:' },
                         ...[1, 2, 3, 4, 5].map(n =>
                             el('button', {
-                                class: 'botao texto',
+                                class: questao.dificuldade_usuario === n
+                                    ? 'botao' : 'botao texto',
                                 style: 'padding:0 4px;min-width:auto',
                                 text: String(n),
                                 onclick: async (e) => {
                                     e.stopPropagation();
                                     await API.avaliarDificuldade(questao.id, n);
+                                    questao.dificuldade_usuario = n;
                                     if (!estado.dificuldade) estado.dificuldade = {};
                                     const taxa = n >= 4 ? 0.2 : n >= 3 ? 0.5 : 0.8;
                                     estado.dificuldade[questao.id] = taxa >= 0.7 ? 'facil' : taxa >= 0.4 ? 'media' : 'dificil';
