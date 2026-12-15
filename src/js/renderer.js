@@ -1284,6 +1284,14 @@ function exibirRetornoEstudo(questao, resposta) {
             : null,
         el('button', {
             class: 'botao texto',
+            text: 'Copiar para IA',
+            onclick: () => {
+                const prompt = `Explique o erro e a resposta correta desta questão:\n\n${questao.enunciado}\n\nAlternativas:\n${(questao.alternativas || []).map(a => `${a.letra}) ${a.texto}`).join('\n')}\n\nGabarito: ${questao.gabarito}`;
+                navigator.clipboard.writeText(prompt).then(() => alert('Copiado. Cole no ChatGPT/Claude.'));
+            }
+        }),
+        el('button', {
+            class: 'botao texto',
             text: 'Questões parecidas',
             onclick: async () => {
                 try {
