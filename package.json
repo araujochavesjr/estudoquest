@@ -35,6 +35,10 @@
       "importador/**/*",
       "package.json"
     ],
+    "extraResources": [
+      "Fernando Pestana - A Gramática para Concursos.pdf",
+      "apostila_seduc_ce_2018.pdf"
+    ],
     "win": {
       "target": "nsis",
       "signAndEditExecutable": false

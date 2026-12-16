@@ -2070,12 +2070,15 @@ app.whenReady().then(() => {
         }
 
         const nome = nomeOuCaminho.trim();
-        let caminho = path.isAbsolute(nome) ? nome : path.join(__dirname, nome);
+        const baseDiretorio = app.isPackaged ? process.resourcesPath : __dirname;
+        let caminho = path.isAbsolute(nome) ? nome : path.join(baseDiretorio, nome);
 
         if (!fs.existsSync(caminho)) {
             const base = path.basename(nome);
-            const alternativo = path.join(__dirname, base);
-            if (fs.existsSync(alternativo)) caminho = alternativo;
+            const alternativas = [path.join(__dirname, base), path.join(process.resourcesPath || '', base)];
+            for (const alternativo of alternativas) {
+                if (alternativo && fs.existsSync(alternativo)) { caminho = alternativo; break; }
+            }
         }
 
         if (!fs.existsSync(caminho)) {
