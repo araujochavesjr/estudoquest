@@ -8,6 +8,7 @@ from importador_pdf import importar_gabarito_pdf, importar_pdf
 def main():
     argv = sys.argv[1:]
     somente_gabarito = "--gabarito" in argv
+    forcar_ocr = "--forcar-ocr" in argv
 
     paginas = None
     if "--paginas" in argv:
@@ -25,7 +26,7 @@ def main():
         if ignorar_proximo:
             ignorar_proximo = False
             continue
-        if arg in ("--gabarito", "--paginas"):
+        if arg in ("--gabarito", "--paginas", "--forcar-ocr"):
             if arg == "--paginas":
                 ignorar_proximo = True
             continue
@@ -52,7 +53,9 @@ def main():
         if somente_gabarito:
             resultado = importar_gabarito_pdf(caminho)
         else:
-            resultado = importar_pdf(caminho, paginas=paginas)
+            resultado = importar_pdf(
+                caminho, paginas=paginas, forcar_ocr=forcar_ocr
+            )
 
         print(
             json.dumps(

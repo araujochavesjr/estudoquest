@@ -84,7 +84,19 @@ const {
     listarQuestoesComErro,
     criarBackup,
     substituirPaginasMaterial,
-    encerrarBanco
+    encerrarBanco,
+    auditarBanco,
+    repararBanco,
+    encontrarDuplicadas,
+    deduplicarQuestoes,
+    listarRevisoesFlashcards,
+    responderFlashcard,
+    listarCadernos,
+    criarCaderno,
+    excluirCaderno,
+    adicionarQuestoesCaderno,
+    listarQuestoesCaderno,
+    sugerirPaginaMaterial
 } = require('./database/database');
 
 function arquivoSenhaAdmin() {
@@ -147,6 +159,16 @@ function criarJanela() {
     janela.on('close', () => salvarBoundsJanela(janela));
 }
 
+function podarBackups(pasta, limite = 7) {
+    const arquivos = fs.readdirSync(pasta)
+        .filter(arquivo => arquivo.endsWith('.db'))
+        .sort();
+
+    while (arquivos.length > limite) {
+        fs.unlinkSync(path.join(pasta, arquivos.shift()));
+    }
+}
+
 // Copia o banco uma vez por dia e mantém os 7 backups mais recentes.
 async function fazerBackupDiario() {
     try {
@@ -167,13 +189,7 @@ async function fazerBackupDiario() {
             await criarBackup(destino);
         }
 
-        const arquivos = fs.readdirSync(pasta)
-            .filter(arquivo => arquivo.endsWith('.db'))
-            .sort();
-
-        while (arquivos.length > 7) {
-            fs.unlinkSync(path.join(pasta, arquivos.shift()));
-        }
+        podarBackups(pasta);
     } catch (erro) {
         console.error('Falha no backup diário:', erro);
     }
@@ -235,6 +251,49 @@ app.on('will-quit', () => {
 app.whenReady().then(() => {
     initializeDatabase(app.getPath('userData'));
     fazerBackupDiario();
+
+    ipcMain.handle('admin:auditar-banco', () => auditarBanco());
+    ipcMain.handle('admin:reparar-banco', () => repararBanco());
+    ipcMain.handle('admin:deduplicar', async () => {
+        if (encontrarDuplicadas().length === 0) {
+            return { removidas: 0, grupos: 0, backup: null };
+        }
+
+        const pasta = path.join(app.getPath('userData'), 'backups');
+        fs.mkdirSync(pasta, { recursive: true });
+
+        const agora = new Date();
+        const dois = valor => String(valor).padStart(2, '0');
+        const dia = `${agora.getFullYear()}-${dois(agora.getMonth() + 1)}-${dois(agora.getDate())}`;
+        const hora = `${dois(agora.getHours())}${dois(agora.getMinutes())}${dois(agora.getSeconds())}`;
+        const nome = `questoes-${dia}-${hora}-antes-dedup.db`;
+
+        await criarBackup(path.join(pasta, nome));
+        podarBackups(pasta);
+
+        return { ...deduplicarQuestoes(), backup: nome };
+    });
+
+    ipcMain.handle('flashcards:revisoes', () => listarRevisoesFlashcards());
+    ipcMain.handle('flashcards:responder', (event, { id, acertou }) => {
+        if (typeof id !== 'string' || !id.trim()) {
+            throw new Error('Flashcard inválido.');
+        }
+        return responderFlashcard(id, Boolean(acertou));
+    });
+
+    ipcMain.handle('cadernos:listar', () => listarCadernos());
+    ipcMain.handle('cadernos:criar', (event, nome) => criarCaderno(nome));
+    ipcMain.handle('cadernos:excluir', (event, id) => excluirCaderno(id));
+    ipcMain.handle('cadernos:adicionar', (event, { id, questaoIds }) => {
+        return adicionarQuestoesCaderno(id, questaoIds);
+    });
+    ipcMain.handle('cadernos:questoes', (event, id) => listarQuestoesCaderno(id));
+
+    ipcMain.handle('materiais:sugerir-pagina', (event, questaoId) => {
+        if (!Number.isInteger(questaoId)) return [];
+        return sugerirPaginaMaterial(questaoId);
+    });
 
         ipcMain.handle('importacao:selecionar-pdf', async () => {
         const resultado = await dialog.showOpenDialog({

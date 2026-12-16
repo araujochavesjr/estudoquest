@@ -84,6 +84,10 @@ RE_ALTERNATIVA_SEM_PONTUACAO = re.compile(r"^([A-E])\s+(\S.*)$")
 # Apenas a letra na linha: "B", com o texto começando na linha seguinte.
 RE_LETRA_ISOLADA = re.compile(r"^([A-E])$")
 
+# Alternativa ilustrada apenas pela letra entre parênteses: "(A)".
+# Usado quando as alternativas são gráficos/imagens.
+RE_ALTERNATIVA_SO_LETRA = re.compile(r"^\(([A-Ea-e])\)\s*$")
+
 # Gabarito embutido no cabeçalho: "Questão 01 (Correta: B)".
 RE_GABARITO_INLINE = re.compile(
     r"\(\s*(?:correta|correto|gabarito|resposta)\s*:?\s*([A-E])\s*\)",
@@ -1294,6 +1298,18 @@ def detectar_alternativa(linha, questao, linhas=None, indice=None):
 
         return None
 
+    so_letra = RE_ALTERNATIVA_SO_LETRA.match(linha)
+
+    if so_letra:
+        letra = so_letra.group(1).upper()
+        usadas = {item["letra"] for item in questao["alternativas"]}
+        esperada = next((item for item in LETRAS if item not in usadas), None)
+
+        if letra == esperada:
+            return {"letra": letra, "texto": ""}
+
+        return None
+
     encontrado = RE_ALTERNATIVA.match(linha)
 
     if not encontrado:
@@ -1680,7 +1696,10 @@ def extrair_questoes(linhas):
         tb = [x for x in tb if x]
 
         if not tb:
-            en = (questao.get("enunciado") or "").upper()
+            bruto = questao.get("enunciado") or ""
+            if isinstance(bruto, list):
+                bruto = " ".join(str(item) for item in bruto)
+            en = str(bruto).upper()
             # 1) Referência explícita a um código de texto.
             m = re.search(r"TEXTO\s+([A-Z0-9]+)", en)
             if m and m.group(1) in codigo_para_texto:
@@ -1722,10 +1741,31 @@ def extrair_questoes(linhas):
         for alternativa in questao["alternativas"]:
             alternativa["texto"] = normalizar_texto(alternativa["texto"])
 
+        textos_originais = {
+            alternativa["letra"]: alternativa["texto"]
+            for alternativa in questao["alternativas"]
+        }
+        letras_em_imagem = [
+            letra for letra, texto in textos_originais.items() if not texto
+        ]
+
         questao["alternativas"] = [
             alternativa for alternativa in questao["alternativas"]
             if alternativa["texto"]
         ]
+
+        # Alternativas que são gráficos/imagens: o PDF só traz "(A)", "(B)"...
+        # Nesses casos mantém a questão com alternativas de referência para a
+        # figura, marcada para revisão.
+        if len(questao["alternativas"]) < 2 and len(letras_em_imagem) >= 2:
+            questao["alternativas"] = [
+                {
+                    "letra": letra,
+                    "texto": texto or "(Ver figura na imagem da questão)",
+                }
+                for letra, texto in textos_originais.items()
+            ]
+            questao["alternativas_em_imagem"] = True
 
         questao["alternativas"].sort(key=lambda item: item["letra"])
 
@@ -3396,6 +3436,9 @@ def importar_pdf(caminho, paginas=None, forcar_ocr=False):
                 else ("revisar" if avisos else "conferir")
             )
             continue
+
+        if questao.get("alternativas_em_imagem"):
+            avisos.append("Alternativas em imagem: conferir a figura da questão")
 
         if len(letras) < 4:
             avisos.append("Menos de quatro alternativas reconhecidas")

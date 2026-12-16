@@ -1,11 +1,12 @@
 {
   "name": "bancoquestoes",
   "version": "1.0.0",
-  "description": "",
+  "description": "EstudoQuest — plataforma local de estudos para concursos",
   "main": "main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder"
   },
   "keywords": [],
   "author": "",
@@ -15,9 +16,29 @@
     "better-sqlite3": "^13.2.0"
   },
   "devDependencies": {
-    "electron": "^45.5.0"
+    "electron": "^45.5.0",
+    "electron-builder": "^25.1.8"
   },
   "allowScripts": {
     "better-sqlite3@13.2.0": true
+  },
+  "build": {
+    "appId": "br.com.estudoquest.app",
+    "productName": "EstudoQuest",
+    "files": [
+      "main.js",
+      "preload.js",
+      "database/**/*",
+      "src/**/*",
+      "importador/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }

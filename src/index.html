@@ -100,6 +100,13 @@
 
             <article class="cartao">
                 <div class="cartao-cabecalho">
+                    <h2>Agenda de hoje</h2>
+                </div>
+                <div id="agendaHoje" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
                     <h2>Constância</h2>
                     <span class="etiqueta" id="constanciaResumo">—</span>
                 </div>
@@ -226,6 +233,25 @@
                     <p>Uma questão por vez, com correção imediata e revisão programada.</p>
                 </div>
             </header>
+
+            <article class="cartao" id="cartaoRetomarSessao" hidden>
+                <div class="cartao-cabecalho">
+                    <h2>Sessão de estudo em andamento</h2>
+                    <span class="etiqueta">Retomar</span>
+                </div>
+                <p class="texto-apoio">
+                    Você interrompeu uma sessão de estudo. Pode continuar de
+                    onde parou.
+                </p>
+                <div class="acoes-cartao">
+                    <button type="button" class="botao" id="btnRetomarEstudo">
+                        Retomar sessão
+                    </button>
+                    <button type="button" class="botao secundario" id="btnDescartarEstudo">
+                        Descartar
+                    </button>
+                </div>
+            </article>
 
             <article class="cartao" id="estudoConfig">
                 <div class="cartao-cabecalho">
@@ -782,6 +808,18 @@
                 </div>
             </article>
 
+            <article class="cartao" style="margin-top:16px">
+                <div class="cartao-cabecalho">
+                    <h2>Cadernos</h2>
+                </div>
+                <div class="acoes-cartao" style="justify-content:flex-start">
+                    <input id="cadernoNome" placeholder="Nome do novo caderno" style="min-width:220px">
+                    <button type="button" class="botao" id="btnCriarCaderno">Criar caderno</button>
+                </div>
+                <div id="cadernosLista" class="lista-desempenho"></div>
+                <p class="texto-apoio" id="cadernoMensagem" role="status"></p>
+            </article>
+
             <div id="bancoLista" class="lista-banco"></div>
 
             <div class="acoes-cartao">
@@ -970,9 +1008,21 @@
                 <button type="button" class="botao secundario" id="btnExportarAnki">
                     Exportar para Anki (CSV)
                 </button>
+                <button type="button" class="botao" id="btnRevisarFlashcards">
+                    Revisar flashcards de hoje (<span id="flashRevisaoPendentes">0</span>)
+                </button>
                 <div class="filtros-rodape">
                     <span class="texto-apoio" id="flashContagem" style="margin:0;flex:1">—</span>
                 </div>
+                <p class="texto-apoio" id="flashRevisaoMensagem"></p>
+            </article>
+
+            <article class="cartao" id="flashRevisaoCartao" hidden>
+                <div class="cartao-cabecalho">
+                    <h2>Revisão de flashcards</h2>
+                    <span class="etiqueta" id="flashRevisaoContagem">0</span>
+                </div>
+                <div id="flashRevisaoArea"></div>
             </article>
 
             <div class="flash-grid" id="flashGrid"></div>
@@ -1127,6 +1177,17 @@
             </article>
 
             <div id="adminLista" class="lista-banco"></div>
+
+            <div class="cartao" style="margin-top:16px">
+                <h3>Saúde do banco</h3>
+                <div class="acoes-cartao" style="justify-content:flex-start">
+                    <button type="button" class="botao" id="btnAuditarBanco">Verificar saúde</button>
+                    <button type="button" class="botao secundario" id="btnRepararBanco">Corrigir problemas</button>
+                    <button type="button" class="botao secundario" id="btnDeduplicar">Remover duplicadas</button>
+                </div>
+                <div id="adminSaudeResultado" class="lista-desempenho"></div>
+                <p class="texto-apoio" id="adminSaudeMensagem" role="status"></p>
+            </div>
 
             <div class="cartao" style="margin-top:16px">
                 <h3>Backups</h3>

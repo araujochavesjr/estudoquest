@@ -180,6 +180,32 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
         ipcRenderer.invoke('backup:listar'),
 
     restaurarBackup: (caminho) =>
-        ipcRenderer.invoke('backup:restaurar', caminho)
+        ipcRenderer.invoke('backup:restaurar', caminho),
+
+    auditarBanco: () =>
+        ipcRenderer.invoke('admin:auditar-banco'),
+    repararBanco: () =>
+        ipcRenderer.invoke('admin:reparar-banco'),
+    deduplicarQuestoes: () =>
+        ipcRenderer.invoke('admin:deduplicar'),
+
+    revisoesFlashcards: () =>
+        ipcRenderer.invoke('flashcards:revisoes'),
+    responderFlashcard: (dados) =>
+        ipcRenderer.invoke('flashcards:responder', dados),
+
+    listarCadernos: () =>
+        ipcRenderer.invoke('cadernos:listar'),
+    criarCaderno: (nome) =>
+        ipcRenderer.invoke('cadernos:criar', nome),
+    excluirCaderno: (id) =>
+        ipcRenderer.invoke('cadernos:excluir', id),
+    adicionarAoCaderno: (dados) =>
+        ipcRenderer.invoke('cadernos:adicionar', dados),
+    questoesDoCaderno: (id) =>
+        ipcRenderer.invoke('cadernos:questoes', id),
+
+    sugerirPaginaMaterial: (questaoId) =>
+        ipcRenderer.invoke('materiais:sugerir-pagina', questaoId)
 });
 

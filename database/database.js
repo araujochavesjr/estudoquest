@@ -343,6 +343,51 @@ function initializeDatabase(userDataPath) {
     }
 
     // --------------------------------------------------
+    // Cadernos, revisão de flashcards e índices
+    // --------------------------------------------------
+
+    db.exec(`
+        CREATE TABLE IF NOT EXISTS cadernos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS caderno_questoes (
+            caderno_id INTEGER NOT NULL,
+            questao_id INTEGER NOT NULL,
+            PRIMARY KEY (caderno_id, questao_id),
+            FOREIGN KEY (caderno_id) REFERENCES cadernos(id) ON DELETE CASCADE,
+            FOREIGN KEY (questao_id) REFERENCES questoes(id) ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS flashcards_revisao (
+            flashcard_id TEXT PRIMARY KEY,
+            proxima_revisao TEXT NOT NULL,
+            intervalo_dias INTEGER NOT NULL DEFAULT 1,
+            acertos_seguidos INTEGER NOT NULL DEFAULT 0,
+            total_revisoes INTEGER NOT NULL DEFAULT 0,
+            ultima_revisao TEXT
+        );
+    `);
+
+    // Índices para filtros e junções sobre o acervo (20 mil+ questões).
+    db.exec(`
+        CREATE INDEX IF NOT EXISTS idx_questoes_disciplina ON questoes(disciplina);
+        CREATE INDEX IF NOT EXISTS idx_questoes_prova ON questoes(prova_id);
+        CREATE INDEX IF NOT EXISTS idx_questoes_status ON questoes(status);
+        CREATE INDEX IF NOT EXISTS idx_questoes_banca ON questoes(banca);
+        CREATE INDEX IF NOT EXISTS idx_questoes_ano ON questoes(ano);
+        CREATE INDEX IF NOT EXISTS idx_alternativas_questao ON alternativas(questao_id);
+        CREATE INDEX IF NOT EXISTS idx_tentativas_questao ON tentativas(questao_id);
+        CREATE INDEX IF NOT EXISTS idx_tentativas_data ON tentativas(respondida_em);
+        CREATE INDEX IF NOT EXISTS idx_sessoes_questoes_sessao ON sessoes_questoes(sessao_id);
+        CREATE INDEX IF NOT EXISTS idx_revisoes_proxima ON revisoes(proxima_revisao);
+        CREATE INDEX IF NOT EXISTS idx_questoes_textos_base_tb ON questoes_textos_base(texto_base_id);
+        CREATE INDEX IF NOT EXISTS idx_caderno_questoes_questao ON caderno_questoes(questao_id);
+    `);
+
+    // --------------------------------------------------
     // Migração: permitir gabarito nulo
     // --------------------------------------------------
 
@@ -3053,6 +3098,357 @@ function obterErrosPorTipo() {
     `).all();
 }
 
+// ======================================================
+// SAÚDE DO BANCO E DUPLICIDADE
+// ======================================================
+
+function encontrarDuplicadas() {
+    const linhas = db.prepare(`
+        SELECT
+            q.id,
+            q.disciplina,
+            q.enunciado,
+            q.gabarito,
+            (SELECT COUNT(*) FROM tentativas t WHERE t.questao_id = q.id) AS tentativas
+        FROM questoes q
+        ORDER BY q.id
+    `).all();
+
+    const alternativasPorQuestao = new Map();
+    const alternativas = db.prepare(`
+        SELECT questao_id, texto FROM alternativas ORDER BY questao_id, letra
+    `).all();
+
+    for (const item of alternativas) {
+        if (!alternativasPorQuestao.has(item.questao_id)) {
+            alternativasPorQuestao.set(item.questao_id, []);
+        }
+        alternativasPorQuestao.get(item.questao_id)
+            .push(normalizarTextoDuplicidade(item.texto));
+    }
+
+    const mapa = new Map();
+
+    for (const linha of linhas) {
+        // Só é duplicata quando enunciado, alternativas e gabarito coincidem.
+        const chave = [
+            normalizarDisciplina(linha.disciplina || '').toLowerCase(),
+            normalizarTextoDuplicidade(linha.enunciado),
+            normalizarTextoDuplicidade(linha.gabarito),
+            (alternativasPorQuestao.get(linha.id) || []).join('|')
+        ].join('\u0000');
+
+        if (!mapa.has(chave)) mapa.set(chave, []);
+        mapa.get(chave).push(linha);
+    }
+
+    const grupos = [];
+
+    for (const itens of mapa.values()) {
+        if (itens.length > 1) {
+            grupos.push({ itens });
+        }
+    }
+
+    return grupos;
+}
+
+function deduplicarQuestoes() {
+    const grupos = encontrarDuplicadas();
+    if (grupos.length === 0) return { removidas: 0, grupos: 0 };
+
+    let removidas = 0;
+
+    const comando = {
+        moverTentativas: db.prepare('UPDATE tentativas SET questao_id = ? WHERE questao_id = ?'),
+        moverAnotacao: db.prepare('UPDATE OR IGNORE anotacoes SET questao_id = ? WHERE questao_id = ?'),
+        apagarAnotacao: db.prepare('DELETE FROM anotacoes WHERE questao_id = ?'),
+        moverRevisao: db.prepare('UPDATE OR IGNORE revisoes SET questao_id = ? WHERE questao_id = ?'),
+        apagarRevisao: db.prepare('DELETE FROM revisoes WHERE questao_id = ?'),
+        moverSessaoQuestao: db.prepare('UPDATE OR IGNORE sessoes_questoes SET questao_id = ? WHERE questao_id = ?'),
+        apagarSessaoQuestao: db.prepare('DELETE FROM sessoes_questoes WHERE questao_id = ?'),
+        apagarQuestao: db.prepare('DELETE FROM questoes WHERE id = ?')
+    };
+
+    const transacao = db.transaction(() => {
+        for (const grupo of grupos) {
+            const ordenados = grupo.itens.slice().sort((a, b) => {
+                const ga = a.gabarito ? 1 : 0;
+                const gb = b.gabarito ? 1 : 0;
+                if (ga !== gb) return gb - ga;
+                if (b.tentativas !== a.tentativas) return b.tentativas - a.tentativas;
+                return a.id - b.id;
+            });
+
+            const keeper = ordenados[0].id;
+
+            for (const item of ordenados.slice(1)) {
+                comando.moverTentativas.run(keeper, item.id);
+                comando.moverAnotacao.run(keeper, item.id);
+                comando.apagarAnotacao.run(item.id);
+                comando.moverRevisao.run(keeper, item.id);
+                comando.apagarRevisao.run(item.id);
+                comando.moverSessaoQuestao.run(keeper, item.id);
+                comando.apagarSessaoQuestao.run(item.id);
+                comando.apagarQuestao.run(item.id);
+                removidas++;
+            }
+        }
+    });
+
+    transacao();
+
+    return { removidas, grupos: grupos.length };
+}
+
+function auditarBanco() {
+    const total = db.prepare('SELECT COUNT(*) AS n FROM questoes').get().n;
+    const semGabarito = db.prepare(`
+        SELECT COUNT(*) AS n FROM questoes
+        WHERE gabarito IS NULL OR trim(gabarito) = ''
+    `).get().n;
+    const semAlternativas = db.prepare(`
+        SELECT COUNT(*) AS n FROM questoes q
+        WHERE q.tipo = 'multipla_escolha'
+          AND NOT EXISTS (
+              SELECT 1 FROM alternativas a WHERE a.questao_id = q.id
+          )
+    `).get().n;
+    const grupos = encontrarDuplicadas();
+    const duplicadas = grupos.reduce((soma, grupo) => soma + grupo.itens.length - 1, 0);
+
+    let ftsOk = true;
+    try {
+        db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('integrity-check');");
+    } catch (erro) {
+        ftsOk = false;
+    }
+
+    let integridadeOk = true;
+    try {
+        const resultado = db.pragma('integrity_check');
+        integridadeOk = resultado.length === 0 || resultado[0].integrity_check === 'ok';
+    } catch (erro) {
+        integridadeOk = false;
+    }
+
+    return {
+        total,
+        semGabarito,
+        semAlternativas,
+        duplicadas,
+        gruposDuplicados: grupos.length,
+        ftsOk,
+        integridadeOk
+    };
+}
+
+function repararBanco() {
+    const disciplinasNormalizadas = normalizarDisciplinasExistentes();
+
+    const semGabaritoMarcadas = db.prepare(`
+        UPDATE questoes
+        SET status = 'sem_gabarito'
+        WHERE (gabarito IS NULL OR trim(gabarito) = '')
+          AND status = 'valida'
+    `).run().changes;
+
+    db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('rebuild');");
+
+    return {
+        disciplinasNormalizadas,
+        semGabaritoMarcadas,
+        ftsReconstruido: true
+    };
+}
+
+// ======================================================
+// REVISÃO ESPAÇADA DE FLASHCARDS
+// ======================================================
+
+function listarRevisoesFlashcards() {
+    return db.prepare('SELECT * FROM flashcards_revisao ORDER BY proxima_revisao').all();
+}
+
+function responderFlashcard(id, acertou) {
+    const atual = db.prepare(
+        'SELECT * FROM flashcards_revisao WHERE flashcard_id = ?'
+    ).get(id);
+
+    const acertosSeguidos = acertou
+        ? (atual?.acertos_seguidos || 0) + 1
+        : 0;
+
+    const intervalo = acertou
+        ? INTERVALOS_REVISAO[
+            Math.min(acertosSeguidos - 1, INTERVALOS_REVISAO.length - 1)
+        ]
+        : 1;
+
+    const proximaRevisao = adicionarDias(intervalo);
+
+    db.prepare(`
+        INSERT INTO flashcards_revisao (
+            flashcard_id, proxima_revisao, intervalo_dias,
+            acertos_seguidos, total_revisoes, ultima_revisao
+        ) VALUES (?, ?, ?, ?, 1, datetime('now'))
+        ON CONFLICT(flashcard_id) DO UPDATE SET
+            proxima_revisao = excluded.proxima_revisao,
+            intervalo_dias = excluded.intervalo_dias,
+            acertos_seguidos = excluded.acertos_seguidos,
+            total_revisoes = flashcards_revisao.total_revisoes + 1,
+            ultima_revisao = datetime('now')
+    `).run(id, proximaRevisao, intervalo, acertosSeguidos);
+
+    return { intervalo, acertosSeguidos, proximaRevisao };
+}
+
+// ======================================================
+// CADERNOS PERSONALIZADOS
+// ======================================================
+
+function listarCadernos() {
+    return db.prepare(`
+        SELECT
+            c.id,
+            c.nome,
+            c.created_at,
+            (SELECT COUNT(*) FROM caderno_questoes cq WHERE cq.caderno_id = c.id) AS total
+        FROM cadernos c
+        ORDER BY c.id DESC
+    `).all();
+}
+
+function criarCaderno(nome) {
+    const limpo = String(nome || '').trim();
+    if (!limpo) throw new Error('Informe um nome para o caderno.');
+
+    const resultado = db.prepare(
+        'INSERT INTO cadernos (nome) VALUES (?)'
+    ).run(limpo);
+
+    return { id: Number(resultado.lastInsertRowid), nome: limpo };
+}
+
+function excluirCaderno(id) {
+    db.prepare('DELETE FROM cadernos WHERE id = ?').run(id);
+    return true;
+}
+
+function adicionarQuestoesCaderno(cadernoId, ids) {
+    if (!Number.isInteger(cadernoId)) throw new Error('Caderno inválido.');
+
+    const caderno = db.prepare('SELECT id FROM cadernos WHERE id = ?').get(cadernoId);
+    if (!caderno) throw new Error('Caderno não encontrado.');
+
+    const existeQuestao = db.prepare('SELECT 1 AS x FROM questoes WHERE id = ?');
+    const validos = (Array.isArray(ids) ? ids : [])
+        .filter(Number.isInteger)
+        .filter(questaoId => existeQuestao.get(questaoId));
+    if (validos.length === 0) return { adicionadas: 0 };
+
+    const inserir = db.prepare(`
+        INSERT OR IGNORE INTO caderno_questoes (caderno_id, questao_id)
+        VALUES (?, ?)
+    `);
+
+    let adicionadas = 0;
+    const transacao = db.transaction(() => {
+        for (const questaoId of validos) {
+            adicionadas += inserir.run(cadernoId, questaoId).changes;
+        }
+    });
+    transacao();
+
+    return { adicionadas };
+}
+
+function listarQuestoesCaderno(cadernoId) {
+    return db.prepare(`
+        SELECT questao_id FROM caderno_questoes WHERE caderno_id = ?
+    `).all(cadernoId).map(item => item.questao_id);
+}
+
+// ======================================================
+// SUGESTÃO DE PÁGINA DO MATERIAL
+// ======================================================
+
+function sugerirPaginaMaterial(questaoId) {
+    const questao = db.prepare(`
+        SELECT id, disciplina, assunto, enunciado FROM questoes WHERE id = ?
+    `).get(questaoId);
+
+    if (!questao) return [];
+
+    const normalizar = (texto) => String(texto || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const minusculas = (texto) => String(texto || '').toLowerCase();
+
+    const paradas = new Set([
+        'para', 'sobre', 'entre', 'como', 'qual', 'quais', 'onde',
+        'seguinte', 'assinale', 'alternativa', 'correta', 'incorreta',
+        'questao', 'texto', 'apresenta', 'segun', 'segundo', 'afirma',
+        'pode', 'estar', 'sera', 'sao', 'suas', 'seus', 'pelo', 'pela',
+        'acima', 'abaixo', 'todas', 'todos', 'mais', 'menos'
+    ]);
+
+    const termos = [];
+    const base = `${questao.assunto || ''} ${questao.enunciado || ''}`;
+
+    for (const bruto of minusculas(base).replace(/[^a-záàâãéêíóôõúç0-9\s]/g, ' ').split(/\s+/)) {
+        if (bruto.length < 5 || paradas.has(bruto)) continue;
+        if (!termos.includes(bruto)) termos.push(bruto);
+        if (termos.length >= 4) break;
+    }
+
+    if (termos.length === 0) return [];
+
+    const materiais = db.prepare(
+        'SELECT id, titulo, disciplina FROM materiais'
+    ).all();
+
+    if (materiais.length === 0) return [];
+
+    const disciplina = normalizar(questao.disciplina);
+    const preferidos = materiais.filter(
+        m => normalizar(m.disciplina) === disciplina
+    );
+    const candidatos = preferidos.length > 0 ? preferidos : materiais;
+    const idsMateriais = candidatos.map(m => m.id);
+    const placeholders = idsMateriais.map(() => '?').join(',');
+
+    const clausulas = termos.map(() => `lower(mp.texto) LIKE ?`).join(' OR ');
+    const parametros = [...idsMateriais, ...termos.map(t => `%${t}%`)];
+
+    const paginas = db.prepare(`
+        SELECT mp.material_id, mp.numero, mp.texto, m.titulo
+        FROM material_paginas mp
+        INNER JOIN materiais m ON m.id = mp.material_id
+        WHERE mp.material_id IN (${placeholders})
+          AND (${clausulas})
+        ORDER BY mp.numero
+        LIMIT 120
+    `).all(...parametros);
+
+    const resultados = paginas.map(pagina => {
+        const texto = minusculas(pagina.texto);
+        const acertos = termos.filter(termo => texto.includes(termo)).length;
+        return { ...pagina, acertos };
+    }).filter(item => item.acertos > 0)
+      .sort((a, b) => b.acertos - a.acertos || a.numero - b.numero)
+      .slice(0, 3);
+
+    return resultados.map(item => ({
+        materialId: item.material_id,
+        titulo: item.titulo,
+        pagina: item.numero,
+        trecho: criarTrechoMaterial(item.texto, termos[0])
+    }));
+}
+
 function obterTempoEstudo() {
     return db.prepare(`
         SELECT
@@ -3075,19 +3471,22 @@ function normalizarDisciplinasExistentes() {
         'UPDATE questoes SET disciplina = ? WHERE id = ?'
     );
 
+    let atualizadas = 0;
+
     const transacao = db.transaction(() => {
-        questoes.forEach(item => {
+        for (const item of questoes) {
             const novo = normalizarDisciplina(item.disciplina);
 
             if (novo !== item.disciplina) {
                 atualizar.run(novo, item.id);
+                atualizadas++;
             }
-        });
+        }
     });
 
     transacao();
 
-    return true;
+    return atualizadas;
 }
 
 module.exports = {
@@ -3139,7 +3538,19 @@ module.exports = {
     salvarAnotacao,
     listarQuestoesComErro,
     criarBackup,
-    encerrarBanco
+    encerrarBanco,
+    auditarBanco,
+    repararBanco,
+    encontrarDuplicadas,
+    deduplicarQuestoes,
+    listarRevisoesFlashcards,
+    responderFlashcard,
+    listarCadernos,
+    criarCaderno,
+    excluirCaderno,
+    adicionarQuestoesCaderno,
+    listarQuestoesCaderno,
+    sugerirPaginaMaterial
 };
 
 // ======================================================
