@@ -87,6 +87,7 @@ const {
     criarBackup,
     substituirPaginasMaterial,
     encerrarBanco,
+    checkpointBanco,
     auditarBanco,
     repararBanco,
     listarProblemasQualidade,
@@ -107,7 +108,38 @@ const {
     sugerirPaginaMaterial
 } = require('./database/database');
 
-const REPOSITORIO_ATUALIZACOES = 'araujochavesjr/estudoquest';
+const REPOSITORIO_ATUALIZACOES = process.env.EQ_REPOSITORIO_ATUALIZACOES || 'araujochavesjr/estudoquest';
+
+function aplicarSimuladorDialogos() {
+    const arquivo = process.env.EQ_TEST_DIALOGOS;
+    if (!arquivo) return;
+
+    function ler() {
+        try { return JSON.parse(require('fs').readFileSync(arquivo, 'utf8')); }
+        catch (erro) { return { open: [], save: [] }; }
+    }
+
+    const fs = require('fs');
+    const { dialog } = require('electron');
+
+    dialog.showOpenDialog = async () => {
+        const fila = ler();
+        const item = Array.isArray(fila.open) ? fila.open.shift() : null;
+        fs.writeFileSync(arquivo, JSON.stringify(fila));
+        if (!item) return { canceled: true, filePaths: [] };
+        return { canceled: false, filePaths: [item] };
+    };
+
+    dialog.showSaveDialog = async () => {
+        const fila = ler();
+        const item = Array.isArray(fila.save) ? fila.save.shift() : null;
+        fs.writeFileSync(arquivo, JSON.stringify(fila));
+        if (!item) return { canceled: true, filePath: null };
+        return { canceled: false, filePath: item };
+    };
+}
+
+aplicarSimuladorDialogos();
 
 function arquivoSenhaAdmin() {
     return path.join(app.getPath('userData'), 'admin-senha.json');
@@ -324,6 +356,87 @@ function formatarExportacaoErros(questoes) {
     }
 
     return linhas.join('\r\n');
+}
+
+function detectarPastaGoogleDrive() {
+    const fs = require('fs');
+    const home = app.getPath('home');
+    const candidatos = [];
+    const adicionar = caminho => {
+        if (caminho && !candidatos.includes(caminho)) candidatos.push(caminho);
+    };
+
+    // Caminho salvo pelo usuário.
+    try {
+        const arquivo = path.join(app.getPath('userData'), 'google-drive.json');
+        if (fs.existsSync(arquivo)) {
+            const dados = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+            if (dados && typeof dados.pasta === 'string') adicionar(dados.pasta);
+        }
+    } catch (erro) {}
+
+    // Substituição do caminho por variável de ambiente (testes).
+    if (process.env.EQ_GOOGLE_DRIVE_DIR) {
+        adicionar(process.env.EQ_GOOGLE_DRIVE_DIR);
+    }
+
+    // Nomes comuns da pasta do Google Drive no Windows.
+    adicionar(path.join(home, 'Google Drive'));
+    adicionar(path.join(home, 'Google Drive File Stream'));
+    adicionar(path.join(home, 'My Drive'));
+    adicionar(path.join(home, 'Meu Drive'));
+    adicionar(path.join(home, 'GoogleDrive'));
+
+    // Google Drive para desktop usa uma letra de unidade virtual.
+    const letras = 'DEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    for (const letra of letras) {
+        adicionar(path.join(letra + ':\\', 'My Drive'));
+        adicionar(path.join(letra + ':\\', 'Meu Drive'));
+        adicionar(path.join(letra + ':\\', 'Google Drive'));
+    }
+
+    return candidatos.find(caminho => {
+        try { return fs.existsSync(caminho) && fs.statSync(caminho).isDirectory(); }
+        catch (erro) { return false; }
+    }) || null;
+}
+
+async function sincronizarGoogleDrive() {
+    const fs = require('fs');
+    const pastaOrigem = path.join(app.getPath('userData'), 'backups');
+    if (!fs.existsSync(pastaOrigem)) {
+        return { ok: false, motivo: 'Sem backups para sincronizar.' };
+    }
+
+    let pastaDrive = detectarPastaGoogleDrive();
+    if (!pastaDrive) {
+        const resultado = await dialog.showOpenDialog({
+            title: 'Selecione a pasta do Google Drive',
+            properties: ['openDirectory', 'createDirectory']
+        });
+
+        if (resultado.canceled || !resultado.filePaths || resultado.filePaths.length === 0) {
+            return { ok: false, motivo: 'Pasta do Google Drive não selecionada.' };
+        }
+
+        pastaDrive = resultado.filePaths[0];
+        try {
+            const arquivo = path.join(app.getPath('userData'), 'google-drive.json');
+            fs.writeFileSync(arquivo, JSON.stringify({ pasta: pastaDrive }), 'utf8');
+        } catch (erro) {}
+    }
+
+    const destino = path.join(pastaDrive, 'EstudoQuest-Backups');
+    if (!fs.existsSync(destino)) {
+        fs.mkdirSync(destino, { recursive: true });
+    }
+
+    const arquivos = fs.readdirSync(pastaOrigem).filter(f => f.endsWith('.db'));
+    for (const arquivo of arquivos) {
+        fs.copyFileSync(path.join(pastaOrigem, arquivo), path.join(destino, arquivo));
+    }
+
+    return { ok: true, destino, copiados: arquivos.length };
 }
 
 app.on('will-quit', () => {
@@ -1739,37 +1852,43 @@ app.whenReady().then(() => {
             .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm));
     });
 
-    ipcMain.handle('backup:sincronizar-nuvem', async () => {
+    ipcMain.handle('backup:sincronizar-nuvem', async () => sincronizarGoogleDrive());
+    ipcMain.handle('backup:sincronizar-google-drive', async () => sincronizarGoogleDrive());
+
+    ipcMain.handle('backup:restaurar-arquivo', async () => {
+        const resultado = await dialog.showOpenDialog({
+            title: 'Restaurar backup do banco',
+            properties: ['openFile'],
+            filters: [{ name: 'Banco SQLite', extensions: ['db'] }]
+        });
+
+        if (resultado.canceled || !resultado.filePaths || resultado.filePaths.length === 0) {
+            return { ok: false };
+        }
+
+        const caminho = resultado.filePaths[0];
+        if (!fs.existsSync(caminho)) {
+            throw new Error('Backup inválido.');
+        }
+
         const userDataPath = app.getPath('userData');
-        const origem = path.join(userDataPath, 'backups');
+        const banco = path.join(userDataPath, 'database', 'questoes.db');
 
-        if (!fs.existsSync(origem)) return { ok: false, motivo: 'Sem backups.' };
+        await criarBackupProtegido('antes-restaurar');
+        encerrarBanco();
 
-        const home = app.getPath('home');
-        const candidatos = [
-            path.join(home, 'OneDrive'),
-            path.join(home, 'Google Drive'),
-            path.join(home, 'Dropbox'),
-            path.join(home, 'iCloudDrive')
-        ];
-
-        const destinoBase = candidatos.find(p => fs.existsSync(p));
-        if (!destinoBase) {
-            return { ok: false, motivo: 'Nenhuma pasta de nuvem encontrada.' };
+        try {
+            try { fs.rmSync(banco + '-wal', { force: true }); } catch (erro) {}
+            try { fs.rmSync(banco + '-shm', { force: true }); } catch (erro) {}
+            fs.copyFileSync(caminho, banco);
+        } catch (erro) {
+            initializeDatabase(userDataPath);
+            throw erro;
         }
 
-        const destino = path.join(destinoBase, 'EstudoQuest-Backups');
-        if (!fs.existsSync(destino)) {
-            fs.mkdirSync(destino, { recursive: true });
-        }
+        initializeDatabase(userDataPath);
 
-        const arquivos = fs.readdirSync(origem).filter(f => f.endsWith('.db'));
-        for (const arquivo of arquivos) {
-            const alvo = path.join(destino, arquivo);
-            fs.copyFileSync(path.join(origem, arquivo), alvo);
-        }
-
-        return { ok: true, destino, copiados: arquivos.length };
+        return { ok: true };
     });
 
     ipcMain.handle('banco:restaurar-snapshot', async (event, nome) => {
@@ -1792,8 +1911,8 @@ app.whenReady().then(() => {
         encerrarBanco();
 
         try {
-            fs.rmSync(banco + '-wal', { force: true });
-            fs.rmSync(banco + '-shm', { force: true });
+            try { fs.rmSync(banco + '-wal', { force: true }); } catch (erro) {}
+            try { fs.rmSync(banco + '-shm', { force: true }); } catch (erro) {}
             fs.copyFileSync(origem, banco);
         } catch (erro) {
             initializeDatabase(userDataPath);
@@ -1817,9 +1936,7 @@ app.whenReady().then(() => {
 
         if (resultado.canceled || !resultado.filePath) return false;
 
-        try {
-            db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
-        } catch (erro) {}
+        try { checkpointBanco(); } catch (erro) {}
 
         const origem = path.join(
             app.getPath('userData'), 'database', 'questoes.db'
@@ -1845,13 +1962,26 @@ app.whenReady().then(() => {
             app.getPath('userData'), 'database', 'questoes.db'
         );
 
+        // Valida o arquivo selecionado antes de substituir o banco.
+        const cabecalho = fs.readFileSync(origem, { encoding: null }).subarray(0, 16).toString('utf8');
+        if (!cabecalho.startsWith('SQLite format 3')) {
+            throw new Error('O arquivo selecionado não é um banco SQLite válido.');
+        }
+
         await criarBackupProtegido('antes-importar');
 
         try {
-            db.close();
+            encerrarBanco();
         } catch (erro) {}
 
+        try { fs.rmSync(destino + '-wal', { force: true }); } catch (erro) {}
+        try { fs.rmSync(destino + '-shm', { force: true }); } catch (erro) {}
         fs.copyFileSync(origem, destino);
+
+        if (process.env.EQ_TEST_NO_RELAUNCH === '1') {
+            initializeDatabase(app.getPath('userData'));
+            return true;
+        }
 
         app.relaunch();
         app.quit();
@@ -1871,8 +2001,8 @@ app.whenReady().then(() => {
         encerrarBanco();
 
         try {
-            fs.rmSync(banco + '-wal', { force: true });
-            fs.rmSync(banco + '-shm', { force: true });
+            try { fs.rmSync(banco + '-wal', { force: true }); } catch (erro) {}
+            try { fs.rmSync(banco + '-shm', { force: true }); } catch (erro) {}
             fs.copyFileSync(caminho, banco);
         } catch (erro) {
             initializeDatabase(userDataPath);

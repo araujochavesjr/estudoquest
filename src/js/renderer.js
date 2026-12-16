@@ -5109,6 +5109,16 @@ function exibirAdminConteudo() {
     carregarInfoApp();
 }
 
+function trocarSubabaAdmin(subaba) {
+    document.querySelectorAll('[data-admin-subaba]').forEach(botao => {
+        botao.classList.toggle('ativa', botao.dataset.adminSubaba === subaba);
+    });
+
+    document.querySelectorAll('[data-admin-subsecao]').forEach(secao => {
+        secao.hidden = secao.dataset.adminSubsecao !== subaba;
+    });
+}
+
 function trocarAbaAdmin(aba) {
     estado.admin.aba = aba;
 
@@ -5119,6 +5129,11 @@ function trocarAbaAdmin(aba) {
     document.querySelectorAll('[data-admin-painel]').forEach(painel => {
         painel.hidden = painel.dataset.adminPainel !== aba;
     });
+
+    if (aba === 'sistema') {
+        const ativa = document.querySelector('[data-admin-subaba].ativa');
+        trocarSubabaAdmin(ativa ? ativa.dataset.adminSubaba : 'saude');
+    }
 }
 
 function irParaAdminAba(aba) {
@@ -5235,6 +5250,10 @@ $('btnAdminBloquear')?.addEventListener('click', () => {
 
 document.querySelectorAll('[data-admin-aba]').forEach(botao => {
     botao.addEventListener('click', () => trocarAbaAdmin(botao.dataset.adminAba));
+});
+
+document.querySelectorAll('[data-admin-subaba]').forEach(botao => {
+    botao.addEventListener('click', () => trocarSubabaAdmin(botao.dataset.adminSubaba));
 });
 
 function preencherDisciplinasAdmin() {
@@ -6792,13 +6811,13 @@ $('btnSelecionarCSV')?.addEventListener('click', async () => {
     }
 });
 
-$('btnSincronizarNuvem')?.addEventListener('click', async () => {
+$('btnSincronizarGoogleDrive')?.addEventListener('click', async () => {
     try {
-        const res = await API.sincronizarNuvem();
+        const res = await API.sincronizarGoogleDrive();
         if (res.ok) {
             definirMensagem(
                 $('adminBackupMensagem'),
-                `Sincronizado em ${res.destino}.`,
+                `${res.copiados} backup(s) sincronizado(s) no Google Drive: ${res.destino}`,
                 'sucesso'
             );
         } else {
@@ -6807,6 +6826,24 @@ $('btnSincronizarNuvem')?.addEventListener('click', async () => {
                 res.motivo,
                 'erro'
             );
+        }
+    } catch (erro) {
+        definirMensagem($('adminBackupMensagem'), erro.message, 'erro');
+    }
+});
+
+$('btnRestaurarBackupArquivo')?.addEventListener('click', async () => {
+    if (!confirm('Restaurar um backup substitui o banco atual. Continuar?')) {
+        return;
+    }
+
+    try {
+        const res = await API.restaurarBackupArquivo();
+        if (res && res.ok) {
+            definirMensagem($('adminBackupMensagem'), 'Backup restaurado. Recarregando...', 'sucesso');
+            await recarregarTudo();
+        } else {
+            definirMensagem($('adminBackupMensagem'), 'Restauração cancelada.', 'erro');
         }
     } catch (erro) {
         definirMensagem($('adminBackupMensagem'), erro.message, 'erro');

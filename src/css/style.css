@@ -2148,6 +2148,36 @@ input:focus, textarea:focus, select:focus {
     border-bottom-color: var(--navy);
 }
 
+.admin-subabas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.admin-subaba {
+    padding: 7px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: var(--superficie);
+    color: #4a5768;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-subaba:hover {
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.admin-subaba.ativa {
+    color: #fff;
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
 @media (max-width: 720px) {
     .admin-portao {
         max-width: none;
@@ -2155,6 +2185,10 @@ input:focus, textarea:focus, select:focus {
 
     .admin-abas {
         overflow-x: auto;
+    }
+
+    .admin-subabas {
+        gap: 6px;
     }
 }
 

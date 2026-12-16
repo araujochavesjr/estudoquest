@@ -1116,6 +1116,9 @@
                 <button type="button" class="admin-aba" data-admin-aba="cadastrar">
                     Nova questão
                 </button>
+                <button type="button" class="admin-aba" data-admin-aba="sistema">
+                    Sistema e banco
+                </button>
             </nav>
 
             <div class="admin-painel" data-admin-painel="questoes">
@@ -1192,78 +1195,6 @@
 
             <div id="adminLista" class="lista-banco"></div>
 
-            <div class="cartao" style="margin-top:16px">
-                <h3>Saúde do banco</h3>
-                <div class="acoes-cartao" style="justify-content:flex-start">
-                    <button type="button" class="botao" id="btnAuditarBanco">Verificar saúde</button>
-                    <button type="button" class="botao secundario" id="btnRepararBanco">Corrigir problemas</button>
-                    <button type="button" class="botao secundario" id="btnDeduplicar">Remover duplicadas</button>
-                </div>
-                <div id="adminSaudeResultado" class="lista-desempenho"></div>
-                <p class="texto-apoio" id="adminSaudeMensagem" role="status"></p>
-            </div>
-
-            <div class="cartao" style="margin-top:16px">
-                <h3>Fila de revisão da importação e qualidade dos dados</h3>
-                <button type="button" class="botao" id="btnCarregarQualidade">Ver fila de revisão</button>
-                <p class="texto-apoio" id="adminQualidadeResumo" role="status"></p>
-                <div id="adminQualidadeLista" class="lista-desempenho"></div>
-                <p class="texto-apoio" id="adminQualidadeMensagem" role="status"></p>
-            </div>
-
-            <div class="cartao" style="margin-top:16px">
-                <h3>Backups</h3>
-                <select id="adminBackupSelect" style="min-width:280px"></select>
-                <button type="button" class="botao" id="btnRestaurarBackup">Restaurar</button>
-                <button type="button" class="botao secundario" id="btnSincronizarNuvem">Sincronizar com nuvem</button>
-                <p class="texto-apoio" id="adminBackupMensagem" role="status"></p>
-            </div>
-
-            <div class="cartao" style="margin-top:16px">
-                <h3>Versão e atualizações</h3>
-                <p class="texto-apoio">Versão atual: <strong id="adminVersao">—</strong></p>
-                <div class="acoes-cartao" style="justify-content:flex-start">
-                    <button type="button" class="botao secundario" id="btnVerificarAtualizacao">Verificar atualização</button>
-                    <button type="button" class="botao" id="btnAbrirAtualizacao" hidden>Abrir página da atualização</button>
-                </div>
-                <p class="texto-apoio" id="adminAtualizacaoMensagem" role="status"></p>
-            </div>
-
-            <div class="cartao" style="margin-top:16px">
-                <h3>Exportar / Importar banco</h3>
-                <div class="acoes-cartao">
-                    <button type="button" class="botao" id="btnExportarBanco">Exportar banco</button>
-                    <button type="button" class="botao secundario" id="btnImportarBanco">Importar banco</button>
-                </div>
-                <p class="texto-apoio" id="adminBancoMensagem" role="status"></p>
-            </div>
-
-            <div class="cartao" style="margin-top:16px">
-                <h3>Padronizar disciplinas</h3>
-                <button type="button" class="botao" id="btnNormalizarDisciplinas">
-                    Padronizar nomes de disciplinas
-                </button>
-                <p class="texto-apoio" id="adminNormalizarMensagem" role="status"></p>
-            </div>
-
-            <div class="cartao" style="margin-top:16px">
-                <h3>Tags automáticas</h3>
-                <button type="button" class="botao" id="btnGerarTags">
-                    Gerar tags automáticas
-                </button>
-                <p class="texto-apoio" id="adminTagsMensagem" role="status"></p>
-            </div>
-
-            <div class="cartao" style="margin-top:16px">
-                <h3>Histórico de versões do banco</h3>
-                <div class="acoes-cartao">
-                    <button type="button" class="botao" id="btnCriarSnapshot">
-                        Criar snapshot
-                    </button>
-                </div>
-                <div id="listaSnapshots" class="lista-desempenho"></div>
-            </div>
-
             <div class="acoes-cartao">
                 <button type="button" class="botao secundario" id="btnAdminCarregarMais" hidden>
                     Carregar mais questões
@@ -1316,6 +1247,117 @@
                 </form>
             </article>
             </div>
+
+        <div class="admin-painel" data-admin-painel="sistema" hidden>
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Sistema e banco</h1>
+                    <p>Manutenção do banco, backup, atualizações e ferramentas.</p>
+                </div>
+            </header>
+
+            <nav class="admin-subabas" id="adminSubabas" aria-label="Ferramentas do sistema">
+                <button type="button" class="admin-subaba ativa" data-admin-subaba="saude">Saúde do banco</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="qualidade">Fila de revisão e qualidade</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="backups">Backups</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="versoes">Versão e atualizações</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="transferir">Exportar / Importar banco</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="disciplinas">Padronizar disciplinas</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="tags">Tags automáticas</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="historico">Histórico de versões</button>
+            </nav>
+
+            <section data-admin-subsecao="saude">
+                <div class="cartao">
+                    <h3>Saúde do banco</h3>
+                    <div class="acoes-cartao" style="justify-content:flex-start">
+                        <button type="button" class="botao" id="btnAuditarBanco">Verificar saúde</button>
+                        <button type="button" class="botao secundario" id="btnRepararBanco">Corrigir problemas</button>
+                        <button type="button" class="botao secundario" id="btnDeduplicar">Remover duplicadas</button>
+                    </div>
+                    <div id="adminSaudeResultado" class="lista-desempenho"></div>
+                    <p class="texto-apoio" id="adminSaudeMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="qualidade" hidden>
+                <div class="cartao">
+                    <h3>Fila de revisão da importação e qualidade dos dados</h3>
+                    <button type="button" class="botao" id="btnCarregarQualidade">Ver fila de revisão</button>
+                    <p class="texto-apoio" id="adminQualidadeResumo" role="status"></p>
+                    <div id="adminQualidadeLista" class="lista-desempenho"></div>
+                    <p class="texto-apoio" id="adminQualidadeMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="backups" hidden>
+                <div class="cartao">
+                    <h3>Backups</h3>
+                    <div class="acoes-cartao" style="justify-content:flex-start">
+                        <select id="adminBackupSelect" style="min-width:280px"></select>
+                        <button type="button" class="botao" id="btnRestaurarBackup">Restaurar backup</button>
+                        <button type="button" class="botao secundario" id="btnRestaurarBackupArquivo">Restaurar de arquivo</button>
+                        <button type="button" class="botao secundario" id="btnSincronizarGoogleDrive">Sincronizar com Google Drive</button>
+                    </div>
+                    <p class="texto-apoio" id="adminBackupMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="versoes" hidden>
+                <div class="cartao">
+                    <h3>Versão e atualizações</h3>
+                    <p class="texto-apoio">Versão atual: <strong id="adminVersao">—</strong></p>
+                    <div class="acoes-cartao" style="justify-content:flex-start">
+                        <button type="button" class="botao secundario" id="btnVerificarAtualizacao">Verificar atualização</button>
+                        <button type="button" class="botao" id="btnAbrirAtualizacao" hidden>Abrir página da atualização</button>
+                    </div>
+                    <p class="texto-apoio" id="adminAtualizacaoMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="transferir" hidden>
+                <div class="cartao">
+                    <h3>Exportar / Importar banco</h3>
+                    <div class="acoes-cartao">
+                        <button type="button" class="botao" id="btnExportarBanco">Exportar banco</button>
+                        <button type="button" class="botao secundario" id="btnImportarBanco">Importar banco</button>
+                    </div>
+                    <p class="texto-apoio" id="adminBancoMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="disciplinas" hidden>
+                <div class="cartao">
+                    <h3>Padronizar disciplinas</h3>
+                    <button type="button" class="botao" id="btnNormalizarDisciplinas">
+                        Padronizar nomes de disciplinas
+                    </button>
+                    <p class="texto-apoio" id="adminNormalizarMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="tags" hidden>
+                <div class="cartao">
+                    <h3>Tags automáticas</h3>
+                    <button type="button" class="botao" id="btnGerarTags">
+                        Gerar tags automáticas
+                    </button>
+                    <p class="texto-apoio" id="adminTagsMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="historico" hidden>
+                <div class="cartao">
+                    <h3>Histórico de versões do banco</h3>
+                    <div class="acoes-cartao">
+                        <button type="button" class="botao" id="btnCriarSnapshot">
+                            Criar snapshot
+                        </button>
+                    </div>
+                    <div id="listaSnapshots" class="lista-desempenho"></div>
+                </div>
+            </section>
+        </div>
 
         <!-- ================= IMPORTAR ================= -->
         <div class="admin-painel" data-admin-painel="importar" hidden>

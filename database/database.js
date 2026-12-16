@@ -3031,6 +3031,11 @@ function criarBackup(caminho) {
     return db.backup(caminho.trim());
 }
 
+function checkpointBanco() {
+    if (!db) return;
+    try { db.pragma('wal_checkpoint(TRUNCATE)'); } catch (erro) {}
+}
+
 function encerrarBanco() {
     if (!db) return;
 
@@ -3888,6 +3893,7 @@ module.exports = {
     listarQuestoesComErro,
     criarBackup,
     encerrarBanco,
+    checkpointBanco,
     auditarBanco,
     repararBanco,
     listarProblemasQualidade,

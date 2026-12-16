@@ -29,8 +29,8 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     listarSnapshots: () =>
         ipcRenderer.invoke('banco:listar-snapshots'),
 
-    sincronizarNuvem: () =>
-        ipcRenderer.invoke('backup:sincronizar-nuvem'),
+    sincronizarGoogleDrive: () =>
+        ipcRenderer.invoke('backup:sincronizar-google-drive'),
     restaurarSnapshot: (nome) =>
         ipcRenderer.invoke('banco:restaurar-snapshot', nome),
 
@@ -183,6 +183,8 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
 
     restaurarBackup: (caminho) =>
         ipcRenderer.invoke('backup:restaurar', caminho),
+    restaurarBackupArquivo: () =>
+        ipcRenderer.invoke('backup:restaurar-arquivo'),
 
     auditarBanco: () =>
         ipcRenderer.invoke('admin:auditar-banco'),

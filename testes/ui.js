@@ -274,9 +274,12 @@ async function principal() {
     await avaliar('document.querySelector("#adminSenhaNova").value = "teste123"; document.querySelector("#adminSenhaConfirma").value = "teste123";');
     await clicar('#btnAdminCriarSenha');
     await aguardar('!document.querySelector("#adminConteudo").hidden', 'conteúdo da administração');
+    await clicar('[data-admin-aba="sistema"]');
+    await dormir(300);
     await aguardar('(document.querySelector("#adminVersao")?.innerText || "").includes("EstudoQuest")', 'versão do app');
     ok(true, 'Administração exibe a versão do app.');
 
+    await clicar('[data-admin-subaba="qualidade"]');
     await clicar('#btnCarregarQualidade');
     await aguardar('document.querySelector("#adminQualidadeResumo")?.innerText.includes("1 na fila de revisão")', 'fila de revisão');
     ok((await texto('#adminQualidadeLista')).includes('Aprovar'), 'Fila de revisão mostra ação Aprovar.');
@@ -285,6 +288,7 @@ async function principal() {
     await aguardar('document.querySelector("#adminQualidadeResumo")?.innerText.includes("0 na fila de revisão")', 'fila atualizada');
     ok(true, 'Questão da fila de revisão foi aprovada.');
 
+    await clicar('[data-admin-subaba="saude"]');
     await clicar('#btnDeduplicar');
     await aguardar('document.querySelector("#adminSaudeMensagem")?.innerText.includes("duplicada(s) removida(s)")', 'deduplicar');
     const mensagemDedup = await texto('#adminSaudeMensagem');
@@ -293,6 +297,7 @@ async function principal() {
     const arquivosBackup = fs.existsSync(pastaBackups) ? fs.readdirSync(pastaBackups) : [];
     ok(arquivosBackup.some(nome => nome.endsWith('-antes-dedup.db')), 'Backup antes da deduplicação existe na pasta de backups.');
 
+    await clicar('[data-admin-subaba="saude"]');
     await clicar('#btnAuditarBanco');
     await aguardar('[...document.querySelectorAll("#adminSaudeResultado .linha-simples")].some(r => r.querySelector(".titulo")?.textContent === "Duplicadas" && r.querySelector(".detalhe")?.textContent === "0")', 'auditoria sem duplicadas');
     ok(true, 'Auditoria confirma zero duplicadas após a remoção.');
