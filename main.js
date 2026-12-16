@@ -3,6 +3,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell, Notification } = require('el
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const https = require('https');
 
 const { execFile } = require('child_process');
 const { promisify } = require('util');
@@ -40,6 +41,7 @@ function obterCaminhoPython() {
 const {
     initializeDatabase,
     listarQuestoes,
+    listarQuestoesLeves,
     cadastrarQuestao,
     cadastrarProva,
     verificarQuestaoExistente,
@@ -87,6 +89,7 @@ const {
     encerrarBanco,
     auditarBanco,
     repararBanco,
+    listarProblemasQualidade,
     encontrarDuplicadas,
     deduplicarQuestoes,
     listarRevisoesFlashcards,
@@ -94,10 +97,17 @@ const {
     listarCadernos,
     criarCaderno,
     excluirCaderno,
+    renomearCaderno,
+    removerQuestaoCaderno,
     adicionarQuestoesCaderno,
     listarQuestoesCaderno,
+    listarQuestoesCadernoDetalhes,
+    obterRelatorioSemanal,
+    listarHistoricoSimulados,
     sugerirPaginaMaterial
 } = require('./database/database');
+
+const REPOSITORIO_ATUALIZACOES = 'araujochavesjr/estudoquest';
 
 function arquivoSenhaAdmin() {
     return path.join(app.getPath('userData'), 'admin-senha.json');
@@ -167,6 +177,78 @@ function podarBackups(pasta, limite = 7) {
     while (arquivos.length > limite) {
         fs.unlinkSync(path.join(pasta, arquivos.shift()));
     }
+}
+
+async function criarBackupProtegido(sufixo) {
+    const pasta = path.join(app.getPath('userData'), 'backups');
+    fs.mkdirSync(pasta, { recursive: true });
+
+    const agora = new Date();
+    const dois = valor => String(valor).padStart(2, '0');
+    const dia = `${agora.getFullYear()}-${dois(agora.getMonth() + 1)}-${dois(agora.getDate())}`;
+    const hora = `${dois(agora.getHours())}${dois(agora.getMinutes())}${dois(agora.getSeconds())}`;
+    const nome = `questoes-${dia}-${hora}-${sufixo}.db`;
+
+    await criarBackup(path.join(pasta, nome));
+    podarBackups(pasta);
+    return nome;
+}
+
+function compararVersoes(a, b) {
+    const pa = String(a || '').split('.').map(n => Number(n) || 0);
+    const pb = String(b || '').split('.').map(n => Number(n) || 0);
+    const tamanho = Math.max(pa.length, pb.length);
+    for (let i = 0; i < tamanho; i++) {
+        if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+    }
+    return 0;
+}
+
+function buscarUltimaVersao() {
+    return new Promise(resolve => {
+        const requisicao = https.get({
+            hostname: 'api.github.com',
+            path: `/repos/${REPOSITORIO_ATUALIZACOES}/releases/latest`,
+            headers: {
+                'User-Agent': 'EstudoQuest',
+                'Accept': 'application/vnd.github+json'
+            },
+            timeout: 8000
+        }, resposta => {
+            let corpo = '';
+            resposta.setEncoding('utf8');
+            resposta.on('data', parte => { corpo += parte; });
+            resposta.on('end', () => {
+                if (resposta.statusCode !== 200) {
+                    resolve({ ok: false, motivo: `Resposta ${resposta.statusCode} do servidor.` });
+                    return;
+                }
+                try {
+                    const dados = JSON.parse(corpo);
+                    const versao = String(dados.tag_name || '').replace(/^v/, '');
+                    if (!versao) {
+                        resolve({ ok: false, motivo: 'Nenhuma versão publicada.' });
+                        return;
+                    }
+                    resolve({
+                        ok: true,
+                        versaoNova: versao,
+                        url: dados.html_url || `https://github.com/${REPOSITORIO_ATUALIZACOES}/releases`
+                    });
+                } catch (erro) {
+                    resolve({ ok: false, motivo: 'Resposta inválida do servidor.' });
+                }
+            });
+        });
+
+        requisicao.on('timeout', () => {
+            requisicao.destroy();
+            resolve({ ok: false, motivo: 'Tempo esgotado.' });
+        });
+        requisicao.on('error', () => {
+            resolve({ ok: false, motivo: 'Sem conexão com o servidor.' });
+        });
+    });
 }
 
 // Copia o banco uma vez por dia e mantém os 7 backups mais recentes.
@@ -253,26 +335,19 @@ app.whenReady().then(() => {
     fazerBackupDiario();
 
     ipcMain.handle('admin:auditar-banco', () => auditarBanco());
-    ipcMain.handle('admin:reparar-banco', () => repararBanco());
+    ipcMain.handle('admin:reparar-banco', async () => {
+        const backup = await criarBackupProtegido('antes-reparo');
+        return { ...repararBanco(), backup };
+    });
     ipcMain.handle('admin:deduplicar', async () => {
         if (encontrarDuplicadas().length === 0) {
             return { removidas: 0, grupos: 0, backup: null };
         }
 
-        const pasta = path.join(app.getPath('userData'), 'backups');
-        fs.mkdirSync(pasta, { recursive: true });
-
-        const agora = new Date();
-        const dois = valor => String(valor).padStart(2, '0');
-        const dia = `${agora.getFullYear()}-${dois(agora.getMonth() + 1)}-${dois(agora.getDate())}`;
-        const hora = `${dois(agora.getHours())}${dois(agora.getMinutes())}${dois(agora.getSeconds())}`;
-        const nome = `questoes-${dia}-${hora}-antes-dedup.db`;
-
-        await criarBackup(path.join(pasta, nome));
-        podarBackups(pasta);
-
-        return { ...deduplicarQuestoes(), backup: nome };
+        const backup = await criarBackupProtegido('antes-dedup');
+        return { ...deduplicarQuestoes(), backup };
     });
+    ipcMain.handle('admin:qualidade', () => listarProblemasQualidade());
 
     ipcMain.handle('flashcards:revisoes', () => listarRevisoesFlashcards());
     ipcMain.handle('flashcards:responder', (event, { id, acertou }) => {
@@ -285,10 +360,49 @@ app.whenReady().then(() => {
     ipcMain.handle('cadernos:listar', () => listarCadernos());
     ipcMain.handle('cadernos:criar', (event, nome) => criarCaderno(nome));
     ipcMain.handle('cadernos:excluir', (event, id) => excluirCaderno(id));
+    ipcMain.handle('cadernos:renomear', (event, dados) => {
+        return renomearCaderno(dados?.id, dados?.nome);
+    });
+    ipcMain.handle('cadernos:remover', (event, dados) => {
+        return removerQuestaoCaderno(dados?.id, dados?.questaoId);
+    });
     ipcMain.handle('cadernos:adicionar', (event, { id, questaoIds }) => {
         return adicionarQuestoesCaderno(id, questaoIds);
     });
     ipcMain.handle('cadernos:questoes', (event, id) => listarQuestoesCaderno(id));
+    ipcMain.handle('cadernos:detalhes', (event, id) => {
+        if (!Number.isInteger(id)) throw new Error('Caderno inválido.');
+        return listarQuestoesCadernoDetalhes(id);
+    });
+
+    ipcMain.handle('relatorio:semanal', () => obterRelatorioSemanal());
+    ipcMain.handle('simulados:historico', () => listarHistoricoSimulados());
+
+    ipcMain.handle('app:info', () => ({
+        nome: app.getName(),
+        versao: app.getVersion()
+    }));
+    ipcMain.handle('app:verificar-atualizacao', async () => {
+        const versaoAtual = app.getVersion();
+        const resultado = await buscarUltimaVersao();
+        if (!resultado.ok) {
+            return { ok: false, versaoAtual, motivo: resultado.motivo };
+        }
+        return {
+            ok: true,
+            versaoAtual,
+            versaoNova: resultado.versaoNova,
+            disponivel: compararVersoes(resultado.versaoNova, versaoAtual) > 0,
+            url: resultado.url
+        };
+    });
+    ipcMain.handle('arquivo:abrir-externo', async (event, url) => {
+        if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) {
+            throw new Error('Link inválido.');
+        }
+        await shell.openExternal(url);
+        return true;
+    });
 
     ipcMain.handle('materiais:sugerir-pagina', (event, questaoId) => {
         if (!Number.isInteger(questaoId)) return [];
@@ -787,6 +901,17 @@ app.whenReady().then(() => {
 
     ipcMain.handle('questoes:listar', () => {
         return listarQuestoes();
+    });
+
+    ipcMain.handle('questoes:listar-leves', () => {
+        return listarQuestoesLeves();
+    });
+
+    ipcMain.handle('questoes:por-ids', (event, ids) => {
+        if (!Array.isArray(ids)) return [];
+        const validos = ids.filter(Number.isInteger).slice(0, 500);
+        if (validos.length === 0) return [];
+        return obterQuestoesPorIds(validos);
     });
 
     ipcMain.handle('questoes:cadastrar', (event, dados) => {
@@ -1638,15 +1763,13 @@ app.whenReady().then(() => {
             fs.mkdirSync(destino, { recursive: true });
         }
 
-        const arquivos = fs.readdirSync(origem);
-        arquivos.forEach(f => {
-            fs.copyFileSync(
-                path.join(origem, f),
-                path.join(destino, f)
-            );
-        });
+        const arquivos = fs.readdirSync(origem).filter(f => f.endsWith('.db'));
+        for (const arquivo of arquivos) {
+            const alvo = path.join(destino, arquivo);
+            fs.copyFileSync(path.join(origem, arquivo), alvo);
+        }
 
-        return { ok: true, destino };
+        return { ok: true, destino, copiados: arquivos.length };
     });
 
     ipcMain.handle('banco:restaurar-snapshot', async (event, nome) => {
@@ -1722,6 +1845,8 @@ app.whenReady().then(() => {
             app.getPath('userData'), 'database', 'questoes.db'
         );
 
+        await criarBackupProtegido('antes-importar');
+
         try {
             db.close();
         } catch (erro) {}
@@ -1742,6 +1867,7 @@ app.whenReady().then(() => {
         const userDataPath = app.getPath('userData');
         const banco = path.join(userDataPath, 'database', 'questoes.db');
 
+        await criarBackupProtegido('antes-restaurar');
         encerrarBanco();
 
         try {

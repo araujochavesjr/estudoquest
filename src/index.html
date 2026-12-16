@@ -107,6 +107,17 @@
 
             <article class="cartao">
                 <div class="cartao-cabecalho">
+                    <h2>Relatório semanal</h2>
+                    <button type="button" class="botao secundario" id="btnExportarRelatorioSemanal">
+                        Exportar PDF
+                    </button>
+                </div>
+                <div id="relatorioSemanal" class="lista-desempenho"></div>
+                <p class="texto-apoio" id="relatorioSemanalMensagem" role="status"></p>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
                     <h2>Constância</h2>
                     <span class="etiqueta" id="constanciaResumo">—</span>
                 </div>
@@ -512,6 +523,9 @@
                     </button>
                 </div>
                 <p class="mensagem" id="simuladoMensagem" role="status"></p>
+
+                <h3 class="subtitulo" style="margin-top:16px">Histórico de simulados</h3>
+                <div id="simuladoHistorico" class="lista-desempenho"></div>
             </article>
 
             <article class="cartao sessao" id="simuladoSessao" hidden>
@@ -1190,11 +1204,29 @@
             </div>
 
             <div class="cartao" style="margin-top:16px">
+                <h3>Fila de revisão da importação e qualidade dos dados</h3>
+                <button type="button" class="botao" id="btnCarregarQualidade">Ver fila de revisão</button>
+                <p class="texto-apoio" id="adminQualidadeResumo" role="status"></p>
+                <div id="adminQualidadeLista" class="lista-desempenho"></div>
+                <p class="texto-apoio" id="adminQualidadeMensagem" role="status"></p>
+            </div>
+
+            <div class="cartao" style="margin-top:16px">
                 <h3>Backups</h3>
                 <select id="adminBackupSelect" style="min-width:280px"></select>
                 <button type="button" class="botao" id="btnRestaurarBackup">Restaurar</button>
                 <button type="button" class="botao secundario" id="btnSincronizarNuvem">Sincronizar com nuvem</button>
                 <p class="texto-apoio" id="adminBackupMensagem" role="status"></p>
+            </div>
+
+            <div class="cartao" style="margin-top:16px">
+                <h3>Versão e atualizações</h3>
+                <p class="texto-apoio">Versão atual: <strong id="adminVersao">—</strong></p>
+                <div class="acoes-cartao" style="justify-content:flex-start">
+                    <button type="button" class="botao secundario" id="btnVerificarAtualizacao">Verificar atualização</button>
+                    <button type="button" class="botao" id="btnAbrirAtualizacao" hidden>Abrir página da atualização</button>
+                </div>
+                <p class="texto-apoio" id="adminAtualizacaoMensagem" role="status"></p>
             </div>
 
             <div class="cartao" style="margin-top:16px">
@@ -1498,6 +1530,22 @@
         </section>
     </main>
 </div>
+
+<dialog id="dialogoTexto" class="cartao" style="max-width:440px;width:90%">
+    <form id="formDialogoTexto">
+        <div class="cartao-cabecalho">
+            <h2 id="dialogoTextoTitle">Informe um nome</h2>
+        </div>
+        <div class="campo">
+            <label for="dialogoTextoInput" id="dialogoTextoRotulo">Nome</label>
+            <input id="dialogoTextoInput" autocomplete="off">
+        </div>
+        <div class="acoes-cartao" style="justify-content:flex-end">
+            <button type="button" class="botao secundario" id="btnDialogoTextoCancelar">Cancelar</button>
+            <button type="submit" class="botao" id="btnDialogoTextoConfirmar">Confirmar</button>
+        </div>
+    </form>
+</dialog>
 
 <script src="js/flashcards-data.js"></script>
 <script src="js/renderer.js"></script>

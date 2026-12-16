@@ -4,7 +4,8 @@
   "description": "EstudoQuest — plataforma local de estudos para concursos",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node testes/banco.js",
+    "test:ui": "node testes/ui.js",
     "start": "electron .",
     "dist": "electron-builder"
   },
@@ -25,6 +26,7 @@
   "build": {
     "appId": "br.com.estudoquest.app",
     "productName": "EstudoQuest",
+    "npmRebuild": false,
     "files": [
       "main.js",
       "preload.js",
@@ -34,7 +36,8 @@
       "package.json"
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,

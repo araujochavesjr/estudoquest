@@ -6,6 +6,41 @@ const $ = (id) => document.getElementById(id);
 
 const API = window.bancoQuestoes;
 
+function solicitarTexto(titulo, valorInicial = '', rotulo = 'Nome') {
+    const dialogo = $('dialogoTexto');
+    const form = $('formDialogoTexto');
+    const input = $('dialogoTextoInput');
+    const btnCancelar = $('btnDialogoTextoCancelar');
+    if (!dialogo || !form || !input || !btnCancelar) return Promise.resolve(null);
+
+    $('dialogoTextoTitle').textContent = titulo;
+    $('dialogoTextoRotulo').textContent = rotulo;
+    input.value = valorInicial || '';
+
+    return new Promise(resolve => {
+        const finalizar = valor => {
+            form.removeEventListener('submit', onSubmit);
+            btnCancelar.removeEventListener('click', onCancel);
+            dialogo.removeEventListener('cancel', onCancel);
+            if (dialogo.open) dialogo.close();
+            resolve(valor);
+        };
+        const onSubmit = evento => {
+            evento.preventDefault();
+            finalizar(input.value);
+        };
+        const onCancel = evento => {
+            if (evento) evento.preventDefault();
+            finalizar(null);
+        };
+        form.addEventListener('submit', onSubmit);
+        btnCancelar.addEventListener('click', onCancel);
+        dialogo.addEventListener('cancel', onCancel);
+        dialogo.showModal();
+        try { input.focus(); input.select(); } catch (erro) {}
+    });
+}
+
 let META_DIARIA = Number(localStorage.getItem('metaDiaria')) || 20;
 
 const ROTULOS_TIPO = {
@@ -16,6 +51,8 @@ const ROTULOS_TIPO = {
 
 const estado = {
     questoes: [],
+    questoesDetalhes: new Map(),
+    relatorioSemanal: null,
     filtros: [],
     painel: null,
     sessao: null,
@@ -395,12 +432,102 @@ async function carregarPainel() {
         } catch (erro) {}
 
         renderizarContagemProva();
+        await carregarRevisoesFlashcards();
         renderizarAgendaHoje(dados);
+
+        try {
+            const relatorio = await API.relatorioSemanal();
+            renderizarRelatorioSemanal(relatorio);
+        } catch (erro) {}
 
     } catch (erro) {
         console.error('Erro ao carregar painel:', erro);
     }
 }
+
+function escaparHtmlRelatorio(texto) {
+    return String(texto ?? '').replace(/[&<>"']/g, caractere => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[caractere]));
+}
+
+function renderizarRelatorioSemanal(relatorio) {
+    estado.relatorioSemanal = relatorio;
+    const container = $('relatorioSemanal');
+    if (!container) return;
+    container.replaceChildren();
+    if (!relatorio) return;
+
+    const linhas = [
+        ['Período', `${formatarData(relatorio.inicio)} a ${formatarData(relatorio.fim)}`],
+        ['Questões respondidas', String(relatorio.totalRespondidas)],
+        ['Acertos', `${relatorio.acertos} (${relatorio.aproveitamento}%)`],
+        ['Tempo de estudo', formatarTempo(relatorio.tempoSegundos || 0)],
+        ['Sessões finalizadas', String(relatorio.sessoes)],
+        ['Dias com estudo', `${relatorio.diasAtivos} de 7`]
+    ];
+
+    linhas.forEach(([rotulo, valor]) => {
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', { class: 'titulo', text: rotulo }),
+            el('div', { class: 'detalhe', text: valor })
+        ));
+    });
+
+    (relatorio.porDisciplina || []).forEach(item => {
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', {},
+                el('div', { class: 'titulo', text: item.disciplina }),
+                el('div', {
+                    class: 'detalhe',
+                    text: `${item.acertos} de ${item.respondidas} acerto(s) — ${item.aproveitamento}%`
+                })
+            )
+        ));
+    });
+
+    const mensagem = $('relatorioSemanalMensagem');
+    if (mensagem) {
+        mensagem.textContent = relatorio.totalRespondidas === 0
+            ? 'Sem respostas nos últimos 7 dias.'
+            : '';
+    }
+}
+
+$('btnExportarRelatorioSemanal')?.addEventListener('click', async () => {
+    const relatorio = estado.relatorioSemanal;
+    if (!relatorio) {
+        alert('Relatório semanal ainda não carregado.');
+        return;
+    }
+
+    const disciplinas = (relatorio.porDisciplina || []).map(item =>
+        `<tr><td>${escaparHtmlRelatorio(item.disciplina)}</td>`
+        + `<td>${item.respondidas}</td><td>${item.acertos}</td>`
+        + `<td>${item.aproveitamento}%</td></tr>`
+    ).join('');
+
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Relatório semanal</title></head><body>
+        <h1>Relatório semanal de estudos</h1>
+        <p>Período: ${escaparHtmlRelatorio(formatarData(relatorio.inicio))} a ${escaparHtmlRelatorio(formatarData(relatorio.fim))}</p>
+        <p>Questões respondidas: ${relatorio.totalRespondidas}</p>
+        <p>Acertos: ${relatorio.acertos} (${relatorio.aproveitamento}%)</p>
+        <p>Tempo de estudo: ${escaparHtmlRelatorio(formatarTempo(relatorio.tempoSegundos || 0))}</p>
+        <p>Sessões finalizadas: ${relatorio.sessoes} | Dias com estudo: ${relatorio.diasAtivos} de 7</p>
+        <h2>Por disciplina</h2>
+        <table border="1" cellspacing="0" cellpadding="6">
+            <tr><th>Disciplina</th><th>Respondidas</th><th>Acertos</th><th>Aproveitamento</th></tr>
+            ${disciplinas || '<tr><td colspan="4">Sem respostas no período.</td></tr>'}
+        </table>
+    </body></html>`;
+
+    try {
+        const ok = await API.exportarPDF(html);
+        if (ok) alert('Relatório exportado em PDF.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
 
 function renderizarAgendaHoje(dados) {
     const container = $('agendaHoje');
@@ -418,6 +545,19 @@ function renderizarAgendaHoje(dados) {
             detalhe: 'Revisão espaçada programada para hoje.',
             botao: 'Revisar',
             acao: () => mostrarView('revisoes')
+        });
+    }
+
+    const flashHoje = flashcardsHoje();
+    if (flashHoje.pendentes > 0) {
+        itens.push({
+            titulo: `Revisar ${flashHoje.pendentes} flashcard(s)`,
+            detalhe: `${flashHoje.revisoes} revisão(ões) e ${flashHoje.novos} novo(s) para hoje.`,
+            botao: 'Flashcards',
+            acao: () => {
+                mostrarView('flashcards');
+                $('btnRevisarFlashcards')?.click();
+            }
         });
     }
 
@@ -915,7 +1055,8 @@ $('btnRevisarHoje').addEventListener('click', () => {
 // ------------------------------------------------------
 
 async function carregarQuestoes() {
-    estado.questoes = await API.listar();
+    estado.questoes = await API.listarLeves();
+    estado.questoesDetalhes.clear();
 
     try {
         const difs = await API.dificuldadeQuestoes();
@@ -936,6 +1077,19 @@ async function carregarQuestoes() {
     preencherBancasBanco();
     preencherAnosBanco();
     preencherSecoesBanco();
+}
+
+async function garantirDetalhesQuestoes(ids) {
+    const faltam = [...new Set(ids)]
+        .filter(id => Number.isInteger(id) && !estado.questoesDetalhes.has(id));
+    if (faltam.length === 0) return;
+
+    try {
+        const lista = await API.questoesPorIds(faltam);
+        for (const questao of lista) {
+            estado.questoesDetalhes.set(questao.id, questao);
+        }
+    } catch (erro) {}
 }
 
 async function carregarFiltros() {
@@ -1251,12 +1405,20 @@ function atualizarCartaoRetomarSessao() {
     cartao.hidden = !salva || temAtiva;
 }
 
-function retomarSessaoEstudo() {
+async function retomarSessaoEstudo() {
     const salva = lerSessaoEstudoSalva();
     if (!salva) return;
 
-    const mapa = new Map(estado.questoes.map(q => [q.id, q]));
-    const questoes = salva.questaoIds.map(id => mapa.get(id)).filter(Boolean);
+    let questoes = [];
+    try {
+        const ids = salva.questaoIds.filter(Number.isInteger).slice(0, 200);
+        const detalhes = ids.length > 0 ? await API.questoesPorIds(ids) : [];
+        const mapa = new Map(detalhes.map(q => [q.id, q]));
+        questoes = salva.questaoIds.map(id => mapa.get(id)).filter(Boolean);
+    } catch (erro) {
+        const mapa = new Map(estado.questoes.map(q => [q.id, q]));
+        questoes = salva.questaoIds.map(id => mapa.get(id)).filter(Boolean);
+    }
 
     if (questoes.length === 0) {
         limparSessaoEstudoAtiva();
@@ -1584,6 +1746,10 @@ function exibirRetornoEstudo(questao, resposta) {
         })(),
         criarAnotacaoQuestao(questao),
         el('div', { class: 'acoes-cartao' },
+            el('button', {
+                type: 'button', class: 'botao secundario', text: 'Salvar em caderno',
+                onclick: () => salvarQuestaoEmCaderno(questao.id)
+            }),
             el('button', {
                 type: 'button',
                 class: 'botao',
@@ -2112,6 +2278,33 @@ function limparSimuladoLocal() {
     } catch (erro) {}
 }
 
+async function carregarHistoricoSimulados() {
+    const container = $('simuladoHistorico');
+    if (!container) return;
+    container.replaceChildren(el('p', { class: 'texto-apoio', text: 'Carregando histórico...' }));
+    try {
+        const lista = await API.historicoSimulados();
+        container.replaceChildren();
+        if (!lista || lista.length === 0) {
+            container.append(el('p', { class: 'texto-apoio', text: 'Nenhum simulado finalizado ainda.' }));
+            return;
+        }
+        lista.forEach(item => {
+            const data = item.iniciada_em
+                ? formatarData(String(item.iniciada_em).slice(0, 10))
+                : '—';
+            container.append(el('div', { class: 'linha-simples' },
+                el('div', {},
+                    el('div', { class: 'titulo', text: `${data} — ${item.acertos}/${item.respondidas} acerto(s) (${item.aproveitamento}%)` }),
+                    el('div', { class: 'detalhe', text: `${item.total_questoes} questão(ões) · tempo ${formatarTempo(item.duracao_segundos || 0)}` })
+                )
+            ));
+        });
+    } catch (erro) {
+        container.replaceChildren(el('p', { class: 'texto-apoio', text: erro.message }));
+    }
+}
+
 function prepararViewSimulado() {
     const simulado = estado.simulado;
 
@@ -2125,6 +2318,7 @@ function prepararViewSimulado() {
     }
 
     preencherFiltrosSimulado();
+    carregarHistoricoSimulados();
 }
 
 function renderizarQuestaoSimulado() {
@@ -2397,6 +2591,7 @@ $('btnNovoSimulado').addEventListener('click', () => {
     $('simuladoResultado').hidden = true;
     $('simuladoConfig').hidden = false;
     preencherDisciplinasSimulado();
+    carregarHistoricoSimulados();
 });
 
 $('btnExportarPDFSimulado')?.addEventListener('click', async () => {
@@ -2757,12 +2952,14 @@ function definirModoBanco(modo) {
     renderizarBanco();
 }
 
-function renderizarBanco() {
+async function renderizarBanco() {
     const container = $('bancoLista');
     container.replaceChildren();
 
     const filtradas = questoesFiltradasBanco();
     const visiveis = filtradas.slice(0, estado.banco.limite);
+
+    await garantirDetalhesQuestoes(visiveis.map(q => q.id));
 
     $('bancoContagem').textContent =
         `${filtradas.length} questões encontradas · exibindo ${visiveis.length}`;
@@ -2781,6 +2978,9 @@ function renderizarBanco() {
     const compacto = estado.banco.modo === 'compacto';
 
     visiveis.forEach(questao => {
+        const detalhe = estado.questoesDetalhes.get(questao.id);
+        if (detalhe) Object.assign(questao, detalhe);
+
         const respondida = questao.ultima_resposta !== null;
 
         let selo = el('span', { class: 'status-pill pendente', text: 'pendente' });
@@ -4906,6 +5106,7 @@ function exibirAdminConteudo() {
     renderizarAdmin();
     carregarBackupsAdmin();
     carregarSnapshotsAdmin();
+    carregarInfoApp();
 }
 
 function trocarAbaAdmin(aba) {
@@ -5145,7 +5346,7 @@ function questoesFiltradasAdmin() {
     return lista;
 }
 
-function renderizarAdmin() {
+async function renderizarAdmin() {
     preencherDisciplinasAdmin();
     preencherAssuntosAdmin();
     preencherBancasAdmin();
@@ -5157,6 +5358,8 @@ function renderizarAdmin() {
 
     const filtradas = questoesFiltradasAdmin();
     const visiveis = filtradas.slice(0, estado.admin.limite);
+
+    await garantirDetalhesQuestoes(visiveis.map(q => q.id));
 
     if ($('adminContagem')) {
         $('adminContagem').textContent = `${filtradas.length} questões encontradas · exibindo ${visiveis.length}`;
@@ -5172,6 +5375,9 @@ function renderizarAdmin() {
     }
 
     visiveis.forEach(questao => {
+        const detalhe = estado.questoesDetalhes.get(questao.id);
+        if (detalhe) Object.assign(questao, detalhe);
+
         const alternativas = el('div', { class: 'alternativas' });
 
         const altsExibirAdmin = questao.tipo === 'certo_errado'
@@ -5235,7 +5441,13 @@ function atualizarGabaritoAdmin() {
     if (opcoes.includes(valorAtual)) select.value = valorAtual;
 }
 
-function abrirFormularioAdmin(questao) {
+async function abrirFormularioAdmin(questao) {
+    if (questao) {
+        await garantirDetalhesQuestoes([questao.id]);
+        const detalhe = estado.questoesDetalhes.get(questao.id);
+        if (detalhe) questao = { ...questao, ...detalhe };
+    }
+
     adminEditandoId = questao ? questao.id : null;
 
     $('adminFormulario').hidden = false;
@@ -5422,7 +5634,10 @@ $('formAdmin')?.addEventListener('submit', async (evento) => {
         adminEditandoId = null;
         definirMensagem($('adminMensagem'), 'Questão salva com sucesso!', 'sucesso');
         await recarregarTudo();
-        renderizarAdmin();
+        await renderizarAdmin();
+        if (typeof carregarFilaQualidade === 'function') {
+            await carregarFilaQualidade();
+        }
     } catch (erro) {
         definirMensagem($('adminMensagem'), erro.message, 'erro');
     }
@@ -5431,6 +5646,164 @@ $('formAdmin')?.addEventListener('submit', async (evento) => {
 // ------------------------------------------------------
 // CADERNOS PERSONALIZADOS
 // ------------------------------------------------------
+
+async function salvarQuestaoEmCaderno(questaoId) {
+    try {
+        const cadernos = await API.listarCadernos();
+        const nome = await solicitarTexto(
+            'Salvar questão em caderno',
+            cadernos[0]?.nome || 'Revisão',
+            'Nome do caderno (existente ou novo)'
+        );
+        if (!nome || !nome.trim()) return;
+        const limpo = nome.trim();
+        let caderno = cadernos.find(c => String(c.nome).toLowerCase() === limpo.toLowerCase());
+        if (!caderno) caderno = await API.criarCaderno(limpo);
+        const res = await API.adicionarAoCaderno({ id: caderno.id, questaoIds: [questaoId] });
+        alert(res.adicionadas > 0
+            ? `Questão adicionada ao caderno "${caderno.nome}".`
+            : `A questão já está no caderno "${caderno.nome}".`);
+        await carregarCadernos();
+    } catch (erro) {
+        alert(erro.message);
+    }
+}
+
+async function obterQuestoesCompletas(ids) {
+    const resultado = [];
+    for (let i = 0; i < ids.length; i += 500) {
+        const parte = await API.questoesPorIds(ids.slice(i, i + 500));
+        resultado.push(...parte);
+    }
+    const mapa = new Map(resultado.map(q => [q.id, q]));
+    return ids.map(id => mapa.get(id)).filter(Boolean);
+}
+
+function escaparCsv(texto) {
+    return '"' + String(texto ?? '').replace(/"/g, '""').replace(/\s+/g, ' ') + '"';
+}
+
+function slugArquivo(texto) {
+    return String(texto || 'caderno')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'caderno';
+}
+
+async function exportarCadernoPdf(caderno) {
+    const ids = await API.questoesDoCaderno(caderno.id);
+    if (!ids || ids.length === 0) {
+        alert('Este caderno está vazio.');
+        return;
+    }
+    const idsExportar = ids.slice(0, 500);
+    const questoes = await obterQuestoesCompletas(idsExportar);
+    const blocos = questoes.map((questao, indice) => {
+        const alternativas = (questao.alternativas || []).map(alt =>
+            `<p style="margin:4px 0">${escaparHtmlRelatorio(alt.letra)}) ${escaparHtmlRelatorio(alt.texto)}</p>`
+        ).join('');
+        return `<div style="margin-bottom:18px">`
+            + `<strong>${indice + 1}. ${escaparHtmlRelatorio(questao.disciplina)} — ${escaparHtmlRelatorio(questao.assunto || 'Geral')}</strong>`
+            + `<p>${escaparHtmlRelatorio(questao.enunciado).replace(/\n/g, '<br>')}</p>`
+            + alternativas
+            + `<p><strong>Gabarito:</strong> ${escaparHtmlRelatorio(questao.gabarito || '—')}</p>`
+            + `</div>`;
+    }).join('');
+
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escaparHtmlRelatorio(caderno.nome)}</title></head><body>
+        <h1>${escaparHtmlRelatorio(caderno.nome)}</h1>
+        <p>${questoes.length} questão(ões)${ids.length > idsExportar.length ? ' (primeiras 500)' : ''}</p>
+        ${blocos}
+    </body></html>`;
+
+    try {
+        const ok = await API.exportarPDF(html);
+        if (ok) alert('Caderno exportado em PDF.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+}
+
+async function exportarCadernoAnki(caderno) {
+    const ids = await API.questoesDoCaderno(caderno.id);
+    if (!ids || ids.length === 0) {
+        alert('Este caderno está vazio.');
+        return;
+    }
+    const questoes = await obterQuestoesCompletas(ids.slice(0, 5000));
+    const linhas = ['id;disciplina;assunto;enunciado;gabarito;alternativas'];
+    questoes.forEach(questao => {
+        const alternativas = (questao.alternativas || [])
+            .map(alt => `${alt.letra}) ${alt.texto}`)
+            .join(' | ');
+        linhas.push([
+            questao.id,
+            questao.disciplina,
+            questao.assunto || 'Geral',
+            questao.enunciado,
+            questao.gabarito || '',
+            alternativas
+        ].map(escaparCsv).join(';'));
+    });
+
+    try {
+        const ok = await API.salvarTexto(
+            `caderno-${slugArquivo(caderno.nome)}.csv`,
+            linhas.join('\n')
+        );
+        if (ok) alert('Caderno exportado para CSV.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+}
+
+async function renderizarQuestoesDoCaderno(caderno, container) {
+    if (!container.hidden) {
+        container.hidden = true;
+        return;
+    }
+    container.hidden = false;
+    container.replaceChildren(el('p', { class: 'texto-apoio', text: 'Carregando questões...' }));
+    try {
+        const resultado = await API.detalhesCaderno(caderno.id);
+        container.replaceChildren();
+        if (!resultado || resultado.questoes.length === 0) {
+            container.append(el('p', { class: 'texto-apoio', text: 'Este caderno está vazio.' }));
+            return;
+        }
+        if (resultado.total > resultado.questoes.length) {
+            container.append(el('p', {
+                class: 'texto-apoio',
+                text: `Exibindo ${resultado.questoes.length} de ${resultado.total} questões.`
+            }));
+        }
+        resultado.questoes.forEach(questao => {
+            const curto = String(questao.enunciado || '').replace(/\s+/g, ' ').trim();
+            container.append(el('div', { class: 'linha-simples' },
+                el('div', {},
+                    el('div', { class: 'titulo', text: `${questao.disciplina} — ${questao.assunto || 'Geral'}` }),
+                    el('div', { class: 'detalhe', text: curto.slice(0, 180) + (curto.length > 180 ? '...' : '') })
+                ),
+                el('button', {
+                    type: 'button', class: 'botao secundario', text: 'Remover',
+                    onclick: async () => {
+                        try {
+                            await API.removerQuestaoCaderno({ id: caderno.id, questaoId: questao.id });
+                            definirMensagem($('cadernoMensagem'), 'Questão removida do caderno.', 'sucesso');
+                            await carregarCadernos();
+                        } catch (erro) {
+                            definirMensagem($('cadernoMensagem'), erro.message, 'erro');
+                        }
+                    }
+                })
+            ));
+        });
+    } catch (erro) {
+        container.replaceChildren(el('p', { class: 'texto-apoio', text: erro.message }));
+    }
+}
 
 async function carregarCadernos() {
     const container = $('cadernosLista');
@@ -5453,64 +5826,113 @@ async function carregarCadernos() {
     }
 
     estado.cadernos.forEach(caderno => {
-        container.append(el('div', { class: 'linha-simples' },
-            el('div', {},
-                el('div', { class: 'titulo', text: caderno.nome }),
-                el('div', { class: 'detalhe', text: `${caderno.total} questão(ões)` })
+        const questoesContainer = el('div', {
+            class: 'lista-desempenho', hidden: true, style: 'margin-top:8px'
+        });
+        const qtdInput = el('input', {
+            type: 'number', min: '1', max: '200', value: '50',
+            title: 'Quantidade de questões para estudar', style: 'width:72px'
+        });
+        const ordemSelect = el('select', { title: 'Ordem das questões' },
+            el('option', { value: 'aleatoria', text: 'Aleatória' }),
+            el('option', { value: 'original', text: 'Original' })
+        );
+
+        container.append(el('div', { style: 'margin-bottom:12px' },
+            el('div', { class: 'linha-simples' },
+                el('div', {},
+                    el('div', { class: 'titulo', text: caderno.nome }),
+                    el('div', { class: 'detalhe', text: `${caderno.total} questão(ões)` })
+                ),
+                el('div', { class: 'acoes-cartao' },
+                    qtdInput,
+                    ordemSelect,
+                    el('button', {
+                        type: 'button', class: 'botao', text: 'Estudar',
+                        onclick: async () => {
+                            try {
+                                const ids = await API.questoesDoCaderno(caderno.id);
+                                if (!ids || ids.length === 0) {
+                                    alert('Este caderno está vazio.');
+                                    return;
+                                }
+                                const quantidade = Math.max(1, Math.min(200, Number(qtdInput.value) || 50));
+                                const dados = await API.iniciarSessao({
+                                    tipo: 'estudo',
+                                    modo: 'todas',
+                                    ordem: ordemSelect.value,
+                                    quantidade: Math.min(ids.length, quantidade),
+                                    questaoIds: ids
+                                });
+                                mostrarView('estudar');
+                                abrirSessaoEstudo(dados);
+                            } catch (erro) {
+                                alert(erro.message);
+                            }
+                        }
+                    }),
+                    el('button', {
+                        type: 'button', class: 'botao secundario', text: 'Ver questões',
+                        onclick: () => renderizarQuestoesDoCaderno(caderno, questoesContainer)
+                    }),
+                    el('button', {
+                        type: 'button', class: 'botao secundario', text: 'Renomear',
+                        onclick: async () => {
+                            const novoNome = await solicitarTexto('Renomear caderno', caderno.nome, 'Nome do caderno');
+                            if (!novoNome || !novoNome.trim()) return;
+                            try {
+                                await API.renomearCaderno({ id: caderno.id, nome: novoNome.trim() });
+                                definirMensagem($('cadernoMensagem'), 'Caderno renomeado.', 'sucesso');
+                                await carregarCadernos();
+                            } catch (erro) {
+                                definirMensagem($('cadernoMensagem'), erro.message, 'erro');
+                            }
+                        }
+                    }),
+                    el('button', {
+                        type: 'button', class: 'botao secundario', text: 'Exportar PDF',
+                        onclick: async () => {
+                            try { await exportarCadernoPdf(caderno); } catch (erro) { alert(erro.message); }
+                        }
+                    }),
+                    el('button', {
+                        type: 'button', class: 'botao secundario', text: 'Exportar CSV',
+                        onclick: async () => {
+                            try { await exportarCadernoAnki(caderno); } catch (erro) { alert(erro.message); }
+                        }
+                    }),
+                    el('button', {
+                        type: 'button', class: 'botao secundario', text: 'Adicionar filtradas',
+                        onclick: async () => {
+                            try {
+                                const ids = questoesFiltradasBanco().map(q => q.id);
+                                if (ids.length === 0) {
+                                    alert('Nenhuma questão filtrada.');
+                                    return;
+                                }
+                                const res = await API.adicionarAoCaderno({ id: caderno.id, questaoIds: ids });
+                                definirMensagem($('cadernoMensagem'), `${res.adicionadas} questão(ões) adicionada(s).`, 'sucesso');
+                                await carregarCadernos();
+                            } catch (erro) {
+                                definirMensagem($('cadernoMensagem'), erro.message, 'erro');
+                            }
+                        }
+                    }),
+                    el('button', {
+                        type: 'button', class: 'botao secundario', text: 'Excluir',
+                        onclick: async () => {
+                            if (!confirm(`Excluir o caderno "${caderno.nome}"?`)) return;
+                            try {
+                                await API.excluirCaderno(caderno.id);
+                                await carregarCadernos();
+                            } catch (erro) {
+                                definirMensagem($('cadernoMensagem'), erro.message, 'erro');
+                            }
+                        }
+                    })
+                )
             ),
-            el('div', { class: 'acoes-cartao' },
-                el('button', {
-                    type: 'button', class: 'botao', text: 'Estudar',
-                    onclick: async () => {
-                        try {
-                            const ids = await API.questoesDoCaderno(caderno.id);
-                            if (!ids || ids.length === 0) {
-                                alert('Este caderno está vazio.');
-                                return;
-                            }
-                            const dados = await API.iniciarSessao({
-                                tipo: 'estudo',
-                                modo: 'todas',
-                                quantidade: Math.min(ids.length, 200),
-                                questaoIds: ids
-                            });
-                            mostrarView('estudar');
-                            abrirSessaoEstudo(dados);
-                        } catch (erro) {
-                            alert(erro.message);
-                        }
-                    }
-                }),
-                el('button', {
-                    type: 'button', class: 'botao secundario', text: 'Adicionar filtradas',
-                    onclick: async () => {
-                        try {
-                            const ids = questoesFiltradasBanco().map(q => q.id);
-                            if (ids.length === 0) {
-                                alert('Nenhuma questão filtrada.');
-                                return;
-                            }
-                            const res = await API.adicionarAoCaderno({ id: caderno.id, questaoIds: ids });
-                            definirMensagem($('cadernoMensagem'), `${res.adicionadas} questão(ões) adicionada(s).`, 'sucesso');
-                            await carregarCadernos();
-                        } catch (erro) {
-                            definirMensagem($('cadernoMensagem'), erro.message, 'erro');
-                        }
-                    }
-                }),
-                el('button', {
-                    type: 'button', class: 'botao secundario', text: 'Excluir',
-                    onclick: async () => {
-                        if (!confirm(`Excluir o caderno "${caderno.nome}"?`)) return;
-                        try {
-                            await API.excluirCaderno(caderno.id);
-                            await carregarCadernos();
-                        } catch (erro) {
-                            definirMensagem($('cadernoMensagem'), erro.message, 'erro');
-                        }
-                    }
-                })
-            )
+            questoesContainer
         ));
     });
 }
@@ -5569,7 +5991,8 @@ $('btnRepararBanco')?.addEventListener('click', async () => {
             mensagem,
             `Corrigido: ${r.disciplinasNormalizadas} disciplina(s), `
             + `${r.semGabaritoMarcadas} sem gabarito marcada(s), `
-            + `índice ${r.ftsReconstruido ? 'reconstruído' : 'não reconstruído'}.`,
+            + `índice ${r.ftsReconstruido ? 'reconstruído' : 'não reconstruído'}.`
+            + (r.backup ? ` Backup criado: ${r.backup}.` : ''),
             'sucesso'
         );
         await recarregarTudo();
@@ -5592,6 +6015,173 @@ $('btnDeduplicar')?.addEventListener('click', async () => {
         await recarregarTudo();
     } catch (erro) {
         definirMensagem(mensagem, erro.message, 'erro');
+    }
+});
+
+async function abrirEdicaoQualidade(id) {
+    try {
+        const [questao] = await API.questoesPorIds([id]);
+        if (!questao) {
+            alert('Questão não encontrada.');
+            return;
+        }
+        await abrirFormularioAdmin(questao);
+    } catch (erro) {
+        definirMensagem($('adminQualidadeMensagem'), erro.message, 'erro');
+    }
+}
+
+async function aprovarQuestaoQualidade(id) {
+    try {
+        const [questao] = await API.questoesPorIds([id]);
+        if (!questao) return;
+        await API.atualizar({
+            id: questao.id,
+            disciplina: questao.disciplina,
+            assunto: questao.assunto || '',
+            tipo: questao.tipo,
+            gabarito: questao.gabarito,
+            enunciado: questao.enunciado,
+            alternativas: (questao.alternativas || []).map(alt => ({
+                letra: alt.letra,
+                texto: alt.texto
+            }))
+        });
+        await carregarFilaQualidade(null);
+        await recarregarTudo();
+        definirMensagem($('adminQualidadeMensagem'), 'Questão aprovada como válida.', 'sucesso');
+    } catch (erro) {
+        definirMensagem($('adminQualidadeMensagem'), erro.message, 'erro');
+    }
+}
+
+function renderizarFilaQualidade(dados) {
+    const container = $('adminQualidadeLista');
+    const resumo = $('adminQualidadeResumo');
+    if (!container) return;
+    container.replaceChildren();
+
+    const contagens = dados?.contagens || {};
+    if (resumo) {
+        resumo.textContent = `${contagens.semGabarito || 0} sem gabarito · `
+            + `${contagens.semAlternativas || 0} sem alternativas · `
+            + `${contagens.paraRevisar || 0} na fila de revisão · `
+            + `${(dados?.duplicadasAproximadas || []).length} grupo(s) com possível duplicidade.`;
+    }
+
+    const adicionarSecao = (titulo, itens, opcoes = {}) => {
+        if (!itens || itens.length === 0) return;
+        container.append(el('h3', { class: 'subtitulo', text: titulo }));
+        itens.forEach(questao => {
+            const curto = String(questao.enunciado || '').replace(/\s+/g, ' ').trim();
+            const podeAprovar = opcoes.aprovar
+                && Boolean(questao.gabarito)
+                && (questao.tipo !== 'multipla_escolha' || Number(questao.alternativas) >= 4);
+            container.append(el('div', { class: 'linha-simples' },
+                el('div', {},
+                    el('div', { class: 'titulo', text: `${questao.disciplina} — ${questao.assunto || 'Geral'} [${questao.status || 'sem status'}]` }),
+                    el('div', { class: 'detalhe', text: `#${questao.id} — ${curto.slice(0, 160)}${curto.length > 160 ? '...' : ''}` })
+                ),
+                el('div', { class: 'acoes-cartao' },
+                    el('button', {
+                        type: 'button', class: 'botao secundario', text: 'Editar',
+                        onclick: () => abrirEdicaoQualidade(questao.id)
+                    }),
+                    podeAprovar ? el('button', {
+                        type: 'button', class: 'botao', text: 'Aprovar',
+                        onclick: () => aprovarQuestaoQualidade(questao.id)
+                    }) : null
+                )
+            ));
+        });
+    };
+
+    adicionarSecao(`Fila de revisão da importação (${dados?.paraRevisar?.length || 0} exibida(s))`, dados?.paraRevisar || [], { aprovar: true });
+    adicionarSecao(`Sem gabarito (${dados?.semGabarito?.length || 0} exibida(s))`, dados?.semGabarito || []);
+    adicionarSecao(`Sem alternativas (${dados?.semAlternativas?.length || 0} exibida(s))`, dados?.semAlternativas || []);
+
+    const duplicadas = dados?.duplicadasAproximadas || [];
+    if (duplicadas.length > 0) {
+        container.append(el('h3', { class: 'subtitulo', text: `Possíveis duplicadas (${duplicadas.length} grupo(s))` }));
+        duplicadas.forEach(grupo => {
+            container.append(el('div', { class: 'linha-simples' },
+                el('div', {},
+                    el('div', { class: 'titulo', text: `${grupo.total} questões com enunciado igual` }),
+                    el('div', { class: 'detalhe', text: `IDs ${grupo.ids.join(', ')} — ${grupo.motivo} ${grupo.enunciado}` })
+                ),
+                el('button', {
+                    type: 'button', class: 'botao secundario', text: 'Editar',
+                    onclick: () => abrirEdicaoQualidade(grupo.ids[0])
+                })
+            ));
+        });
+    }
+
+    if (container.childElementCount === 0) {
+        container.append(el('p', { class: 'texto-apoio', text: 'Nenhum problema encontrado.' }));
+    }
+}
+
+async function carregarFilaQualidade(mensagemFinal = 'Fila carregada.') {
+    const mensagem = $('adminQualidadeMensagem');
+    if (mensagem) definirMensagem(mensagem, 'Carregando fila de revisão...');
+    try {
+        const dados = await API.filaQualidade();
+        renderizarFilaQualidade(dados);
+        if (mensagem) {
+            if (mensagemFinal === null) {
+                definirMensagem(mensagem, '');
+            } else if (typeof mensagemFinal === 'string') {
+                definirMensagem(mensagem, mensagemFinal, 'sucesso');
+            }
+        }
+    } catch (erro) {
+        if (mensagem) definirMensagem(mensagem, erro.message, 'erro');
+    }
+}
+
+$('btnCarregarQualidade')?.addEventListener('click', () => carregarFilaQualidade());
+
+let linkAtualizacaoAtual = '';
+
+async function carregarInfoApp() {
+    try {
+        const info = await API.infoApp();
+        const alvo = $('adminVersao');
+        if (alvo) alvo.textContent = `EstudoQuest ${info.versao}`;
+    } catch (erro) {}
+}
+
+$('btnVerificarAtualizacao')?.addEventListener('click', async () => {
+    const mensagem = $('adminAtualizacaoMensagem');
+    const btnAbrir = $('btnAbrirAtualizacao');
+    if (btnAbrir) btnAbrir.hidden = true;
+    linkAtualizacaoAtual = '';
+    definirMensagem(mensagem, 'Verificando atualização...');
+    try {
+        const r = await API.verificarAtualizacao();
+        if (!r.ok) {
+            definirMensagem(mensagem, `Não foi possível verificar: ${r.motivo}`, 'erro');
+            return;
+        }
+        if (r.disponivel) {
+            linkAtualizacaoAtual = r.url || '';
+            definirMensagem(mensagem, `Nova versão ${r.versaoNova} disponível. Você está na ${r.versaoAtual}.`, 'sucesso');
+            if (btnAbrir) btnAbrir.hidden = !linkAtualizacaoAtual;
+        } else {
+            definirMensagem(mensagem, `Você já está na versão mais recente (${r.versaoAtual}).`, 'sucesso');
+        }
+    } catch (erro) {
+        definirMensagem(mensagem, erro.message, 'erro');
+    }
+});
+
+$('btnAbrirAtualizacao')?.addEventListener('click', async () => {
+    if (!linkAtualizacaoAtual) return;
+    try {
+        await API.abrirLinkExterno(linkAtualizacaoAtual);
+    } catch (erro) {
+        alert(erro.message);
     }
 });
 
@@ -5838,6 +6428,8 @@ function dataLocalHoje() {
     ].join('-');
 }
 
+const LIMITE_NOVOS_FLASHCARDS_DIA = 10;
+
 async function carregarRevisoesFlashcards() {
     const fc = estado.flashcards;
     try {
@@ -5845,19 +6437,46 @@ async function carregarRevisoesFlashcards() {
     } catch (erro) {
         fc.revisoes = [];
     }
-    const pendentes = flashcardsParaRevisarHoje().length;
+    const resumo = flashcardsHoje();
     const span = $('flashRevisaoPendentes');
-    if (span) span.textContent = String(pendentes);
+    if (span) span.textContent = String(resumo.pendentes);
+    return resumo;
 }
 
-function flashcardsParaRevisarHoje() {
+function flashcardsHoje() {
     const fc = estado.flashcards;
     const hoje = dataLocalHoje();
     const mapa = new Map(fc.revisoes.map(r => [r.flashcard_id, r]));
-    return obterFlashcards().filter(item => {
+    const revisoes = [];
+    const novos = [];
+
+    for (const item of obterFlashcards()) {
         const rev = mapa.get(item.id);
-        return !rev || !rev.proxima_revisao || rev.proxima_revisao <= hoje;
-    });
+        if (!rev) {
+            novos.push(item);
+            continue;
+        }
+        if (!rev.proxima_revisao || rev.proxima_revisao <= hoje) {
+            revisoes.push(item);
+        }
+    }
+
+    const novosHoje = fc.revisoes.filter(rev =>
+        Number(rev.total_revisoes) === 1 && rev.ultima_revisao_local === hoje
+    ).length;
+    const vagasNovos = Math.max(0, LIMITE_NOVOS_FLASHCARDS_DIA - novosHoje);
+    const novosDoDia = novos.slice(0, vagasNovos);
+
+    return {
+        revisoes: revisoes.length,
+        novos: novosDoDia.length,
+        pendentes: revisoes.length + novosDoDia.length,
+        fila: [...revisoes, ...novosDoDia]
+    };
+}
+
+function flashcardsParaRevisarHoje() {
+    return flashcardsHoje().fila;
 }
 
 function renderizarRevisaoFlashcard() {
@@ -5941,7 +6560,7 @@ async function responderRevisaoFlashcard(acertou) {
 $('btnRevisarFlashcards')?.addEventListener('click', async () => {
     const fc = estado.flashcards;
     await carregarRevisoesFlashcards();
-    fc.filaRevisao = flashcardsParaRevisarHoje();
+    fc.filaRevisao = flashcardsHoje().fila;
     fc.revisaoIndice = 0;
     fc.revisaoRevelada = false;
     $('flashRevisaoCartao').hidden = false;

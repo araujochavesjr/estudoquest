@@ -3,6 +3,8 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('bancoQuestoes', {
     listar: () => ipcRenderer.invoke('questoes:listar'),
+    listarLeves: () => ipcRenderer.invoke('questoes:listar-leves'),
+    questoesPorIds: (ids) => ipcRenderer.invoke('questoes:por-ids', ids),
 
     cadastrar: (dados) =>
         ipcRenderer.invoke('questoes:cadastrar', dados),
@@ -200,10 +202,30 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
         ipcRenderer.invoke('cadernos:criar', nome),
     excluirCaderno: (id) =>
         ipcRenderer.invoke('cadernos:excluir', id),
+    renomearCaderno: (dados) =>
+        ipcRenderer.invoke('cadernos:renomear', dados),
+    removerQuestaoCaderno: (dados) =>
+        ipcRenderer.invoke('cadernos:remover', dados),
     adicionarAoCaderno: (dados) =>
         ipcRenderer.invoke('cadernos:adicionar', dados),
     questoesDoCaderno: (id) =>
         ipcRenderer.invoke('cadernos:questoes', id),
+    detalhesCaderno: (id) =>
+        ipcRenderer.invoke('cadernos:detalhes', id),
+
+    relatorioSemanal: () =>
+        ipcRenderer.invoke('relatorio:semanal'),
+    historicoSimulados: () =>
+        ipcRenderer.invoke('simulados:historico'),
+
+    filaQualidade: () =>
+        ipcRenderer.invoke('admin:qualidade'),
+    infoApp: () =>
+        ipcRenderer.invoke('app:info'),
+    verificarAtualizacao: () =>
+        ipcRenderer.invoke('app:verificar-atualizacao'),
+    abrirLinkExterno: (url) =>
+        ipcRenderer.invoke('arquivo:abrir-externo', url),
 
     sugerirPaginaMaterial: (questaoId) =>
         ipcRenderer.invoke('materiais:sugerir-pagina', questaoId)
