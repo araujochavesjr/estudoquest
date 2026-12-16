@@ -19,7 +19,12 @@ cronometrado, revisão espaçada, materiais de estudo e flashcards.
   extração de questões e mapeamento de disciplinas.
 - **Flashcards**: conceitos-chave para consulta rápida.
 - **Administração**: área protegida por senha com abas Questões, Importar
-  PDF e Nova questão.
+  PDF, Nova questão e Sistema e banco. A aba Sistema e banco reúne Saúde
+  do banco, Fila de revisão e qualidade, Backups, Versão e atualizações,
+  Exportar/Importar banco, Padronizar disciplinas, Tags automáticas e
+  Histórico de versões do banco.
+- **Backups**: backup diário local e sincronização com uma pasta do Google
+  Drive, com restauração por arquivo nativa.
 
 ## Requisitos
 
@@ -61,8 +66,19 @@ Brasil). Suporta múltiplas bancas e formatos de alternativa.
 - `importador/` — scripts Python de extração de questões e materiais.
 - `.venv/` — ambiente Python.
 
+## Testes e validação
+
+- `npm test` — verificações do banco de dados.
+- `npm run test:ui` — verificações da interface.
+- `node testes/dialogos.js` — diálogos nativos de exportação, importação,
+  restauração e Google Drive.
+- `node testes/pacote.js` — smoke test do aplicativo empacotado.
+
+## Instalação
+
+O instalador NSIS é gerado em `dist/EstudoQuest Setup 1.0.0.exe`.
+
 ## Observações
 
-- Não há testes automatizados (`npm test` apenas imprime mensagem).
 - As melhorias e limitações do importador estão em
   `importador/README_PROXY.md`.
