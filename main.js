@@ -226,12 +226,25 @@ async function criarBackupProtegido(sufixo) {
     return nome;
 }
 
+function normalizarVersaoSemantica(valor) {
+    const texto = String(valor || '').trim().replace(/^v/i, '');
+    const [principal, preLancamento] = texto.split('-', 2);
+    const partes = principal.split('.').map(parte => Number(parte) || 0);
+    return { partes, preLancamento: preLancamento || null };
+}
+
 function compararVersoes(a, b) {
-    const pa = String(a || '').split('.').map(n => Number(n) || 0);
-    const pb = String(b || '').split('.').map(n => Number(n) || 0);
-    const tamanho = Math.max(pa.length, pb.length);
+    const va = normalizarVersaoSemantica(a);
+    const vb = normalizarVersaoSemantica(b);
+    const tamanho = Math.max(va.partes.length, vb.partes.length);
     for (let i = 0; i < tamanho; i++) {
-        if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+        const diferenca = (va.partes[i] || 0) - (vb.partes[i] || 0);
+        if (diferenca !== 0) return diferenca;
+    }
+    if (va.preLancamento && !vb.preLancamento) return -1;
+    if (!va.preLancamento && vb.preLancamento) return 1;
+    if (va.preLancamento && vb.preLancamento) {
+        return va.preLancamento.localeCompare(vb.preLancamento, undefined, { numeric: true });
     }
     return 0;
 }
@@ -240,7 +253,7 @@ function buscarUltimaVersao() {
     return new Promise(resolve => {
         const requisicao = https.get({
             hostname: 'api.github.com',
-            path: `/repos/${REPOSITORIO_ATUALIZACOES}/releases/latest`,
+            path: `/repos/${REPOSITORIO_ATUALIZACOES}/releases?per_page=100`,
             headers: {
                 'User-Agent': 'EstudoQuest',
                 'Accept': 'application/vnd.github+json'
@@ -256,8 +269,22 @@ function buscarUltimaVersao() {
                     return;
                 }
                 try {
-                    const dados = JSON.parse(corpo);
-                    const versao = String(dados.tag_name || '').replace(/^v/, '');
+                    const lista = JSON.parse(corpo);
+                    if (!Array.isArray(lista) || lista.length === 0) {
+                        resolve({ ok: false, motivo: 'Nenhuma versão publicada.' });
+                        return;
+                    }
+                    const publicadas = lista.filter(item => !item.draft);
+                    if (publicadas.length === 0) {
+                        resolve({ ok: false, motivo: 'Nenhuma versão publicada.' });
+                        return;
+                    }
+                    const maisRecente = publicadas.reduce((melhor, atual) => {
+                        const versaoMelhor = String(melhor.tag_name || '').replace(/^v/, '');
+                        const versaoAtual = String(atual.tag_name || '').replace(/^v/, '');
+                        return compararVersoes(versaoAtual, versaoMelhor) > 0 ? atual : melhor;
+                    }, publicadas[0]);
+                    const versao = String(maisRecente.tag_name || '').replace(/^v/, '');
                     if (!versao) {
                         resolve({ ok: false, motivo: 'Nenhuma versão publicada.' });
                         return;
@@ -265,7 +292,7 @@ function buscarUltimaVersao() {
                     resolve({
                         ok: true,
                         versaoNova: versao,
-                        url: dados.html_url || `https://github.com/${REPOSITORIO_ATUALIZACOES}/releases`
+                        url: maisRecente.html_url || `https://github.com/${REPOSITORIO_ATUALIZACOES}/releases`
                     });
                 } catch (erro) {
                     resolve({ ok: false, motivo: 'Resposta inválida do servidor.' });

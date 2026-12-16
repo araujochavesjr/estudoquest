@@ -76,7 +76,7 @@ Brasil). Suporta múltiplas bancas e formatos de alternativa.
 
 ## Instalação
 
-O instalador NSIS é gerado em `dist/EstudoQuest Setup 1.0.0.exe`.
+O instalador NSIS é gerado em `dist/EstudoQuest Setup 1.0.0-beta.1.exe`.
 
 ## Observações
 
