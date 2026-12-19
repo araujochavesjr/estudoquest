@@ -1607,6 +1607,10 @@ label {
     --alerta: #9a6b17;
     --sombra: 0 1px 2px rgba(4, 4, 73, 0.04), 0 2px 10px rgba(4, 4, 73, 0.06);
     --raio: 12px;
+    --heat-0: #ebedf0;
+    --heat-1: #9be9a8;
+    --heat-2: #40c463;
+    --heat-3: #30a14e;
 }
 
 body {
@@ -2193,6 +2197,7 @@ input:focus, textarea:focus, select:focus {
 }
 
 body.tema-escuro {
+    color-scheme: dark;
     --fundo: #1a1d23;
     --superficie: #242831;
     --borda: #3a3f4b;
@@ -2201,12 +2206,275 @@ body.tema-escuro {
     --primaria: #6fa3d6;
     --primaria-escura: #5a8fc4;
     --primaria-suave: #2a3a4d;
+    --navy: #e6e8ec;
     --sucesso: #5cb88a;
     --sucesso-suave: #1f3a2e;
     --erro: #e07a7a;
     --erro-suave: #3a2222;
     --alerta: #d4a85a;
     --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+    --heat-0: #2c313a;
+    --heat-1: #245c3a;
+    --heat-2: #2e8b54;
+    --heat-3: #49c47a;
+}
+
+/* Ajustes do modo escuro sobre as cores fixas do tema claro */
+body.tema-escuro .sidebar {
+    background: var(--superficie);
+    color: var(--texto);
+}
+
+body.tema-escuro .marca-icone {
+    background: #2b5c8a;
+    color: #fff;
+}
+
+body.tema-escuro .marca strong,
+body.tema-escuro h1,
+body.tema-escuro h2,
+body.tema-escuro .metrica strong,
+body.tema-escuro .nota-simulado strong {
+    color: var(--texto);
+}
+
+body.tema-escuro .nav-item {
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .nav-item:hover {
+    background: var(--primaria-suave);
+    color: var(--texto);
+}
+
+body.tema-escuro .nav-item.ativo {
+    color: var(--texto);
+    border-bottom-color: var(--primaria);
+}
+
+body.tema-escuro input,
+body.tema-escuro textarea,
+body.tema-escuro select {
+    background: var(--superficie);
+    border-color: var(--borda);
+    color: var(--texto);
+}
+
+body.tema-escuro .botao.secundario {
+    background: var(--superficie);
+    border-color: var(--borda);
+    color: var(--texto);
+}
+
+body.tema-escuro .botao.secundario:hover:not(:disabled) {
+    background: var(--primaria-suave);
+    border-color: var(--primaria);
+}
+
+body.tema-escuro .botao-chip {
+    background: var(--superficie);
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .botao-chip:hover {
+    background: var(--primaria-suave);
+}
+
+body.tema-escuro .botao-chip.ativo {
+    background: var(--primaria);
+    color: #0d1b28;
+}
+
+body.tema-escuro .etiqueta {
+    background: var(--primaria-suave);
+    color: var(--texto);
+}
+
+body.tema-escuro .etiqueta.clara {
+    background: var(--fundo);
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .chip-meta {
+    background: var(--fundo);
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .chip-meta.destaque {
+    background: var(--primaria-suave);
+    color: var(--texto);
+}
+
+body.tema-escuro .status-pill {
+    background: var(--fundo);
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .barra {
+    background: var(--borda);
+}
+
+body.tema-escuro .barra-preenchimento {
+    background: linear-gradient(90deg, var(--primaria-escura), var(--primaria));
+}
+
+body.tema-escuro .questao-topo {
+    border-bottom-color: var(--borda);
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .opcao {
+    background: var(--superficie);
+    border-color: var(--borda);
+}
+
+body.tema-escuro .opcao:hover {
+    background: var(--fundo);
+    border-color: var(--primaria);
+}
+
+body.tema-escuro .opcao .letra {
+    background: var(--superficie);
+    border-color: var(--borda);
+    color: var(--texto);
+}
+
+body.tema-escuro .opcao.selecionada {
+    background: var(--primaria-suave);
+}
+
+body.tema-escuro .opcao.destaque {
+    background: var(--fundo);
+}
+
+body.tema-escuro .opcao-disciplina {
+    background: var(--superficie);
+    border-color: var(--borda);
+}
+
+body.tema-escuro .opcao.correta,
+body.tema-escuro .retorno.acerto {
+    border-color: var(--sucesso);
+}
+
+body.tema-escuro .opcao.errada,
+body.tema-escuro .retorno.erro {
+    border-color: var(--erro);
+}
+
+body.tema-escuro .grade-respostas button {
+    background: var(--superficie);
+    border-color: var(--borda);
+}
+
+body.tema-escuro .grade-respostas button.marcada,
+body.tema-escuro .legenda.marcada {
+    border-color: var(--primaria);
+}
+
+body.tema-escuro .cronometro,
+body.tema-escuro .cartao-lateral,
+body.tema-escuro .retorno,
+body.tema-escuro .texto-base-conteudo,
+body.tema-escuro .anotacao-salva,
+body.tema-escuro .material-barra,
+body.tema-escuro .flash-exemplo {
+    background: var(--fundo);
+}
+
+body.tema-escuro .item-revisao,
+body.tema-escuro .linha-simples,
+body.tema-escuro .linha-importada,
+body.tema-escuro .detalhe-importada,
+body.tema-escuro .material-card,
+body.tema-escuro .material-resultado,
+body.tema-escuro .material-sumario,
+body.tema-escuro .material-conteudo,
+body.tema-escuro .material-questao,
+body.tema-escuro .material-pdf-frame,
+body.tema-escuro .flashcard-item .flashcard-verso {
+    background: var(--superficie);
+    border-color: var(--borda);
+}
+
+body.tema-escuro .material-barra input,
+body.tema-escuro .imagens-questao img {
+    border-color: var(--borda);
+}
+
+body.tema-escuro .material-resultado span,
+body.tema-escuro .material-sumario-item,
+body.tema-escuro .material-texto {
+    color: var(--texto);
+}
+
+body.tema-escuro .material-sumario-lista {
+    border-top-color: var(--borda);
+}
+
+body.tema-escuro .material-sumario-item:hover {
+    background: var(--primaria-suave);
+}
+
+body.tema-escuro .flashcard-frente,
+body.tema-escuro .flashcard-item .flashcard-frente {
+    background: var(--fundo);
+    border-color: var(--borda);
+}
+
+body.tema-escuro .flash-vazio,
+body.tema-escuro .flashcard-fonte,
+body.tema-escuro .flash-fonte,
+body.tema-escuro .lacuna {
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .metric-rotulo,
+body.tema-escuro .subtitulo,
+body.tema-escuro .sessao-titulo {
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .dia-constancia {
+    background: var(--borda);
+}
+
+body.tema-escuro .dia-constancia.nivel-1 { background: #24405a; }
+body.tema-escuro .dia-constancia.nivel-2 { background: #2f5f88; }
+body.tema-escuro .dia-constancia.nivel-3 { background: #3f82bd; }
+body.tema-escuro .dia-constancia.nivel-4 { background: #5aa0e0; }
+
+body.tema-escuro .anotacao-questao {
+    border-top-color: var(--borda);
+}
+
+body.tema-escuro .admin-aba {
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .admin-aba:hover {
+    background: var(--primaria-suave);
+    color: var(--texto);
+}
+
+body.tema-escuro .admin-aba.ativa {
+    color: var(--texto);
+    border-bottom-color: var(--primaria);
+}
+
+body.tema-escuro .admin-subaba {
+    color: var(--texto-suave);
+}
+
+body.tema-escuro .admin-subaba:hover {
+    color: var(--texto);
+    border-color: var(--primaria);
+}
+
+body.tema-escuro .admin-subaba.ativa {
+    background: var(--primaria);
+    border-color: var(--primaria);
+    color: #0d1b28;
 }
 
 :focus-visible {
@@ -2229,4 +2497,204 @@ body.prova-real .opcao.selecionada {
 
 body.prova-real .retorno {
     display: none;
+}
+
+/* ==========================================================
+   IDENTIDADE VISUAL E ACABAMENTO
+   ========================================================== */
+
+:root {
+    --nav-texto: #2b3648;
+    --nav-hover: #f2f6fb;
+    --borda-forte: #d5dae3;
+    --superficie-2: #f4f7fb;
+}
+
+body.tema-escuro {
+    --nav-texto: var(--texto);
+    --nav-hover: var(--primaria-suave);
+    --borda-forte: var(--borda);
+    --superficie-2: var(--fundo);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ---------- Marca ---------- */
+
+.marca-icone {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #040449 0%, #0e7ceb 100%);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(4, 4, 73, 0.18);
+}
+
+.marca-icone svg {
+    width: 21px;
+    height: 21px;
+}
+
+body.tema-escuro .marca-icone {
+    background: linear-gradient(135deg, #2b5c8a 0%, #3f88c5 100%);
+    color: #fff;
+    box-shadow: none;
+}
+
+.marca strong {
+    letter-spacing: -0.2px;
+}
+
+/* ---------- Ícones ---------- */
+
+.nav-icone svg,
+.marca-icone svg,
+.botao-icone svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    opacity: 0.72;
+}
+
+.nav-icone svg {
+    width: 16px;
+    height: 16px;
+}
+
+.nav-item:hover .nav-icone,
+.nav-item.ativo .nav-icone {
+    opacity: 1;
+}
+
+/* ---------- Botão de tema ---------- */
+
+.botao.botao-icone {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 9px;
+}
+
+.botao-icone svg {
+    width: 17px;
+    height: 17px;
+}
+
+.botao-icone .icone-sol {
+    display: none;
+}
+
+body.tema-escuro .botao-icone .icone-sol {
+    display: block;
+}
+
+body.tema-escuro .botao-icone .icone-lua {
+    display: none;
+}
+
+/* ---------- Transições e estados ---------- */
+
+.nav-item {
+    color: var(--nav-texto);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-item:hover {
+    background: var(--nav-hover);
+}
+
+.botao {
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+}
+
+.botao:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.botao.secundario {
+    border-color: var(--borda-forte);
+}
+
+.botao.secundario:hover:not(:disabled) {
+    background: var(--superficie-2);
+    border-color: #bfc6d2;
+}
+
+body.tema-escuro .botao.secundario {
+    border-color: var(--borda);
+}
+
+body.tema-escuro .botao.secundario:hover:not(:disabled) {
+    border-color: var(--primaria);
+}
+
+input, textarea, select {
+    border-color: var(--borda-forte);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+input:hover, textarea:hover, select:hover {
+    border-color: #bfc6d2;
+}
+
+body.tema-escuro input:hover,
+body.tema-escuro textarea:hover,
+body.tema-escuro select:hover {
+    border-color: var(--primaria);
+}
+
+.opcao {
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cartao {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* ---------- Barras de rolagem ---------- */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c5cedb;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a9b4c4;
+    background-clip: content-box;
+}
+
+body.tema-escuro ::-webkit-scrollbar-thumb {
+    background: #454d5c;
+    background-clip: content-box;
+}
+
+body.tema-escuro ::-webkit-scrollbar-thumb:hover {
+    background: #5a6375;
+    background-clip: content-box;
 }

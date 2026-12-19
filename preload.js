@@ -85,6 +85,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     selecionarPDF: () =>
         ipcRenderer.invoke('importacao:selecionar-pdf'),
 
+    selecionarCSV: () =>
+        ipcRenderer.invoke('importacao:selecionar-csv'),
+
     processarPDF: (caminhoPDF, paginas) =>
         ipcRenderer.invoke('importacao:processar-pdf', caminhoPDF, paginas),
 
@@ -153,6 +156,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
 
     atualizarMaterial: (dados) =>
         ipcRenderer.invoke('materiais:atualizar', dados),
+
+    localizarPorNomeMaterial: (nome) =>
+        ipcRenderer.invoke('materiais:localizar-por-nome', nome),
 
     excluirMaterial: (id) =>
         ipcRenderer.invoke('materiais:excluir', id),
@@ -226,6 +232,13 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
         ipcRenderer.invoke('app:info'),
     verificarAtualizacao: () =>
         ipcRenderer.invoke('app:verificar-atualizacao'),
+    baixarAtualizacao: () =>
+        ipcRenderer.invoke('app:baixar-atualizacao'),
+    instalarAtualizacao: () =>
+        ipcRenderer.invoke('app:instalar-atualizacao'),
+    onProgressoAtualizacao: (callback) => {
+        ipcRenderer.on('atualizacao:progresso', (_evento, dados) => callback(dados));
+    },
     abrirLinkExterno: (url) =>
         ipcRenderer.invoke('arquivo:abrir-externo', url),
 

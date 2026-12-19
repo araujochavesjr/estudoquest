@@ -367,6 +367,8 @@ function initializeDatabase(userDataPath) {
         CREATE INDEX IF NOT EXISTS idx_questoes_status ON questoes(status);
         CREATE INDEX IF NOT EXISTS idx_questoes_banca ON questoes(banca);
         CREATE INDEX IF NOT EXISTS idx_questoes_ano ON questoes(ano);
+        CREATE INDEX IF NOT EXISTS idx_questoes_dup
+            ON questoes(LOWER(TRIM(disciplina)), LOWER(TRIM(enunciado)));
         CREATE INDEX IF NOT EXISTS idx_alternativas_questao ON alternativas(questao_id);
         CREATE INDEX IF NOT EXISTS idx_tentativas_questao ON tentativas(questao_id);
         CREATE INDEX IF NOT EXISTS idx_tentativas_data ON tentativas(respondida_em);
@@ -746,8 +748,12 @@ function cadastrarQuestao(dados) {
             pagina_fim,
             ordem,
             imagens,
-            tags
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            tags,
+            banca,
+            orgao,
+            ano,
+            cargo
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     const inserirAlternativa = db.prepare(`
@@ -786,7 +792,11 @@ function cadastrarQuestao(dados) {
             Array.isArray(dados.imagens)
                 ? JSON.stringify(dados.imagens)
                 : (dados.imagens ?? null),
-            dados.tags || null
+            dados.tags || null,
+            dados.banca ?? null,
+            dados.orgao ?? null,
+            dados.ano ?? null,
+            dados.cargo ?? null
         );
 
         const id = Number(resultado.lastInsertRowid);
@@ -2866,11 +2876,20 @@ function atualizarMaterial(id, dados) {
         ? dados.tipo
         : material.tipo;
 
+    const novoCaminho = typeof dados?.caminho === 'string' && dados.caminho.trim()
+        ? path.resolve(dados.caminho.trim())
+        : material.caminho;
+    const novoNomeArquivo = typeof dados?.nome_arquivo === 'string' && dados.nome_arquivo.trim()
+        ? dados.nome_arquivo.trim()
+        : (novoCaminho ? path.basename(novoCaminho) : material.nome_arquivo);
+
     db.prepare(`
         UPDATE materiais SET
             titulo = ?,
             tipo = ?,
-            disciplina = ?
+            disciplina = ?,
+            caminho = ?,
+            nome_arquivo = ?
         WHERE id = ?
     `).run(
         typeof dados?.titulo === 'string' && dados.titulo.trim()
@@ -2880,6 +2899,8 @@ function atualizarMaterial(id, dados) {
         typeof dados?.disciplina === 'string' && dados.disciplina.trim()
             ? dados.disciplina.trim()
             : null,
+        novoCaminho,
+        novoNomeArquivo,
         id
     );
 

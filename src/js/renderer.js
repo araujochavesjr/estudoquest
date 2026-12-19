@@ -73,7 +73,9 @@ const estado = {
         pagina: 1,
         busca: [],
         questoes: [],
-        requisicao: 0
+        requisicao: 0,
+        blobUrl: null,
+        blobMaterialId: null
     }
 };
 
@@ -908,10 +910,9 @@ function renderizarHeatmap(lista) {
         const total = mapa[iso] || 0;
         const intensidade = total === 0 ? 0
             : total < 5 ? 1 : total < 15 ? 2 : 3;
-        const cores = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e'];
         const celula = el('div', {
             title: `${iso}: ${total} questões`,
-            style: `width:12px;height:12px;border-radius:2px;background:${cores[intensidade]}`
+            style: `width:12px;height:12px;border-radius:2px;background:var(--heat-${intensidade})`
         });
         container.append(celula);
     }
@@ -3469,7 +3470,31 @@ function materialEhPdf(material) {
 function urlPdfNaPagina(material, pagina) {
     const caminho = String(material.caminho).replace(/\\/g, '/').replace(/^\/+/, '');
 
-    return `file:///${encodeURI(caminho)}#page=${pagina}`;
+    return `local-file:///${encodeURI(caminho)}#page=${pagina}`;
+}
+
+async function relocalizarPdfMaterial(material, pagina) {
+    const arquivo = await API.selecionarArquivoMaterial();
+    if (!arquivo) return;
+
+    const atualizado = await API.atualizarMaterial({
+        id: material.id,
+        caminho: arquivo.caminho,
+        nome_arquivo: arquivo.nome_arquivo,
+        titulo: material.titulo
+    });
+
+    if (estado.materiais.atual && estado.materiais.atual.id === material.id) {
+        estado.materiais.atual = atualizado;
+    }
+
+    if (estado.materiais.blobUrl) {
+        URL.revokeObjectURL(estado.materiais.blobUrl);
+        estado.materiais.blobUrl = null;
+        estado.materiais.blobMaterialId = null;
+    }
+
+    await carregarPaginaMaterial(pagina);
 }
 
 async function carregarPaginaMaterial(numero) {
@@ -3494,11 +3519,68 @@ async function carregarPaginaMaterial(numero) {
     container.classList.toggle('material-conteudo-pdf', ehPdf);
 
     if (ehPdf) {
+        let blobUrl = estado.materiais.blobUrl;
+
+        if (!blobUrl || estado.materiais.blobMaterialId !== material.id) {
+            if (blobUrl) URL.revokeObjectURL(blobUrl);
+            blobUrl = null;
+
+            try {
+                const resposta = await fetch(urlPdfNaPagina(material, 1).split('#')[0]);
+                if (!resposta.ok) throw new Error('Falha ao carregar o PDF.');
+                const blob = await resposta.blob();
+                blobUrl = URL.createObjectURL(blob);
+                estado.materiais.blobUrl = blobUrl;
+                estado.materiais.blobMaterialId = material.id;
+            } catch (erro) {
+                // Tenta localizar o arquivo automaticamente por nome.
+                try {
+                    const caminhoEncontrado = await API.localizarPorNomeMaterial(material.nome_arquivo);
+                    if (caminhoEncontrado) {
+                        const atualizado = await API.atualizarMaterial({
+                            id: material.id,
+                            caminho: caminhoEncontrado,
+                            nome_arquivo: material.nome_arquivo,
+                            titulo: material.titulo
+                        });
+                        if (estado.materiais.atual && estado.materiais.atual.id === material.id) {
+                            estado.materiais.atual = atualizado;
+                        }
+                        if (estado.materiais.blobUrl) {
+                            URL.revokeObjectURL(estado.materiais.blobUrl);
+                            estado.materiais.blobUrl = null;
+                            estado.materiais.blobMaterialId = null;
+                        }
+                        await carregarPaginaMaterial(pagina);
+                        return;
+                    }
+                } catch (erroBusca) {}
+
+                const mensagem = el('p', { class: 'texto-apoio', text: `Não foi possível abrir o PDF: ${erro.message}` });
+                const botaoLocalizar = el('button', {
+                    type: 'button', class: 'botao', text: 'Localizar arquivo',
+                    onclick: async () => {
+                        try {
+                            await relocalizarPdfMaterial(material, pagina);
+                        } catch (erroLocalizar) {
+                            definirMensagem(
+                                $('materialMensagem'),
+                                erroLocalizar.message || 'Não foi possível localizar o arquivo.',
+                                'erro'
+                            );
+                        }
+                    }
+                });
+                container.replaceChildren(mensagem, botaoLocalizar);
+                return;
+            }
+        }
+
         container.replaceChildren(
             el('iframe', {
                 class: 'material-pdf-frame',
                 title: `${material.titulo} — página ${pagina}`,
-                src: urlPdfNaPagina(material, pagina)
+                src: `${blobUrl}#page=${pagina}`
             })
         );
         return;
@@ -4601,11 +4683,16 @@ function atualizarContadorSelecao() {
     $('contadorSelecao').textContent = `${quantidade} selecionadas`;
 }
 
+const LIMITE_LISTA_IMPORTADAS = 200;
+
 function renderizarListaImportadas() {
     const lista = $('listaQuestoesImportadas');
     lista.replaceChildren();
 
-    estado.importadas.forEach(questao => {
+    const totalImportadas = estado.importadas.length;
+    const exibidas = estado.importadas.slice(0, LIMITE_LISTA_IMPORTADAS);
+
+    exibidas.forEach(questao => {
         const checkbox = el('input', { type: 'checkbox' });
         checkbox.checked = Boolean(questao.selecionada);
 
@@ -4647,6 +4734,14 @@ function renderizarListaImportadas() {
             })
         ));
     });
+
+    if (totalImportadas > exibidas.length) {
+        lista.append(el('p', {
+            class: 'texto-apoio',
+            text: `Mostrando as primeiras ${exibidas.length} de ${totalImportadas} questões. `
+                + 'Use "Marcar todas" e "Confirmar revisão de todas" para importar o lote inteiro.'
+        }));
+    }
 }
 
 $('btnMarcarTodas').addEventListener('click', () => {
@@ -5031,6 +5126,7 @@ btnImportarSelecionadas.addEventListener('click', async () => {
 // ------------------------------------------------------
 
 let adminEditandoId = null;
+let editandoDaQualidade = false;
 
 async function carregarBackupsAdmin() {
     const select = $('adminBackupSelect');
@@ -5578,6 +5674,11 @@ $('adminTipoForm')?.addEventListener('change', () => {
 $('adminCancelar')?.addEventListener('click', () => {
     $('adminFormulario').hidden = true;
     adminEditandoId = null;
+    if (editandoDaQualidade) {
+        editandoDaQualidade = false;
+        trocarAbaAdmin('sistema');
+        trocarSubabaAdmin('qualidade');
+    }
 });
 
 $('adminBusca')?.addEventListener('input', () => {
@@ -5656,6 +5757,11 @@ $('formAdmin')?.addEventListener('submit', async (evento) => {
         await renderizarAdmin();
         if (typeof carregarFilaQualidade === 'function') {
             await carregarFilaQualidade();
+        }
+        if (editandoDaQualidade) {
+            editandoDaQualidade = false;
+            trocarAbaAdmin('sistema');
+            trocarSubabaAdmin('qualidade');
         }
     } catch (erro) {
         definirMensagem($('adminMensagem'), erro.message, 'erro');
@@ -6044,7 +6150,10 @@ async function abrirEdicaoQualidade(id) {
             alert('Questão não encontrada.');
             return;
         }
+        editandoDaQualidade = true;
+        trocarAbaAdmin('questoes');
         await abrirFormularioAdmin(questao);
+        $('adminFormulario')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (erro) {
         definirMensagem($('adminQualidadeMensagem'), erro.message, 'erro');
     }
@@ -6162,6 +6271,7 @@ async function carregarFilaQualidade(mensagemFinal = 'Fila carregada.') {
 $('btnCarregarQualidade')?.addEventListener('click', () => carregarFilaQualidade());
 
 let linkAtualizacaoAtual = '';
+let baixandoAtualizacao = false;
 
 async function carregarInfoApp() {
     try {
@@ -6171,10 +6281,23 @@ async function carregarInfoApp() {
     } catch (erro) {}
 }
 
+API.onProgressoAtualizacao((dados) => {
+    if (!baixandoAtualizacao) return;
+    const mensagem = $('adminAtualizacaoMensagem');
+    const percentual = Math.max(0, Math.min(100, Math.round(Number(dados?.percentual) || 0)));
+    definirMensagem(mensagem, `Baixando atualização... ${percentual}%`);
+});
+
 $('btnVerificarAtualizacao')?.addEventListener('click', async () => {
     const mensagem = $('adminAtualizacaoMensagem');
     const btnAbrir = $('btnAbrirAtualizacao');
+    const btnBaixar = $('btnBaixarAtualizacao');
+    const btnInstalar = $('btnInstalarAtualizacao');
+    const btnVerificar = $('btnVerificarAtualizacao');
     if (btnAbrir) btnAbrir.hidden = true;
+    if (btnBaixar) btnBaixar.hidden = true;
+    if (btnInstalar) btnInstalar.hidden = true;
+    if (btnVerificar) btnVerificar.disabled = true;
     linkAtualizacaoAtual = '';
     definirMensagem(mensagem, 'Verificando atualização...');
     try {
@@ -6185,13 +6308,66 @@ $('btnVerificarAtualizacao')?.addEventListener('click', async () => {
         }
         if (r.disponivel) {
             linkAtualizacaoAtual = r.url || '';
-            definirMensagem(mensagem, `Nova versão ${r.versaoNova} disponível. Você está na ${r.versaoAtual}.`, 'sucesso');
+            if (r.baixada) {
+                definirMensagem(mensagem, `A atualização ${r.versaoNova} já foi baixada. Reinicie o aplicativo para instalar.`, 'sucesso');
+                if (btnInstalar) btnInstalar.hidden = false;
+            } else {
+                definirMensagem(mensagem, `Nova versão ${r.versaoNova} disponível. Você está na ${r.versaoAtual}.`, 'sucesso');
+                if (btnBaixar) btnBaixar.hidden = false;
+            }
             if (btnAbrir) btnAbrir.hidden = !linkAtualizacaoAtual;
         } else {
             definirMensagem(mensagem, `Você já está na versão mais recente (${r.versaoAtual}).`, 'sucesso');
         }
     } catch (erro) {
         definirMensagem(mensagem, erro.message, 'erro');
+    } finally {
+        if (btnVerificar) btnVerificar.disabled = false;
+    }
+});
+
+$('btnBaixarAtualizacao')?.addEventListener('click', async () => {
+    if (baixandoAtualizacao) return;
+    const mensagem = $('adminAtualizacaoMensagem');
+    const btnBaixar = $('btnBaixarAtualizacao');
+    const btnInstalar = $('btnInstalarAtualizacao');
+    const btnVerificar = $('btnVerificarAtualizacao');
+    baixandoAtualizacao = true;
+    if (btnBaixar) btnBaixar.disabled = true;
+    if (btnVerificar) btnVerificar.disabled = true;
+    definirMensagem(mensagem, 'Baixando atualização... 0%');
+    try {
+        const r = await API.baixarAtualizacao();
+        if (!r.ok) {
+            definirMensagem(mensagem, `Não foi possível baixar: ${r.motivo}`, 'erro');
+            return;
+        }
+        if (btnBaixar) btnBaixar.hidden = true;
+        if (btnInstalar) btnInstalar.hidden = false;
+        definirMensagem(mensagem, 'Atualização baixada. Reinicie o aplicativo para instalar.', 'sucesso');
+    } catch (erro) {
+        definirMensagem(mensagem, `Não foi possível baixar: ${erro.message}`, 'erro');
+    } finally {
+        baixandoAtualizacao = false;
+        if (btnBaixar) btnBaixar.disabled = false;
+        if (btnVerificar) btnVerificar.disabled = false;
+    }
+});
+
+$('btnInstalarAtualizacao')?.addEventListener('click', async () => {
+    const mensagem = $('adminAtualizacaoMensagem');
+    const btnInstalar = $('btnInstalarAtualizacao');
+    if (btnInstalar) btnInstalar.disabled = true;
+    definirMensagem(mensagem, 'Fechando o aplicativo e instalando a atualização...');
+    try {
+        const r = await API.instalarAtualizacao();
+        if (!r?.ok) {
+            definirMensagem(mensagem, `Não foi possível instalar: ${r?.motivo || 'erro desconhecido.'}`, 'erro');
+            if (btnInstalar) btnInstalar.disabled = false;
+        }
+    } catch (erro) {
+        definirMensagem(mensagem, `Não foi possível instalar: ${erro.message}`, 'erro');
+        if (btnInstalar) btnInstalar.disabled = false;
     }
 });
 
@@ -6770,7 +6946,7 @@ $('btnSelecionarCSV')?.addEventListener('click', async () => {
     definirMensagem(mensagemImportacao, 'Aguardando seleção do arquivo...');
 
     try {
-        const caminho = await API.selecionarPDF();
+        const caminho = await API.selecionarCSV();
 
         if (!caminho) {
             definirMensagem(mensagemImportacao, 'Seleção cancelada.');
@@ -6789,9 +6965,14 @@ $('btnSelecionarCSV')?.addEventListener('click', async () => {
         estado.importadas.forEach(q => { q.selecionada = false; });
         aplicarPadroesImportacao();
 
+        const ignoradas = Number(resultado.ignoradas || 0);
+
         definirMensagem(
             mensagemImportacao,
-            `CSV processado: ${resultado.total_questoes} questões.`,
+            `CSV processado: ${resultado.total_questoes} questões.`
+            + (ignoradas > 0
+                ? ` ${ignoradas} linha(s) ignorada(s) por formato inválido.`
+                : ''),
             'sucesso'
         );
 
