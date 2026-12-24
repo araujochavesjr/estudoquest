@@ -73,6 +73,9 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     avaliarDificuldade: (id, nivel) =>
         ipcRenderer.invoke('banco:avaliar-dificuldade', id, nivel),
 
+    favoritar: (id) =>
+        ipcRenderer.invoke('questoes:favoritar', id),
+
     atividadeDiaria: () =>
         ipcRenderer.invoke('estatisticas:atividade'),
 
@@ -225,6 +228,22 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
         ipcRenderer.invoke('relatorio:semanal'),
     historicoSimulados: () =>
         ipcRenderer.invoke('simulados:historico'),
+    provasSimulado: () =>
+        ipcRenderer.invoke('simulados:provas'),
+    obterPlanoEstudo: () =>
+        ipcRenderer.invoke('plano:obter'),
+    salvarPlanoEstudo: (dados) =>
+        ipcRenderer.invoke('plano:salvar', dados),
+    obterRaioX: (filtros) =>
+        ipcRenderer.invoke('raiox:obter', filtros),
+    avaliarRevisao: (dados) =>
+        ipcRenderer.invoke('revisoes:avaliar', dados),
+    listarFlashcardsUsuario: () =>
+        ipcRenderer.invoke('flashcards:usuario-listar'),
+    salvarFlashcardUsuario: (dados) =>
+        ipcRenderer.invoke('flashcards:usuario-salvar', dados),
+    excluirFlashcardUsuario: (id) =>
+        ipcRenderer.invoke('flashcards:usuario-excluir', id),
 
     filaQualidade: () =>
         ipcRenderer.invoke('admin:qualidade'),

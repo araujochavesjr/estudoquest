@@ -281,6 +281,16 @@ function initializeDatabase(userDataPath) {
     adicionarColunaSeAusente('cargo', 'TEXT');
     adicionarColunaSeAusente('tags', 'TEXT');
     adicionarColunaSeAusente('dificuldade_usuario', 'INTEGER');
+    adicionarColunaSeAusente('comentario', 'TEXT');
+
+    const colunasRevisoes = db.prepare('PRAGMA table_info(revisoes)').all();
+
+    if (!colunasRevisoes.some(coluna => coluna.name === 'facilidade')) {
+        db.exec(`
+            ALTER TABLE revisoes
+            ADD COLUMN facilidade REAL NOT NULL DEFAULT 2.5
+        `);
+    }
 
     const colunasTentativas = db.prepare(
         'PRAGMA table_info(tentativas)'
@@ -339,7 +349,16 @@ function initializeDatabase(userDataPath) {
         CREATE TABLE IF NOT EXISTS cadernos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nome TEXT NOT NULL,
+            automatico INTEGER NOT NULL DEFAULT 0,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS favoritos (
+            questao_id INTEGER PRIMARY KEY,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (questao_id)
+                REFERENCES questoes(id)
+                ON DELETE CASCADE
         );
 
         CREATE TABLE IF NOT EXISTS caderno_questoes (
@@ -358,6 +377,44 @@ function initializeDatabase(userDataPath) {
             total_revisoes INTEGER NOT NULL DEFAULT 0,
             ultima_revisao TEXT
         );
+
+        CREATE TABLE IF NOT EXISTS plano_config (
+            chave TEXT PRIMARY KEY,
+            valor TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS plano_disciplinas (
+            disciplina TEXT PRIMARY KEY,
+            peso INTEGER NOT NULL DEFAULT 1,
+            atualizado_em TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS flashcards_usuario (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            area TEXT,
+            topico TEXT,
+            frente TEXT NOT NULL,
+            verso TEXT NOT NULL,
+            cloze INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+    `);
+
+    const colunasCaderno = db.prepare('PRAGMA table_info(cadernos)').all();
+
+    if (!colunasCaderno.some(coluna => coluna.name === 'automatico')) {
+        db.exec(`
+            ALTER TABLE cadernos
+            ADD COLUMN automatico INTEGER NOT NULL DEFAULT 0
+        `);
+    }
+
+    db.exec(`
+        INSERT INTO cadernos (nome, automatico)
+        SELECT 'Caderno de erros', 1
+        WHERE NOT EXISTS (
+            SELECT 1 FROM cadernos WHERE automatico = 1
+        )
     `);
 
     // Índices para filtros e junções sobre o acervo (20 mil+ questões).
@@ -611,11 +668,17 @@ function listarQuestoes() {
             q.imagens,
             q.tags,
             q.dificuldade_usuario,
+            q.comentario,
 
             COALESCE(p.banca, q.banca) AS banca,
             COALESCE(p.instituicao, q.orgao) AS instituicao,
             COALESCE(p.ano, q.ano) AS ano,
             COALESCE(p.cargo, q.cargo) AS cargo,
+
+            EXISTS (
+                SELECT 1 FROM favoritos f
+                WHERE f.questao_id = q.id
+            ) AS favorita,
 
             (                SELECT t.resposta
                 FROM tentativas t
@@ -689,11 +752,17 @@ function listarQuestoesLeves() {
             q.imagens,
             q.tags,
             q.dificuldade_usuario,
+            q.comentario,
 
             COALESCE(p.banca, q.banca) AS banca,
             COALESCE(p.instituicao, q.orgao) AS instituicao,
             COALESCE(p.ano, q.ano) AS ano,
             COALESCE(p.cargo, q.cargo) AS cargo,
+
+            EXISTS (
+                SELECT 1 FROM favoritos f
+                WHERE f.questao_id = q.id
+            ) AS favorita,
 
             (
                 SELECT t.resposta
@@ -752,8 +821,9 @@ function cadastrarQuestao(dados) {
             banca,
             orgao,
             ano,
-            cargo
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            cargo,
+            comentario
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     const inserirAlternativa = db.prepare(`
@@ -796,7 +866,10 @@ function cadastrarQuestao(dados) {
             dados.banca ?? null,
             dados.orgao ?? null,
             dados.ano ?? null,
-            dados.cargo ?? null
+            dados.cargo ?? null,
+            typeof dados.comentario === 'string'
+                ? (dados.comentario.trim() || null)
+                : (dados.comentario ?? null)
         );
 
         const id = Number(resultado.lastInsertRowid);
@@ -1857,6 +1930,16 @@ function montarFiltroEstudo(filtros = {}) {
     const ano = filtros.ano ? String(filtros.ano).trim() : '';
     const secao = filtros.secao ? String(filtros.secao).trim() : '';
     const busca = filtros.busca ? String(filtros.busca).trim().toLowerCase() : '';
+    const provaId = Number.parseInt(filtros.provaId, 10);
+    const cargo = filtros.cargo ? String(filtros.cargo).trim() : '';
+    const orgao = filtros.orgao ? String(filtros.orgao).trim() : '';
+    const dificuldade = filtros.dificuldade
+        ? String(filtros.dificuldade).trim()
+        : '';
+    const favoritas = filtros.favoritas === true
+        || filtros.favoritas === 1
+        || filtros.favoritas === '1'
+        || filtros.favoritas === 'true';
 
     if (disciplinas.length > 0) {
         condicoes.push(
@@ -1878,18 +1961,51 @@ function montarFiltroEstudo(filtros = {}) {
     }
 
     if (banca) {
-        condicoes.push('q.banca = ?');
+        condicoes.push('COALESCE(p.banca, q.banca) = ?');
         parametros.push(banca);
     }
 
     if (ano) {
-        condicoes.push('q.ano = ?');
+        condicoes.push('COALESCE(p.ano, q.ano) = ?');
         parametros.push(Number(ano));
+    }
+
+    if (cargo) {
+        condicoes.push('COALESCE(p.cargo, q.cargo) = ?');
+        parametros.push(cargo);
+    }
+
+    if (orgao) {
+        condicoes.push('COALESCE(p.instituicao, q.orgao) = ?');
+        parametros.push(orgao);
+    }
+
+    if (dificuldade === 'facil') {
+        condicoes.push('q.dificuldade_usuario IN (1, 2)');
+    } else if (dificuldade === 'media') {
+        condicoes.push('q.dificuldade_usuario = 3');
+    } else if (dificuldade === 'dificil') {
+        condicoes.push('q.dificuldade_usuario IN (4, 5)');
+    } else if (dificuldade === 'sem') {
+        condicoes.push(
+            '(q.dificuldade_usuario IS NULL OR q.dificuldade_usuario = 0)'
+        );
+    }
+
+    if (favoritas) {
+        condicoes.push(
+            'EXISTS (SELECT 1 FROM favoritos f WHERE f.questao_id = q.id)'
+        );
     }
 
     if (secao) {
         condicoes.push("COALESCE(NULLIF(TRIM(q.secao), ''), 'Sem origem') = ?");
         parametros.push(secao);
+    }
+
+    if (Number.isInteger(provaId) && provaId > 0) {
+        condicoes.push('q.prova_id = ?');
+        parametros.push(provaId);
     }
 
     if (busca) {
@@ -2028,6 +2144,7 @@ function contarQuestoesEstudo(filtros = {}) {
     const resultado = db.prepare(`
         SELECT COUNT(*) AS total
         FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
         WHERE ${condicoes.join(' AND ')}
         ${listaIds}
     `).get(...parametros, ...ids);
@@ -2090,16 +2207,26 @@ function buscarQuestoesParaSessao(filtros, limite) {
             q.disciplina,
             q.assunto,
             q.enunciado,
+            q.comentario,
             q.tipo,
             q.secao,
             q.numero_original,
             q.prova_id,
             q.imagens,
+            q.dificuldade_usuario,
+            COALESCE(p.banca, q.banca) AS banca,
+            COALESCE(p.cargo, q.cargo) AS cargo,
+            COALESCE(p.instituicao, q.orgao) AS instituicao,
+            EXISTS (
+                SELECT 1 FROM favoritos f
+                WHERE f.questao_id = q.id
+            ) AS favorita,
             (
                 SELECT a.texto FROM anotacoes a
                 WHERE a.questao_id = q.id
             ) AS anotacao
         FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
         WHERE ${condicoes.join(' AND ')}
         ${listaIds}
         ORDER BY ${ordenacao}
@@ -2143,6 +2270,23 @@ function iniciarSessao(dados = {}) {
         modo: dados.modo || (tipo === 'revisao' ? 'revisao' : 'todas'),
         disciplinas: normalizarLista(dados.disciplinas),
         assuntos: normalizarLista(dados.assuntos),
+        tipo: typeof dados.tipoQuestao === 'string'
+            ? dados.tipoQuestao.trim()
+            : '',
+        banca: typeof dados.banca === 'string' ? dados.banca.trim() : '',
+        ano: dados.ano ?? '',
+        secao: typeof dados.secao === 'string' ? dados.secao.trim() : '',
+        busca: typeof dados.busca === 'string' ? dados.busca.trim() : '',
+        provaId: Number.parseInt(dados.provaId, 10) || null,
+        cargo: typeof dados.cargo === 'string' ? dados.cargo.trim() : '',
+        orgao: typeof dados.orgao === 'string' ? dados.orgao.trim() : '',
+        dificuldade: typeof dados.dificuldade === 'string'
+            ? dados.dificuldade.trim()
+            : '',
+        favoritas: dados.favoritas === true
+            || dados.favoritas === 1
+            || dados.favoritas === '1'
+            || dados.favoritas === 'true',
         ordem: dados.ordem === 'original' ? 'original' : 'aleatoria',
         questaoIds: Array.isArray(dados.questaoIds)
             ? dados.questaoIds.filter(Number.isInteger)
@@ -2380,6 +2524,20 @@ function finalizarSessao(dados = {}) {
             : 0
     }));
 
+    const porTipo = db.prepare(`
+        SELECT q.tipo,
+            COUNT(*) AS respondidas,
+            COALESCE(SUM(sq.correta), 0) AS acertos
+        FROM sessoes_questoes sq
+        INNER JOIN questoes q ON q.id = sq.questao_id
+        WHERE sq.sessao_id = ?
+        GROUP BY q.tipo
+    `).all(sessaoId);
+
+    const ce = porTipo.find(item => item.tipo === 'certo_errado') || { respondidas: 0, acertos: 0 };
+    const errosCertoErrado = ce.respondidas - ce.acertos;
+    const liquido = total.acertos - errosCertoErrado;
+
     return {
         sessaoId,
         tipo: sessao.tipo,
@@ -2391,6 +2549,14 @@ function finalizarSessao(dados = {}) {
         aproveitamento: total.respondidas > 0
             ? Math.round((100 * total.acertos) / total.respondidas)
             : 0,
+        penalidade: {
+            acertosCertoErrado: ce.acertos,
+            errosCertoErrado,
+            liquido,
+            aproveitamentoAjustado: total.respondidas > 0
+                ? Math.max(0, Math.round((100 * liquido) / total.respondidas))
+                : 0
+        },
         duracaoSegundos: duracao,
         porDisciplina
     };
@@ -2416,6 +2582,7 @@ function obterRevisaoSessao(sessaoId) {
             q.enunciado,
             q.tipo,
             q.gabarito,
+            q.comentario,
             (
                 SELECT sq2.resposta
                 FROM sessoes_questoes sq2
@@ -2560,6 +2727,14 @@ function listarRevisoesPendentes({ incluirFuturas = false } = {}) {
             q.banca,
             q.ano,
             q.secao,
+            q.comentario,
+            q.dificuldade_usuario,
+            COALESCE(p.cargo, q.cargo) AS cargo,
+            COALESCE(p.instituicao, q.orgao) AS instituicao,
+            EXISTS (
+                SELECT 1 FROM favoritos f
+                WHERE f.questao_id = q.id
+            ) AS favorita,
             r.proxima_revisao,
             r.intervalo_dias,
             r.acertos_seguidos,
@@ -2571,6 +2746,7 @@ function listarRevisoesPendentes({ incluirFuturas = false } = {}) {
             ) AS ultimo_resultado
         FROM revisoes r
         INNER JOIN questoes q ON q.id = r.questao_id
+        LEFT JOIN provas p ON p.id = q.prova_id
         WHERE ${FILTRO_QUESTAO_VALIDA}
         ${filtroData}
         ORDER BY r.proxima_revisao ASC, q.disciplina
@@ -3044,6 +3220,29 @@ function listarQuestoesComErro(limite = 400) {
     }));
 }
 
+function alternarFavorito(questaoId) {
+    if (!Number.isInteger(questaoId)) {
+        throw new Error('Questão inválida.');
+    }
+
+    const existe = db.prepare('SELECT 1 AS x FROM questoes WHERE id = ?')
+        .get(questaoId);
+
+    if (!existe) throw new Error('Questão não encontrada.');
+
+    const favorita = db.prepare(
+        'SELECT 1 AS x FROM favoritos WHERE questao_id = ?'
+    ).get(questaoId);
+
+    if (favorita) {
+        db.prepare('DELETE FROM favoritos WHERE questao_id = ?').run(questaoId);
+        return { questaoId, favorita: 0 };
+    }
+
+    db.prepare('INSERT INTO favoritos (questao_id) VALUES (?)').run(questaoId);
+    return { questaoId, favorita: 1 };
+}
+
 function criarBackup(caminho) {
     if (typeof caminho !== 'string' || !caminho.trim()) {
         throw new Error('Caminho de backup inválido.');
@@ -3179,7 +3378,13 @@ function obterQuestoesPorIds(ids) {
     if (!Array.isArray(ids) || ids.length === 0) return [];
     const placeholders = ids.map(() => '?').join(',');
     const questoes = db.prepare(
-        `SELECT * FROM questoes WHERE id IN (${placeholders})`
+        `SELECT q.*,
+            EXISTS (
+                SELECT 1 FROM favoritos f
+                WHERE f.questao_id = q.id
+            ) AS favorita
+         FROM questoes q
+         WHERE q.id IN (${placeholders})`
     ).all(...ids);
 
     const buscarAlternativas = db.prepare(`
@@ -3551,8 +3756,24 @@ function listarCadernos() {
         SELECT
             c.id,
             c.nome,
+            c.automatico,
             c.created_at,
-            (SELECT COUNT(*) FROM caderno_questoes cq WHERE cq.caderno_id = c.id) AS total
+            CASE
+                WHEN c.automatico = 1 THEN (
+                    SELECT COUNT(*)
+                    FROM questoes q
+                    WHERE ${FILTRO_QUESTAO_VALIDA}
+                      AND (
+                          SELECT t.correta FROM tentativas t
+                          WHERE t.questao_id = q.id
+                          ORDER BY t.id DESC LIMIT 1
+                      ) = 0
+                )
+                ELSE (
+                    SELECT COUNT(*) FROM caderno_questoes cq
+                    WHERE cq.caderno_id = c.id
+                )
+            END AS total
         FROM cadernos c
         ORDER BY c.id DESC
     `).all();
@@ -3570,6 +3791,18 @@ function criarCaderno(nome) {
 }
 
 function excluirCaderno(id) {
+    const caderno = db.prepare(
+        'SELECT id, automatico FROM cadernos WHERE id = ?'
+    ).get(id);
+
+    if (!caderno) throw new Error('Caderno não encontrado.');
+
+    if (caderno.automatico) {
+        throw new Error(
+            'O caderno de erros é automático e não pode ser excluído.'
+        );
+    }
+
     db.prepare('DELETE FROM cadernos WHERE id = ?').run(id);
     return true;
 }
@@ -3577,8 +3810,16 @@ function excluirCaderno(id) {
 function adicionarQuestoesCaderno(cadernoId, ids) {
     if (!Number.isInteger(cadernoId)) throw new Error('Caderno inválido.');
 
-    const caderno = db.prepare('SELECT id FROM cadernos WHERE id = ?').get(cadernoId);
+    const caderno = db.prepare(
+        'SELECT id, automatico FROM cadernos WHERE id = ?'
+    ).get(cadernoId);
     if (!caderno) throw new Error('Caderno não encontrado.');
+
+    if (caderno.automatico) {
+        throw new Error(
+            'O caderno de erros é automático e não aceita inclusão manual.'
+        );
+    }
 
     const existeQuestao = db.prepare('SELECT 1 AS x FROM questoes WHERE id = ?');
     const validos = (Array.isArray(ids) ? ids : [])
@@ -3603,6 +3844,27 @@ function adicionarQuestoesCaderno(cadernoId, ids) {
 }
 
 function listarQuestoesCaderno(cadernoId) {
+    const caderno = db.prepare(
+        'SELECT id, automatico FROM cadernos WHERE id = ?'
+    ).get(cadernoId);
+
+    if (!caderno) return [];
+
+    if (caderno.automatico) {
+        return db.prepare(`
+            SELECT q.id
+            FROM questoes q
+            WHERE ${FILTRO_QUESTAO_VALIDA}
+              AND (
+                  SELECT t.correta FROM tentativas t
+                  WHERE t.questao_id = q.id
+                  ORDER BY t.id DESC LIMIT 1
+              ) = 0
+            ORDER BY q.id DESC
+            LIMIT 1000
+        `).all().map(item => item.id);
+    }
+
     return db.prepare(`
         SELECT questao_id FROM caderno_questoes WHERE caderno_id = ?
     `).all(cadernoId).map(item => item.questao_id);
@@ -3613,10 +3875,19 @@ function renomearCaderno(id, nome) {
     const limpo = String(nome || '').trim();
     if (!limpo) throw new Error('Informe um nome para o caderno.');
 
-    const resultado = db.prepare(
-        'UPDATE cadernos SET nome = ? WHERE id = ?'
-    ).run(limpo, id);
-    if (resultado.changes === 0) throw new Error('Caderno não encontrado.');
+    const caderno = db.prepare(
+        'SELECT id, automatico FROM cadernos WHERE id = ?'
+    ).get(id);
+
+    if (!caderno) throw new Error('Caderno não encontrado.');
+
+    if (caderno.automatico) {
+        throw new Error(
+            'O caderno de erros é automático e não pode ser renomeado.'
+        );
+    }
+
+    db.prepare('UPDATE cadernos SET nome = ? WHERE id = ?').run(limpo, id);
     return { id, nome: limpo };
 }
 
@@ -3624,6 +3895,17 @@ function removerQuestaoCaderno(cadernoId, questaoId) {
     if (!Number.isInteger(cadernoId) || !Number.isInteger(questaoId)) {
         throw new Error('Dados do caderno inválidos.');
     }
+
+    const caderno = db.prepare(
+        'SELECT id, automatico FROM cadernos WHERE id = ?'
+    ).get(cadernoId);
+
+    if (caderno && caderno.automatico) {
+        throw new Error(
+            'O caderno de erros é automático: a questão sai quando você acerta.'
+        );
+    }
+
     const resultado = db.prepare(`
         DELETE FROM caderno_questoes WHERE caderno_id = ? AND questao_id = ?
     `).run(cadernoId, questaoId);
@@ -3631,6 +3913,45 @@ function removerQuestaoCaderno(cadernoId, questaoId) {
 }
 
 function listarQuestoesCadernoDetalhes(cadernoId, limite = 200) {
+    const caderno = db.prepare(
+        'SELECT id, automatico FROM cadernos WHERE id = ?'
+    ).get(cadernoId);
+
+    if (!caderno) return { total: 0, questoes: [], automatico: 0 };
+
+    if (caderno.automatico) {
+        const total = db.prepare(`
+            SELECT COUNT(*) AS n FROM questoes q
+            WHERE ${FILTRO_QUESTAO_VALIDA}
+              AND (
+                  SELECT t.correta FROM tentativas t
+                  WHERE t.questao_id = q.id
+                  ORDER BY t.id DESC LIMIT 1
+              ) = 0
+        `).get().n;
+
+        const questoes = db.prepare(`
+            SELECT q.id, q.disciplina,
+                COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral') AS assunto,
+                q.enunciado, q.gabarito, q.tipo,
+                (
+                    SELECT a.texto FROM anotacoes a
+                    WHERE a.questao_id = q.id
+                ) AS anotacao
+            FROM questoes q
+            WHERE ${FILTRO_QUESTAO_VALIDA}
+              AND (
+                  SELECT t.correta FROM tentativas t
+                  WHERE t.questao_id = q.id
+                  ORDER BY t.id DESC LIMIT 1
+              ) = 0
+            ORDER BY q.id DESC
+            LIMIT ?
+        `).all(limite);
+
+        return { total, questoes, automatico: 1 };
+    }
+
     const total = db.prepare(
         'SELECT COUNT(*) AS n FROM caderno_questoes WHERE caderno_id = ?'
     ).get(cadernoId).n;
@@ -3644,7 +3965,7 @@ function listarQuestoesCadernoDetalhes(cadernoId, limite = 200) {
         ORDER BY q.id ASC
         LIMIT ?
     `).all(cadernoId, limite);
-    return { total, questoes };
+    return { total, questoes, automatico: 0 };
 }
 
 // ======================================================
@@ -3746,7 +4067,7 @@ function obterRelatorioSemanal() {
     const inicio = dataLocalISO(inicioData);
     const fim = dataLocalISO(hoje);
 
-    const dias = db.prepare(`
+    const diasConsulta = db.prepare(`
         SELECT date(respondida_em, 'localtime') AS dia,
             COUNT(*) AS respondidas,
             COALESCE(SUM(correta), 0) AS acertos
@@ -3755,6 +4076,23 @@ function obterRelatorioSemanal() {
         GROUP BY dia
         ORDER BY dia
     `).all(inicio, fim);
+
+    const porDia = new Map(diasConsulta.map(item => [item.dia, item]));
+    const dias = [];
+
+    for (let indice = 0; indice < 7; indice++) {
+        const cursor = new Date(inicioData);
+        cursor.setDate(cursor.getDate() + indice);
+        const dia = dataLocalISO(cursor);
+        const registro = porDia.get(dia);
+        dias.push({
+            dia,
+            respondidas: registro ? registro.respondidas : 0,
+            acertos: registro ? registro.acertos : 0
+        });
+    }
+
+    const diasAtivos = dias.filter(item => item.respondidas > 0).length;
 
     const porDisciplina = db.prepare(`
         SELECT q.disciplina,
@@ -3794,7 +4132,7 @@ function obterRelatorioSemanal() {
             : 0,
         tempoSegundos: sessoes.segundos,
         sessoes: sessoes.total,
-        diasAtivos: dias.length,
+        diasAtivos,
         dias,
         porDisciplina
     };
@@ -3912,6 +4250,7 @@ module.exports = {
     substituirPaginasMaterial,
     salvarAnotacao,
     listarQuestoesComErro,
+    alternarFavorito,
     criarBackup,
     encerrarBanco,
     checkpointBanco,
@@ -3932,8 +4271,346 @@ module.exports = {
     listarQuestoesCadernoDetalhes,
     obterRelatorioSemanal,
     listarHistoricoSimulados,
-    sugerirPaginaMaterial
+    sugerirPaginaMaterial,
+    obterPlanoEstudo,
+    salvarPlanoEstudo,
+    obterRaioX,
+    avaliarRevisaoQuestao,
+    listarProvasSimulado,
+    listarFlashcardsUsuario,
+    salvarFlashcardUsuario,
+    excluirFlashcardUsuario
 };
+
+// ======================================================
+// FASE 2 — PLANO DE ESTUDOS, RAIO-X E REVISÃO ADAPTATIVA
+// ======================================================
+
+function lerConfigPlano(chave, padrao = null) {
+    const linha = db.prepare('SELECT valor FROM plano_config WHERE chave = ?').get(chave);
+    return linha ? linha.valor : padrao;
+}
+
+function definirConfigPlano(chave, valor) {
+    db.prepare(`
+        INSERT INTO plano_config (chave, valor) VALUES (?, ?)
+        ON CONFLICT(chave) DO UPDATE SET valor = excluded.valor
+    `).run(chave, valor === null || valor === undefined ? '' : String(valor));
+}
+
+function obterPlanoEstudo() {
+    const metaSemanal = Math.max(1, Number.parseInt(lerConfigPlano('meta_semanal', '100'), 10) || 100);
+    const dataProva = lerConfigPlano('data_prova', '') || '';
+
+    const inicio = new Date();
+    inicio.setDate(inicio.getDate() - 6);
+    const de = dataLocalISO(inicio);
+    const ate = dataLocalISO();
+
+    const linhas = db.prepare(`
+        SELECT
+            q.disciplina,
+            COUNT(DISTINCT q.id) AS total,
+            COALESCE(MAX(pd.peso), 1) AS peso,
+            COALESCE(SUM(
+                CASE WHEN date(t.respondida_em, 'localtime') BETWEEN ? AND ? THEN 1 ELSE 0 END
+            ), 0) AS respondidasSemana,
+            COALESCE(SUM(
+                CASE WHEN date(t.respondida_em, 'localtime') BETWEEN ? AND ? THEN t.correta ELSE 0 END
+            ), 0) AS acertosSemana
+        FROM questoes q
+        LEFT JOIN plano_disciplinas pd ON pd.disciplina = q.disciplina
+        LEFT JOIN tentativas t ON t.questao_id = q.id
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+        GROUP BY q.disciplina
+        ORDER BY total DESC
+    `).all(de, ate, de, ate);
+
+    const somaPesos = linhas.reduce((soma, item) => soma + Math.max(1, item.peso), 0) || 1;
+    const base = linhas.map(item => {
+        const peso = Math.max(1, item.peso);
+        const quota = (metaSemanal * peso) / somaPesos;
+        const metaBase = Math.floor(quota);
+        return { ...item, peso, metaBase, resto: quota - metaBase };
+    });
+
+    // Distribui as vagas restantes por maior resto para que a soma das
+    // metas por disciplina seja exatamente a meta semanal.
+    let restante = metaSemanal - base.reduce((soma, item) => soma + item.metaBase, 0);
+    const ordem = base.map((_, indice) => indice).sort((a, b) =>
+        base[b].resto - base[a].resto
+        || base[b].total - base[a].total
+        || String(base[a].disciplina).localeCompare(String(base[b].disciplina), 'pt-BR')
+    );
+
+    for (const indice of ordem) {
+        if (restante <= 0) break;
+        base[indice].metaBase += 1;
+        restante -= 1;
+    }
+
+    const disciplinas = base.map(item => {
+        const meta = item.metaBase;
+        const respondidas = item.respondidasSemana;
+        return {
+            disciplina: item.disciplina,
+            total: item.total,
+            peso: item.peso,
+            metaSemanal: meta,
+            respondidasSemana: respondidas,
+            acertosSemana: item.acertosSemana,
+            aproveitamento: respondidas > 0
+                ? Math.round((100 * item.acertosSemana) / respondidas)
+                : 0,
+            progresso: meta > 0
+                ? Math.min(100, Math.round((100 * respondidas) / meta))
+                : 0
+        };
+    });
+
+    const totalRespondidas = disciplinas.reduce((s, d) => s + d.respondidasSemana, 0);
+
+    return {
+        metaSemanal,
+        dataProva,
+        inicio: de,
+        fim: ate,
+        totalRespondidas,
+        progresso: Math.min(100, Math.round((100 * totalRespondidas) / metaSemanal)),
+        disciplinas
+    };
+}
+
+function salvarPlanoEstudo(dados = {}) {
+    if (dados.metaSemanal !== undefined) {
+        const meta = Number.parseInt(dados.metaSemanal, 10);
+        if (!Number.isInteger(meta) || meta < 1 || meta > 10000) {
+            throw new Error('Meta semanal inválida.');
+        }
+        definirConfigPlano('meta_semanal', meta);
+    }
+
+    if (dados.dataProva !== undefined) {
+        const data = String(dados.dataProva || '').trim();
+        if (data && !/^\d{4}-\d{2}-\d{2}$/.test(data)) {
+            throw new Error('Data da prova inválida.');
+        }
+        definirConfigPlano('data_prova', data);
+    }
+
+    if (dados.pesos && typeof dados.pesos === 'object') {
+        const gravar = db.prepare(`
+            INSERT INTO plano_disciplinas (disciplina, peso, atualizado_em)
+            VALUES (?, ?, CURRENT_TIMESTAMP)
+            ON CONFLICT(disciplina) DO UPDATE SET
+                peso = excluded.peso,
+                atualizado_em = CURRENT_TIMESTAMP
+        `);
+        const transacao = db.transaction(() => {
+            for (const [disciplina, valor] of Object.entries(dados.pesos)) {
+                const peso = Math.max(1, Math.min(10, Number.parseInt(valor, 10) || 1));
+                gravar.run(disciplina, peso);
+            }
+        });
+        transacao();
+    }
+
+    return obterPlanoEstudo();
+}
+
+function obterRaioX(filtros = {}) {
+    const condicoes = [FILTRO_QUESTAO_VALIDA];
+    const parametros = [];
+
+    if (filtros.banca) {
+        condicoes.push("COALESCE(NULLIF(TRIM(p.banca), ''), NULLIF(TRIM(q.banca), ''), 'Sem banca') = ?");
+        parametros.push(String(filtros.banca).trim());
+    }
+    if (filtros.disciplina) {
+        condicoes.push('q.disciplina = ?');
+        parametros.push(String(filtros.disciplina).trim());
+    }
+
+    const where = condicoes.join(' AND ');
+
+    function agrupar(expressao, limite = 200) {
+        return db.prepare(`
+            SELECT ${expressao} AS rotulo,
+                COUNT(*) AS total,
+                SUM(CASE WHEN r.respondidas > 0 THEN r.respondidas ELSE 0 END) AS respondidas,
+                SUM(CASE WHEN r.acertos > 0 THEN r.acertos ELSE 0 END) AS acertos
+            FROM questoes q
+            LEFT JOIN provas p ON p.id = q.prova_id
+            LEFT JOIN (
+                SELECT questao_id,
+                    COUNT(*) AS respondidas,
+                    SUM(correta) AS acertos
+                FROM tentativas
+                GROUP BY questao_id
+            ) r ON r.questao_id = q.id
+            WHERE ${where}
+            GROUP BY rotulo
+            ORDER BY total DESC
+            LIMIT ?
+        `).all(...parametros, limite).map(item => ({
+            rotulo: item.rotulo || 'Sem informação',
+            total: item.total,
+            respondidas: item.respondidas || 0,
+            acertos: item.acertos || 0,
+            aproveitamento: item.respondidas > 0
+                ? Math.round((100 * item.acertos) / item.respondidas)
+                : 0,
+            frequencia: 0
+        }));
+    }
+
+    const totalGeral = db.prepare(`
+        SELECT COUNT(*) AS total
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        WHERE ${where}
+    `).get(...parametros).total || 0;
+    const divisorFrequencia = totalGeral || 1;
+
+    const porBanca = agrupar("COALESCE(NULLIF(TRIM(p.banca), ''), NULLIF(TRIM(q.banca), ''), 'Sem banca')");
+    const porDisciplina = agrupar('q.disciplina');
+    const porAssunto = agrupar("q.disciplina || ' — ' || COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral')", 60);
+    [...porBanca, ...porDisciplina, ...porAssunto].forEach(item => {
+        item.frequencia = Math.round((1000 * item.total) / divisorFrequencia) / 10;
+    });
+
+    const bancas = db.prepare(`
+        SELECT DISTINCT COALESCE(NULLIF(TRIM(p.banca), ''), NULLIF(TRIM(q.banca), ''), 'Sem banca') AS banca
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+        ORDER BY banca
+    `).all().map(item => item.banca);
+
+    const disciplinas = db.prepare(`
+        SELECT DISTINCT q.disciplina
+        FROM questoes q
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+        ORDER BY q.disciplina
+    `).all().map(item => item.disciplina);
+
+    return { totalQuestoes: totalGeral, bancas, disciplinas, porBanca, porDisciplina, porAssunto };
+}
+
+const NOTAS_REVISAO = {
+    de_novo: { chave: 'de_novo', deltaFacilidade: -0.2, fator: 1 },
+    dificil: { chave: 'dificil', deltaFacilidade: -0.15, fator: 1.2 },
+    bom: { chave: 'bom', deltaFacilidade: 0, fator: 2.5 },
+    facil: { chave: 'facil', deltaFacilidade: 0.15, fator: 3 }
+};
+
+function avaliarRevisaoQuestao(questaoId, nota) {
+    if (!Number.isInteger(questaoId)) {
+        throw new Error('Questão inválida.');
+    }
+    if (!Object.prototype.hasOwnProperty.call(NOTAS_REVISAO, nota)) {
+        throw new Error('Nota de revisão inválida.');
+    }
+    const definicao = NOTAS_REVISAO[nota];
+    const existente = db.prepare('SELECT * FROM revisoes WHERE questao_id = ?').get(questaoId);
+
+    const facilidadeAtual = Number(existente?.facilidade) || 2.5;
+    const intervaloAtual = Math.max(1, Number(existente?.intervalo_dias) || 1);
+    const intervalo = definicao.chave === 'de_novo'
+        ? 1
+        : Math.max(1, Math.min(180, Math.round(intervaloAtual * definicao.fator)));
+    const facilidade = Math.max(1.3, Math.min(3.5, Number((facilidadeAtual + definicao.deltaFacilidade).toFixed(2))));
+    const proximaRevisao = adicionarDias(intervalo);
+    const acertosSeguidos = definicao.chave === 'de_novo'
+        ? 0
+        : (existente?.acertos_seguidos || 0) + (definicao.chave === 'dificil' ? 0 : 1);
+
+    if (existente) {
+        db.prepare(`
+            UPDATE revisoes SET
+                proxima_revisao = ?,
+                intervalo_dias = ?,
+                acertos_seguidos = ?,
+                facilidade = ?,
+                ultima_revisao = datetime('now')
+            WHERE questao_id = ?
+        `).run(proximaRevisao, intervalo, acertosSeguidos, facilidade, questaoId);
+    } else {
+        db.prepare(`
+            INSERT INTO revisoes (
+                questao_id, proxima_revisao, intervalo_dias,
+                acertos_seguidos, total_revisoes, ultima_revisao, facilidade
+            ) VALUES (?, ?, ?, 0, 1, datetime('now'), ?)
+        `).run(questaoId, proximaRevisao, intervalo, facilidade);
+    }
+
+    return { nota: definicao.chave, intervalo, facilidade, proximaRevisao };
+}
+
+function listarProvasSimulado() {
+    return db.prepare(`
+        SELECT
+            p.id,
+            TRIM(
+                COALESCE(p.instituicao, '') ||
+                CASE WHEN p.banca IS NOT NULL AND p.banca != '' THEN ' — ' || p.banca ELSE '' END ||
+                CASE WHEN p.cargo IS NOT NULL AND p.cargo != '' THEN ' — ' || p.cargo ELSE '' END ||
+                CASE WHEN p.ano IS NOT NULL AND p.ano != '' THEN ' (' || p.ano || ')' ELSE '' END
+            ) AS rotulo,
+            p.instituicao,
+            p.banca,
+            p.cargo,
+            p.ano,
+            COUNT(q.id) AS total
+        FROM provas p
+        INNER JOIN questoes q ON q.prova_id = p.id
+        WHERE ${FILTRO_QUESTAO_VALIDA}
+        GROUP BY p.id
+        HAVING COUNT(q.id) > 0
+        ORDER BY total DESC
+        LIMIT 100
+    `).all().map(item => ({
+        ...item,
+        rotulo: item.rotulo || `Prova #${item.id}`
+    }));
+}
+
+function listarFlashcardsUsuario() {
+    return db.prepare(`
+        SELECT id, area, topico, frente, verso, cloze, created_at
+        FROM flashcards_usuario
+        ORDER BY id DESC
+    `).all();
+}
+
+function salvarFlashcardUsuario(dados = {}) {
+    const frente = String(dados.frente || '').trim();
+    const verso = String(dados.verso || '').trim();
+    if (!frente || !verso) {
+        throw new Error('Preencha a frente e o verso do flashcard.');
+    }
+    const area = String(dados.area || '').trim() || 'Meus flashcards';
+    const topico = String(dados.topico || '').trim() || 'Geral';
+    const cloze = dados.cloze ? 1 : 0;
+
+    if (cloze && !/\{\{c\d*::[^}]+\}\}/.test(frente) && !/\{\{c\d*::[^}]+\}\}/.test(verso)) {
+        throw new Error('Para cloze, use {{c1::resposta}} no texto.');
+    }
+
+    const resultado = db.prepare(`
+        INSERT INTO flashcards_usuario (area, topico, frente, verso, cloze)
+        VALUES (?, ?, ?, ?, ?)
+    `).run(area, topico, frente, verso, cloze);
+
+    return { id: Number(resultado.lastInsertRowid) };
+}
+
+function excluirFlashcardUsuario(id) {
+    if (!Number.isInteger(id)) throw new Error('Flashcard inválido.');
+    db.prepare('DELETE FROM flashcards_revisao WHERE flashcard_id = ?').run(`u-${id}`);
+    db.prepare('DELETE FROM flashcards_usuario WHERE id = ?').run(id);
+    return { removido: true };
+}
 
 // ======================================================
 // ATUALIZAÇÃO E EXCLUSÃO DE QUESTÕES (ADMINISTRAÇÃO)
@@ -3941,7 +4618,7 @@ module.exports = {
 
 function atualizarQuestao(id, dados) {
     const questaoExistente = db.prepare(
-        'SELECT id, imagens FROM questoes WHERE id = ?'
+        'SELECT id, imagens, comentario FROM questoes WHERE id = ?'
     ).get(id);
 
     if (!questaoExistente) {
@@ -3963,7 +4640,8 @@ function atualizarQuestao(id, dados) {
                 gabarito = ?,
                 tipo = ?,
                 status = ?,
-                imagens = ?
+                imagens = ?,
+                comentario = ?
             WHERE id = ?
         `).run(
             normalizarDisciplina(dados.disciplina),
@@ -3973,6 +4651,11 @@ function atualizarQuestao(id, dados) {
             dados.tipo || 'multipla_escolha',
             dados.status || 'valida',
             imagensAtualizadas,
+            dados.comentario === undefined
+                ? questaoExistente.comentario
+                : (typeof dados.comentario === 'string'
+                    ? (dados.comentario.trim() || null)
+                    : null),
             id
         );
 

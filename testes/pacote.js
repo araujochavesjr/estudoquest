@@ -73,7 +73,7 @@ const dormir = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.ok(pronto, 'A interface do app empacotado não carregou.\n' + saida.slice(-1500));
 
     const info = await avaliar('window.bancoQuestoes.infoApp()');
-    assert.strictEqual(info.versao, '1.0.0-beta.1', 'Versão do app empacotado deve ser 1.0.0-beta.1.');
+    assert.strictEqual(info.versao, '1.0.0-beta.2', 'Versão do app empacotado deve ser 1.0.0-beta.2.');
     const banco = path.join(userDataDir, 'database', 'questoes.db');
     assert.ok(fs.existsSync(banco), 'O app empacotado deve criar o banco na pasta temporária.');
     const total = await avaliar('window.bancoQuestoes.listarLeves().then(q => q.length)');

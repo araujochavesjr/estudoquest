@@ -40,8 +40,16 @@ function semear() {
     db.initializeDatabase(userDataDir);
 
     const q1 = cadastrar('Direito Constitucional', 'Direitos fundamentais', 'Sobre os direitos fundamentais, assinale a alternativa correta.', { alternativas: alternativas() });
-    const q2 = cadastrar('Português', 'Crase', 'Assinale a alternativa em que o uso da crase está correto.', { alternativas: alternativas() });
-    const q3 = cadastrar('Raciocínio Lógico', 'Proposições', 'Qual é a negação lógica da proposição composta apresentada?', { alternativas: alternativas() });
+    const q2 = cadastrar('Português', 'Crase', 'Assinale a alternativa em que o uso da crase está correto.', {
+        alternativas: alternativas(),
+        comentario: 'A crase ocorre diante de palavra feminina que admite o artigo a.',
+        cargo: 'Professor',
+        orgao: 'Secretaria Teste'
+    });
+    const q3 = cadastrar('Raciocínio Lógico', 'Proposições', 'Qual é a negação lógica da proposição composta apresentada?', {
+        alternativas: alternativas(),
+        comentario: 'A negação de uma proposição composta inverte o quantificador.'
+    });
 
     // Duplicata exata para testar o backup e a remoção pela administração.
     cadastrar('História', 'República', 'Enunciado duplicado para o teste de interface.', { alternativas: alternativas() });
@@ -136,6 +144,16 @@ async function clicar(seletor) {
     await avaliar(`(() => { const n = document.querySelector(${JSON.stringify(seletor)}); if (!n) throw new Error('Elemento ausente: ${seletor.replace(/'/g, "\\'")}'); n.click(); })()`);
 }
 
+async function preencher(seletor, valor) {
+    await avaliar(`(() => {
+        const n = document.querySelector(${JSON.stringify(seletor)});
+        if (!n) throw new Error('Campo ausente: ${seletor.replace(/'/g, "\\'")}');
+        n.value = ${JSON.stringify(valor)};
+        n.dispatchEvent(new Event('input', { bubbles: true }));
+        n.dispatchEvent(new Event('change', { bubbles: true }));
+    })()`);
+}
+
 const errosConsole = [];
 const excecoes = [];
 const dialogos = [];
@@ -212,6 +230,8 @@ async function principal() {
     // 1. Painel: agenda unificada, flashcards diários e relatório semanal.
     await aguardar('document.querySelector("#statTotal")?.textContent.trim() !== "0"', 'painel carregar');
     await aguardar('document.querySelector("#relatorioSemanal .linha-simples")', 'relatório semanal');
+    await aguardar('document.querySelectorAll("#graficoEvolucao .grafico-dia").length === 7', 'gráfico de evolução com 7 dias');
+    ok(true, 'O gráfico de evolução mostra os 7 dias do período.');
     const agenda = await texto('#agendaHoje');
     ok(agenda.includes('flashcard'), 'Agenda mostra a revisão diária de flashcards.');
     const relatorio = await texto('#relatorioSemanal');
@@ -224,6 +244,23 @@ async function principal() {
     await aguardar('document.querySelectorAll("#bancoLista .questao .alternativas .opcao").length >= 4', 'alternativas sob demanda');
     ok(true, 'Banco renderiza alternativas carregadas sob demanda.');
     await aguardar('document.querySelector("#cadernosLista")?.innerText.includes("Caderno UI")', 'caderno semeado');
+    await aguardar('document.querySelector("#cadernosLista")?.innerText.includes("Caderno de erros")', 'caderno de erros');
+    ok((await texto('#cadernosLista')).includes('automático'), 'Caderno de erros automático aparece na lista.');
+
+    // Filtros de cargo e favoritos no banco.
+    await avaliar(`(() => { const s = document.querySelector('#bancoCargo'); s.value = 'Professor'; s.dispatchEvent(new Event('change')); })()`);
+    await aguardar('document.querySelector("#bancoContagem")?.innerText.startsWith("1 questões encontradas")', 'filtro de cargo no banco');
+    ok(true, 'O filtro de cargo reduz a lista do banco.');
+    await clicar('#btnLimparFiltros');
+    await aguardar('!document.querySelector("#bancoContagem")?.innerText.startsWith("1 questões")', 'limpar filtro de cargo');
+    await clicarTexto('#bancoLista', '☆ Favoritar');
+    await aguardar('document.querySelector("#bancoLista")?.innerText.includes("★ Favorita")', 'favoritar questão');
+    ok(true, 'Favoritar questão atualiza o botão.');
+    await avaliar(`(() => { const s = document.querySelector('#bancoFavoritas'); s.value = '1'; s.dispatchEvent(new Event('change')); })()`);
+    await aguardar('document.querySelector("#bancoContagem")?.innerText.startsWith("1 questões encontradas")', 'filtro de favoritas');
+    ok(true, 'O filtro de favoritas mostra só a questão favoritada.');
+    await clicar('#btnLimparFiltros');
+    await dormir(200);
 
     // Caderno: ver questões, renomear, remover e estudar.
     await clicarTexto('#cadernosLista', 'Ver questões');
@@ -257,6 +294,25 @@ async function principal() {
     await aguardar('document.querySelectorAll("#estudoAlternativas .opcao").length >= 4', 'alternativas ao retomar');
     ok(true, 'Sessão retomada com questões completas.');
 
+    // Retorno do estudo mostra o comentário da questão.
+    await avaliar(`document.querySelector('#estudoAlternativas input[type=radio]')?.click()`);
+    await aguardar('document.querySelector("#btnConfirmarEstudo") && !document.querySelector("#btnConfirmarEstudo").disabled', 'confirmar habilitado');
+    await clicar('#btnConfirmarEstudo');
+    await aguardar('!document.querySelector("#estudoRetorno").hidden', 'retorno do estudo visível');
+    const retornoEstudo = await texto('#estudoRetorno');
+    ok(
+        retornoEstudo.toLowerCase().includes('comentário / explicação'),
+        'O retorno do estudo mostra o comentário da questão.'
+    );
+    ok(!retornoEstudo.toLowerCase().includes('null'), 'O retorno do estudo não deve mostrar "null".');
+    ok(
+        ['De novo', 'Difícil', 'Bom', 'Fácil'].every(rotulo => retornoEstudo.includes(rotulo)),
+        'O retorno do estudo mostra as notas da revisão adaptativa.'
+    );
+    await clicarTexto('#estudoRetorno', 'Bom');
+    await aguardar('document.querySelector("#estudoRetorno")?.innerText.includes("facilidade")', 'avaliação da revisão adaptativa');
+    ok(true, 'A revisão adaptativa informa a próxima revisão.');
+
     // 4. Flashcards: limite diário de novos e atualização do contador.
     await clicar('[data-view="flashcards"]');
     await aguardar('document.querySelector("#flashRevisaoPendentes")?.innerText === "10"', 'flashcards diários limitados a 10');
@@ -267,6 +323,36 @@ async function principal() {
     await clicarTexto('#flashRevisaoArea', 'Acertei');
     await aguardar('document.querySelector("#flashRevisaoPendentes")?.innerText === "9"', 'contador de flashcards');
     ok(true, 'Responder flashcard reduz o contador diário.');
+
+    // 4b. Meus flashcards: criar cloze, entrar na fila diária e revelar no verso.
+    await preencher('#flashUsuarioArea', 'Meus testes UI');
+    await preencher('#flashUsuarioTopico', 'Cloze');
+    await preencher('#flashUsuarioFrente', 'A capital do Brasil é {{c1::Brasília}}.');
+    await preencher('#flashUsuarioVerso', 'Brasília é a capital federal.');
+    await preencher('#flashUsuarioCloze', '1');
+    await clicar('#btnSalvarFlashUsuario');
+    await aguardar('document.querySelector("#flashUsuarioLista")?.innerText.includes("A capital do Brasil é [...].")', 'flashcard do usuário listado');
+    ok((await texto('#flashUsuarioLista')).includes('cloze'), 'Meus flashcards lista o card cloze criado.');
+    const filaComUsuario = await avaliar('flashcardsHoje().fila.some(f => String(f.id).startsWith("u-"))');
+    ok(filaComUsuario, 'Flashcard do usuário entra na fila diária de revisão.');
+    await preencher('#flashArea', 'Meus testes UI');
+    await aguardar('document.querySelectorAll("#flashGrid .flashcard-item").length === 1', 'filtro de área do flashcard do usuário');
+    await avaliar('document.querySelector("#flashGrid .flashcard-item")?.click()');
+    await dormir(500);
+    ok((await texto('#flashGrid')).includes('Brasília'), 'O verso do flashcard cloze revela a resposta.');
+
+    // 4c. Plano de estudos e Raio-X.
+    await clicar('[data-view="plano"]');
+    await aguardar('document.querySelectorAll("#planoDisciplinas .linha-simples").length > 0', 'plano de estudos');
+    const somaMetas = await avaliar(`[...document.querySelectorAll('#planoDisciplinas .linha-simples .detalhe')]
+        .reduce((soma, item) => soma + Number((item.textContent.match(/meta (\\d+)/) || [])[1] || 0), 0)`);
+    const metaSemanal = Number(await avaliar('document.querySelector("#planoMetaSemanal")?.value'));
+    ok(metaSemanal > 0 && somaMetas === metaSemanal, 'As metas por disciplina somam a meta semanal.');
+    ok((await texto('#planoResumo')).includes('Semana'), 'O plano de estudos mostra o resumo da semana.');
+
+    await clicar('[data-view="raiox"]');
+    await aguardar('document.querySelectorAll("#raioxPorDisciplina .linha-simples").length > 0', 'raio-x');
+    ok((await texto('#raioxPorDisciplina')).includes('Direito Constitucional'), 'O Raio-X lista as disciplinas do banco.');
 
     // 5. Administração: senha, qualidade, aprovação, deduplicação com backup e auditoria.
     await clicar('[data-view="admin"]');
@@ -307,6 +393,18 @@ async function principal() {
     await aguardar('document.querySelector("#simuladoHistorico")?.innerText.includes("acerto(s)")', 'histórico de simulados');
     const historico = await texto('#simuladoHistorico');
     ok(historico.includes('100%'), 'Histórico de simulados mostra aproveitamento.');
+
+    await avaliar(`renderizarResultadoSimulado({
+        aproveitamento: 60, respondidas: 10, acertos: 6, erros: 4, emBranco: 0, duracaoSegundos: 37,
+        penalidade: { acertosCertoErrado: 6, errosCertoErrado: 4, liquido: 2, aproveitamentoAjustado: 20 },
+        porDisciplina: []
+    }, [])`);
+    ok((await texto('#simuladoNota')).includes('60%'), 'O resultado do simulado mantém o aproveitamento bruto.');
+    ok(
+        (await texto('#simuladoNotaTexto')).includes('Reprovado') && (await texto('#simuladoNotaTexto')).includes('20%'),
+        'O veredito do simulado considera a nota com penalidade C/E.'
+    );
+    ok((await texto('#simuladoPenalidadeTexto')).includes('líquido 2'), 'O resultado detalha a penalidade C/E.');
 
     // 7. Ponte de sugestão de página com o índice de materiais.
     const sugestoes = await avaliar(`window.bancoQuestoes.sugerirPaginaMaterial(${qFilo})`);

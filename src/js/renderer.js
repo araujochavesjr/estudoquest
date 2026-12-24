@@ -53,6 +53,8 @@ const estado = {
     questoes: [],
     questoesDetalhes: new Map(),
     relatorioSemanal: null,
+    plano: null,
+    raiox: null,
     filtros: [],
     painel: null,
     sessao: null,
@@ -60,7 +62,7 @@ const estado = {
     revisoes: { hoje: [], futuras: [] },
     banco: { limite: 30, modo: (localStorage.getItem('bancoModo') || 'detalhado'), ordenacao: (localStorage.getItem('bancoOrdenacao') || 'recente') },
     admin: { limite: 30, desbloqueado: false, senhaDefinida: false, aba: 'questoes' },
-    flashcards: { lista: [], indice: 0, virado: false, area: '', topico: '', busca: '', revisoes: [], filaRevisao: [], revisaoIndice: 0, revisaoRevelada: false },
+    flashcards: { lista: [], indice: 0, virado: false, area: '', topico: '', busca: '', revisoes: [], filaRevisao: [], revisaoIndice: 0, revisaoRevelada: false, usuario: [] },
     cadernos: [],
     importadas: [],
     textosBase: new Map(),
@@ -335,11 +337,14 @@ function mostrarView(nome) {
         preencherBancasBanco();
         preencherAnosBanco();
         preencherSecoesBanco();
+        preencherFiltrosCargoOrgao('banco', estado.questoes);
         renderizarBanco();
     }
     if (nome === 'materiais') carregarMateriais();
     if (nome === 'admin') abrirAdmin();
     if (nome === 'flashcards') prepararViewFlashcards();
+    if (nome === 'plano') carregarPlano();
+    if (nome === 'raiox') carregarRaioX();
 }
 
 document.querySelectorAll('.nav-item').forEach(botao => {
@@ -440,6 +445,7 @@ async function carregarPainel() {
         try {
             const relatorio = await API.relatorioSemanal();
             renderizarRelatorioSemanal(relatorio);
+            renderizarGraficoEvolucao(relatorio);
         } catch (erro) {}
 
     } catch (erro) {
@@ -451,6 +457,23 @@ function escaparHtmlRelatorio(texto) {
     return String(texto ?? '').replace(/[&<>"']/g, caractere => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[caractere]));
+}
+
+function estiloRelatorioPdf() {
+    return `<style>
+        @page { margin: 16mm; }
+        * { box-sizing: border-box; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #111; margin: 0; }
+        h1 { font-size: 22px; margin: 0 0 12px; }
+        h2 { font-size: 16px; margin: 18px 0 8px; }
+        p { margin: 6px 0; line-height: 1.4; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #999; padding: 5px 8px; text-align: left; vertical-align: top; }
+        th { background: #eceff3; font-weight: bold; }
+        thead { display: table-header-group; }
+        tr { page-break-inside: avoid; break-inside: avoid; }
+        th:nth-child(n+2), td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+    </style>`;
 }
 
 function renderizarRelatorioSemanal(relatorio) {
@@ -509,7 +532,7 @@ $('btnExportarRelatorioSemanal')?.addEventListener('click', async () => {
         + `<td>${item.aproveitamento}%</td></tr>`
     ).join('');
 
-    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Relatório semanal</title></head><body>
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Relatório semanal</title>${estiloRelatorioPdf()}</head><body>
         <h1>Relatório semanal de estudos</h1>
         <p>Período: ${escaparHtmlRelatorio(formatarData(relatorio.inicio))} a ${escaparHtmlRelatorio(formatarData(relatorio.fim))}</p>
         <p>Questões respondidas: ${relatorio.totalRespondidas}</p>
@@ -517,9 +540,9 @@ $('btnExportarRelatorioSemanal')?.addEventListener('click', async () => {
         <p>Tempo de estudo: ${escaparHtmlRelatorio(formatarTempo(relatorio.tempoSegundos || 0))}</p>
         <p>Sessões finalizadas: ${relatorio.sessoes} | Dias com estudo: ${relatorio.diasAtivos} de 7</p>
         <h2>Por disciplina</h2>
-        <table border="1" cellspacing="0" cellpadding="6">
-            <tr><th>Disciplina</th><th>Respondidas</th><th>Acertos</th><th>Aproveitamento</th></tr>
-            ${disciplinas || '<tr><td colspan="4">Sem respostas no período.</td></tr>'}
+        <table>
+            <thead><tr><th>Disciplina</th><th>Respondidas</th><th>Acertos</th><th>Aproveitamento</th></tr></thead>
+            <tbody>${disciplinas || '<tr><td colspan="4">Sem respostas no período.</td></tr>'}</tbody>
         </table>
     </body></html>`;
 
@@ -1078,6 +1101,7 @@ async function carregarQuestoes() {
     preencherBancasBanco();
     preencherAnosBanco();
     preencherSecoesBanco();
+    preencherFiltrosCargoOrgao('banco', estado.questoes);
 }
 
 async function garantirDetalhesQuestoes(ids) {
@@ -1150,6 +1174,66 @@ async function recarregarTudo() {
 // ------------------------------------------------------
 // MONTAGEM DA SESSÃO DE ESTUDO
 // ------------------------------------------------------
+
+const OPCOES_DIFICULDADE_FILTRO = [
+    ['facil', 'Fácil (1-2)'],
+    ['media', 'Média (3)'],
+    ['dificil', 'Difícil (4-5)'],
+    ['sem', 'Sem avaliação']
+];
+
+function preencherSelectValores(id, valores, todosLabel) {
+    const select = $(id);
+    if (!select) return;
+    const valor = select.value;
+    select.replaceChildren(el('option', { value: '', text: todosLabel }));
+    [...valores]
+        .sort((a, b) => String(a).localeCompare(String(b)))
+        .forEach(v => select.append(el('option', { value: v, text: v })));
+    select.value = [...valores].includes(valor) ? valor : '';
+}
+
+function preencherSelectDificuldade(id) {
+    const select = $(id);
+    if (!select) return;
+    const valor = select.value;
+    select.replaceChildren(el('option', { value: '', text: 'Todas' }));
+    OPCOES_DIFICULDADE_FILTRO.forEach(([value, text]) => {
+        select.append(el('option', { value, text }));
+    });
+    select.value = OPCOES_DIFICULDADE_FILTRO.some(([v]) => v === valor)
+        ? valor
+        : '';
+}
+
+function preencherFiltrosCargoOrgao(prefixo, lista) {
+    const cargos = new Set();
+    const orgaos = new Set();
+
+    (lista || []).forEach(item => {
+        if (item.cargo) cargos.add(item.cargo);
+        const orgao = item.instituicao || item.orgao;
+        if (orgao) orgaos.add(orgao);
+    });
+
+    preencherSelectValores(`${prefixo}Cargo`, cargos, 'Todos');
+    preencherSelectValores(`${prefixo}Orgao`, orgaos, 'Todos');
+    preencherSelectDificuldade(`${prefixo}Dificuldade`);
+}
+
+function combinaDificuldadeFiltro(dificuldade, filtro) {
+    if (!filtro) return true;
+    const nivel = Number(dificuldade) || 0;
+    if (filtro === 'sem') return nivel === 0;
+    if (filtro === 'facil') return nivel >= 1 && nivel <= 2;
+    if (filtro === 'media') return nivel === 3;
+    if (filtro === 'dificil') return nivel >= 4 && nivel <= 5;
+    return true;
+}
+
+function combinaFavoritaFiltro(favorita, filtro) {
+    return !filtro || Boolean(Number(favorita));
+}
 
 function preencherDisciplinasEstudo() {
     const select = $('estudoDisciplina');
@@ -1252,6 +1336,10 @@ function filtrosEstudoAtuais() {
     const ano = $('estudoAno')?.value || '';
     const secao = $('estudoSecao')?.value || '';
     const busca = ($('estudoBusca')?.value || '').trim();
+    const cargo = $('estudoCargo')?.value || '';
+    const orgao = $('estudoOrgao')?.value || '';
+    const dificuldade = $('estudoDificuldade')?.value || '';
+    const favoritas = $('estudoFavoritas')?.value === '1';
 
     return {
         modo: $('estudoModo').value,
@@ -1261,7 +1349,11 @@ function filtrosEstudoAtuais() {
         banca,
         ano,
         secao,
-        busca
+        busca,
+        cargo,
+        orgao,
+        dificuldade,
+        favoritas
     };
 }
 
@@ -1289,6 +1381,10 @@ $('estudoBanca')?.addEventListener('change', atualizarContagemEstudo);
 $('estudoAno')?.addEventListener('change', atualizarContagemEstudo);
 $('estudoSecao')?.addEventListener('change', atualizarContagemEstudo);
 $('estudoBusca')?.addEventListener('input', atualizarContagemEstudo);
+$('estudoCargo')?.addEventListener('change', atualizarContagemEstudo);
+$('estudoOrgao')?.addEventListener('change', atualizarContagemEstudo);
+$('estudoDificuldade')?.addEventListener('change', atualizarContagemEstudo);
+$('estudoFavoritas')?.addEventListener('change', atualizarContagemEstudo);
 
 $('btnIniciarEstudo').addEventListener('click', () => {
     iniciarSessaoComFiltros({
@@ -1303,9 +1399,11 @@ async function iniciarSessaoComFiltros(filtros) {
     definirMensagem($('estudoMensagem'), 'Preparando questões...');
 
     try {
+        const { tipo: tipoQuestao, ...resto } = filtros;
         const dados = await API.iniciarSessao({
             tipo: 'estudo',
-            ...filtros
+            ...resto,
+            tipoQuestao: tipoQuestao || ''
         });
 
         definirMensagem($('estudoMensagem'), '');
@@ -1330,6 +1428,7 @@ function prepararViewEstudar() {
     preencherBancasEstudo();
     preencherAnosEstudo();
     preencherSecoesEstudo();
+    preencherFiltrosCargoOrgao('estudo', estado.questoes);
 }
 
 // ------------------------------------------------------
@@ -1474,6 +1573,30 @@ function pararCronometroEstudo() {
     }
 }
 
+function atualizarBotaoFavoritoEstudo(questao) {
+    const botao = $('btnFavoritarEstudo');
+    if (!botao) return;
+    botao.textContent = questao?.favorita ? '★ Favorita' : '☆ Favoritar';
+}
+
+$('btnFavoritarEstudo')?.addEventListener('click', async () => {
+    const sessao = estado.sessao;
+    const questao = sessao?.questoes[sessao.indice];
+    if (!questao) return;
+
+    try {
+        const resultado = await API.favoritar(questao.id);
+        questao.favorita = resultado.favorita;
+        const leve = estado.questoes.find(q => q.id === questao.id);
+        if (leve) leve.favorita = resultado.favorita;
+        const detalhe = estado.questoesDetalhes.get(questao.id);
+        if (detalhe) detalhe.favorita = resultado.favorita;
+        atualizarBotaoFavoritoEstudo(questao);
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
+
 function renderizarQuestaoEstudo() {
     const sessao = estado.sessao;
 
@@ -1486,6 +1609,7 @@ function renderizarQuestaoEstudo() {
         `Questão ${sessao.indice + 1} de ${sessao.questoes.length}`;
 
     $('estudoChip').textContent = questao.disciplina;
+    atualizarBotaoFavoritoEstudo(questao);
     $('estudoAssuntoTitulo').textContent = questao.assunto || 'Geral';
     renderizarTextoFormatado($('estudoEnunciado'), questao.enunciado);
     renderizarImagensQuestao($('estudoImagens'), questao);
@@ -1582,6 +1706,42 @@ function renderizarAlternativasResolvidas(container, questao, resposta) {
     }
 }
 
+function criarAvaliacaoRevisao(questao) {
+    const mensagem = el('p', { class: 'texto-apoio', text: 'Como foi esta questão? Ajuste a próxima revisão:' });
+    const notas = [
+        ['de_novo', 'De novo'],
+        ['dificil', 'Difícil'],
+        ['bom', 'Bom'],
+        ['facil', 'Fácil']
+    ];
+    const botoes = notas.map(([nota, rotulo]) => el('button', {
+        type: 'button',
+        class: nota === 'bom' ? 'botao' : 'botao secundario',
+        text: rotulo,
+        onclick: async (evento) => {
+            const botao = evento.currentTarget;
+            botoes.forEach(b => { b.disabled = true; });
+            try {
+                const resultado = await API.avaliarRevisao({
+                    questaoId: questao.id,
+                    nota
+                });
+                mensagem.textContent = `Próxima revisão em ${formatarData(resultado.proximaRevisao)} `
+                    + `(${resultado.intervalo} dia(s), facilidade ${resultado.facilidade}).`;
+            } catch (erro) {
+                botoes.forEach(b => { b.disabled = false; });
+                mensagem.textContent = erro.message;
+            }
+        }
+    }));
+
+    return el('div', { class: 'campo', style: 'margin-top:8px' },
+        el('label', { text: 'Revisão adaptativa' }),
+        el('div', { class: 'acoes-cartao' }, ...botoes),
+        mensagem
+    );
+}
+
 function exibirRetornoEstudo(questao, resposta) {
     const sessao = estado.sessao;
     const ultima = sessao.indice === sessao.questoes.length - 1;
@@ -1600,7 +1760,7 @@ function exibirRetornoEstudo(questao, resposta) {
         textoRevisao = `${motivo} Próxima revisão em ${formatarData(revisao.proximaRevisao)}.`;
     }
 
-    retorno.append(
+    const filhosRetorno = [
         el('div', {
             class: 'retorno-titulo',
             text: resposta.correta ? 'Resposta correta!' : 'Resposta incorreta'
@@ -1610,9 +1770,19 @@ function exibirRetornoEstudo(questao, resposta) {
                 ? `Você marcou ${resposta.resposta || '(em branco)'}.`
                 : `Você marcou ${resposta.resposta || '(em branco)'}. A resposta correta é ${resposta.gabarito || '—'}.`
         }),
+        String(questao.comentario || '').trim()
+            ? el('div', { class: 'comentario-questao' },
+                el('h3', { class: 'subtitulo', text: 'Comentário / explicação' }),
+                el('div', {
+                    class: 'comentario-texto',
+                    html: formatarHtmlTexto(questao.comentario)
+                })
+            )
+            : null,
         textoRevisao
             ? el('p', { class: 'texto-apoio', text: textoRevisao })
             : null,
+        criarAvaliacaoRevisao(questao),
         (resposta.tempoSegundos != null)
             ? el('p', {
                 class: 'texto-apoio',
@@ -1758,7 +1928,9 @@ function exibirRetornoEstudo(questao, resposta) {
                 onclick: () => avancarEstudo()
             })
         )
-    );
+    ];
+
+    retorno.append(...filhosRetorno.filter(Boolean));
 }
 
 function criarAnotacaoQuestao(questao) {
@@ -2027,6 +2199,15 @@ function criarItemRevisao(item) {
                 text: `Alternativa mais escolhida errada: ${item.alternativa_mais_errada}`
             })
             : null,
+        String(item.comentario || '').trim()
+            ? el('div', { class: 'comentario-questao' },
+                el('strong', { text: 'Comentário / explicação' }),
+                el('div', {
+                    class: 'comentario-texto',
+                    html: formatarHtmlTexto(item.comentario)
+                })
+            )
+            : null,
         item.anotacao
             ? el('p', { class: 'anotacao-salva', text: item.anotacao })
             : null
@@ -2112,6 +2293,25 @@ function preencherFiltrosSimulado() {
     setOpts('simuladoBanca', bancas, 'Todas');
     setOpts('simuladoAno', anos, 'Todos');
     setOpts('simuladoSecao', secoes, 'Todas');
+    preencherFiltrosCargoOrgao('simulado', estado.questoes);
+    carregarProvasSimulado();
+}
+
+async function carregarProvasSimulado() {
+    const select = $('simuladoProva');
+    if (!select) return;
+    const atual = select.value;
+    try {
+        const provas = await API.provasSimulado();
+        select.replaceChildren(el('option', { value: '', text: 'Todas as provas' }));
+        (provas || []).forEach(prova => {
+            select.append(el('option', {
+                value: String(prova.id),
+                text: `${prova.rotulo} (${prova.total} questões)`
+            }));
+        });
+        select.value = [...select.options].some(o => o.value === atual) ? atual : '';
+    } catch (erro) {}
 }
 
 $('btnIniciarSimulado').addEventListener('click', () => {
@@ -2166,11 +2366,16 @@ async function iniciarSimulado() {
             modo: 'todas',
             disciplinas,
             quantidade,
-            tipo: $('simuladoTipo')?.value || '',
+            tipoQuestao: $('simuladoTipo')?.value || '',
+            provaId: $('simuladoProva')?.value || '',
             banca: $('simuladoBanca')?.value || '',
             ano: $('simuladoAno')?.value || '',
             secao: $('simuladoSecao')?.value || '',
-            busca: ($('simuladoBusca')?.value || '').trim()
+            busca: ($('simuladoBusca')?.value || '').trim(),
+            cargo: $('simuladoCargo')?.value || '',
+            orgao: $('simuladoOrgao')?.value || '',
+            dificuldade: $('simuladoDificuldade')?.value || '',
+            favoritas: $('simuladoFavoritas')?.value === '1'
         });
 
         definirMensagem($('simuladoMensagem'), '');
@@ -2514,24 +2719,41 @@ function renderizarResultadoSimulado(resumo, revisao) {
     const nota = $('simuladoNota');
 
     const corte = Number($('simuladoNotaCorte')?.value) || 60;
+    const pen = resumo.penalidade;
+    const penalizado = Boolean(pen && pen.errosCertoErrado > 0);
+    const notaCorte = penalizado ? pen.aproveitamentoAjustado : resumo.aproveitamento;
+    const detalheNota = penalizado
+        ? `nota com penalidade C/E: ${notaCorte}%`
+        : `acertos em ${resumo.respondidas} questões`;
 
     nota.textContent = `${resumo.aproveitamento}%`;
     nota.className = resumo.respondidas === 0
         ? ''
-        : resumo.aproveitamento >= corte ? 'positivo' : 'negativo';
+        : notaCorte >= corte ? 'positivo' : 'negativo';
 
     $('simuladoNotaTexto').textContent =
         resumo.respondidas === 0
             ? 'nenhuma questão respondida'
-            : (resumo.aproveitamento >= corte
-                ? `Aprovado (corte ${corte}%) — acertos em ${resumo.respondidas} questões`
-                : `Reprovado (corte ${corte}%) — acertos em ${resumo.respondidas} questões`);
+            : `${notaCorte >= corte ? 'Aprovado' : 'Reprovado'} (corte ${corte}%) — ${detalheNota}`;
 
     $('simuladoAcertos').textContent = resumo.acertos;
     $('simuladoErros').textContent = resumo.erros;
     $('simuladoBranco').textContent = resumo.emBranco;
     $('simuladoTempoTotal').textContent =
         formatarTempo(resumo.duracaoSegundos || 0);
+
+    const penEl = $('simuladoPenalidade');
+    const penTexto = $('simuladoPenalidadeTexto');
+    if (penEl) {
+        penEl.textContent = pen ? `${pen.aproveitamentoAjustado}%` : '—';
+        penEl.className = penalizado ? 'negativo' : '';
+    }
+    if (penTexto) {
+        penTexto.textContent = penalizado
+            ? `C/E: ${pen.acertosCertoErrado} acerto(s) e ${pen.errosCertoErrado} erro(s). `
+                + `Cada erro anula um acerto: líquido ${pen.liquido} ponto(s).`
+            : 'Sem erros em questões Certo/Errado para penalizar.';
+    }
 
     const porDisciplina = $('simuladoPorDisciplina');
     porDisciplina.replaceChildren();
@@ -2679,6 +2901,7 @@ function preencherFiltrosRevisoes() {
     setOpts('revisoesBanca', bancas, 'Todas');
     setOpts('revisoesAno', anos, 'Todos');
     setOpts('revisoesSecao', secoes, 'Todas');
+    preencherFiltrosCargoOrgao('revisoes', todas);
 }
 
 function revisoesFiltradas(lista) {
@@ -2689,6 +2912,10 @@ function revisoesFiltradas(lista) {
     const banca = $('revisoesBanca')?.value || '';
     const ano = $('revisoesAno')?.value || '';
     const secao = $('revisoesSecao')?.value || '';
+    const cargo = $('revisoesCargo')?.value || '';
+    const orgao = $('revisoesOrgao')?.value || '';
+    const dificuldade = $('revisoesDificuldade')?.value || '';
+    const favoritas = $('revisoesFavoritas')?.value === '1';
     const status = $('revisoesStatus')?.value || 'todas';
 
     return (lista || []).filter(item => {
@@ -2698,6 +2925,10 @@ function revisoesFiltradas(lista) {
         if (banca && item.banca !== banca) return false;
         if (ano && String(item.ano || '') !== ano) return false;
         if (secao && (item.secao || 'Sem origem') !== secao) return false;
+        if (cargo && item.cargo !== cargo) return false;
+        if (orgao && (item.instituicao || item.orgao) !== orgao) return false;
+        if (!combinaDificuldadeFiltro(item.dificuldade_usuario, dificuldade)) return false;
+        if (!combinaFavoritaFiltro(item.favorita, favoritas)) return false;
         if (busca && !String(item.enunciado || '').toLowerCase().includes(busca)) return false;
         if (status === 'acertos' && item.ultimo_resultado !== 1) return false;
         if (status === 'erros' && item.ultimo_resultado !== 0) return false;
@@ -2796,7 +3027,7 @@ $('btnRevisarAgora').addEventListener('click', iniciarRevisao);
     });
 });
 
-['revisoesDisciplina', 'revisoesAssunto', 'revisoesTipo', 'revisoesBanca', 'revisoesAno', 'revisoesSecao', 'revisoesStatus'].forEach(id => {
+['revisoesDisciplina', 'revisoesAssunto', 'revisoesTipo', 'revisoesBanca', 'revisoesAno', 'revisoesSecao', 'revisoesCargo', 'revisoesOrgao', 'revisoesDificuldade', 'revisoesFavoritas', 'revisoesStatus'].forEach(id => {
     $(id)?.addEventListener('change', () => {
         renderizarRevisoesHoje(estado.revisoes.hoje || []);
         renderizarRevisoesFuturas(estado.revisoes.futuras || []);
@@ -2805,7 +3036,7 @@ $('btnRevisarAgora').addEventListener('click', iniciarRevisao);
 
 $('btnRevisoesLimparFiltros')?.addEventListener('click', () => {
     if ($('revisoesBusca')) $('revisoesBusca').value = '';
-    ['revisoesDisciplina', 'revisoesAssunto', 'revisoesTipo', 'revisoesBanca', 'revisoesAno', 'revisoesSecao', 'revisoesStatus'].forEach(id => {
+    ['revisoesDisciplina', 'revisoesAssunto', 'revisoesTipo', 'revisoesBanca', 'revisoesAno', 'revisoesSecao', 'revisoesCargo', 'revisoesOrgao', 'revisoesDificuldade', 'revisoesFavoritas', 'revisoesStatus'].forEach(id => {
         if ($(id)) $(id).value = '';
     });
     if ($('revisoesStatus')) $('revisoesStatus').value = 'todas';
@@ -2897,6 +3128,10 @@ function questoesFiltradasBanco() {
     const banca = $('bancoBanca').value;
     const ano = $('bancoAno').value;
     const secao = $('bancoSecao').value;
+    const cargo = $('bancoCargo')?.value || '';
+    const orgao = $('bancoOrgao')?.value || '';
+    const dificuldade = $('bancoDificuldade')?.value || '';
+    const favoritas = $('bancoFavoritas')?.value === '1';
     const status = $('bancoStatus').value;
 
     const baseLista = (busca && estado.buscaTextoTermo === busca)
@@ -2910,6 +3145,10 @@ function questoesFiltradasBanco() {
         if (banca && questao.banca !== banca) return false;
         if (ano && String(questao.ano || '') !== ano) return false;
         if (secao && (questao.secao || 'Sem origem') !== secao) return false;
+        if (cargo && questao.cargo !== cargo) return false;
+        if (orgao && (questao.instituicao || questao.orgao) !== orgao) return false;
+        if (!combinaDificuldadeFiltro(questao.dificuldade_usuario, dificuldade)) return false;
+        if (!combinaFavoritaFiltro(questao.favorita, favoritas)) return false;
 
         if (tags) {
             const questaoTags = String(questao.tags || '').toLowerCase();
@@ -3067,6 +3306,27 @@ async function renderizarBanco() {
                     el('span', {
                         class: 'status-pill',
                         text: respondida ? `resposta: ${questao.ultima_resposta}` : 'sem tentativa'
+                    }),
+                    ' ',
+                    el('button', {
+                        type: 'button',
+                        class: 'botao texto botao-favorito',
+                        text: questao.favorita ? '★ Favorita' : '☆ Favoritar',
+                        title: 'Marcar como favorita',
+                        onclick: async (e) => {
+                            e.stopPropagation();
+                            try {
+                                const resultado = await API.favoritar(questao.id);
+                                questao.favorita = resultado.favorita;
+                                const leve = estado.questoes.find(q => q.id === questao.id);
+                                if (leve) leve.favorita = resultado.favorita;
+                                const detalheAtual = estado.questoesDetalhes.get(questao.id);
+                                if (detalheAtual) detalheAtual.favorita = resultado.favorita;
+                                renderizarBanco();
+                            } catch (erro) {
+                                alert(erro.message);
+                            }
+                        }
                     })
                 )
             ),
@@ -3135,7 +3395,7 @@ $('bancoBusca').addEventListener('input', () => {
     }
 });
 
-const filtrosBanco = ['bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao', 'bancoStatus', 'bancoOrdenacao', 'bancoTags'];
+const filtrosBanco = ['bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao', 'bancoCargo', 'bancoOrgao', 'bancoDificuldade', 'bancoFavoritas', 'bancoStatus', 'bancoOrdenacao', 'bancoTags'];
 filtrosBanco.forEach(id => {
     const elNode = $(id);
     if (!elNode) return;
@@ -3170,7 +3430,7 @@ $('btnExportarFiltradas')?.addEventListener('click', async () => {
 });
 
 $('btnLimparFiltros').addEventListener('click', () => {
-    ['bancoBusca', 'bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao'].forEach(id => {
+    ['bancoBusca', 'bancoDisciplina', 'bancoAssunto', 'bancoTipo', 'bancoBanca', 'bancoAno', 'bancoSecao', 'bancoCargo', 'bancoOrgao', 'bancoDificuldade', 'bancoFavoritas'].forEach(id => {
         const n = $(id);
         if (n) n.value = '';
     });
@@ -4040,6 +4300,7 @@ form.addEventListener('submit', async (evento) => {
         disciplina: $('disciplina').value,
         assunto: $('assunto').value,
         enunciado: $('enunciado').value,
+        comentario: $('comentario')?.value || '',
         tipo: tipo.value,
         gabarito: gabarito.value,
         alternativas: multipla ? alternativas : []
@@ -5574,6 +5835,7 @@ async function abrirFormularioAdmin(questao) {
     atualizarGabaritoAdmin();
     $('adminGabaritoForm').value = questao?.gabarito || '';
     $('adminEnunciadoForm').value = questao?.enunciado || '';
+    $('adminComentarioForm').value = questao?.comentario || '';
 
     const container = $('adminAlternativasContainer');
     container.replaceChildren();
@@ -5740,6 +6002,7 @@ $('formAdmin')?.addEventListener('submit', async (evento) => {
         tipo,
         gabarito: $('adminGabaritoForm').value,
         enunciado: $('adminEnunciadoForm').value,
+        comentario: $('adminComentarioForm')?.value || '',
         alternativas
     };
 
@@ -5774,7 +6037,8 @@ $('formAdmin')?.addEventListener('submit', async (evento) => {
 
 async function salvarQuestaoEmCaderno(questaoId) {
     try {
-        const cadernos = await API.listarCadernos();
+        const todosCadernos = await API.listarCadernos();
+        const cadernos = todosCadernos.filter(c => !c.automatico);
         const nome = await solicitarTexto(
             'Salvar questão em caderno',
             cadernos[0]?.nome || 'Revisão',
@@ -5909,9 +6173,12 @@ async function renderizarQuestoesDoCaderno(caderno, container) {
             container.append(el('div', { class: 'linha-simples' },
                 el('div', {},
                     el('div', { class: 'titulo', text: `${questao.disciplina} — ${questao.assunto || 'Geral'}` }),
-                    el('div', { class: 'detalhe', text: curto.slice(0, 180) + (curto.length > 180 ? '...' : '') })
+                    el('div', { class: 'detalhe', text: curto.slice(0, 180) + (curto.length > 180 ? '...' : '') }),
+                    questao.anotacao
+                        ? el('div', { class: 'detalhe', text: `Anotação: ${questao.anotacao}` })
+                        : null
                 ),
-                el('button', {
+                caderno.automatico ? null : el('button', {
                     type: 'button', class: 'botao secundario', text: 'Remover',
                     onclick: async () => {
                         try {
@@ -5967,7 +6234,11 @@ async function carregarCadernos() {
             el('div', { class: 'linha-simples' },
                 el('div', {},
                     el('div', { class: 'titulo', text: caderno.nome }),
-                    el('div', { class: 'detalhe', text: `${caderno.total} questão(ões)` })
+                    el('div', {
+                        class: 'detalhe',
+                        text: `${caderno.total} questão(ões)`
+                            + (caderno.automatico ? ' · automático (últimas erradas)' : '')
+                    })
                 ),
                 el('div', { class: 'acoes-cartao' },
                     qtdInput,
@@ -6000,7 +6271,7 @@ async function carregarCadernos() {
                         type: 'button', class: 'botao secundario', text: 'Ver questões',
                         onclick: () => renderizarQuestoesDoCaderno(caderno, questoesContainer)
                     }),
-                    el('button', {
+                    caderno.automatico ? null : el('button', {
                         type: 'button', class: 'botao secundario', text: 'Renomear',
                         onclick: async () => {
                             const novoNome = await solicitarTexto('Renomear caderno', caderno.nome, 'Nome do caderno');
@@ -6026,7 +6297,7 @@ async function carregarCadernos() {
                             try { await exportarCadernoAnki(caderno); } catch (erro) { alert(erro.message); }
                         }
                     }),
-                    el('button', {
+                    caderno.automatico ? null : el('button', {
                         type: 'button', class: 'botao secundario', text: 'Adicionar filtradas',
                         onclick: async () => {
                             try {
@@ -6043,7 +6314,7 @@ async function carregarCadernos() {
                             }
                         }
                     }),
-                    el('button', {
+                    caderno.automatico ? null : el('button', {
                         type: 'button', class: 'botao secundario', text: 'Excluir',
                         onclick: async () => {
                             if (!confirm(`Excluir o caderno "${caderno.nome}"?`)) return;
@@ -6388,6 +6659,7 @@ async function iniciar() {
     atualizarTipo();
 
     try {
+        await carregarFlashcardsUsuario();
         await recarregarTudo();
         prepararViewEstudar();
         atualizarCartaoRetomarSessao();
@@ -6402,12 +6674,317 @@ iniciar();
 
 
 // ------------------------------------------------------
+// GRÁFICO DE EVOLUÇÃO
+// ------------------------------------------------------
+
+function renderizarGraficoEvolucao(relatorio) {
+    const container = $('graficoEvolucao');
+    if (!container) return;
+    container.replaceChildren();
+    const dias = relatorio?.dias || [];
+    if (dias.length === 0) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Sem respostas nos últimos 7 dias.'
+        }));
+        return;
+    }
+    const maximo = Math.max(1, ...dias.map(d => d.respondidas));
+    dias.forEach(dia => {
+        const temRespostas = dia.respondidas > 0;
+        const altura = temRespostas
+            ? Math.max(4, Math.round((80 * dia.respondidas) / maximo))
+            : 0;
+        const acertoAltura = temRespostas
+            ? Math.round((80 * dia.acertos) / maximo)
+            : 0;
+        const coluna = el('div', { class: 'grafico-dia', title: `${dia.dia}: ${dia.respondidas} respondidas, ${dia.acertos} acertos` },
+            el('div', { class: 'grafico-barra' },
+                el('div', { class: 'grafico-preenchimento', style: `height:${altura}px` }),
+                el('div', { class: 'grafico-acertos', style: `height:${acertoAltura}px` })
+            ),
+            el('span', { class: 'grafico-rotulo', text: String(dia.dia).slice(8, 10) + '/' + String(dia.dia).slice(5, 7) })
+        );
+        container.append(coluna);
+    });
+}
+
+// ------------------------------------------------------
+// PLANO DE ESTUDOS
+// ------------------------------------------------------
+
+function renderizarPlano(plano) {
+    estado.plano = plano;
+    const meta = $('planoMetaSemanal');
+    const data = $('planoDataProva');
+    if (meta) meta.value = plano.metaSemanal;
+    if (data) data.value = plano.dataProva || '';
+
+    const resumo = $('planoResumo');
+    if (resumo) {
+        resumo.textContent = `Semana ${formatarData(plano.inicio)} a ${formatarData(plano.fim)}: `
+            + `${plano.totalRespondidas} de ${plano.metaSemanal} questões (${plano.progresso}%).`
+            + (plano.dataProva ? ` Prova em ${formatarData(plano.dataProva)}.` : '');
+    }
+    const barra = $('planoBarra');
+    if (barra) barra.style.width = `${plano.progresso}%`;
+
+    const container = $('planoDisciplinas');
+    if (!container) return;
+    container.replaceChildren();
+    if (!plano.disciplinas || plano.disciplinas.length === 0) {
+        container.append(el('p', { class: 'texto-apoio', text: 'Nenhuma disciplina disponível.' }));
+        return;
+    }
+    plano.disciplinas.forEach(item => {
+        const pesoInput = el('input', {
+            type: 'number',
+            min: '1',
+            max: '10',
+            value: String(item.peso),
+            'data-peso-disciplina': item.disciplina,
+            style: 'max-width:80px'
+        });
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', { style: 'flex:1' },
+                el('div', { class: 'titulo', text: item.disciplina }),
+                el('div', {
+                    class: 'detalhe',
+                    text: `${item.total} questões · meta ${item.metaSemanal} · `
+                        + `${item.respondidasSemana} respondidas · `
+                        + `${item.aproveitamento}% de acerto`
+                }),
+                el('div', { class: 'barra barra-fina' },
+                    el('div', { class: 'barra-preenchimento', style: `width:${item.progresso}%` })
+                )
+            ),
+            el('label', { class: 'campo', style: 'margin:0' },
+                el('span', { text: 'Peso' }),
+                pesoInput
+            )
+        ));
+    });
+}
+
+async function carregarPlano() {
+    try {
+        const plano = await API.obterPlanoEstudo();
+        renderizarPlano(plano);
+    } catch (erro) {
+        console.error('Erro ao carregar plano:', erro);
+    }
+}
+
+$('btnSalvarPlano')?.addEventListener('click', async () => {
+    const pesos = {};
+    document.querySelectorAll('[data-peso-disciplina]').forEach(input => {
+        pesos[input.dataset.pesoDisciplina] = input.value;
+    });
+    try {
+        const plano = await API.salvarPlanoEstudo({
+            metaSemanal: Number($('planoMetaSemanal')?.value) || 100,
+            dataProva: $('planoDataProva')?.value || '',
+            pesos
+        });
+        renderizarPlano(plano);
+        alert('Plano salvo.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
+
+$('btnExportarPlano')?.addEventListener('click', async () => {
+    const plano = estado.plano || await API.obterPlanoEstudo();
+    const linhas = (plano.disciplinas || []).map(item =>
+        `<tr><td>${escaparHtmlRelatorio(item.disciplina)}</td>`
+        + `<td>${item.peso}</td><td>${item.metaSemanal}</td>`
+        + `<td>${item.respondidasSemana}</td><td>${item.aproveitamento}%</td></tr>`
+    ).join('');
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Plano de estudos</title>${estiloRelatorioPdf()}</head><body>
+        <h1>Plano de estudos</h1>
+        <p>Semana: ${escaparHtmlRelatorio(formatarData(plano.inicio))} a ${escaparHtmlRelatorio(formatarData(plano.fim))}</p>
+        <p>Meta semanal: ${plano.metaSemanal} questões — progresso ${plano.progresso}% (${plano.totalRespondidas} respondidas)</p>
+        ${plano.dataProva ? `<p>Data da prova: ${escaparHtmlRelatorio(formatarData(plano.dataProva))}</p>` : ''}
+        <table>
+            <thead><tr><th>Disciplina</th><th>Peso</th><th>Meta semanal</th><th>Respondidas</th><th>Aproveitamento</th></tr></thead>
+            <tbody>${linhas || '<tr><td colspan="5">Sem disciplinas.</td></tr>'}</tbody>
+        </table>
+    </body></html>`;
+    try {
+        const ok = await API.exportarPDF(html);
+        if (ok) alert('Plano exportado em PDF.');
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
+
+// ------------------------------------------------------
+// RAIO-X
+// ------------------------------------------------------
+
+function renderizarListaRaioX(containerId, itens) {
+    const container = $(containerId);
+    if (!container) return;
+    container.replaceChildren();
+    if (!itens || itens.length === 0) {
+        container.append(el('p', { class: 'texto-apoio', text: 'Sem dados para o filtro.' }));
+        return;
+    }
+    itens.forEach(item => {
+        const barra = el('div', { class: 'barra barra-fina' },
+            el('div', { class: 'barra-preenchimento', style: `width:${Math.min(100, item.frequencia)}%` })
+        );
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', { style: 'flex:1' },
+                el('div', { class: 'titulo', text: item.rotulo }),
+                el('div', {
+                    class: 'detalhe',
+                    text: `${item.total} questão(ões) · ${item.frequencia}% do total · `
+                        + `${item.respondidas} respondida(s) · `
+                        + `${item.aproveitamento}% de acerto`
+                }),
+                barra
+            )
+        ));
+    });
+}
+
+let raioxEventosLigados = false;
+
+async function carregarRaioX() {
+    try {
+        const filtros = {
+            banca: $('raioxBanca')?.value || '',
+            disciplina: $('raioxDisciplina')?.value || ''
+        };
+        const dados = await API.obterRaioX(filtros);
+        estado.raiox = dados;
+
+        const selBanca = $('raioxBanca');
+        const selDisciplina = $('raioxDisciplina');
+        if (selBanca && selBanca.options.length <= 1 && dados.bancas) {
+            dados.bancas.forEach(banca => selBanca.append(el('option', { value: banca, text: banca })));
+        }
+        if (selDisciplina && selDisciplina.options.length <= 1 && dados.disciplinas) {
+            dados.disciplinas.forEach(d => selDisciplina.append(el('option', { value: d, text: d })));
+        }
+        if (!raioxEventosLigados) {
+            raioxEventosLigados = true;
+            $('raioxBanca')?.addEventListener('change', carregarRaioX);
+            $('raioxDisciplina')?.addEventListener('change', carregarRaioX);
+        }
+
+        const resumo = $('raioxResumo');
+        if (resumo) resumo.textContent = `${dados.totalQuestoes} questão(ões) analisada(s).`;
+        renderizarListaRaioX('raioxPorBanca', dados.porBanca);
+        renderizarListaRaioX('raioxPorDisciplina', dados.porDisciplina);
+        renderizarListaRaioX('raioxPorAssunto', dados.porAssunto);
+    } catch (erro) {
+        console.error('Erro ao carregar Raio-X:', erro);
+    }
+}
+
+// ------------------------------------------------------
 // FLASHCARDS (grade)
 // ------------------------------------------------------
 
-function obterFlashcards() {
-    return Array.isArray(window.FLASHCARDS) ? window.FLASHCARDS : [];
+function textoCloze(texto, revelar) {
+    return String(texto || '').replace(/\{\{c\d*::([^}]+)\}\}/g, (_, resposta) =>
+        revelar ? resposta : '[...]'
+    );
 }
+
+function obterFlashcards() {
+    const fixos = Array.isArray(window.FLASHCARDS) ? window.FLASHCARDS : [];
+    const usuario = (estado.flashcards.usuario || []).map(item => ({
+        id: `u-${item.id}`,
+        usuarioId: item.id,
+        area: item.area || 'Meus flashcards',
+        topico: item.topico || 'Geral',
+        frente: item.frente,
+        cloze: Boolean(item.cloze),
+        fonte: 'Meus flashcards',
+        verso: { resumo: item.verso }
+    }));
+    return [...fixos, ...usuario];
+}
+
+async function carregarFlashcardsUsuario() {
+    try {
+        estado.flashcards.usuario = await API.listarFlashcardsUsuario();
+    } catch (erro) {
+        estado.flashcards.usuario = estado.flashcards.usuario || [];
+    }
+    renderizarFlashcardsUsuario();
+}
+
+function renderizarFlashcardsUsuario() {
+    const container = $('flashUsuarioLista');
+    if (!container) return;
+    const lista = estado.flashcards.usuario || [];
+    container.replaceChildren();
+    if (lista.length === 0) {
+        container.append(el('p', {
+            class: 'texto-apoio',
+            text: 'Nenhum flashcard próprio ainda. Crie um acima.'
+        }));
+        return;
+    }
+    lista.forEach(item => {
+        container.append(el('div', { class: 'linha-simples' },
+            el('div', {},
+                el('div', { class: 'titulo', text: textoCloze(item.frente, false) }),
+                el('div', {
+                    class: 'detalhe',
+                    text: `${item.area || 'Meus flashcards'} · ${item.topico || 'Geral'}${item.cloze ? ' · cloze' : ''}`
+                })
+            ),
+            el('button', {
+                type: 'button',
+                class: 'botao secundario',
+                text: 'Excluir',
+                onclick: async () => {
+                    if (!window.confirm('Excluir este flashcard?')) return;
+                    try {
+                        await API.excluirFlashcardUsuario(item.id);
+                        await carregarFlashcardsUsuario();
+                        await carregarRevisoesFlashcards();
+                        preencherFiltrosFlashcards();
+                        renderizarGradeFlashcards();
+                    } catch (erro) {
+                        alert(erro.message);
+                    }
+                }
+            })
+        ));
+    });
+}
+
+$('btnSalvarFlashUsuario')?.addEventListener('click', async () => {
+    const frente = ($('flashUsuarioFrente')?.value || '').trim();
+    const verso = ($('flashUsuarioVerso')?.value || '').trim();
+    if (!frente || !verso) {
+        alert('Preencha a frente e o verso do flashcard.');
+        return;
+    }
+    try {
+        await API.salvarFlashcardUsuario({
+            area: $('flashUsuarioArea')?.value || '',
+            topico: $('flashUsuarioTopico')?.value || '',
+            frente,
+            verso,
+            cloze: $('flashUsuarioCloze')?.value === '1'
+        });
+        $('flashUsuarioFrente').value = '';
+        $('flashUsuarioVerso').value = '';
+        await carregarFlashcardsUsuario();
+        await carregarRevisoesFlashcards();
+        preencherFiltrosFlashcards();
+        renderizarGradeFlashcards();
+    } catch (erro) {
+        alert(erro.message);
+    }
+});
 
 function flashcardsFiltrados() {
     const fc = estado.flashcards;
@@ -6446,6 +7023,9 @@ function preencherFiltrosFlashcards() {
         topicoSel.append(el('option', { value: t, text: t }));
     });
     topicoSel.value = [...topicos].includes(topicoAtual) ? topicoAtual : '';
+
+    fc.area = areaSel.value;
+    fc.topico = topicoSel.value;
 }
 
 const FONTES_FLASHCARD = {
@@ -6504,13 +7084,22 @@ function criarCardFlashcard(item) {
     const frente = el('div', { class: 'flashcard-face flashcard-frente' });
     frente.append(
         el('span', { class: 'flashcard-area', text: item.area }),
-        el('div', { class: 'flashcard-conceito', text: item.frente }),
+        el('div', {
+            class: 'flashcard-conceito',
+            text: item.cloze ? textoCloze(item.frente, false) : item.frente
+        }),
         criarFonteFlashcard(fonteDoFlashcard(item))
     );
 
     const verso = el('div', { class: 'flashcard-face flashcard-verso' });
     const v = item.verso || {};
-    if (v.resumo) verso.append(el('div', { class: 'flash-bloco' }, el('h3', { text: 'Resumo' }), el('p', { text: v.resumo })));
+    if (item.cloze) {
+        verso.append(el('div', { class: 'flash-bloco' },
+            el('h3', { text: 'Resposta' }),
+            el('p', { text: textoCloze(item.frente, true) })
+        ));
+    }
+    if (v.resumo) verso.append(el('div', { class: 'flash-bloco' }, el('h3', { text: 'Resumo' }), el('p', { text: item.cloze ? textoCloze(v.resumo, true) : v.resumo })));
     if (Array.isArray(v.associacoes) && v.associacoes.length) {
         const ul = el('ul', { class: 'flash-lista' });
         v.associacoes.forEach(a => ul.append(el('li', { text: a })));
@@ -6555,9 +7144,10 @@ function renderizarGradeFlashcards() {
     if (contagem) contagem.textContent = `${lista.length} flashcards`;
 }
 
-function prepararViewFlashcards() {
+async function prepararViewFlashcards() {
     const fc = estado.flashcards;
-    carregarRevisoesFlashcards();
+    await carregarFlashcardsUsuario();
+    await carregarRevisoesFlashcards();
     const areaSel = $('flashArea');
     const topicoSel = $('flashTopico');
     const buscaInput = $('flashBusca');
@@ -6656,6 +7246,11 @@ function flashcardsHoje() {
         }
     }
 
+    // Flashcards próprios entram antes dos fixos na fila de novos.
+    novos.sort((a, b) =>
+        Number(String(b.id).startsWith('u-')) - Number(String(a.id).startsWith('u-'))
+    );
+
     const novosHoje = fc.revisoes.filter(rev =>
         Number(rev.total_revisoes) === 1 && rev.ultima_revisao_local === hoje
     ).length;
@@ -6699,14 +7294,17 @@ function renderizarRevisaoFlashcard() {
     const verso = item.verso || {};
     const conteudo = el('div', { class: 'flash-revisao-item' },
         el('span', { class: 'flashcard-area', text: item.area }),
-        el('div', { class: 'flashcard-conceito', text: item.frente })
+        el('div', {
+            class: 'flashcard-conceito',
+            text: item.cloze ? textoCloze(item.frente, fc.revisaoRevelada) : item.frente
+        })
     );
 
     if (fc.revisaoRevelada) {
         if (verso.resumo) {
             conteudo.append(el('div', { class: 'flash-bloco' },
                 el('h3', { text: 'Resumo' }),
-                el('p', { text: verso.resumo })
+                el('p', { text: item.cloze ? textoCloze(verso.resumo, true) : verso.resumo })
             ));
         }
         conteudo.append(el('div', { class: 'acoes-cartao' },
@@ -6754,6 +7352,7 @@ async function responderRevisaoFlashcard(acertou) {
 
 $('btnRevisarFlashcards')?.addEventListener('click', async () => {
     const fc = estado.flashcards;
+    await carregarFlashcardsUsuario();
     await carregarRevisoesFlashcards();
     fc.filaRevisao = flashcardsHoje().fila;
     fc.revisaoIndice = 0;
@@ -6867,7 +7466,7 @@ document.addEventListener('keydown', (evento) => {
 $('dataProva')?.addEventListener('change', atualizarPlanoProva);
 
 $('btnExportarAnki')?.addEventListener('click', async () => {
-    const flashcards = window.FLASHCARDS || [];
+    const flashcards = obterFlashcards();
     const linhas = ['"Frente";"Verso"'];
 
     flashcards.forEach(fc => {
@@ -6877,8 +7476,8 @@ $('btnExportarAnki')?.addEventListener('click', async () => {
     });
 
     try {
-        await API.salvarTexto('flashcards-anki.csv', linhas.join('\n'));
-        alert('Exportado para Anki.');
+        const ok = await API.salvarTexto('flashcards-anki.csv', linhas.join('\n') + '\n');
+        if (ok) alert('Exportado para Anki.');
     } catch (erro) {
         alert(erro.message);
     }

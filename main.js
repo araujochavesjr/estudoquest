@@ -88,6 +88,7 @@ const {
     excluirMaterial,
     salvarAnotacao,
     listarQuestoesComErro,
+    alternarFavorito,
     criarBackup,
     substituirPaginasMaterial,
     encerrarBanco,
@@ -109,7 +110,15 @@ const {
     listarQuestoesCadernoDetalhes,
     obterRelatorioSemanal,
     listarHistoricoSimulados,
-    sugerirPaginaMaterial
+    sugerirPaginaMaterial,
+    obterPlanoEstudo,
+    salvarPlanoEstudo,
+    obterRaioX,
+    avaliarRevisaoQuestao,
+    listarProvasSimulado,
+    listarFlashcardsUsuario,
+    salvarFlashcardUsuario,
+    excluirFlashcardUsuario
 } = require('./database/database');
 
 const REPOSITORIO_ATUALIZACOES = process.env.EQ_REPOSITORIO_ATUALIZACOES || 'araujochavesjr/estudoquest';
@@ -910,6 +919,18 @@ app.whenReady().then(() => {
 
     ipcMain.handle('relatorio:semanal', () => obterRelatorioSemanal());
     ipcMain.handle('simulados:historico', () => listarHistoricoSimulados());
+    ipcMain.handle('simulados:provas', () => listarProvasSimulado());
+
+    ipcMain.handle('plano:obter', () => obterPlanoEstudo());
+    ipcMain.handle('plano:salvar', (event, dados) => salvarPlanoEstudo(dados || {}));
+    ipcMain.handle('raiox:obter', (event, filtros) => obterRaioX(filtros || {}));
+    ipcMain.handle('revisoes:avaliar', (event, dados) => {
+        return avaliarRevisaoQuestao(dados?.questaoId, dados?.nota);
+    });
+
+    ipcMain.handle('flashcards:usuario-listar', () => listarFlashcardsUsuario());
+    ipcMain.handle('flashcards:usuario-salvar', (event, dados) => salvarFlashcardUsuario(dados || {}));
+    ipcMain.handle('flashcards:usuario-excluir', (event, id) => excluirFlashcardUsuario(id));
 
     ipcMain.handle('app:info', () => ({
         nome: app.getName(),
@@ -1460,6 +1481,9 @@ app.whenReady().then(() => {
             enunciado: dados.enunciado.trim(),
             tipo,
             gabarito: dados.gabarito,
+            comentario: typeof dados.comentario === 'string'
+                ? dados.comentario.trim()
+                : '',
             alternativas: tipo === 'multipla_escolha'
                 ? dados.alternativas
                 : []
@@ -1517,6 +1541,7 @@ app.whenReady().then(() => {
             tipo,
             gabarito: dados.gabarito,
             status: dados.status || 'valida',
+            comentario: dados.comentario,
             alternativas,
             imagens: dados.imagens
         });
@@ -1707,7 +1732,10 @@ app.whenReady().then(() => {
                     : (Number.isFinite(anoProva) ? anoProva : null),
                 imagens: Array.isArray(questao.imagens)
                     ? questao.imagens
-                    : (questao.imagens ? questao.imagens : undefined)
+                    : (questao.imagens ? questao.imagens : undefined),
+                comentario: typeof questao.comentario === 'string'
+                    ? questao.comentario.trim()
+                    : undefined
             });
 
             if (Array.isArray(questao.textos_base)) {
@@ -1928,16 +1956,19 @@ app.whenReady().then(() => {
             webPreferences: { sandbox: true }
         });
 
-        await janela.loadURL(
-            'data:text/html;charset=utf-8,' + encodeURIComponent(html)
-        );
+        try {
+            await janela.loadURL(
+                'data:text/html;charset=utf-8,' + encodeURIComponent(html)
+            );
 
-        const pdf = await janela.webContents.printToPDF({
-            printBackground: true
-        });
+            const pdf = await janela.webContents.printToPDF({
+                printBackground: true
+            });
 
-        fs.writeFileSync(resultado.filePath, pdf);
-        janela.close();
+            fs.writeFileSync(resultado.filePath, pdf);
+        } finally {
+            if (!janela.isDestroyed()) janela.close();
+        }
 
         return true;
     });
@@ -1976,7 +2007,8 @@ app.whenReady().then(() => {
             defaultPath: path.join(
                 app.getPath('documents'),
                 nome || 'arquivo.txt'
-            )
+            ),
+            filters: [{ name: 'CSV', extensions: ['csv'] }]
         });
 
         if (resultado.canceled || !resultado.filePath) return false;
@@ -2055,6 +2087,14 @@ app.whenReady().then(() => {
         }
 
         return salvarAnotacao(dados.questaoId, dados.texto);
+    });
+
+    ipcMain.handle('questoes:favoritar', (event, id) => {
+        if (!Number.isInteger(id)) {
+            throw new Error('ID inválido.');
+        }
+
+        return alternarFavorito(id);
     });
 
     ipcMain.handle('admin:senha-status', () => {

@@ -8,6 +8,7 @@ const db = require('../database/database');
 const projeto = path.resolve(__dirname, '..');
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eq_dlg_'));
 const driveDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eq_drive_'));
+const exportsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eq_exports_'));
 const filaArquivo = path.join(os.tmpdir(), `eq_dialogos_${Date.now()}.json`);
 const porta = 9347;
 let electron = null;
@@ -53,6 +54,47 @@ async function clicar(seletor) {
 async function texto(seletor) {
     return avaliar(`document.querySelector(${JSON.stringify(seletor)})?.innerText || ''`);
 }
+async function preencher(seletor, valor) {
+    await avaliar(`(() => {
+        const n = document.querySelector(${JSON.stringify(seletor)});
+        if (!n) throw new Error('Campo ausente: ${seletor.replace(/'/g, "\\'")}');
+        n.value = ${JSON.stringify(valor)};
+        n.dispatchEvent(new Event('input', { bubbles: true }));
+        n.dispatchEvent(new Event('change', { bubbles: true }));
+    })()`);
+}
+async function aguardarArquivo(caminho, rotulo, tempo = 15000) {
+    const limite = Date.now() + tempo;
+    while (Date.now() < limite) {
+        if (fs.existsSync(caminho) && fs.statSync(caminho).size > 0) return;
+        await dormir(100);
+    }
+    throw new Error(`Arquivo não gerado: ${rotulo} (${caminho})`);
+}
+function lerCsv(caminho) {
+    const conteudo = fs.readFileSync(caminho, 'utf8').replace(/^\uFEFF/, '');
+    const linhas = conteudo.split(/\r?\n/);
+    if (linhas.length && linhas[linhas.length - 1] === '') linhas.pop();
+    return linhas.map(linha => {
+        const campos = [];
+        let atual = '';
+        let dentro = false;
+        for (let i = 0; i < linha.length; i++) {
+            const c = linha[i];
+            if (c === '"') {
+                if (dentro && linha[i + 1] === '"') { atual += '"'; i++; }
+                else dentro = !dentro;
+            } else if (c === ';' && !dentro) {
+                campos.push(atual);
+                atual = '';
+            } else {
+                atual += c;
+            }
+        }
+        campos.push(atual);
+        return campos;
+    });
+}
 
 async function principal() {
     db.initializeDatabase(userDataDir);
@@ -61,6 +103,9 @@ async function principal() {
         tipo: 'multipla_escolha', gabarito: 'A',
         alternativas: [{ letra: 'A', texto: 'a' }, { letra: 'B', texto: 'b' }]
     });
+    const sessao = db.iniciarSessao({ tipo: 'estudo', modo: 'todas', quantidade: 1, questaoIds: [q.id] });
+    db.responderSessao({ sessaoId: sessao.sessaoId, questaoId: sessao.questoes[0].id, resposta: 'A' });
+    db.finalizarSessao({ sessaoId: sessao.sessaoId, duracaoSegundos: 60 });
     db.encerrarBanco();
 
     const caminhoExportado = path.join(os.tmpdir(), `eq_exportado_${Date.now()}.db`);
@@ -125,6 +170,64 @@ async function principal() {
     await cdp('Runtime.enable');
     await aguardar('document.querySelector(\"#statTotal\")?.textContent.trim() !== \"0\"', 'painel');
 
+    // Exportações em PDF e para Anki.
+    await clicar('[data-view=\"flashcards\"]');
+    await aguardar('document.querySelector(\"#flashUsuarioFrente\")', 'tela de flashcards');
+    await preencher('#flashUsuarioArea', 'Exportação');
+    await preencher('#flashUsuarioTopico', 'CSV');
+    await preencher('#flashUsuarioFrente', 'Qual é o "prazo"; em dias?');
+    await preencher('#flashUsuarioVerso', '5 dias; regra "geral"');
+    await preencher('#flashUsuarioCloze', '0');
+    await clicar('#btnSalvarFlashUsuario');
+    await aguardar('document.querySelector(\"#flashUsuarioLista\")?.innerText.includes(\"prazo\")', 'flashcard com aspas');
+    await preencher('#flashUsuarioArea', 'Exportação');
+    await preencher('#flashUsuarioTopico', 'Cloze');
+    await preencher('#flashUsuarioFrente', 'A capital do Brasil é {{c1::Brasília}}.');
+    await preencher('#flashUsuarioVerso', 'Brasília é a capital federal.');
+    await preencher('#flashUsuarioCloze', '1');
+    await clicar('#btnSalvarFlashUsuario');
+    await aguardar('document.querySelector(\"#flashUsuarioLista\")?.innerText.includes(\"A capital do Brasil é [...].\")', 'flashcard cloze');
+
+    const ankiPath = path.join(exportsDir, 'flashcards-anki.csv');
+    definirFila([], [ankiPath]);
+    await clicar('#btnExportarAnki');
+    await aguardarArquivo(ankiPath, 'CSV do Anki');
+    const csv = lerCsv(ankiPath);
+    ok(csv.length > 50 && csv.every(campos => campos.length === 2), 'CSV do Anki tem duas colunas em todas as linhas.');
+    ok(
+        csv.some(campos => campos[0] === 'Qual é o "prazo"; em dias?' && campos[1] === '5 dias; regra "geral"'),
+        'CSV do Anki preserva aspas e ponto e vírgula do flashcard próprio.'
+    );
+    ok(
+        csv.some(campos => campos[0] === 'A capital do Brasil é {{c1::Brasília}}.' && campos[1] === 'Brasília é a capital federal.'),
+        'CSV do Anki inclui o flashcard cloze próprio.'
+    );
+    const cartoesAnki = await avaliar('obterFlashcards().length');
+    ok(csv.length === cartoesAnki + 1, 'CSV do Anki inclui todos os flashcards fixos e próprios.');
+
+    await clicar('[data-view=\"plano\"]');
+    await aguardar('document.querySelector(\"#planoResumo\")?.innerText.includes(\"Semana\")', 'plano de estudos');
+    await preencher('#planoMetaSemanal', '120');
+    await preencher('#planoDataProva', '2027-01-15');
+    await clicar('#btnSalvarPlano');
+    await aguardar('document.querySelector(\"#planoResumo\")?.innerText.includes(\"15/01/2027\")', 'plano salvo');
+    const planoPath = path.join(exportsDir, 'plano.pdf');
+    definirFila([], [planoPath]);
+    await clicar('#btnExportarPlano');
+    await aguardarArquivo(planoPath, 'PDF do plano');
+    const planoPdf = fs.readFileSync(planoPath);
+    ok(planoPdf.subarray(0, 5).toString() === '%PDF-' && planoPdf.length > 2000, 'PDF do plano foi gerado.');
+
+    await clicar('[data-view=\"inicio\"]');
+    await aguardar('document.querySelector(\"#relatorioSemanal\")?.innerText.includes(\"Questões respondidas\")', 'relatório semanal');
+    const relatorioPath = path.join(exportsDir, 'relatorio-semanal.pdf');
+    definirFila([], [relatorioPath]);
+    await clicar('#btnExportarRelatorioSemanal');
+    await aguardarArquivo(relatorioPath, 'PDF do relatório semanal');
+    const relatorioPdf = fs.readFileSync(relatorioPath);
+    ok(relatorioPdf.subarray(0, 5).toString() === '%PDF-' && relatorioPdf.length > 1000, 'PDF do relatório semanal foi gerado.');
+    if (process.env.EQ_KEEP_EXPORTS) console.log('EXPORTS:', exportsDir);
+
     // Abre a aba do sistema e a subaba de transferência.
     await clicar('[data-view=\"admin\"]');
     await aguardar('!document.querySelector(\"#adminPortao\").hidden', 'portão admin');
@@ -184,5 +287,8 @@ principal()
         await dormir(300);
         try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (erro) {}
         try { fs.rmSync(driveDir, { recursive: true, force: true }); } catch (erro) {}
+        if (!process.env.EQ_KEEP_EXPORTS) {
+            try { fs.rmSync(exportsDir, { recursive: true, force: true }); } catch (erro) {}
+        }
         try { fs.unlinkSync(filaArquivo); } catch (erro) {}
     });

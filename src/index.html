@@ -48,6 +48,12 @@
                 <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span> Revisões
                 <span class="nav-selo" id="seloRevisoes" hidden>0</span>
             </button>
+            <button type="button" class="nav-item" data-view="plano">
+                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span> Plano de estudos
+            </button>
+            <button type="button" class="nav-item" data-view="raiox">
+                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6M11 8v6"/></svg></span> Raio-X
+            </button>
             <button type="button" class="nav-item" data-view="banco">
                 <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span> Banco de questões
             </button>
@@ -115,6 +121,17 @@
                     <h2>Agenda de hoje</h2>
                 </div>
                 <div id="agendaHoje" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Evolução (7 dias)</h2>
+                    <span class="legenda-grafico">
+                        <span class="amostra total"></span> Respondidas
+                        <span class="amostra acertos"></span> Acertos
+                    </span>
+                </div>
+                <div id="graficoEvolucao" class="grafico-evolucao"></div>
             </article>
 
             <article class="cartao">
@@ -327,6 +344,39 @@
                         </select>
                     </div>
 
+                    <div class="campo">
+                        <label for="estudoCargo">Cargo</label>
+                        <select id="estudoCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoOrgao">Órgão</label>
+                        <select id="estudoOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoDificuldade">Dificuldade</label>
+                        <select id="estudoDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoFavoritas">Favoritas</label>
+                        <select id="estudoFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
+                        </select>
+                    </div>
+
                     <div class="campo cresce filtros-busca">
                         <label for="estudoBusca">Buscar no enunciado</label>
                         <input id="estudoBusca" placeholder="Digite uma palavra-chave ou expressão">
@@ -374,6 +424,7 @@
                     <div class="sessao-acoes">
                         <span class="cronometro" id="estudoTimer">00:00</span>
                         <span class="cronometro" id="pomodoroTimer" hidden>25:00</span>
+                        <button type="button" class="botao texto" id="btnFavoritarEstudo">☆ Favoritar</button>
                         <button type="button" class="botao texto" id="btnFocoEstudo">Foco</button>
                         <button type="button" class="botao texto" id="btnProvaReal">Prova real</button>
                         <button type="button" class="botao texto" id="btnPomodoro">Pomodoro</button>
@@ -497,6 +548,13 @@
                     </div>
 
                     <div class="campo">
+                        <label for="simuladoProva">Prova cadastrada</label>
+                        <select id="simuladoProva">
+                            <option value="">Todas as provas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
                         <label for="simuladoBanca">Banca</label>
                         <select id="simuladoBanca">
                             <option value="">Todas</option>
@@ -514,6 +572,39 @@
                         <label for="simuladoSecao">Origem</label>
                         <select id="simuladoSecao">
                             <option value="">Todas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoCargo">Cargo</label>
+                        <select id="simuladoCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoOrgao">Órgão</label>
+                        <select id="simuladoOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoDificuldade">Dificuldade</label>
+                        <select id="simuladoDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoFavoritas">Favoritas</label>
+                        <select id="simuladoFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
                         </select>
                     </div>
 
@@ -609,7 +700,12 @@
                         <span class="metrica-rotulo">Em branco</span>
                         <strong id="simuladoBranco">0</strong>
                     </article>
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Nota com penalidade C/E</span>
+                        <strong id="simuladoPenalidade">—</strong>
+                    </article>
                 </div>
+                <p class="texto-apoio" id="simuladoPenalidadeTexto"></p>
 
                 <h3 class="subtitulo">Aproveitamento por disciplina</h3>
                 <div id="simuladoPorDisciplina" class="lista-desempenho"></div>
@@ -707,6 +803,35 @@
                         </select>
                     </div>
                     <div class="campo">
+                        <label for="revisoesCargo">Cargo</label>
+                        <select id="revisoesCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesOrgao">Órgão</label>
+                        <select id="revisoesOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesDificuldade">Dificuldade</label>
+                        <select id="revisoesDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesFavoritas">Favoritas</label>
+                        <select id="revisoesFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
                         <label for="revisoesStatus">Situação</label>
                         <select id="revisoesStatus">
                             <option value="todas">Todas</option>
@@ -798,6 +923,35 @@
                         <label for="bancoSecao">Origem</label>
                         <select id="bancoSecao">
                             <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoCargo">Cargo</label>
+                        <select id="bancoCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoOrgao">Órgão</label>
+                        <select id="bancoOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoDificuldade">Dificuldade</label>
+                        <select id="bancoDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoFavoritas">Favoritas</label>
+                        <select id="bancoFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
                         </select>
                     </div>
                     <div class="campo">
@@ -1043,6 +1197,41 @@
                 <p class="texto-apoio" id="flashRevisaoMensagem"></p>
             </article>
 
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Meus flashcards</h2>
+                </div>
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="flashUsuarioArea">Área</label>
+                        <input id="flashUsuarioArea" placeholder="Ex.: Direito Constitucional">
+                    </div>
+                    <div class="campo">
+                        <label for="flashUsuarioTopico">Tópico</label>
+                        <input id="flashUsuarioTopico" placeholder="Ex.: Direitos fundamentais">
+                    </div>
+                    <div class="campo cresce">
+                        <label for="flashUsuarioFrente">Frente</label>
+                        <input id="flashUsuarioFrente" placeholder="Pergunta ou cloze {{c1::resposta}}">
+                    </div>
+                    <div class="campo cresce">
+                        <label for="flashUsuarioVerso">Verso</label>
+                        <input id="flashUsuarioVerso" placeholder="Resposta ou explicação">
+                    </div>
+                    <div class="campo">
+                        <label for="flashUsuarioCloze">Cloze</label>
+                        <select id="flashUsuarioCloze">
+                            <option value="0">Não</option>
+                            <option value="1">Sim ({{c1::...}})</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="acoes-cartao">
+                    <button type="button" class="botao" id="btnSalvarFlashUsuario">Adicionar flashcard</button>
+                </div>
+                <div id="flashUsuarioLista" class="lista-simples"></div>
+            </article>
+
             <article class="cartao" id="flashRevisaoCartao" hidden>
                 <div class="cartao-cabecalho">
                     <h2>Revisão de flashcards</h2>
@@ -1052,6 +1241,85 @@
             </article>
 
             <div class="flash-grid" id="flashGrid"></div>
+        </section>
+
+        <!-- ================= PLANO DE ESTUDOS ================= -->
+        <section class="view" id="view-plano" data-panel="plano">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Plano de estudos</h1>
+                    <p>Defina metas semanais por peso de disciplina e acompanhe o progresso.</p>
+                </div>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao secundario" id="btnExportarPlano">Exportar PDF</button>
+                    <button type="button" class="botao" id="btnSalvarPlano">Salvar plano</button>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="planoMetaSemanal">Meta semanal (questões)</label>
+                        <input id="planoMetaSemanal" type="number" min="1" max="10000" step="1" value="100" style="max-width:160px">
+                    </div>
+                    <div class="campo">
+                        <label for="planoDataProva">Data da prova</label>
+                        <input id="planoDataProva" type="date">
+                    </div>
+                </div>
+                <p class="texto-apoio" id="planoResumo"></p>
+                <div class="barra">
+                    <div class="barra-preenchimento" id="planoBarra" style="width:0%"></div>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Pesos e progresso por disciplina</h2>
+                </div>
+                <p class="texto-apoio">
+                    A meta semanal é dividida entre as disciplinas conforme o peso.
+                    Aumente o peso das disciplinas mais importantes para a sua prova.
+                </p>
+                <div id="planoDisciplinas" class="lista-simples" style="margin-top:12px"></div>
+            </article>
+        </section>
+
+        <!-- ================= RAIO-X ================= -->
+        <section class="view" id="view-raiox" data-panel="raiox">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Raio-X da banca</h1>
+                    <p>Frequência de questões e seu desempenho por banca, disciplina e assunto.</p>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="raioxBanca">Banca</label>
+                        <select id="raioxBanca"><option value="">Todas</option></select>
+                    </div>
+                    <div class="campo">
+                        <label for="raioxDisciplina">Disciplina</label>
+                        <select id="raioxDisciplina"><option value="">Todas</option></select>
+                    </div>
+                </div>
+                <p class="texto-apoio" id="raioxResumo"></p>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho"><h2>Por banca</h2></div>
+                <div id="raioxPorBanca" class="lista-desempenho"></div>
+            </article>
+            <article class="cartao">
+                <div class="cartao-cabecalho"><h2>Por disciplina</h2></div>
+                <div id="raioxPorDisciplina" class="lista-desempenho"></div>
+            </article>
+            <article class="cartao">
+                <div class="cartao-cabecalho"><h2>Assuntos mais cobrados</h2></div>
+                <div id="raioxPorAssunto" class="lista-desempenho"></div>
+            </article>
         </section>
 
         <!-- ================= ADMINISTRAÇÃO ================= -->
@@ -1244,6 +1512,12 @@
                         <label for="adminEnunciadoForm">Enunciado *</label>
                         <textarea id="adminEnunciadoForm" rows="6" required></textarea>
                         <div class="barra-formatacao" id="adminBarraEnunciado"></div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="adminComentarioForm">Comentário / explicação (opcional)</label>
+                        <textarea id="adminComentarioForm" rows="4"
+                            placeholder="Explicação da resposta correta, regra ou macete."></textarea>
                     </div>
 
                     <div id="adminGrupoAlternativas">
@@ -1545,6 +1819,12 @@
                     <div class="campo">
                         <label for="enunciado">Enunciado *</label>
                         <textarea id="enunciado" rows="6" required></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label for="comentario">Comentário / explicação (opcional)</label>
+                        <textarea id="comentario" rows="4"
+                            placeholder="Explicação da resposta correta, regra ou macete."></textarea>
                     </div>
 
                     <div id="grupoAlternativas">
