@@ -1,6 +1,6 @@
 {
   "name": "bancoquestoes",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "description": "EstudoQuest — plataforma local de estudos para concursos",
   "main": "main.js",
   "scripts": {
@@ -39,7 +39,8 @@
     ],
     "extraResources": [
       "Fernando Pestana - A Gramática para Concursos.pdf",
-      "apostila_seduc_ce_2018.pdf"
+      "apostila_seduc_ce_2018.pdf",
+      "APOSTILA SEDUC CE.pdf"
     ],
     "win": {
       "target": "nsis",
