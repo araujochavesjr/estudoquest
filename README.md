@@ -8,6 +8,13 @@ cronometrado, revisão espaçada, materiais de estudo e flashcards.
 
 - **Início**: painel com métricas, constância (calendário), meta diária,
   pontos fracos e desempenho por disciplina.
+- **Editais**: seção com concursos previstos, para abrir inscrição e em
+  andamento. Os dados vêm da API pública do Concursor (concursor.com.br) e os
+  previstos vêm de busca em notícias (Google Notícias, com Bing como
+  alternativa). Cada edital com documentos oferece o **edital verticalizado**:
+  extração do conteúdo programático do PDF do edital, importação por texto,
+  marcação de tópicos estudados, progresso e atalho para estudar questões da
+  disciplina.
 - **Estudar**: sessão de questões uma a uma, com correção imediata, cronômetro
   e revisão programada.
 - **Simulado**: prova cronometrada, sem correção imediata, com folha de

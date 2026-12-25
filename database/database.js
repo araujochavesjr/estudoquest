@@ -2,6 +2,7 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
+const editais = require('./editais');
 
 let db;
 
@@ -575,12 +576,13 @@ function initializeDatabase(userDataPath) {
         }
     }
 
-    // Verificação final da integridade.
-    const integridade = db.pragma('integrity_check');
+    // Verificação rápida na abertura: percorre as páginas sem conferir os
+    // índices. A verificação completa (integrity_check) fica na auditoria.
+    const integridade = db.pragma('quick_check');
 
     if (
         integridade.length === 0 ||
-        integridade[0].integrity_check !== 'ok'
+        integridade[0].quick_check !== 'ok'
     ) {
         throw new Error('Falha na verificação de integridade do banco.');
     }
@@ -639,6 +641,8 @@ function initializeDatabase(userDataPath) {
     } catch (erro) {
         // FTS5 pode não estar disponível; ignora.
     }
+
+    editais.inicializarEditais(db);
 
     return databasePath;
 }
@@ -796,6 +800,272 @@ function listarQuestoesLeves() {
     `).all();
 }
 
+
+// Listagem paginada do banco de questões: os filtros e a ordenação rodam no
+// SQLite para o renderer não receber as 241 mil questões na abertura.
+function montarFiltrosListaQuestoes(filtros = {}) {
+    const condicoes = [];
+    const parametros = [];
+    const texto = valor => (typeof valor === 'string' ? valor.trim() : '');
+
+    const disciplina = texto(filtros.disciplina);
+    const assunto = texto(filtros.assunto);
+    const tipo = texto(filtros.tipo);
+    const banca = texto(filtros.banca);
+    const ano = texto(filtros.ano);
+    const secao = texto(filtros.secao);
+    const cargo = texto(filtros.cargo);
+    const orgao = texto(filtros.orgao);
+    const dificuldade = texto(filtros.dificuldade);
+    const tags = texto(filtros.tags).toLowerCase();
+    const busca = texto(filtros.busca).toLowerCase();
+    const status = texto(filtros.status) || 'todas';
+    const favoritas = filtros.favoritas === true
+        || filtros.favoritas === 1
+        || filtros.favoritas === '1'
+        || filtros.favoritas === 'true';
+
+    if (disciplina) {
+        condicoes.push('q.disciplina = ?');
+        parametros.push(disciplina);
+    }
+
+    if (assunto) {
+        condicoes.push("COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral') = ?");
+        parametros.push(assunto);
+    }
+
+    if (tipo) {
+        condicoes.push('q.tipo = ?');
+        parametros.push(tipo);
+    }
+
+    if (banca) {
+        condicoes.push('COALESCE(p.banca, q.banca) = ?');
+        parametros.push(banca);
+    }
+
+    if (ano) {
+        condicoes.push('COALESCE(p.ano, q.ano) = ?');
+        parametros.push(Number(ano));
+    }
+
+    if (secao) {
+        condicoes.push("COALESCE(NULLIF(TRIM(q.secao), ''), 'Sem origem') = ?");
+        parametros.push(secao);
+    }
+
+    if (cargo) {
+        condicoes.push('COALESCE(p.cargo, q.cargo) = ?');
+        parametros.push(cargo);
+    }
+
+    if (orgao) {
+        condicoes.push('COALESCE(p.instituicao, q.orgao) = ?');
+        parametros.push(orgao);
+    }
+
+    if (dificuldade === 'facil') {
+        condicoes.push('q.dificuldade_usuario IN (1, 2)');
+    } else if (dificuldade === 'media') {
+        condicoes.push('q.dificuldade_usuario = 3');
+    } else if (dificuldade === 'dificil') {
+        condicoes.push('q.dificuldade_usuario IN (4, 5)');
+    } else if (dificuldade === 'sem') {
+        condicoes.push(
+            '(q.dificuldade_usuario IS NULL OR q.dificuldade_usuario = 0)'
+        );
+    }
+
+    if (favoritas) {
+        condicoes.push(
+            'EXISTS (SELECT 1 FROM favoritos f WHERE f.questao_id = q.id)'
+        );
+    }
+
+    if (tags) {
+        condicoes.push("LOWER(COALESCE(q.tags, '')) LIKE ?");
+        parametros.push(`%${tags}%`);
+    }
+
+    if (Array.isArray(filtros.ids)) {
+        const ids = filtros.ids.filter(Number.isInteger);
+        if (ids.length === 0) {
+            condicoes.push('0 = 1');
+        } else {
+            condicoes.push(`q.id IN (${ids.map(() => '?').join(', ')})`);
+            parametros.push(...ids);
+        }
+    } else if (busca) {
+        condicoes.push('LOWER(q.enunciado) LIKE ?');
+        parametros.push(`%${busca}%`);
+    }
+
+    if (status === 'pendentes') {
+        condicoes.push(
+            'NOT EXISTS (SELECT 1 FROM tentativas t WHERE t.questao_id = q.id)'
+        );
+    } else if (status === 'acertos') {
+        condicoes.push(`
+            (SELECT t.correta FROM tentativas t
+             WHERE t.questao_id = q.id ORDER BY t.id DESC LIMIT 1) = 1
+        `);
+    } else if (status === 'erros') {
+        condicoes.push(`
+            (SELECT t.correta FROM tentativas t
+             WHERE t.questao_id = q.id ORDER BY t.id DESC LIMIT 1) = 0
+        `);
+    }
+
+    let ordenacao = 'q.id DESC';
+    if (filtros.ordenacao === 'antigo') {
+        ordenacao = 'q.id ASC';
+    } else if (filtros.ordenacao === 'disciplina') {
+        ordenacao = 'q.disciplina ASC, q.id DESC';
+    } else if (filtros.ordenacao === 'banca') {
+        ordenacao = 'COALESCE(p.banca, q.banca) ASC, q.id DESC';
+    }
+
+    return {
+        where: condicoes.length ? `WHERE ${condicoes.join(' AND ')}` : '',
+        parametros,
+        ordenacao
+    };
+}
+
+function listarQuestoesBanco(filtros = {}) {
+    const { where, parametros, ordenacao } = montarFiltrosListaQuestoes(filtros);
+    const limite = Number.isInteger(filtros.limite) && filtros.limite > 0
+        ? Math.min(filtros.limite, 200)
+        : 30;
+
+    const total = db.prepare(`
+        SELECT COUNT(*) AS total
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        ${where}
+    `).get(...parametros).total;
+
+    const questoes = db.prepare(`
+        SELECT
+            q.id,
+            q.disciplina,
+            q.assunto,
+            q.enunciado,
+            q.gabarito,
+            q.tipo,
+            q.prova_id,
+            q.numero_original,
+            q.secao,
+            q.status,
+            q.pagina_inicio,
+            q.pagina_fim,
+            q.ordem,
+            q.created_at,
+            q.imagens,
+            q.tags,
+            q.dificuldade_usuario,
+            q.comentario,
+            COALESCE(p.banca, q.banca) AS banca,
+            COALESCE(p.instituicao, q.orgao) AS instituicao,
+            COALESCE(p.ano, q.ano) AS ano,
+            COALESCE(p.cargo, q.cargo) AS cargo,
+            EXISTS (
+                SELECT 1 FROM favoritos f
+                WHERE f.questao_id = q.id
+            ) AS favorita,
+            (
+                SELECT t.resposta FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC LIMIT 1
+            ) AS ultima_resposta,
+            (
+                SELECT t.correta FROM tentativas t
+                WHERE t.questao_id = q.id
+                ORDER BY t.id DESC LIMIT 1
+            ) AS ultimo_resultado,
+            CASE
+                WHEN EXISTS (
+                    SELECT 1 FROM tentativas t WHERE t.questao_id = q.id
+                )
+                THEN q.gabarito
+                ELSE NULL
+            END AS gabarito_revelado
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        ${where}
+        ORDER BY ${ordenacao}
+        LIMIT ?
+    `).all(...parametros, limite);
+
+    const buscarAlternativas = db.prepare(`
+        SELECT letra, texto FROM alternativas
+        WHERE questao_id = ? ORDER BY letra
+    `);
+    const buscarTextosBase = db.prepare(`
+        SELECT tb.id, tb.titulo, tb.conteudo
+        FROM textos_base tb
+        JOIN questoes_textos_base qtb ON qtb.texto_base_id = tb.id
+        WHERE qtb.questao_id = ?
+        ORDER BY tb.id
+    `);
+
+    return {
+        total,
+        itens: questoes.map(questao => ({
+            ...questao,
+            alternativas: buscarAlternativas.all(questao.id),
+            textos_base: buscarTextosBase.all(questao.id)
+        }))
+    };
+}
+
+function listarIdsQuestoesBanco(filtros = {}) {
+    const { where, parametros, ordenacao } = montarFiltrosListaQuestoes(filtros);
+
+    return db.prepare(`
+        SELECT q.id
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        ${where}
+        ORDER BY ${ordenacao}
+    `).all(...parametros).map(linha => linha.id);
+}
+
+function obterFiltrosBanco() {
+    const total = db.prepare('SELECT COUNT(*) AS total FROM questoes').get().total;
+
+    const bancas = db.prepare(`
+        SELECT DISTINCT COALESCE(p.banca, q.banca) AS valor
+        FROM questoes q LEFT JOIN provas p ON p.id = q.prova_id
+        WHERE TRIM(COALESCE(p.banca, q.banca, '')) != ''
+    `).all().map(linha => linha.valor);
+
+    const anos = db.prepare(`
+        SELECT DISTINCT COALESCE(p.ano, q.ano) AS valor
+        FROM questoes q LEFT JOIN provas p ON p.id = q.prova_id
+        WHERE COALESCE(p.ano, q.ano) IS NOT NULL
+    `).all().map(linha => String(linha.valor));
+
+    const secoes = db.prepare(`
+        SELECT DISTINCT COALESCE(NULLIF(TRIM(q.secao), ''), 'Sem origem') AS valor
+        FROM questoes q
+    `).all().map(linha => linha.valor);
+
+    const cargos = db.prepare(`
+        SELECT DISTINCT COALESCE(p.cargo, q.cargo) AS valor
+        FROM questoes q LEFT JOIN provas p ON p.id = q.prova_id
+        WHERE TRIM(COALESCE(p.cargo, q.cargo, '')) != ''
+    `).all().map(linha => linha.valor);
+
+    const orgaos = db.prepare(`
+        SELECT DISTINCT COALESCE(p.instituicao, q.orgao) AS valor
+        FROM questoes q LEFT JOIN provas p ON p.id = q.prova_id
+        WHERE TRIM(COALESCE(p.instituicao, q.orgao, '')) != ''
+    `).all().map(linha => linha.valor);
+
+    return { total, bancas, anos, secoes, cargos, orgaos };
+}
 
 // ======================================================
 // CADASTRO DE QUESTÕES
@@ -1053,7 +1323,8 @@ function responderQuestao(id, resposta, tipoErro = null) {
 // ESTATÍSTICAS
 // ======================================================
 
-function obterEstatisticas() {
+function obterEstatisticas(opcoes = {}) {
+    const incluirPorAssunto = opcoes.incluirPorAssunto !== false;
 
     // Considera somente a tentativa mais recente de cada questão.
     const ultimaTentativa = `
@@ -1117,8 +1388,8 @@ function obterEstatisticas() {
         ORDER BY q.disciplina
     `).all();
 
-    // Desempenho por assunto.
-    const porAssunto = db.prepare(`
+    // Desempenho por assunto (agrupamento pesado: pode ser omitido no painel).
+    const porAssunto = !incluirPorAssunto ? [] : db.prepare(`
         ${ultimaTentativa}
         SELECT
             q.disciplina,
@@ -2641,7 +2912,7 @@ function calcularSequenciaEstudo() {
 }
 
 function obterPainelEstudo() {
-    const estatisticas = obterEstatisticas();
+    const estatisticas = obterEstatisticas({ incluirPorAssunto: false });
     const hoje = dataLocalISO();
 
     const revisoes = db.prepare(`
@@ -2691,10 +2962,39 @@ function obterPainelEstudo() {
             : 0
     }));
 
-    const pontosFracos = estatisticas.porAssunto
-        .filter(item => item.respondidas >= 2 && item.aproveitamento < 60)
-        .sort((a, b) => a.aproveitamento - b.aproveitamento)
-        .slice(0, 6);
+    // Só assuntos com tentativas entram como pontos fracos; o agrupamento
+    // olha apenas as questões respondidas, não as 241 mil do acervo.
+    const pontosFracos = db.prepare(`
+        WITH ultima_tentativa AS (
+            SELECT t.*
+            FROM tentativas t
+            INNER JOIN (
+                SELECT questao_id, MAX(id) AS ultimo_id
+                FROM tentativas
+                GROUP BY questao_id
+            ) u ON t.id = u.ultimo_id
+        )
+        SELECT
+            q.disciplina,
+            COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral') AS assunto,
+            COUNT(DISTINCT q.id) AS totalQuestoes,
+            COUNT(t.id) AS respondidas,
+            COALESCE(SUM(t.correta), 0) AS acertos,
+            COUNT(t.id) - COALESCE(SUM(t.correta), 0) AS erros,
+            COALESCE(
+                ROUND(100.0 * SUM(t.correta) / NULLIF(COUNT(t.id), 0), 1),
+                0
+            ) AS aproveitamento
+        FROM ultima_tentativa t
+        INNER JOIN questoes q ON q.id = t.questao_id
+        WHERE q.status = 'valida'
+          AND q.tipo != 'discursiva'
+          AND q.gabarito IS NOT NULL
+        GROUP BY q.disciplina, COALESCE(NULLIF(TRIM(q.assunto), ''), 'Geral')
+        HAVING respondidas >= 2 AND aproveitamento < 60
+        ORDER BY aproveitamento ASC, q.disciplina ASC, assunto ASC
+        LIMIT 6
+    `).all();
 
     return {
         estatisticas,
@@ -2708,6 +3008,24 @@ function obterPainelEstudo() {
         sessoes,
         pontosFracos
     };
+}
+
+function contarRevisoesPendentesHoje() {
+    if (!db) return 0;
+
+    try {
+        const linha = db.prepare(`
+            SELECT COUNT(*) AS total
+            FROM revisoes r
+            INNER JOIN questoes q ON q.id = r.questao_id
+            WHERE ${FILTRO_QUESTAO_VALIDA}
+              AND ${CONDICAO_REVISAO_PENDENTE}
+        `).get(dataLocalISO());
+
+        return (linha && linha.total) || 0;
+    } catch (erro) {
+        return 0;
+    }
 }
 
 function listarRevisoesPendentes({ incluirFuturas = false } = {}) {
@@ -4205,6 +4523,9 @@ module.exports = {
     initializeDatabase,
     listarQuestoes,
     listarQuestoesLeves,
+    listarQuestoesBanco,
+    listarIdsQuestoesBanco,
+    obterFiltrosBanco,
     cadastrarQuestao,
     verificarQuestaoExistente,
     responderQuestao,
@@ -4229,6 +4550,7 @@ module.exports = {
     associarTextoBase,
     importarProvaCompleta,
     obterPainelEstudo,
+    contarRevisoesPendentesHoje,
     listarFiltrosEstudo,
     contarQuestoesEstudo,
     iniciarSessao,

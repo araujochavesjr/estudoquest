@@ -4,6 +4,9 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('bancoQuestoes', {
     listar: () => ipcRenderer.invoke('questoes:listar'),
     listarLeves: () => ipcRenderer.invoke('questoes:listar-leves'),
+    listarBanco: (filtros) => ipcRenderer.invoke('questoes:listar-banco', filtros),
+    idsBanco: (filtros) => ipcRenderer.invoke('questoes:ids-banco', filtros),
+    filtrosBanco: () => ipcRenderer.invoke('questoes:filtros-banco'),
     questoesPorIds: (ids) => ipcRenderer.invoke('questoes:por-ids', ids),
 
     cadastrar: (dados) =>
@@ -262,6 +265,27 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
         ipcRenderer.invoke('arquivo:abrir-externo', url),
 
     sugerirPaginaMaterial: (questaoId) =>
-        ipcRenderer.invoke('materiais:sugerir-pagina', questaoId)
+        ipcRenderer.invoke('materiais:sugerir-pagina', questaoId),
+
+    listarEditais: () =>
+        ipcRenderer.invoke('editais:listar'),
+    atualizarEditais: () =>
+        ipcRenderer.invoke('editais:atualizar'),
+    detalhesEdital: (slug) =>
+        ipcRenderer.invoke('editais:detalhes', slug),
+    verticalizadoEdital: (slug) =>
+        ipcRenderer.invoke('editais:verticalizado', slug),
+    extrairVerticalizadoEdital: (slug) =>
+        ipcRenderer.invoke('editais:extrair-verticalizado', slug),
+    importarVerticalizadoTexto: (slug, texto) =>
+        ipcRenderer.invoke('editais:importar-texto', slug, texto),
+    marcarTopicoEdital: (dados) =>
+        ipcRenderer.invoke('editais:marcar-topico', dados),
+    adicionarTopicoEdital: (dados) =>
+        ipcRenderer.invoke('editais:adicionar-topico', dados),
+    excluirTopicoEdital: (id) =>
+        ipcRenderer.invoke('editais:excluir-topico', id),
+    limparVerticalizadoEdital: (slug) =>
+        ipcRenderer.invoke('editais:limpar-verticalizado', slug)
 });
 

@@ -51,6 +51,9 @@
             <button type="button" class="nav-item" data-view="plano">
                 <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span> Plano de estudos
             </button>
+            <button type="button" class="nav-item" data-view="editais">
+                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span> Editais
+            </button>
             <button type="button" class="nav-item" data-view="raiox">
                 <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6M11 8v6"/></svg></span> Raio-X
             </button>
@@ -1322,6 +1325,49 @@
             </article>
         </section>
 
+        <!-- ================= EDITAIS ================= -->
+        <section class="view" id="view-editais" data-panel="editais">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Editais de concursos</h1>
+                    <p>Previstos, para abrir inscrição e em andamento. Acompanhe o conteúdo de cada edital com o edital verticalizado.</p>
+                </div>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao" id="btnAtualizarEditais">Atualizar editais</button>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="editaisBusca">Buscar por órgão, banca ou cidade</label>
+                        <input id="editaisBusca" type="search" placeholder="Ex.: Receita Federal, Cebraspe, Prefeitura">
+                    </div>
+                    <div class="campo">
+                        <label for="editaisUf">Estado</label>
+                        <select id="editaisUf"><option value="">Todos</option></select>
+                    </div>
+                </div>
+                <p class="texto-apoio" id="editaisAtualizacao">Carregando editais...</p>
+                <p class="mensagem" id="editaisMensagem" role="status"></p>
+            </article>
+
+            <nav class="admin-abas editais-abas" aria-label="Situação dos editais">
+                <button type="button" class="admin-aba ativa" data-editais-aba="previstos">
+                    Previstos <span class="edital-contagem" id="contagemPrevistos">0</span>
+                </button>
+                <button type="button" class="admin-aba" data-editais-aba="abrir">
+                    Para abrir inscrição <span class="edital-contagem" id="contagemAbrir">0</span>
+                </button>
+                <button type="button" class="admin-aba" data-editais-aba="andamento">
+                    Em andamento <span class="edital-contagem" id="contagemAndamento">0</span>
+                </button>
+            </nav>
+
+            <div id="editaisLista" class="lista-editais"></div>
+            <p class="texto-apoio" id="editaisVazio" hidden></p>
+        </section>
+
         <!-- ================= ADMINISTRAÇÃO ================= -->
         <section class="view" id="view-admin" data-panel="admin">
             <div class="cartao admin-portao" id="adminPortao" hidden>
@@ -1866,6 +1912,10 @@
         </section>
     </main>
 </div>
+
+<dialog id="dialogoEdital" class="cartao dialogo-edital">
+    <div id="editalConteudo"></div>
+</dialog>
 
 <dialog id="dialogoTexto" class="cartao" style="max-width:440px;width:90%">
     <form id="formDialogoTexto">

@@ -8,6 +8,7 @@ const http = require('http');
 const https = require('https');
 const yaml = require('js-yaml');
 const { lerArquivoCSV } = require('./importador/csv_questoes');
+const editais = require('./database/editais');
 
 const { execFile, spawn } = require('child_process');
 const { promisify } = require('util');
@@ -46,6 +47,9 @@ const {
     initializeDatabase,
     listarQuestoes,
     listarQuestoesLeves,
+    listarQuestoesBanco,
+    listarIdsQuestoesBanco,
+    obterFiltrosBanco,
     cadastrarQuestao,
     cadastrarProva,
     verificarQuestaoExistente,
@@ -66,6 +70,7 @@ const {
     classificarErro,
     importarProvaCompleta,
     obterPainelEstudo,
+    contarRevisoesPendentesHoje,
     listarFiltrosEstudo,
     contarQuestoesEstudo,
     iniciarSessao,
@@ -932,6 +937,17 @@ app.whenReady().then(() => {
     ipcMain.handle('flashcards:usuario-salvar', (event, dados) => salvarFlashcardUsuario(dados || {}));
     ipcMain.handle('flashcards:usuario-excluir', (event, id) => excluirFlashcardUsuario(id));
 
+    ipcMain.handle('editais:listar', () => editais.listarEditais());
+    ipcMain.handle('editais:atualizar', () => editais.atualizarEditais());
+    ipcMain.handle('editais:detalhes', (event, slug) => editais.obterDetalheEdital(slug, false));
+    ipcMain.handle('editais:verticalizado', (event, slug) => editais.obterVerticalizado(slug));
+    ipcMain.handle('editais:extrair-verticalizado', (event, slug) => editais.extrairVerticalizado(slug));
+    ipcMain.handle('editais:importar-texto', (event, slug, texto) => editais.importarVerticalizadoTexto(slug, texto));
+    ipcMain.handle('editais:marcar-topico', (event, dados) => editais.marcarTopico(dados?.id, Boolean(dados?.estudado)));
+    ipcMain.handle('editais:adicionar-topico', (event, dados) => editais.adicionarTopico(dados || {}));
+    ipcMain.handle('editais:excluir-topico', (event, id) => editais.excluirTopico(id));
+    ipcMain.handle('editais:limpar-verticalizado', (event, slug) => editais.limparVerticalizado(slug));
+
     ipcMain.handle('app:info', () => ({
         nome: app.getName(),
         versao: app.getVersion()
@@ -1425,6 +1441,18 @@ app.whenReady().then(() => {
 
     ipcMain.handle('questoes:listar-leves', () => {
         return listarQuestoesLeves();
+    });
+
+    ipcMain.handle('questoes:listar-banco', (event, filtros) => {
+        return listarQuestoesBanco(filtros || {});
+    });
+
+    ipcMain.handle('questoes:ids-banco', (event, filtros) => {
+        return listarIdsQuestoesBanco(filtros || {});
+    });
+
+    ipcMain.handle('questoes:filtros-banco', () => {
+        return obterFiltrosBanco();
     });
 
     ipcMain.handle('questoes:por-ids', (event, ids) => {
@@ -2486,8 +2514,7 @@ app.whenReady().then(() => {
     criarJanela();
 
     try {
-        const painel = obterPainelEstudo();
-        const pendentes = painel?.revisoes?.hoje || 0;
+        const pendentes = contarRevisoesPendentesHoje();
 
         if (pendentes > 0 && Notification.isSupported()) {
             new Notification({
