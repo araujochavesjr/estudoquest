@@ -5,6 +5,7 @@ __pycache__/
 *.db
 *.db-wal
 *.db-shm
+*.db-journal
 backups/
 admin-senha.json
 dist/
@@ -12,3 +13,17 @@ dist/
 Local State
 Cache/
 GPUCache/
+Code Cache/
+base_completa.csv
+pasta_dos_105_csvs/
+_coleta/
+_import/
+provas_baixadas/
+*userdata*/
+*User Data*/
+*.tmp
+# PDFs de dados (provas/gabaritos) nao versionados; recursos do app mantidos:
+*.pdf
+!/apostila_seduc_ce_2018.pdf
+!/Fernando Pestana - A Gramatica para Concursos.pdf
+!/APOSTILA SEDUC CE.pdf
