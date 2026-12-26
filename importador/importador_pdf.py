@@ -1480,6 +1480,35 @@ def alternativas_adiante(linhas, indice, limite=8):
     return achadas >= 2
 
 
+def itens_do_texto(identificador):
+    """Itens citados no rotulo do texto, ex.: 'texto-33-e-34' -> {33, 34}.
+
+    Rotulos como 'TEXTO 1' (sem 'e') sao a numeracao sequencial dos textos,
+    nao itens: nesses casos o texto vale para o bloco seguinte de questoes.
+    """
+
+    m = re.search(r"(\d{1,3})-e-(\d{1,3})", identificador or "")
+
+    if not m:
+        return None
+
+    return {int(m.group(1)), int(m.group(2))}
+
+
+def texto_vale_para(identificador, numero):
+    """Indica se o texto pode ser ligado a questao de numero informado."""
+
+    itens = itens_do_texto(identificador)
+
+    if not itens:
+        return True
+
+    try:
+        return int(numero) in itens
+    except (TypeError, ValueError):
+        return False
+
+
 def extrair_questoes(linhas):
     questoes = []
     textos = []
@@ -1639,7 +1668,12 @@ def extrair_questoes(linhas):
                 proximo_fallback = nova["numero"] + 1
 
             nova["secao"] = secao
-            nova["textos_base"] = [ultimo_texto] if ultimo_texto else []
+            nova["textos_base"] = (
+                [ultimo_texto]
+                if ultimo_texto
+                and texto_vale_para(ultimo_texto, nova.get("numero"))
+                else []
+            )
             atual = nova
             ignorar = False
             continue
@@ -1658,7 +1692,10 @@ def extrair_questoes(linhas):
                 )
                 nova_item["secao"] = secao
                 nova_item["textos_base"] = (
-                    [ultimo_texto] if ultimo_texto else []
+                    [ultimo_texto]
+                    if ultimo_texto
+                    and texto_vale_para(ultimo_texto, proximo_fallback)
+                    else []
                 )
                 atual = nova_item
                 proximo_fallback += 1
@@ -1705,24 +1742,34 @@ def extrair_questoes(linhas):
             if m and m.group(1) in codigo_para_texto:
                 tb = [codigo_para_texto[m.group(1)]]
             else:
+                # Só herda o texto ativo quando ele não é limitado a itens
+                # específicos (ex.: "TEXTO 33 E 34" vale só para 33 e 34).
+                vale = bool(
+                    ativo
+                    and texto_vale_para(ativo, questao.get("numero"))
+                )
                 # 2) Referência a texto precedente/acima/anterior: herda do
                 #    último texto ativo.
                 if re.search(
                     r"TEXTO\s+(PRECEDENTE|ACIMA|ABAIXO|ANTERIOR)", en
                 ):
-                    if ativo:
+                    if vale:
                         tb = [ativo]
                 else:
                     # 3) Sem referência explícita: usa o texto ativo se a
                     #    questão claramente depende de um texto (menção a
                     #    "o texto" / "as ideias do texto").
-                    if re.search(r"\bDO TEXTO\b|\bO TEXTO\b", en) and ativo:
+                    if (
+                        re.search(r"\bDO TEXTO\b|\bO TEXTO\b", en)
+                        and vale
+                    ):
                         tb = [ativo]
 
         if not tb and ativo and re.search(
             r"aspectos lingu|ideias do texto|construções ling", en
         ):
-            tb = [ativo]
+            if texto_vale_para(ativo, questao.get("numero")):
+                tb = [ativo]
 
         questao["textos_base"] = tb
 

@@ -2078,7 +2078,9 @@ $('btnConfirmarEstudo').addEventListener('click', async () => {
             tempoMedioBanca
         });
 
-        carregarPainel();
+        // O painel inicial é recarregado ao abrir a tela Início ou ao finalizar
+        // a sessão. Recarregar aqui prendia a janela em consultas pesadas
+        // a cada resposta, antes de mostrar a próxima questão.
 
     } catch (erro) {
         alert(erro.message);
@@ -6482,6 +6484,8 @@ function renderizarFilaQualidade(dados) {
     if (resumo) {
         resumo.textContent = `${contagens.semGabarito || 0} sem gabarito · `
             + `${contagens.semAlternativas || 0} sem alternativas · `
+            + `${contagens.semTexto || 0} sem texto · `
+            + `${contagens.semFormatacao || 0} sem marcação tipográfica · `
             + `${contagens.paraRevisar || 0} na fila de revisão · `
             + `${(dados?.duplicadasAproximadas || []).length} grupo(s) com possível duplicidade.`;
     }
@@ -6491,13 +6495,14 @@ function renderizarFilaQualidade(dados) {
         container.append(el('h3', { class: 'subtitulo', text: titulo }));
         itens.forEach(questao => {
             const curto = String(questao.enunciado || '').replace(/\s+/g, ' ').trim();
+            const motivo = questao.motivo ? `${questao.motivo} ` : '';
             const podeAprovar = opcoes.aprovar
                 && Boolean(questao.gabarito)
                 && (questao.tipo !== 'multipla_escolha' || Number(questao.alternativas) >= 4);
             container.append(el('div', { class: 'linha-simples' },
                 el('div', {},
                     el('div', { class: 'titulo', text: `${questao.disciplina} — ${questao.assunto || 'Geral'} [${questao.status || 'sem status'}]` }),
-                    el('div', { class: 'detalhe', text: `#${questao.id} — ${curto.slice(0, 160)}${curto.length > 160 ? '...' : ''}` })
+                    el('div', { class: 'detalhe', text: `#${questao.id} — ${motivo}${curto.slice(0, 160)}${curto.length > 160 ? '...' : ''}` })
                 ),
                 el('div', { class: 'acoes-cartao' },
                     el('button', {
@@ -6516,6 +6521,9 @@ function renderizarFilaQualidade(dados) {
     adicionarSecao(`Fila de revisão da importação (${dados?.paraRevisar?.length || 0} exibida(s))`, dados?.paraRevisar || [], { aprovar: true });
     adicionarSecao(`Sem gabarito (${dados?.semGabarito?.length || 0} exibida(s))`, dados?.semGabarito || []);
     adicionarSecao(`Sem alternativas (${dados?.semAlternativas?.length || 0} exibida(s))`, dados?.semAlternativas || []);
+    adicionarSecao(`Sem texto no enunciado (${dados?.semTexto?.length || 0} exibida(s))`, dados?.semTexto || []);
+    adicionarSecao(`Alternativas sem texto (${dados?.alternativasSemTexto?.length || 0} exibida(s))`, dados?.alternativasSemTexto || []);
+    adicionarSecao(`Possível falta de marcação tipográfica (${dados?.semFormatacao?.length || 0} exibida(s))`, dados?.semFormatacao || []);
 
     const duplicadas = dados?.duplicadasAproximadas || [];
     if (duplicadas.length > 0) {

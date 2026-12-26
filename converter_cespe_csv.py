@@ -15,7 +15,7 @@ from collections import Counter
 
 ANEXO = ".cloud-attachments/67a84b0d41a0a100c496a204c92ccf34b624221d59f4baa19ee15e22e1c378cf.txt"
 SAIDA = "questoes_cespe_portugues.json"
-DB = "C:/Users/AraujoJr/AppData/Roaming/bancoquestoes/database/questoes.db"
+DB = "C:/Users/Araujo/AppData/Local/Temp/dbcopy/questoes.db"
 
 # aspas internas ("" ou \") viram marcador, para que as aspas restantes sejam
 # apenas delimitadoras de campo

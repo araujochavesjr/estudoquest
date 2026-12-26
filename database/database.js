@@ -434,6 +434,10 @@ function initializeDatabase(userDataPath) {
         CREATE INDEX IF NOT EXISTS idx_revisoes_proxima ON revisoes(proxima_revisao);
         CREATE INDEX IF NOT EXISTS idx_questoes_textos_base_tb ON questoes_textos_base(texto_base_id);
         CREATE INDEX IF NOT EXISTS idx_caderno_questoes_questao ON caderno_questoes(questao_id);
+        -- Índice de cobertura para contagens, estatísticas e filtros de estudo.
+        -- Sem ele, cada consulta varre a tabela questoes (centenas de MB).
+        CREATE INDEX IF NOT EXISTS idx_questoes_estat
+            ON questoes(status, tipo, gabarito, disciplina, assunto, banca, ano);
     `);
 
     // Índice de busca das páginas dos materiais, sem acento e sem caixa.
@@ -576,16 +580,9 @@ function initializeDatabase(userDataPath) {
         }
     }
 
-    // Verificação rápida na abertura: percorre as páginas sem conferir os
-    // índices. A verificação completa (integrity_check) fica na auditoria.
-    const integridade = db.pragma('quick_check');
-
-    if (
-        integridade.length === 0 ||
-        integridade[0].quick_check !== 'ok'
-    ) {
-        throw new Error('Falha na verificação de integridade do banco.');
-    }
+    // A verificação de integridade (quick_check/integrity_check) percorre o
+    // banco inteiro e deixava a abertura lenta em bases grandes. Ela roda na
+    // auditoria do banco (Administração), não na abertura.
 
     // Recria o trigger de FTS5 para disparar só quando o enunciado muda.
     try {
@@ -3491,7 +3488,17 @@ function listarQuestoesComErro(limite = 400) {
         ? Math.max(1, Math.min(limite, 1000))
         : 400;
 
+    // Parte das tentativas (tabela pequena) em vez de varrer todo o acervo.
     const questoes = db.prepare(`
+        WITH ultima_tentativa AS (
+            SELECT t.*
+            FROM tentativas t
+            INNER JOIN (
+                SELECT questao_id, MAX(id) AS ultimo_id
+                FROM tentativas
+                GROUP BY questao_id
+            ) u ON t.id = u.ultimo_id
+        )
         SELECT
             q.id,
             q.disciplina,
@@ -3502,22 +3509,15 @@ function listarQuestoesComErro(limite = 400) {
             q.banca,
             q.ano,
             q.secao,
-            (
-                SELECT t.resposta FROM tentativas t
-                WHERE t.questao_id = q.id
-                ORDER BY t.id DESC LIMIT 1
-            ) AS ultima_resposta,
+            ut.resposta AS ultima_resposta,
             (
                 SELECT COUNT(*) FROM tentativas t
                 WHERE t.questao_id = q.id AND t.correta = 0
             ) AS erros
-        FROM questoes q
-        WHERE ${FILTRO_QUESTAO_VALIDA}
-          AND (
-                SELECT t.correta FROM tentativas t
-                WHERE t.questao_id = q.id
-                ORDER BY t.id DESC LIMIT 1
-          ) = 0
+        FROM ultima_tentativa ut
+        INNER JOIN questoes q ON q.id = ut.questao_id
+        WHERE ut.correta = 0
+          AND ${FILTRO_QUESTAO_VALIDA}
         ORDER BY q.disciplina, assunto, q.id
         LIMIT ?
     `).all(total);
@@ -3975,7 +3975,7 @@ function listarProblemasQualidade(limite = 50) {
     };
 
     const linhas = db.prepare(`
-        SELECT q.id, q.disciplina, q.enunciado, q.gabarito, q.status
+        SELECT q.id, q.disciplina, q.assunto, q.tipo, q.enunciado, q.gabarito, q.status
         FROM questoes q
         ORDER BY q.id
     `).all();
@@ -4010,10 +4010,66 @@ function listarProblemasQualidade(limite = 50) {
         if (duplicadasAproximadas.length >= maximo) break;
     }
 
+    // Questoes sem texto no enunciado, alternativas sem texto e indicios de
+    // marcacao tipografica (negrito/sublinhado) perdida na extracao.
+    const termoFormatacao = /\b(negrito|negrita|sublinhad[oa]s?|it[aá]licos?|grifad[oa]s?|em destaque|destacad[oa]s?)\b/i;
+    const semTexto = [];
+    const alternativasSemTexto = [];
+    const semFormatacao = [];
+    let totalSemTexto = 0;
+    let totalAlternativasSemTexto = 0;
+    let totalSemFormatacao = 0;
+
+    for (const linha of linhas) {
+        const enunciado = String(linha.enunciado ?? '');
+        const curto = enunciado.replace(/\s+/g, ' ').trim();
+        const alternativas = alternativasPorQuestao.get(linha.id) || [];
+        const base = {
+            id: linha.id,
+            disciplina: linha.disciplina,
+            assunto: String(linha.assunto || '').trim() || 'Geral',
+            enunciado: linha.enunciado,
+            gabarito: linha.gabarito,
+            tipo: linha.tipo,
+            status: linha.status,
+            alternativas: alternativas.length
+        };
+
+        if (!curto) {
+            totalSemTexto++;
+            if (semTexto.length < maximo) semTexto.push(base);
+            continue;
+        }
+
+        if (alternativas.some(alt => !String(alt || '').trim())) {
+            totalAlternativasSemTexto++;
+            if (alternativasSemTexto.length < maximo) alternativasSemTexto.push(base);
+        }
+
+        const temMarcacao = /\*\*|__|<\/?(?:b|strong|u|ins)\b/i.test(enunciado);
+        const termo = curto.match(termoFormatacao);
+        if (termo && !temMarcacao) {
+            totalSemFormatacao++;
+            if (semFormatacao.length < maximo) {
+                semFormatacao.push({
+                    ...base,
+                    motivo: `Menciona "${termo[0]}" sem marcacao (** ou __).`
+                });
+            }
+        }
+    }
+
+    contagens.semTexto = totalSemTexto;
+    contagens.alternativasSemTexto = totalAlternativasSemTexto;
+    contagens.semFormatacao = totalSemFormatacao;
+
     return {
         contagens,
         semGabarito,
         semAlternativas,
+        semTexto,
+        alternativasSemTexto,
+        semFormatacao,
         paraRevisar,
         duplicadasAproximadas
     };
