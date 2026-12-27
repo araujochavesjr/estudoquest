@@ -1,4 +1,6 @@
 
+// Limpa NODE_OPTIONS para evitar flags herdadas (ex.: --require/--inspect de outros
+// ambientes Node) que impedem o processo principal do Electron de iniciar.
 process.env.NODE_OPTIONS = '';
 const { app, BrowserWindow, ipcMain, dialog, shell, Notification, protocol, Menu } = require('electron');
 const path = require('path');

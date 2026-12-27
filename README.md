@@ -36,7 +36,7 @@ cronometrado, revisão espaçada, materiais de estudo e flashcards.
 ## Requisitos
 
 - Node.js com npm
-- Electron 45.5.0 e better-sqlite3 13.2.0 (instalados via npm)
+- Electron 45.8.2 e better-sqlite3 13.2.0 (instalados via npm)
 - Python 3.11+ no ambiente `.venv` (importador de PDFs e materiais)
 
 ## Como executar
@@ -83,7 +83,7 @@ Brasil). Suporta múltiplas bancas e formatos de alternativa.
 
 ## Instalação
 
-O instalador NSIS é gerado em `dist/EstudoQuest Setup 1.0.0-beta.3.exe`.
+O instalador NSIS é gerado em `dist/EstudoQuest Setup 1.0.0-beta.4.exe`.
 
 ## Observações
 
