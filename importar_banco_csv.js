@@ -21,7 +21,7 @@
 const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
-const { lerArquivoCSV } = require('./importador/csv_questoes');
+const { lerArquivoCSV } = require(path.join(__dirname, 'importador', 'csv_questoes'));
 
 const pastaCSV = process.argv[2];
 const dbPath = process.argv[3];

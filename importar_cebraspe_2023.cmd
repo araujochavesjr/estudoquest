@@ -20,7 +20,7 @@ if not defined API_DAS_QUESTOES_KEY (
     set /p API_DAS_QUESTOES_KEY=Cole a chave da API e tecle Enter:
 )
 
-"%PY%" importar_api_questoes.py --banca CEBRASPE --ano 2023 --intervalo 1
+"%PY%" "%~dp0importar_api_questoes.py" --banca CEBRASPE --ano 2023 --intervalo 1
 set "CODIGO=%ERRORLEVEL%"
 
 echo.

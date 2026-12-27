@@ -22,6 +22,17 @@ provas_baixadas/
 *userdata*/
 *User Data*/
 *.tmp
+# Temporarios de importacao/revisao
+_tmp_provas/
+tools/
+*_tmp.csv
+*_tmp.json
+_hf_petrobras.json
+_novas46.json
+base_concursos_final2.csv
+hf_cebraspe_petrobras.csv
+questoes_cebraspe_sem_texto.csv
+questoes_concursos.csv
 # PDFs de dados (provas/gabaritos) nao versionados; recursos do app mantidos:
 *.pdf
 !/apostila_seduc_ce_2018.pdf
