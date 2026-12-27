@@ -6,9 +6,13 @@ Regra:
 - acertos_seguidos, total_revisoes e ultima_revisao nao mudam (historico preservado);
 - a nova data e calculada a partir da ultima revisao, nao de hoje.
 
-Uso: .venv/Scripts/python.exe recalcular_revisoes.py
+Uso:
+    .venv/Scripts/python.exe recalcular_revisoes.py            # aplica no banco real
+    .venv/Scripts/python.exe recalcular_revisoes.py --simular  # so mostra o que mudaria
+    .venv/Scripts/python.exe recalcular_revisoes.py --db copia.db --simular
 """
 
+import argparse
 import os
 import sqlite3
 import tempfile
@@ -17,7 +21,7 @@ from datetime import datetime
 INTERVALOS = [3, 7, 15, 30, 60]
 
 DB_PATH = os.path.join(
-    os.environ['APPDATA'], 'bancoquestoes', 'database', 'questoes.db'
+    os.environ.get('APPDATA', ''), 'bancoquestoes', 'database', 'questoes.db'
 )
 SNAPSHOT_DIR = os.path.join(tempfile.gettempdir(), 'revisoes_verificacao', 'database')
 
@@ -29,21 +33,32 @@ def intervalo_para(acertos):
 
 
 def main():
-    if not os.path.exists(DB_PATH):
-        raise SystemExit(f'Banco nao encontrado: {DB_PATH}')
-
-    marca = datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
-    backup_path = os.path.join(
-        os.path.dirname(DB_PATH), f'questoes_backup_revisoes_{marca}.db'
+    parser = argparse.ArgumentParser(
+        description='Recalcula revisoes com intervalo de 1 dia para o novo esquema (3, 7, 15, 30, 60 dias).'
     )
+    parser.add_argument('--db', default=DB_PATH, help='caminho do banco (padrao: banco real do app)')
+    parser.add_argument('--simular', action='store_true', help='apenas mostra as mudancas, sem gravar')
+    args = parser.parse_args()
 
-    origem = sqlite3.connect(DB_PATH, timeout=15)
-    destino = sqlite3.connect(backup_path)
-    origem.backup(destino)
-    destino.close()
-    print(f'Backup criado: {backup_path}')
+    db_path = args.db
+    simular = args.simular
 
-    con = sqlite3.connect(DB_PATH, timeout=15)
+    if not os.path.exists(db_path):
+        raise SystemExit(f'Banco nao encontrado: {db_path}')
+
+    if not simular:
+        marca = datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
+        backup_path = os.path.join(
+            os.path.dirname(db_path), f'questoes_backup_revisoes_{marca}.db'
+        )
+
+        origem = sqlite3.connect(db_path, timeout=15)
+        destino = sqlite3.connect(backup_path)
+        origem.backup(destino)
+        destino.close()
+        print(f'Backup criado: {backup_path}')
+
+    con = sqlite3.connect(db_path, timeout=15)
     con.row_factory = sqlite3.Row
     c = con.cursor()
 
@@ -58,43 +73,46 @@ def main():
     mudancas = []
     mantidas = []
 
-    with con:
-        for linha in alvos:
-            novo = intervalo_para(linha['acertos_seguidos'])
+    for linha in alvos:
+        novo = intervalo_para(linha['acertos_seguidos'])
 
-            if novo == linha['intervalo_dias']:
-                mantidas.append((linha['questao_id'], novo))
-                continue
+        if novo == linha['intervalo_dias']:
+            mantidas.append((linha['questao_id'], novo))
+            continue
 
-            if linha['ultima_revisao']:
-                nova_data = c.execute(
-                    "SELECT date(?, 'localtime', ?)",
-                    (linha['ultima_revisao'], f'+{novo} days')
-                ).fetchone()[0]
-            else:
-                nova_data = c.execute(
-                    "SELECT date('now', 'localtime', ?)", (f'+{novo} days',)
-                ).fetchone()[0]
+        if linha['ultima_revisao']:
+            nova_data = c.execute(
+                "SELECT date(?, 'localtime', ?)",
+                (linha['ultima_revisao'], f'+{novo} days')
+            ).fetchone()[0]
+        else:
+            nova_data = c.execute(
+                "SELECT date('now', 'localtime', ?)", (f'+{novo} days',)
+            ).fetchone()[0]
 
+        if not simular:
             c.execute("""
                 UPDATE revisoes
                 SET proxima_revisao = ?, intervalo_dias = ?
                 WHERE questao_id = ?
             """, (nova_data, novo, linha['questao_id']))
 
-            mudancas.append({
-                'questao_id': linha['questao_id'],
-                'intervalo_antes': linha['intervalo_dias'],
-                'intervalo_depois': novo,
-                'data_antes': linha['proxima_revisao'],
-                'data_depois': nova_data,
-                'acertos_seguidos': linha['acertos_seguidos'],
-                'total_revisoes': linha['total_revisoes'],
-                'ultima_revisao': linha['ultima_revisao'],
-            })
+        mudancas.append({
+            'questao_id': linha['questao_id'],
+            'intervalo_antes': linha['intervalo_dias'],
+            'intervalo_depois': novo,
+            'data_antes': linha['proxima_revisao'],
+            'data_depois': nova_data,
+            'acertos_seguidos': linha['acertos_seguidos'],
+            'total_revisoes': linha['total_revisoes'],
+            'ultima_revisao': linha['ultima_revisao'],
+        })
+
+    if not simular:
+        con.commit()
 
     print(f'\nRevisoes com intervalo 1 dia: {len(alvos)}')
-    print(f'Recalculadas: {len(mudancas)}')
+    print(f'{"Recalculadas" if not simular else "Recalculariam"}: {len(mudancas)}')
     print(f'Mantidas em 1 dia (erro): {len(mantidas)}')
 
     for item in mudancas:
@@ -107,14 +125,17 @@ def main():
             f"ultima revisao {item['ultima_revisao']}"
         )
 
-    # Snapshot consistente para a verificacao com o codigo do app.
-    os.makedirs(SNAPSHOT_DIR, exist_ok=True)
-    copia = sqlite3.connect(os.path.join(SNAPSHOT_DIR, 'questoes.db'))
-    con.backup(copia)
-    copia.close()
+    if simular:
+        print('\nModo simular: nada foi gravado.')
+    else:
+        # Snapshot consistente para a verificacao com o codigo do app.
+        os.makedirs(SNAPSHOT_DIR, exist_ok=True)
+        copia = sqlite3.connect(os.path.join(SNAPSHOT_DIR, 'questoes.db'))
+        con.backup(copia)
+        copia.close()
+        print(f'\nSnapshot para verificacao: {SNAPSHOT_DIR}')
 
     con.close()
-    print(f'\nSnapshot para verificacao: {SNAPSHOT_DIR}')
 
 
 if __name__ == '__main__':

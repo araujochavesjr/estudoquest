@@ -3,11 +3,12 @@
 Uso:
     python auditar_flashcards.py             # apenas relatorio
     python auditar_flashcards.py --corrigir  # marca fonte: null nos suspeitos
+    python auditar_flashcards.py --db copia.db
 """
 
+import argparse
 import re
 import sqlite3
-import sys
 import unicodedata
 from pathlib import Path
 
@@ -105,7 +106,14 @@ def ler_flashcards(texto):
 
 
 def main():
-    corrigir = '--corrigir' in sys.argv
+    parser = argparse.ArgumentParser(
+        description='Confere se o topico de cada flashcard existe no conteudo dos materiais.'
+    )
+    parser.add_argument('--corrigir', action='store_true', help='marca fonte: null nos suspeitos')
+    parser.add_argument('--db', default=None, help='caminho do banco (padrao: banco real do app)')
+    args = parser.parse_args()
+
+    corrigir = args.corrigir
 
     if not ARQUIVO_FLASHCARDS.exists():
         print('Arquivo de flashcards nao encontrado.')
@@ -114,7 +122,7 @@ def main():
     texto = ARQUIVO_FLASHCARDS.read_text(encoding='utf-8')
     cartoes = ler_flashcards(texto)
 
-    conexao = sqlite3.connect(str(caminho_banco()))
+    conexao = sqlite3.connect(str(args.db or caminho_banco()))
 
     suspeitos = []
 
