@@ -1,0 +1,238 @@
+:root {
+    --fundo: #f2f4f7;
+    --superficie: #ffffff;
+    --borda: #e3e7ee;
+    --texto: #1f2733;
+    --texto-suave: #63708a;
+    --primaria: #2b5c8a;
+    --primaria-escura: #1e4468;
+    --primaria-suave: #e8f0f8;
+    --sucesso: #1f7a4d;
+    --sucesso-suave: #e6f5ee;
+    --erro: #b23b3b;
+    --erro-suave: #fdeaea;
+    --alerta: #9a6b17;
+    --sombra: 0 1px 2px rgba(23, 38, 62, 0.06), 0 4px 14px rgba(23, 38, 62, 0.05);
+    --raio: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    line-height: 1.3;
+}
+
+h1 { font-size: 22px; }
+h2 { font-size: 16px; }
+h3 { font-size: 14px; }
+
+p { margin: 0; }
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+input, textarea, select {
+    font: inherit;
+    color: inherit;
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #cfd6e0;
+    border-radius: 7px;
+    background: #fff;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--primaria-suave);
+    border-color: var(--primaria);
+}
+
+textarea {
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    margin-bottom: 5px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ------------------------- ESTRUTURA ------------------------- */
+
+.app {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: #ffffff;
+    color: #1f2733;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid #e3e7ee;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 6px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.marca-icone {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #3b5bdb;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.marca strong {
+    display: block;
+    color: #1f2733;
+    font-size: 15px;
+}
+
+.marca small {
+    color: #63708a;
+    font-size: 11px;
+}
+
+.navegacao {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 20px;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #4a5568;
+    text-align: left;
+    font-size: 13.5px;
+}
+
+.nav-item:hover {
+    background: #f0f2f5;
+    color: #1f2733;
+}
+
+.nav-item.ativo {
+    background: #3b5bdb;
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav-icone {
+    width: 18px;
+    text-align: center;
+    opacity: 0.85;
+}
+
+.nav-selo {
+    margin-left: auto;
+    background: #d99a2b;
+    color: #23180a;
+    border-radius: 20px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sidebar-rodape {
+    margin-top: auto;
+    padding: 14px 8px 0;
+    border-top: 1px solid #e3e7ee;
+    font-size: 12px;
+    color: #63708a;
+}
+
+.sidebar-rodape p {
+    color: #1f2733;
+    margin-bottom: 3px;
+}
+
+.sidebar-rodape small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.conteudo {
+    padding: 28px 34px 60px;
+    max-width: 1180px;
+    width: 100%;
+}
+
+.view {
+    display: none;
+}
+
+.view.ativa {
+    display: block;
+}
+
+.view-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.view-cabecalho p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    margin-top: 4px;
+    max-width: 640px;
+}
+
+.cabecalho-acoes {
+    display: flex;
+    gap: 9px;
+    flex-shrink: 0;
+}
+

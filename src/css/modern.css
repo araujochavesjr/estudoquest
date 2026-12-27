@@ -1,0 +1,273 @@
+/* Modern.css — EstudoQuest visual minimalista claro/escuro */
+
+/* ============= VARIÁVEIS / ROOT ============= */
+:root {
+    --cor-fundo-claro: #fafbfc;
+    --cor-superficie-claro: #ffffff;
+    --cor-borda-claro: #e3e7ee;
+    --cor-texto-claro: #1f2733;
+    --cor-texto-suave-claro: #63708a;
+    --cor-primaria-claro: #3b5bdb;
+    --cor-primaria-claro-suave: #e8f0f8;
+    --cor-acento-claro: #3b5bdb;
+    --cor-acento-hover-claro: #2c4a9e;
+    --cor-sucesso-claro: #1f7a4d;
+    --cor-erro-claro: #b23b3b;
+    --cor-alerta-claro: #9a6b17;
+    --cor-sombra-claro: 0 1px 2px rgba(23, 38, 62, 0.06), 0 4px 14px rgba(23, 38, 62, 0.05);
+    --cor-raio-claro: 10px;
+}
+
+/* Modo escuro */
+body.tema-escuro {
+    --cor-fundo-escuro: #12151b;
+    --cor-superficie-escuro: #1e222c;
+    --cor-borda-escuro: #3a3f4b;
+    --cor-texto-escuro: #e6e8ec;
+    --cor-texto-suave-escuro: #a0a6b3;
+    --cor-primaria-escuro: #6fa3d6;
+    --cor-primaria-escuro-escura: #5a8fc4;
+    --cor-primaria-escuro-suave: #2a3a4d;
+    --cor-acento-escuro: #748ffc;
+    --cor-acento-escuro-mais-claro: #6a9df8;
+    --cor-acento-escuro-mais-escuro: #5a7ffc;
+    --cor-sombra-escuro: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* ============= SIDEBAR / NAV ============= */
+.grupo-navegacao {
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease;
+}
+.grupo-navegacao:last-child {
+    margin-bottom: 0;
+}
+.rotulo-grupo {
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #63708a;
+    background: transparent;
+    border-radius: 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e3e7ee;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sidebar actions / search button */
+.sidebar-acoes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e3e7ee;
+}
+.botao.secundario.acao-busca {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #63708a;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.botao.secundario.acao-busca:hover {
+    background: var(--cor-primaria-claro-suave, var(--cor-primaria-escuro-suave));
+    color: var(--cor-primaria-claro, var(--cor-primaria-escuro));
+}
+.botao.secundario.acao-busca:focus-visible {
+    outline: 2px solid var(--cor-primaria-claro, var(--cor-primaria-escuro));
+    outline-offset: 2px;
+}
+.botao.secundario.acao-busca kbd {
+    font-size: 10px;
+    padding: 2px 6px;
+    background: #e2e6e9;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+/* Recolher menu button */
+.botao.secundario.botao-icone {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #63708a;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.botao.secundario.botao-icone:hover {
+    background: var(--cor-superficie-claro, var(--cor-superficie-escuro));
+    color: var(--cor-texto-claro, var(--cor-texto-escuro));
+}
+.botao.secundario.botao-icone:focus-visible {
+    outline: 2px solid var(--cor-primaria-claro, var(--cor-primaria-escuro));
+    outline-offset: 2px;
+}
+.botao.secundario.botao-icone svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+}
+
+/* Collapsed sidebar */
+.sidebar.recolhida {
+    width: 44px;
+}
+body.tema-escuro .sidebar.recolhida {
+    width: 44px;
+}
+.sidebar.recolhida .nav-item .nav-texto {
+    display: none;
+}
+.sidebar.recolhida .rotulo-grupo {
+    display: none;
+}
+
+/* ============= PALETA COMANDOS ============= */
+.paleta {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 320px;
+    max-width: 90vw;
+    background: var(--cor-superficie-claro, var(--cor-superficie-escuro));
+    border: 1px solid var(--cor-borda-claro, var(--cor-borda-escuro));
+    border-radius: var(--cor-raio-claro, 10px);
+    box-shadow: var(--cor-sombra-claro, var(--cor-sombra-escuro));
+    animation: slideIn 0.2s ease-out;
+    display: none;
+}
+.paleta[open] { display: block; }
+.paleta-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--cor-borda-claro, var(--cor-borda-escuro));
+    background: var(--cor-fundo-claro, var(--cor-superficie-escuro));
+    border-radius: var(--cor-raio-claro, 10px) var(--cor-raio-claro, 10px) 0 0;
+}
+#paletaInput {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 13px;
+    border: 1px solid var(--cor-borda-claro, var(--cor-borda-escuro));
+    border-radius: 6px;
+    background: var(--cor-fundo-claro, var(--cor-superficie-escuro));
+    color: var(--cor-texto-claro, var(--cor-texto-escuro));
+    outline: none;
+}
+#paletaInput:focus {
+    border-color: var(--cor-primaria-claro, var(--cor-primaria-escuro));
+}
+.paleta-resultados {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 8px 0;
+    font-size: 13px;
+}
+.paleta-resultados [role="option"] {
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.1s ease;
+}
+.paleta-resultados [role="option"]:hover {
+    background: var(--cor-primaria-claro-suave, var(--cor-primaria-escuro-suave));
+}
+.paleta-dica {
+    padding: 6px 14px;
+    font-size: 11px;
+    color: var(--cor-texto-suave-claro, var(--cor-texto-suave-escuro));
+    line-height: 1.4;
+}
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Keyboard shortcut indicator */
+.atalho-teclado {
+    font-size: 10px;
+    color: var(--cor-texto-suave-claro, var(--cor-texto-suave-escuro));
+    background: var(--cor-superficie-claro, var(--cor-superficie-escuro));
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    font-family: inherit;
+}
+
+/* ============= FOCUS RINGS ============= */
+:focus-visible {
+    outline: 2px solid var(--cor-primaria-claro, var(--cor-primaria-escuro));
+    outline-offset: 2px;
+}
+
+/* ============= SCROLLBARS ============= */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--cor-texto-suave-claro, var(--cor-texto-suave-escuro));
+    border-radius: var(--cor-raio-claro, 10px);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cor-texto-mais-suave-claro, var(--cor-texto-mais-suave-escuro));
+}
+body.tema-escuro ::-webkit-scrollbar-thumb {
+    background: #454d5c;
+}
+body.tema-escuro ::-webkit-scrollbar-thumb:hover {
+    background: #5a6375;
+}
+
+/* ============= PAINEL DE ATRASO ============= */
+.painel-atraso {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: var(--cor-primaria-claro-suave, var(--cor-primaria-escuro-suave));
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--cor-primaria-claro, var(--cor-primaria-escuro));
+}
+
+/* ============= ADICIONAL: botão tema existente .botao-icone já tem estilos em theme-dark.css ============= */
+
+/* Reduzir contraste em modo prova real */
+body.prova-real .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #c3d0df;
+    text-align: left;
+    font-size: 13.5px;
+    white-space: nowrap;
+}

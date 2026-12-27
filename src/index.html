@@ -1,1940 +1,1986 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EstudoQuest — Plataforma de Questões para Concursos</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<div class="app">
-
-    <aside class="sidebar">
-        <div class="marca">
-            <span class="marca-icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H4.5A2.5 2.5 0 0 1 2 15.5Z"/>
-                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h5.5A2.5 2.5 0 0 0 22 15.5Z"/>
-                    <path d="m9 10.5 1.8 1.8 3.2-3.3"/>
-                </svg>
-            </span>
-            <div>
-                <strong>EstudoQuest</strong>
-                <small>Estudos para concursos</small>
-            </div>
-            <button type="button" class="botao secundario botao-icone" id="btnTema" style="margin-left:auto" title="Alternar tema" aria-label="Alternar tema">
-                <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
-                </svg>
-                <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-                </svg>
-            </button>
-        </div>
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstudoQuest — Plataforma de Questões para Concursos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="marca">
+            <span class="marca-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H4.5A2.5 2.5 0 0 1 2 15.5Z"/>
+                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h5.5A2.5 2.5 0 0 0 22 15.5Z"/>
+                    <path d="m9 10.5 1.8 1.8 3.2-3.3"/>
+                </svg>
+            </span>
+            <div>
+                <strong>EstudoQuest</strong>
+                <small>Estudos para concursos</small>
+            </div>
+            <button type="button" class="botao secundario botao-icone" id="btnTema" style="margin-left:auto" title="Alternar tema" aria-label="Alternar tema">
+                <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+                </svg>
+                <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+                </svg>
+            </button>
+        </div>
+
         <nav class="navegacao">
-            <button type="button" class="nav-item ativo" data-view="inicio">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span> Início
-            </button>
-            <button type="button" class="nav-item" data-view="estudar">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Estudar
-            </button>
-            <button type="button" class="nav-item" data-view="simulado">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></span> Simulado
-            </button>
-            <button type="button" class="nav-item" data-view="revisoes">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span> Revisões
-                <span class="nav-selo" id="seloRevisoes" hidden>0</span>
-            </button>
-            <button type="button" class="nav-item" data-view="plano">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span> Plano de estudos
-            </button>
-            <button type="button" class="nav-item" data-view="editais">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span> Editais
-            </button>
-            <button type="button" class="nav-item" data-view="raiox">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6M11 8v6"/></svg></span> Raio-X
-            </button>
-            <button type="button" class="nav-item" data-view="banco">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span> Banco de questões
-            </button>
-            <button type="button" class="nav-item" data-view="materiais">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg></span> Materiais de estudo
-            </button>
-            <button type="button" class="nav-item" data-view="flashcards">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span> Flashcards
-            </button>
-            <button type="button" class="nav-item" data-view="admin">
-                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span> Administração
-            </button>
-        </nav>
-
-        <div class="sidebar-rodape">
-            <p id="sidebarResumo">— questões no banco</p>
-            <small>Dados salvos localmente neste computador.</small>
-        </div>
-    </aside>
-
-    <main class="conteudo">
-
-        <!-- ================= INÍCIO ================= -->
-        <section class="view ativa" id="view-inicio" data-panel="inicio">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Seu painel de estudos</h1>
-                    <p id="saudacao">Vamos treinar hoje?</p>
-                </div>
-                <div class="cabecalho-acoes">
-                    <button type="button" class="botao secundario" id="btnRevisarHoje">
-                        Revisar pendentes
-                    </button>
-                    <button type="button" class="botao" id="btnContinuarEstudo">
-                        Começar a estudar
-                    </button>
-                </div>
-            </header>
-
-            <div class="grade-metricas">
-                <article class="metrica">
-                    <span class="metrica-rotulo">Questões no banco</span>
-                    <strong id="statTotal">0</strong>
-                </article>
-                <article class="metrica">
-                    <span class="metrica-rotulo">Pendentes</span>
-                    <strong id="statPendentes">0</strong>
-                </article>
-                <article class="metrica">
-                    <span class="metrica-rotulo">Aproveitamento</span>
-                    <strong id="statAproveitamento">0%</strong>
-                </article>
-                <article class="metrica">
-                    <span class="metrica-rotulo">Revisões para hoje</span>
-                    <strong id="statRevisoes">0</strong>
-                </article>
-                <article class="metrica">
-                    <span class="metrica-rotulo">Sequência</span>
-                    <strong id="statSequencia">0 <small>dias</small></strong>
-                </article>
-            </div>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Agenda de hoje</h2>
-                </div>
-                <div id="agendaHoje" class="lista-desempenho"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Evolução (7 dias)</h2>
-                    <span class="legenda-grafico">
-                        <span class="amostra total"></span> Respondidas
-                        <span class="amostra acertos"></span> Acertos
-                    </span>
-                </div>
-                <div id="graficoEvolucao" class="grafico-evolucao"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Relatório semanal</h2>
-                    <button type="button" class="botao secundario" id="btnExportarRelatorioSemanal">
-                        Exportar PDF
-                    </button>
-                </div>
-                <div id="relatorioSemanal" class="lista-desempenho"></div>
-                <p class="texto-apoio" id="relatorioSemanalMensagem" role="status"></p>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Constância</h2>
-                    <span class="etiqueta" id="constanciaResumo">—</span>
-                </div>
-                <div class="grade-constancia" id="gradeConstancia"></div>
-                <p class="texto-apoio">
-                    Cada quadrado é um dia. Quanto mais escuro, mais questões
-                    você respondeu naquele dia.
-                </p>
-            </article>
-
-            <div class="grade-dupla">
-                <article class="cartao">
-                    <div class="cartao-cabecalho">
-                        <h2>Meta diária</h2>
-                        <span class="etiqueta" id="metaTexto">0 / 20 questões</span>
-                    </div>
-                    <div class="barra">
-                        <div class="barra-preenchimento" id="metaBarra" style="width:0%"></div>
-                    </div>
-                    <div class="campo" style="margin-top:8px">
-                        <label for="metaDiariaInput">Meta diária (questões)</label>
-                        <input id="metaDiariaInput" type="number" min="1" max="200" step="1"
-                            value="20" style="max-width:120px">
-                    </div>
-                    <p class="texto-apoio" id="metaAviso"></p>
-                </article>
-
-                <article class="cartao">
-                    <div class="cartao-cabecalho">
-                        <h2>Contagem até a prova</h2>
-                    </div>
-                    <div id="contagemProva" class="lista-desempenho"></div>
-                </article>
-
-                <article class="cartao">
-                    <div class="cartao-cabecalho">
-                        <h2>Plano até a prova</h2>
-                    </div>
-                    <div class="campo">
-                        <label for="dataProva">Data da prova</label>
-                        <input type="date" id="dataProva">
-                    </div>
-                    <p class="texto-apoio" id="planoProvaTexto">Defina a data da prova para ver o plano.</p>
-                </article>
-
-                <article class="cartao">
-                    <div class="cartao-cabecalho">
-                        <h2>Pontos de atenção</h2>
-                    </div>
-                    <div id="pontosFracos" class="lista-simples">
-                        <p class="texto-apoio">
-                            Responda algumas questões para identificar os assuntos
-                            em que você precisa reforçar.
-                        </p>
-                    </div>
-                </article>
-            </div>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Desempenho por disciplina</h2>
-                </div>
-                <div id="desempenhoDisciplinas" class="lista-desempenho"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Desempenho por banca</h2>
-                </div>
-                <div id="desempenhoBancas" class="lista-desempenho"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Desempenho por ano</h2>
-                </div>
-                <div id="desempenhoAnos" class="lista-desempenho"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Tempo de estudo (7 dias)</h2>
-                </div>
-                <div id="tempoEstudo" class="lista-desempenho"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Erros por tipo</h2>
-                </div>
-                <div id="errosPorTipo" class="lista-desempenho"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Diário de erros</h2>
-                </div>
-                <div id="diarioErros" class="lista-desempenho"></div>
-                <button type="button" class="botao secundario" id="btnExportarFicha">
-                    Exportar ficha de estudo (PDF)
+            <div class="grupo-navegacao">
+                <p class="rotulo-grupo">Principal</p>
+                <button type="button" class="nav-item ativo" data-view="inicio">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span> Início
                 </button>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Atividade (90 dias)</h2>
-                </div>
-                <div id="heatmapAtividade" style="display:flex;flex-wrap:wrap;gap:3px"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Sessões recentes</h2>
-                </div>
-                <div id="sessoesRecentes"></div>
-            </article>
-        </section>
-
-        <!-- ================= ESTUDAR ================= -->
-        <section class="view" id="view-estudar" data-panel="estudar">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Estudar por questões</h1>
-                    <p>Uma questão por vez, com correção imediata e revisão programada.</p>
-                </div>
-            </header>
-
-            <article class="cartao" id="cartaoRetomarSessao" hidden>
-                <div class="cartao-cabecalho">
-                    <h2>Sessão de estudo em andamento</h2>
-                    <span class="etiqueta">Retomar</span>
-                </div>
-                <p class="texto-apoio">
-                    Você interrompeu uma sessão de estudo. Pode continuar de
-                    onde parou.
-                </p>
-                <div class="acoes-cartao">
-                    <button type="button" class="botao" id="btnRetomarEstudo">
-                        Retomar sessão
-                    </button>
-                    <button type="button" class="botao secundario" id="btnDescartarEstudo">
-                        Descartar
-                    </button>
-                </div>
-            </article>
-
-            <article class="cartao" id="estudoConfig">
-                <div class="cartao-cabecalho">
-                    <h2>Montar sessão de estudo</h2>
-                    <span class="etiqueta" id="estudoDisponiveis">—</span>
-                </div>
-
-                <div class="form-grade">
-                    <div class="campo">
-                        <label for="estudoDisciplina">Disciplina</label>
-                        <select id="estudoDisciplina">
-                            <option value="">Todas as disciplinas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoAssunto">Assunto</label>
-                        <select id="estudoAssunto">
-                            <option value="">Todos os assuntos</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoTipo">Tipo</label>
-                        <select id="estudoTipo">
-                            <option value="">Todos</option>
-                            <option value="multipla_escolha">Múltipla escolha</option>
-                            <option value="certo_errado">Certo ou Errado</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoBanca">Banca</label>
-                        <select id="estudoBanca">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoAno">Ano</label>
-                        <select id="estudoAno">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoSecao">Origem</label>
-                        <select id="estudoSecao">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoCargo">Cargo</label>
-                        <select id="estudoCargo">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoOrgao">Órgão</label>
-                        <select id="estudoOrgao">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoDificuldade">Dificuldade</label>
-                        <select id="estudoDificuldade">
-                            <option value="">Todas</option>
-                            <option value="facil">Fácil (1-2)</option>
-                            <option value="media">Média (3)</option>
-                            <option value="dificil">Difícil (4-5)</option>
-                            <option value="sem">Sem avaliação</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoFavoritas">Favoritas</label>
-                        <select id="estudoFavoritas">
-                            <option value="">Todas</option>
-                            <option value="1">Somente favoritas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo cresce filtros-busca">
-                        <label for="estudoBusca">Buscar no enunciado</label>
-                        <input id="estudoBusca" placeholder="Digite uma palavra-chave ou expressão">
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoModo">O que estudar</label>
-                        <select id="estudoModo">
-                            <option value="novas">Questões que ainda não respondi</option>
-                            <option value="todas" selected>Todas as questões</option>
-                            <option value="erradas">Somente as que errei</option>
-                            <option value="fracos">Meus pontos fracos (abaixo de 60%)</option>
-                            <option value="erro_recente">Erros das últimas 24 horas</option>
-                            <option value="revisao">Revisão programada de hoje</option>
-                            <option value="adaptativo">Sessão adaptativa</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="estudoQuantidade">Quantidade</label>
-                        <select id="estudoQuantidade">
-                            <option value="5">5 questões</option>
-                            <option value="10" selected>10 questões</option>
-                            <option value="20">20 questões</option>
-                            <option value="30">30 questões</option>
-                            <option value="50">50 questões</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="acoes-cartao">
-                    <button type="button" class="botao" id="btnIniciarEstudo">
-                        Iniciar sessão
-                    </button>
-                </div>
-                <p class="mensagem" id="estudoMensagem" role="status"></p>
-            </article>
-
-            <article class="cartao sessao" id="estudoSessao" hidden>
-                <div class="sessao-topo">
-                    <div>
-                        <span class="etiqueta" id="estudoContador">Questão 1 de 10</span>
-                        <span class="etiqueta clara" id="estudoChip">Disciplina</span>
-                    </div>
-                    <div class="sessao-acoes">
-                        <span class="cronometro" id="estudoTimer">00:00</span>
-                        <span class="cronometro" id="pomodoroTimer" hidden>25:00</span>
-                        <button type="button" class="botao texto" id="btnFavoritarEstudo">☆ Favoritar</button>
-                        <button type="button" class="botao texto" id="btnFocoEstudo">Foco</button>
-                        <button type="button" class="botao texto" id="btnProvaReal">Prova real</button>
-                        <button type="button" class="botao texto" id="btnPomodoro">Pomodoro</button>
-                        <button type="button" class="botao texto" id="btnEncerrarEstudo">
-                            Encerrar sessão
-                        </button>
-                    </div>
-                </div>
-
-                <div class="barra barra-fina">
-                    <div class="barra-preenchimento" id="estudoProgresso" style="width:0%"></div>
-                </div>
-
-                <h2 class="sessao-titulo" id="estudoAssuntoTitulo"></h2>
-                <p class="enunciado" id="estudoEnunciado"></p>
-
-                <div class="imagens-questao" id="estudoImagens"></div>
-
-                <div class="textos-base" id="estudoTextosBase"></div>
-
-                <div class="alternativas" id="estudoAlternativas"></div>
-
-                <div class="submissao" id="estudoSubmissao">
-                    <button type="button" class="botao" id="btnConfirmarEstudo" disabled>
-                        Confirmar resposta
-                    </button>
-                </div>
-
-                <div class="retorno" id="estudoRetorno" hidden></div>
-            </article>
-
-            <article class="cartao" id="estudoResumo" hidden>
-                <div class="cartao-cabecalho">
-                    <h2>Resultado da sessão</h2>
-                    <span class="etiqueta" id="resumoTempo">00:00</span>
-                </div>
-
-                <div class="grade-metricas compacta">
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Acertos</span>
-                        <strong class="positivo" id="resumoAcertos">0</strong>
-                    </article>
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Erros</span>
-                        <strong class="negativo" id="resumoErros">0</strong>
-                    </article>
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Aproveitamento</span>
-                        <strong id="resumoAproveitamento">0%</strong>
-                    </article>
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Questões</span>
-                        <strong id="resumoRespondidas">0</strong>
-                    </article>
-                </div>
-
-                <p class="texto-apoio" id="resumoRitmo"></p>
-
-                <div id="resumoErrosLista" class="lista-revisao"></div>
-
-                <div class="acoes-cartao">
-                    <button type="button" class="botao secundario" id="btnRefazerErradas" hidden>
-                        Refazer as questões erradas
-                    </button>
-                    <button type="button" class="botao" id="btnNovoEstudo">
-                        Nova sessão
-                    </button>
-                </div>
-            </article>
-        </section>
-
-        <!-- ================= SIMULADO ================= -->
-        <section class="view" id="view-simulado" data-panel="simulado">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Simulado cronometrado</h1>
-                    <p>Responda sem correção imediata, como no dia da prova.</p>
-                </div>
-            </header>
-
-            <article class="cartao" id="simuladoConfig">
-                <div class="cartao-cabecalho">
-                    <h2>Configurar simulado</h2>
-                </div>
-
-                <div class="form-grade">
-                    <div class="campo">
-                        <label for="simuladoQuantidade">Número de questões</label>
-                        <select id="simuladoQuantidade">
-                            <option value="10">10 questões</option>
-                            <option value="20" selected>20 questões</option>
-                            <option value="30">30 questões</option>
-                            <option value="50">50 questões</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoDuracao">Tempo de prova</label>
-                        <select id="simuladoDuracao">
-                            <option value="15">15 minutos</option>
-                            <option value="30">30 minutos</option>
-                            <option value="60" selected>60 minutos</option>
-                            <option value="120">120 minutos</option>
-                            <option value="0">Sem cronômetro</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoNotaCorte">Nota de corte (%)</label>
-                        <input id="simuladoNotaCorte" type="number" min="0" max="100" step="1"
-                            value="60" style="max-width:120px">
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoTipo">Tipo</label>
-                        <select id="simuladoTipo">
-                            <option value="">Todos</option>
-                            <option value="multipla_escolha">Múltipla escolha</option>
-                            <option value="certo_errado">Certo ou Errado</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoProva">Prova cadastrada</label>
-                        <select id="simuladoProva">
-                            <option value="">Todas as provas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoBanca">Banca</label>
-                        <select id="simuladoBanca">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoAno">Ano</label>
-                        <select id="simuladoAno">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoSecao">Origem</label>
-                        <select id="simuladoSecao">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoCargo">Cargo</label>
-                        <select id="simuladoCargo">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoOrgao">Órgão</label>
-                        <select id="simuladoOrgao">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoDificuldade">Dificuldade</label>
-                        <select id="simuladoDificuldade">
-                            <option value="">Todas</option>
-                            <option value="facil">Fácil (1-2)</option>
-                            <option value="media">Média (3)</option>
-                            <option value="dificil">Difícil (4-5)</option>
-                            <option value="sem">Sem avaliação</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="simuladoFavoritas">Favoritas</label>
-                        <select id="simuladoFavoritas">
-                            <option value="">Todas</option>
-                            <option value="1">Somente favoritas</option>
-                        </select>
-                    </div>
-
-                    <div class="campo cresce filtros-busca">
-                        <label for="simuladoBusca">Buscar no enunciado</label>
-                        <input id="simuladoBusca" placeholder="Digite uma palavra-chave ou expressão">
-                    </div>
-                </div>
-
-                <h3 class="subtitulo">Disciplinas</h3>
-                <div class="selecao-disciplinas" id="simuladoDisciplinas"></div>
-
-                <div class="acoes-cartao">
-                    <button type="button" class="botao secundario" id="btnContinuarSimulado" hidden>
-                        Continuar simulado salvo
-                    </button>
-                    <button type="button" class="botao" id="btnIniciarSimulado">
-                        Iniciar simulado
-                    </button>
-                </div>
-                <p class="mensagem" id="simuladoMensagem" role="status"></p>
-
-                <h3 class="subtitulo" style="margin-top:16px">Histórico de simulados</h3>
-                <div id="simuladoHistorico" class="lista-desempenho"></div>
-            </article>
-
-            <article class="cartao sessao" id="simuladoSessao" hidden>
-                <div class="sessao-topo">
-                    <div>
-                        <span class="etiqueta" id="simuladoContador">Questão 1 de 20</span>
-                    </div>
-                    <div class="sessao-acoes">
-                        <span class="cronometro" id="simuladoTimer">60:00</span>
-                        <button type="button" class="botao" id="btnFinalizarSimulado">
-                            Finalizar simulado
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grade-simulado">
-                    <div class="simulado-prova">
-                        <h2 class="sessao-titulo" id="simuladoTitulo"></h2>
-                        <p class="enunciado" id="simuladoEnunciado"></p>
-
-                        <div class="imagens-questao" id="simuladoImagens"></div>
-
-                        <div class="textos-base" id="simuladoTextosBase"></div>
-                        <div class="alternativas" id="simuladoAlternativas"></div>
-
-                        <div class="navegacao-questao">
-                            <button type="button" class="botao secundario" id="btnSimuladoAnterior">
-                                Anterior
-                            </button>
-                            <button type="button" class="botao" id="btnSimuladoProxima">
-                                Próxima
-                            </button>
-                        </div>
-                    </div>
-
-                    <aside class="cartao-lateral">
-                        <h3 class="subtitulo">Folha de respostas</h3>
-                        <div class="grade-respostas" id="simuladoGrade"></div>
-                        <p class="texto-apoio">
-                            <span class="legenda marcada"></span> respondida
-                            <span class="legenda atual"></span> atual
-                        </p>
-                        <p class="texto-apoio" id="simuladoRespondidas">0 respondidas</p>
-                    </aside>
-                </div>
-            </article>
-
-            <article class="cartao" id="simuladoResultado" hidden>
-                <div class="cartao-cabecalho">
-                    <h2>Resultado do simulado</h2>
-                    <span class="etiqueta" id="simuladoTempoTotal">—</span>
-                </div>
-
-                <div class="nota-simulado">
-                    <strong id="simuladoNota">0%</strong>
-                    <span id="simuladoNotaTexto">aproveitamento</span>
-                </div>
-
-                <div class="grade-metricas compacta">
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Acertos</span>
-                        <strong class="positivo" id="simuladoAcertos">0</strong>
-                    </article>
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Erros</span>
-                        <strong class="negativo" id="simuladoErros">0</strong>
-                    </article>
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Em branco</span>
-                        <strong id="simuladoBranco">0</strong>
-                    </article>
-                    <article class="metrica">
-                        <span class="metrica-rotulo">Nota com penalidade C/E</span>
-                        <strong id="simuladoPenalidade">—</strong>
-                    </article>
-                </div>
-                <p class="texto-apoio" id="simuladoPenalidadeTexto"></p>
-
-                <h3 class="subtitulo">Aproveitamento por disciplina</h3>
-                <div id="simuladoPorDisciplina" class="lista-desempenho"></div>
-
-                <h3 class="subtitulo">Correção comentada</h3>
-                <div id="simuladoRevisao" class="lista-revisao"></div>
-
-                <div class="acoes-cartao">
-                    <button type="button" class="botao secundario" id="btnRefazerSimuladoErros" hidden>
-                        Refazer as erradas
-                    </button>
-                    <button type="button" class="botao secundario" id="btnExportarPDFSimulado">
-                        Exportar PDF
-                    </button>
-                    <button type="button" class="botao" id="btnNovoSimulado">
-                        Novo simulado
-                    </button>
-                </div>
-            </article>
-        </section>
-
-        <!-- ================= REVISÕES ================= -->
-        <section class="view" id="view-revisoes" data-panel="revisoes">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Revisão espaçada</h1>
-                    <p>
-                        Cada questão respondida entra num ciclo de revisão:
-                        1, 3, 7, 15 e 30 dias. Um erro reinicia o ciclo.
-                    </p>
-                </div>
-                <div class="cabecalho-acoes">
-                    <button type="button" class="botao secundario" id="btnExportarErros">
-                        Exportar erros
-                    </button>
-                    <button type="button" class="botao" id="btnRevisarAgora">
-                        Revisar agora
-                    </button>
-                </div>
-            </header>
-
-            <div class="grade-metricas compacta">
-                <article class="metrica">
-                    <span class="metrica-rotulo">Para hoje</span>
-                    <strong id="revisoesHojeContagem">0</strong>
-                </article>
-                <article class="metrica">
-                    <span class="metrica-rotulo">Agendadas</span>
-                    <strong id="revisoesAgendadasContagem">0</strong>
-                </article>
-            </div>
-
-            <article class="cartao">
-                <div class="filtros-banco">
-                    <div class="campo cresce filtros-busca">
-                        <label for="revisoesBusca">Buscar no enunciado</label>
-                        <input id="revisoesBusca" placeholder="Digite uma palavra-chave ou expressão">
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesDisciplina">Disciplina</label>
-                        <select id="revisoesDisciplina">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesAssunto">Assunto</label>
-                        <select id="revisoesAssunto">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesTipo">Tipo</label>
-                        <select id="revisoesTipo">
-                            <option value="">Todos</option>
-                            <option value="multipla_escolha">Múltipla escolha</option>
-                            <option value="certo_errado">Certo ou Errado</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesBanca">Banca</label>
-                        <select id="revisoesBanca">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesAno">Ano</label>
-                        <select id="revisoesAno">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesSecao">Origem</label>
-                        <select id="revisoesSecao">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesCargo">Cargo</label>
-                        <select id="revisoesCargo">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesOrgao">Órgão</label>
-                        <select id="revisoesOrgao">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesDificuldade">Dificuldade</label>
-                        <select id="revisoesDificuldade">
-                            <option value="">Todas</option>
-                            <option value="facil">Fácil (1-2)</option>
-                            <option value="media">Média (3)</option>
-                            <option value="dificil">Difícil (4-5)</option>
-                            <option value="sem">Sem avaliação</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesFavoritas">Favoritas</label>
-                        <select id="revisoesFavoritas">
-                            <option value="">Todas</option>
-                            <option value="1">Somente favoritas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="revisoesStatus">Situação</label>
-                        <select id="revisoesStatus">
-                            <option value="todas">Todas</option>
-                            <option value="acertos">Que acertei</option>
-                            <option value="erros">Que errei</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="filtros-rodape">
-                    <button type="button" class="botao secundario" id="btnRevisoesLimparFiltros">Limpar filtros</button>
-                </div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Pendentes de hoje</h2>
-                </div>
-                <div id="listaRevisoes" class="lista-simples"></div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Próximas revisões</h2>
-                </div>
-                <div id="revisoesAgendadas" class="lista-simples"></div>
-            </article>
-        </section>
-
-        <!-- ================= BANCO ================= -->
-        <section class="view" id="view-banco" data-panel="banco">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Banco de questões</h1>
-                    <p>Consulte, filtre e revise todo o acervo cadastrado.</p>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <div class="filtros-banco">
-                    <div class="campo cresce filtros-busca">
-                        <label for="bancoBusca">Buscar no enunciado</label>
-                        <input id="bancoBusca" placeholder="Digite uma palavra-chave ou expressão">
-                    </div>
-
-                    <div class="campo">
-                        <label>
-                            <input type="checkbox" id="bancoBuscaSemantica">
-                            Busca semântica
-                        </label>
-                    </div>
-
-                    <div class="campo">
-                        <label for="bancoTags">Tags</label>
-                        <input id="bancoTags" placeholder="Ex.: gramatica, revisao">
-                    </div>
-                    <div class="campo">
-                        <label for="bancoDisciplina">Disciplina</label>
-                        <select id="bancoDisciplina">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoAssunto">Assunto</label>
-                        <select id="bancoAssunto">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoTipo">Tipo</label>
-                        <select id="bancoTipo">
-                            <option value="">Todos</option>
-                            <option value="multipla_escolha">Múltipla escolha</option>
-                            <option value="certo_errado">Certo ou Errado</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoBanca">Banca</label>
-                        <select id="bancoBanca">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoAno">Ano</label>
-                        <select id="bancoAno">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoSecao">Origem</label>
-                        <select id="bancoSecao">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoCargo">Cargo</label>
-                        <select id="bancoCargo">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoOrgao">Órgão</label>
-                        <select id="bancoOrgao">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoDificuldade">Dificuldade</label>
-                        <select id="bancoDificuldade">
-                            <option value="">Todas</option>
-                            <option value="facil">Fácil (1-2)</option>
-                            <option value="media">Média (3)</option>
-                            <option value="dificil">Difícil (4-5)</option>
-                            <option value="sem">Sem avaliação</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoFavoritas">Favoritas</label>
-                        <select id="bancoFavoritas">
-                            <option value="">Todas</option>
-                            <option value="1">Somente favoritas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="bancoStatus">Situação</label>
-                        <select id="bancoStatus">
-                            <option value="todas">Todas</option>
-                            <option value="pendentes">Pendentes</option>
-                            <option value="acertos">Que acertei</option>
-                            <option value="erros">Que errei</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="filtros-rodape">
-                    <div class="filtros-modo">
-                        <span class="rotulo-filtro">Exibição</span>
-                        <div class="grupo-botoes">
-                            <button type="button" class="botao-chip ativo" id="btnModoDetalhado" data-modo="detalhado">Detalhada</button>
-                            <button type="button" class="botao-chip" id="btnModoCompacto" data-modo="compacto">Compacta</button>
-                        </div>
-                    </div>
-                    <div class="campo campo-ordenar">
-                        <label for="bancoOrdenacao">Ordenar por</label>
-                        <select id="bancoOrdenacao">
-                            <option value="recente">Mais recentes</option>
-                            <option value="antigo">Mais antigas</option>
-                            <option value="disciplina">Disciplina</option>
-                            <option value="banca">Banca</option>
-                        </select>
-                    </div>
-                    <button type="button" class="botao secundario" id="btnLimparFiltros">Limpar filtros</button>
-                    <button type="button" class="botao secundario" id="btnExportarFiltradas">Exportar filtradas</button>
-                    <p class="texto-apoio" id="bancoContagem" style="margin:0;flex:1;text-align:right">—</p>
-                </div>
-            </article>
-
-            <article class="cartao" style="margin-top:16px">
-                <div class="cartao-cabecalho">
-                    <h2>Cadernos</h2>
-                </div>
-                <div class="acoes-cartao" style="justify-content:flex-start">
-                    <input id="cadernoNome" placeholder="Nome do novo caderno" style="min-width:220px">
-                    <button type="button" class="botao" id="btnCriarCaderno">Criar caderno</button>
-                </div>
-                <div id="cadernosLista" class="lista-desempenho"></div>
-                <p class="texto-apoio" id="cadernoMensagem" role="status"></p>
-            </article>
-
-            <div id="bancoLista" class="lista-banco"></div>
-
-            <div class="acoes-cartao">
-                <button type="button" class="botao secundario" id="btnCarregarMais" hidden>
-                    Carregar mais
+                <button type="button" class="nav-item" data-view="estudar">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span> Estudar
                 </button>
-            </div>
-        </section>
-
-        <!-- ================= MATERIAIS DE ESTUDO ================= -->
-        <section class="view" id="view-materiais" data-panel="materiais">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Materiais de estudo</h1>
-                    <p>
-                        Anexe livros, dicionários e manuais para ler dentro do
-                        aplicativo e extrair trechos e questões.
-                    </p>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Anexar material</h2>
-                    <span class="etiqueta" id="materialArquivoNome">
-                        Nenhum arquivo selecionado
-                    </span>
-                </div>
-
-                <div class="form-grade">
-                    <div class="campo">
-                        <label for="materialTitulo">Título</label>
-                        <input id="materialTitulo"
-                            placeholder="Ex.: Gramática completa">
-                    </div>
-
-                    <div class="campo">
-                        <label for="materialTipo">Tipo</label>
-                        <select id="materialTipo">
-                            <option value="livro">Livro</option>
-                            <option value="dicionario">Dicionário</option>
-                            <option value="manual">Manual</option>
-                            <option value="outro">Outro</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="materialDisciplina">Disciplina</label>
-                        <input id="materialDisciplina"
-                            placeholder="Ex.: Língua Portuguesa">
-                    </div>
-
-                    <div class="campo">
-                        <label>Arquivo</label>
-                        <button type="button" class="botao secundario"
-                            id="btnSelecionarMaterial">
-                            Selecionar PDF/TXT/MD
-                        </button>
-                    </div>
-                </div>
-
-                <input type="hidden" id="materialCaminho">
-
-                <div class="acoes-cartao">
-                    <button type="button" class="botao" id="btnAnexarMaterial"
-                        disabled>
-                        Anexar material
-                    </button>
-                </div>
-                <p class="mensagem" id="materialMensagem" role="status"></p>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Biblioteca</h2>
-                    <div class="campo" style="margin:0;min-width:220px">
-                        <label for="materialFiltroDisciplina">Disciplina</label>
-                        <select id="materialFiltroDisciplina">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="materiaisLista" class="lista-materiais"></div>
-            </article>
-
-            <article class="cartao material-leitor" id="materialLeitor" hidden>
-                <div class="cartao-cabecalho">
-                    <div>
-                        <h2 id="materialLeitorTitulo"></h2>
-                        <p class="texto-apoio" id="materialLeitorInfo"></p>
-                    </div>
-                    <button type="button" class="botao secundario"
-                        id="btnFecharMaterial">
-                        Fechar material
-                    </button>
-                </div>
-
-                <div class="material-barra">
-                    <button type="button" class="botao secundario"
-                        id="btnMaterialAnterior">
-                        Anterior
-                    </button>
-                    <span class="etiqueta" id="materialPaginaAtual">Página 1</span>
-                    <button type="button" class="botao secundario"
-                        id="btnMaterialProxima">
-                        Próxima
-                    </button>
-                    <input id="materialIrPagina" type="number" min="1"
-                        step="1" placeholder="Ir para página">
-                    <button type="button" class="botao secundario"
-                        id="btnMaterialIr">
-                        Ir
-                    </button>
-                </div>
-
-                <div class="material-ferramentas">
-                    <div class="campo cresce">
-                        <label for="materialBusca">Buscar trecho no material</label>
-                        <input id="materialBusca"
-                            placeholder="Digite uma palavra ou expressão">
-                    </div>
-                    <button type="button" class="botao secundario"
-                        id="btnMaterialBuscar">
-                        Buscar
-                    </button>
-                    <button type="button" class="botao secundario"
-                        id="btnMaterialReprocessar"
-                        title="Extrai novamente o texto do arquivo original">
-                        Reprocessar texto
-                    </button>
-                    <button type="button" class="botao secundario"
-                        id="btnMaterialMapearDisciplinas">
-                        Mapear disciplinas
-                    </button>
-                    <button type="button" class="botao"
-                        id="btnMaterialExtrairQuestoes">
-                        Extrair questões
-                    </button>
-                </div>
-
-                <p class="mensagem" id="materialBuscaMensagem" role="status"></p>
-
-                <div id="materialBuscaResultados" class="material-resultados"
-                    hidden></div>
-
-                <div id="materialSumario" class="material-sumario"
-                    hidden></div>
-
-                <div id="materialConteudo" class="material-conteudo"></div>
-
-                <div id="materialQuestoesExtraidas" class="material-questoes"
-                    hidden></div>
-            </article>
-        </section>
-
-        <!-- ================= FLASHCARDS ================= -->
-        <section class="view" id="view-flashcards" data-panel="flashcards">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Flashcards de estudo</h1>
-                    <p>Conceitos-chave com resumo, associações, contrapontos e exemplos.</p>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <div class="filtros-banco">
-                    <div class="campo">
-                        <label for="flashArea">Área</label>
-                        <select id="flashArea">
-                            <option value="">Todas as áreas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="flashTopico">Tópico</label>
-                        <select id="flashTopico">
-                            <option value="">Todos os tópicos</option>
-                        </select>
-                    </div>
-                    <div class="campo cresce filtros-busca">
-                        <label for="flashBusca">Buscar</label>
-                        <input id="flashBusca" placeholder="Termo ou conceito">
-                    </div>
-                </div>
-
-                <button type="button" class="botao secundario" id="btnExportarAnki">
-                    Exportar para Anki (CSV)
+                <button type="button" class="nav-item" data-view="simulado">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg></span> Simulado
                 </button>
-                <button type="button" class="botao" id="btnRevisarFlashcards">
-                    Revisar flashcards de hoje (<span id="flashRevisaoPendentes">0</span>)
-                </button>
-                <div class="filtros-rodape">
-                    <span class="texto-apoio" id="flashContagem" style="margin:0;flex:1">—</span>
-                </div>
-                <p class="texto-apoio" id="flashRevisaoMensagem"></p>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Meus flashcards</h2>
-                </div>
-                <div class="form-grade">
-                    <div class="campo">
-                        <label for="flashUsuarioArea">Área</label>
-                        <input id="flashUsuarioArea" placeholder="Ex.: Direito Constitucional">
-                    </div>
-                    <div class="campo">
-                        <label for="flashUsuarioTopico">Tópico</label>
-                        <input id="flashUsuarioTopico" placeholder="Ex.: Direitos fundamentais">
-                    </div>
-                    <div class="campo cresce">
-                        <label for="flashUsuarioFrente">Frente</label>
-                        <input id="flashUsuarioFrente" placeholder="Pergunta ou cloze {{c1::resposta}}">
-                    </div>
-                    <div class="campo cresce">
-                        <label for="flashUsuarioVerso">Verso</label>
-                        <input id="flashUsuarioVerso" placeholder="Resposta ou explicação">
-                    </div>
-                    <div class="campo">
-                        <label for="flashUsuarioCloze">Cloze</label>
-                        <select id="flashUsuarioCloze">
-                            <option value="0">Não</option>
-                            <option value="1">Sim ({{c1::...}})</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="acoes-cartao">
-                    <button type="button" class="botao" id="btnSalvarFlashUsuario">Adicionar flashcard</button>
-                </div>
-                <div id="flashUsuarioLista" class="lista-simples"></div>
-            </article>
-
-            <article class="cartao" id="flashRevisaoCartao" hidden>
-                <div class="cartao-cabecalho">
-                    <h2>Revisão de flashcards</h2>
-                    <span class="etiqueta" id="flashRevisaoContagem">0</span>
-                </div>
-                <div id="flashRevisaoArea"></div>
-            </article>
-
-            <div class="flash-grid" id="flashGrid"></div>
-        </section>
-
-        <!-- ================= PLANO DE ESTUDOS ================= -->
-        <section class="view" id="view-plano" data-panel="plano">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Plano de estudos</h1>
-                    <p>Defina metas semanais por peso de disciplina e acompanhe o progresso.</p>
-                </div>
-                <div class="cabecalho-acoes">
-                    <button type="button" class="botao secundario" id="btnExportarPlano">Exportar PDF</button>
-                    <button type="button" class="botao" id="btnSalvarPlano">Salvar plano</button>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <div class="form-grade">
-                    <div class="campo">
-                        <label for="planoMetaSemanal">Meta semanal (questões)</label>
-                        <input id="planoMetaSemanal" type="number" min="1" max="10000" step="1" value="100" style="max-width:160px">
-                    </div>
-                    <div class="campo">
-                        <label for="planoDataProva">Data da prova</label>
-                        <input id="planoDataProva" type="date">
-                    </div>
-                </div>
-                <p class="texto-apoio" id="planoResumo"></p>
-                <div class="barra">
-                    <div class="barra-preenchimento" id="planoBarra" style="width:0%"></div>
-                </div>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Pesos e progresso por disciplina</h2>
-                </div>
-                <p class="texto-apoio">
-                    A meta semanal é dividida entre as disciplinas conforme o peso.
-                    Aumente o peso das disciplinas mais importantes para a sua prova.
-                </p>
-                <div id="planoDisciplinas" class="lista-simples" style="margin-top:12px"></div>
-            </article>
-        </section>
-
-        <!-- ================= RAIO-X ================= -->
-        <section class="view" id="view-raiox" data-panel="raiox">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Raio-X da banca</h1>
-                    <p>Frequência de questões e seu desempenho por banca, disciplina e assunto.</p>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <div class="form-grade">
-                    <div class="campo">
-                        <label for="raioxBanca">Banca</label>
-                        <select id="raioxBanca"><option value="">Todas</option></select>
-                    </div>
-                    <div class="campo">
-                        <label for="raioxDisciplina">Disciplina</label>
-                        <select id="raioxDisciplina"><option value="">Todas</option></select>
-                    </div>
-                </div>
-                <p class="texto-apoio" id="raioxResumo"></p>
-            </article>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho"><h2>Por banca</h2></div>
-                <div id="raioxPorBanca" class="lista-desempenho"></div>
-            </article>
-            <article class="cartao">
-                <div class="cartao-cabecalho"><h2>Por disciplina</h2></div>
-                <div id="raioxPorDisciplina" class="lista-desempenho"></div>
-            </article>
-            <article class="cartao">
-                <div class="cartao-cabecalho"><h2>Assuntos mais cobrados</h2></div>
-                <div id="raioxPorAssunto" class="lista-desempenho"></div>
-            </article>
-        </section>
-
-        <!-- ================= EDITAIS ================= -->
-        <section class="view" id="view-editais" data-panel="editais">
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Editais de concursos</h1>
-                    <p>Previstos, para abrir inscrição e em andamento. Acompanhe o conteúdo de cada edital com o edital verticalizado.</p>
-                </div>
-                <div class="cabecalho-acoes">
-                    <button type="button" class="botao" id="btnAtualizarEditais">Atualizar editais</button>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <div class="form-grade">
-                    <div class="campo">
-                        <label for="editaisBusca">Buscar por órgão, banca ou cidade</label>
-                        <input id="editaisBusca" type="search" placeholder="Ex.: Receita Federal, Cebraspe, Prefeitura">
-                    </div>
-                    <div class="campo">
-                        <label for="editaisUf">Estado</label>
-                        <select id="editaisUf"><option value="">Todos</option></select>
-                    </div>
-                </div>
-                <p class="texto-apoio" id="editaisAtualizacao">Carregando editais...</p>
-                <p class="mensagem" id="editaisMensagem" role="status"></p>
-            </article>
-
-            <nav class="admin-abas editais-abas" aria-label="Situação dos editais">
-                <button type="button" class="admin-aba ativa" data-editais-aba="previstos">
-                    Previstos <span class="edital-contagem" id="contagemPrevistos">0</span>
-                </button>
-                <button type="button" class="admin-aba" data-editais-aba="abrir">
-                    Para abrir inscrição <span class="edital-contagem" id="contagemAbrir">0</span>
-                </button>
-                <button type="button" class="admin-aba" data-editais-aba="andamento">
-                    Em andamento <span class="edital-contagem" id="contagemAndamento">0</span>
-                </button>
-            </nav>
-
-            <div id="editaisLista" class="lista-editais"></div>
-            <p class="texto-apoio" id="editaisVazio" hidden></p>
-        </section>
-
-        <!-- ================= ADMINISTRAÇÃO ================= -->
-        <section class="view" id="view-admin" data-panel="admin">
-            <div class="cartao admin-portao" id="adminPortao" hidden>
-                <div class="cartao-cabecalho">
-                    <h2 id="adminPortaoTitulo">Área protegida</h2>
-                    <span class="etiqueta">Senha</span>
-                </div>
-
-                <div id="adminCriarSenha" hidden>
-                    <p class="texto-apoio">
-                        Defina uma senha para entrar na Administração.
-                        Guarde-a bem: ela não pode ser recuperada.
-                    </p>
-                    <div class="form-grade">
-                        <div class="campo">
-                            <label for="adminSenhaNova">Nova senha</label>
-                            <input id="adminSenhaNova" type="password" autocomplete="new-password" minlength="4" required>
-                        </div>
-                        <div class="campo">
-                            <label for="adminSenhaConfirma">Confirmar senha</label>
-                            <input id="adminSenhaConfirma" type="password" autocomplete="new-password" minlength="4" required>
-                        </div>
-                    </div>
-                    <div class="acoes-cartao inicio">
-                        <button type="button" class="botao" id="btnAdminCriarSenha">
-                            Criar senha
-                        </button>
-                    </div>
-                </div>
-
-                <div id="adminEntrar" hidden>
-                    <p class="texto-apoio">
-                        Digite a senha da Administração para continuar.
-                    </p>
-                    <div class="campo campo-senha">
-                        <label for="adminSenha">Senha</label>
-                        <input id="adminSenha" type="password" autocomplete="current-password" minlength="4" required>
-                    </div>
-                    <div class="acoes-cartao inicio">
-                        <button type="button" class="botao" id="btnAdminEntrar">
-                            Entrar
-                        </button>
-                    </div>
-                </div>
-
-                <p class="mensagem" id="adminPortaoMensagem" role="status"></p>
-            </div>
-
-            <div id="adminConteudo" hidden>
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Administração</h1>
-                    <p>
-                        Questões, importação de provas e cadastro manual.
-                        Área protegida por senha.
-                    </p>
-                </div>
-                <div class="cabecalho-acoes">
-                    <button type="button" class="botao secundario" id="btnAdminBloquear">
-                        Bloquear
-                    </button>
-                </div>
-            </header>
-
-            <nav class="admin-abas">
-                <button type="button" class="admin-aba ativa" data-admin-aba="questoes">
-                    Questões
-                </button>
-                <button type="button" class="admin-aba" data-admin-aba="importar">
-                    Importar PDF
-                </button>
-                <button type="button" class="admin-aba" data-admin-aba="cadastrar">
-                    Nova questão
-                </button>
-                <button type="button" class="admin-aba" data-admin-aba="sistema">
-                    Sistema e banco
-                </button>
-            </nav>
-
-            <div class="admin-painel" data-admin-painel="questoes">
-
-            <article class="cartao">
-                <div class="filtros-banco">
-                    <div class="campo cresce filtros-busca">
-                        <label for="adminBusca">Buscar no enunciado</label>
-                        <input id="adminBusca" placeholder="Digite uma palavra-chave ou expressão">
-                    </div>
-                    <div class="campo">
-                        <label for="adminDisciplina">Disciplina</label>
-                        <select id="adminDisciplina">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="adminAssunto">Assunto</label>
-                        <select id="adminAssunto">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="adminTipo">Tipo</label>
-                        <select id="adminTipo">
-                            <option value="">Todos</option>
-                            <option value="multipla_escolha">Múltipla escolha</option>
-                            <option value="certo_errado">Certo ou Errado</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="adminBanca">Banca</label>
-                        <select id="adminBanca">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="adminAno">Ano</label>
-                        <select id="adminAno">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="adminSecao">Origem</label>
-                        <select id="adminSecao">
-                            <option value="">Todas</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="adminStatus">Situação</label>
-                        <select id="adminStatus">
-                            <option value="todas">Todas</option>
-                            <option value="pendentes">Pendentes</option>
-                            <option value="acertos">Que acertei</option>
-                            <option value="erros">Que errei</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="filtros-rodape">
-                    <div class="campo campo-ordenar">
-                        <label for="adminOrdenacao">Ordenar por</label>
-                        <select id="adminOrdenacao">
-                            <option value="recente">Mais recentes</option>
-                            <option value="antigo">Mais antigas</option>
-                            <option value="disciplina">Disciplina</option>
-                            <option value="banca">Banca</option>
-                        </select>
-                    </div>
-                    <button type="button" class="botao secundario" id="btnAdminLimparFiltros">Limpar filtros</button>
-                    <p class="texto-apoio" id="adminContagem" style="margin:0;flex:1;text-align:right">—</p>
-                </div>
-            </article>
-
-            <div id="adminLista" class="lista-banco"></div>
-
-            <div class="acoes-cartao">
-                <button type="button" class="botao secundario" id="btnAdminCarregarMais" hidden>
-                    Carregar mais questões
+                <button type="button" class="nav-item" data-view="revisoes">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span> Revisões
+                    <span class="nav-selo" id="seloRevisoes" hidden>0</span>
                 </button>
             </div>
 
-            <article class="cartao" id="adminFormulario" hidden>
-                <div class="cartao-cabecalho">
-                    <h2 id="adminFormTitulo">Nova questão</h2>
-                </div>
-                <form id="formAdmin">
-                    <div class="form-grade">
-                        <div class="campo">
-                            <label for="adminDisciplinaForm">Disciplina *</label>
-                            <input id="adminDisciplinaForm" required>
-                        </div>
-                        <div class="campo">
-                            <label for="adminAssuntoForm">Assunto</label>
-                            <input id="adminAssuntoForm">
-                        </div>
-                        <div class="campo">
-                            <label for="adminTipoForm">Tipo</label>
-                            <select id="adminTipoForm">
-                                <option value="multipla_escolha">Múltipla escolha</option>
-                                <option value="certo_errado">Certo ou Errado</option>
-                            </select>
-                        </div>
-                        <div class="campo">
-                            <label for="adminGabaritoForm">Gabarito *</label>
-                            <select id="adminGabaritoForm" required></select>
-                        </div>
-                    </div>
-
-                    <div class="campo">
-                        <label for="adminEnunciadoForm">Enunciado *</label>
-                        <textarea id="adminEnunciadoForm" rows="6" required></textarea>
-                        <div class="barra-formatacao" id="adminBarraEnunciado"></div>
-                    </div>
-
-                    <div class="campo">
-                        <label for="adminComentarioForm">Comentário / explicação (opcional)</label>
-                        <textarea id="adminComentarioForm" rows="4"
-                            placeholder="Explicação da resposta correta, regra ou macete."></textarea>
-                    </div>
-
-                    <div id="adminGrupoAlternativas">
-                        <h3 class="subtitulo">Alternativas</h3>
-                        <div id="adminAlternativasContainer"></div>
-                    </div>
-
-                    <div class="acoes-cartao">
-                        <button type="submit" class="botao" id="adminSalvar">Salvar</button>
-                        <button type="button" class="botao secundario" id="adminCancelar">Cancelar</button>
-                    </div>
-                    <p class="mensagem" id="adminMensagem" role="status"></p>
-                </form>
-            </article>
+            <div class="grupo-navegacao">
+                <p class="rotulo-grupo">Organização</p>
+                <button type="button" class="nav-item" data-view="plano">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span> Plano de estudos
+                </button>
+                <button type="button" class="nav-item" data-view="editais">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span> Editais
+                </button>
+                <button type="button" class="nav-item" data-view="raiox">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M8 11h6M11 8v6"/></svg></span> Raio-X
+                </button>
             </div>
 
-        <div class="admin-painel" data-admin-painel="sistema" hidden>
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Sistema e banco</h1>
-                    <p>Manutenção do banco, backup, atualizações e ferramentas.</p>
-                </div>
-            </header>
+            <div class="grupo-navegacao">
+                <p class="rotulo-grupo">Acervo</p>
+                <button type="button" class="nav-item" data-view="banco">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span> Banco de questões
+                </button>
+                <button type="button" class="nav-item" data-view="materiais">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg></span> Materiais de estudo
+                </button>
+                <button type="button" class="nav-item" data-view="flashcards">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span> Flashcards
+                </button>
+            </div>
 
-            <nav class="admin-subabas" id="adminSubabas" aria-label="Ferramentas do sistema">
-                <button type="button" class="admin-subaba ativa" data-admin-subaba="saude">Saúde do banco</button>
-                <button type="button" class="admin-subaba" data-admin-subaba="qualidade">Fila de revisão e qualidade</button>
-                <button type="button" class="admin-subaba" data-admin-subaba="backups">Backups</button>
-                <button type="button" class="admin-subaba" data-admin-subaba="versoes">Versão e atualizações</button>
-                <button type="button" class="admin-subaba" data-admin-subaba="transferir">Exportar / Importar banco</button>
-                <button type="button" class="admin-subaba" data-admin-subaba="disciplinas">Padronizar disciplinas</button>
-                <button type="button" class="admin-subaba" data-admin-subaba="tags">Tags automáticas</button>
-                <button type="button" class="admin-subaba" data-admin-subaba="historico">Histórico de versões</button>
-            </nav>
-
-            <section data-admin-subsecao="saude">
-                <div class="cartao">
-                    <h3>Saúde do banco</h3>
-                    <div class="acoes-cartao" style="justify-content:flex-start">
-                        <button type="button" class="botao" id="btnAuditarBanco">Verificar saúde</button>
-                        <button type="button" class="botao secundario" id="btnRepararBanco">Corrigir problemas</button>
-                        <button type="button" class="botao secundario" id="btnDeduplicar">Remover duplicadas</button>
-                    </div>
-                    <div id="adminSaudeResultado" class="lista-desempenho"></div>
-                    <p class="texto-apoio" id="adminSaudeMensagem" role="status"></p>
-                </div>
-            </section>
-
-            <section data-admin-subsecao="qualidade" hidden>
-                <div class="cartao">
-                    <h3>Fila de revisão da importação e qualidade dos dados</h3>
-                    <button type="button" class="botao" id="btnCarregarQualidade">Ver fila de revisão</button>
-                    <p class="texto-apoio" id="adminQualidadeResumo" role="status"></p>
-                    <div id="adminQualidadeLista" class="lista-desempenho"></div>
-                    <p class="texto-apoio" id="adminQualidadeMensagem" role="status"></p>
-                </div>
-            </section>
-
-            <section data-admin-subsecao="backups" hidden>
-                <div class="cartao">
-                    <h3>Backups</h3>
-                    <div class="acoes-cartao" style="justify-content:flex-start">
-                        <select id="adminBackupSelect" style="min-width:280px"></select>
-                        <button type="button" class="botao" id="btnRestaurarBackup">Restaurar backup</button>
-                        <button type="button" class="botao secundario" id="btnRestaurarBackupArquivo">Restaurar de arquivo</button>
-                        <button type="button" class="botao secundario" id="btnSincronizarGoogleDrive">Sincronizar com Google Drive</button>
-                    </div>
-                    <p class="texto-apoio" id="adminBackupMensagem" role="status"></p>
-                </div>
-            </section>
-
-            <section data-admin-subsecao="versoes" hidden>
-                <div class="cartao">
-                    <h3>Versão e atualizações</h3>
-                    <p class="texto-apoio">Versão atual: <strong id="adminVersao">—</strong></p>
-                    <div class="acoes-cartao" style="justify-content:flex-start">
-                        <button type="button" class="botao secundario" id="btnVerificarAtualizacao">Verificar atualização</button>
-                        <button type="button" class="botao" id="btnBaixarAtualizacao" hidden>Baixar atualização</button>
-                        <button type="button" class="botao" id="btnInstalarAtualizacao" hidden>Reiniciar e instalar atualização</button>
-                        <button type="button" class="botao secundario" id="btnAbrirAtualizacao" hidden>Abrir página da atualização</button>
-                    </div>
-                    <p class="texto-apoio" id="adminAtualizacaoMensagem" role="status"></p>
-                </div>
-            </section>
-
-            <section data-admin-subsecao="transferir" hidden>
-                <div class="cartao">
-                    <h3>Exportar / Importar banco</h3>
-                    <div class="acoes-cartao">
-                        <button type="button" class="botao" id="btnExportarBanco">Exportar banco</button>
-                        <button type="button" class="botao secundario" id="btnImportarBanco">Importar banco</button>
-                    </div>
-                    <p class="texto-apoio" id="adminBancoMensagem" role="status"></p>
-                </div>
-            </section>
-
-            <section data-admin-subsecao="disciplinas" hidden>
-                <div class="cartao">
-                    <h3>Padronizar disciplinas</h3>
-                    <button type="button" class="botao" id="btnNormalizarDisciplinas">
-                        Padronizar nomes de disciplinas
-                    </button>
-                    <p class="texto-apoio" id="adminNormalizarMensagem" role="status"></p>
-                </div>
-            </section>
-
-            <section data-admin-subsecao="tags" hidden>
-                <div class="cartao">
-                    <h3>Tags automáticas</h3>
-                    <button type="button" class="botao" id="btnGerarTags">
-                        Gerar tags automáticas
-                    </button>
-                    <p class="texto-apoio" id="adminTagsMensagem" role="status"></p>
-                </div>
-            </section>
-
-            <section data-admin-subsecao="historico" hidden>
-                <div class="cartao">
-                    <h3>Histórico de versões do banco</h3>
-                    <div class="acoes-cartao">
-                        <button type="button" class="botao" id="btnCriarSnapshot">
-                            Criar snapshot
-                        </button>
-                    </div>
-                    <div id="listaSnapshots" class="lista-desempenho"></div>
-                </div>
-            </section>
+            <div class="grupo-navegacao">
+                <p class="rotulo-grupo">Sistema</p>
+                <button type="button" class="nav-item" data-view="admin">
+                    <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span> Administração
+                </button>
+            </div>
+        </nav>
+
+                <div class="sidebar-acoes">
+            <button type="button" class="botao secundario acao-busca" id="btnAbrirBusca">
+                <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+                <span>Buscar...</span>
+                <kbd class="atalho-teclado">Ctrl K</kbd>
+            </button>
+            <button type="button" class="botao secundario botao-icone" id="btnRecolherMenu" title="Recolher barra lateral" aria-label="Recolher barra lateral">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 7 8l4 4"/><path d="M17 4l-4 4 4 4"/></svg>
+            </button>
         </div>
 
-        <!-- ================= IMPORTAR ================= -->
-        <div class="admin-painel" data-admin-painel="importar" hidden>
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Importar prova</h1>
-                    <p>
-                        Extraia as questões de uma prova, revise e cadastre
-                        no banco em lote.
-                    </p>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <div class="cartao-cabecalho">
-                    <h2>Arquivo da prova</h2>
-                </div>
-                <button type="button" class="botao" id="btnSelecionarPDF">
-                    Selecionar arquivo da prova
-                </button>
-
-                <button type="button" class="botao secundario" id="btnSelecionarCSV"
-                    style="margin-left:8px">
-                    Importar CSV
-                </button>
-
-                <div class="form-grade" style="margin-top:18px">
-                    <div class="campo">
-                        <label for="importDisciplina">Disciplina padrão</label>
-                        <input id="importDisciplina"
-                            placeholder="Ex.: Língua Portuguesa">
-                    </div>
-
-                    <div class="campo">
-                        <label for="importAssunto">Assunto padrão</label>
-                        <input id="importAssunto"
-                            placeholder="Ex.: Gramática">
-                    </div>
-
-                    <div class="campo">
-                        <label for="importInstituicao">Instituição</label>
-                        <input id="importInstituicao"
-                            placeholder="Ex.: SEDUC/CE">
-                    </div>
-
-                    <div class="campo">
-                        <label for="importBanca">Banca</label>
-                        <input id="importBanca"
-                            placeholder="Ex.: CESPE">
-                    </div>
-
-                    <div class="campo">
-                        <label for="importAno">Ano</label>
-                        <input id="importAno" type="number" min="1900"
-                            max="2100" step="1" placeholder="Ex.: 2018">
-                    </div>
-                </div>
-
-                <div class="campo">
-                    <label for="importGabarito">Gabarito em lote (opcional)</label>
-                    <textarea id="importGabarito" rows="2"
-                        placeholder="Ex.: 1A 2B 3C 4D ou 1-A, 2-B, 3-C. Para provas sem gabarito no PDF."></textarea>
-                </div>
-
-                <div class="campo">
-                    <label>Gabarito em arquivo separado</label>
-                    <button type="button" class="botao secundario"
-                        id="btnGabaritoPDF">
-                        Carregar gabarito de outro PDF
-                    </button>
-
-                    <div id="gabaritoPDFOpcoes" hidden>
-                        <label for="gabaritoPDFSelect">Cargo / bloco do gabarito</label>
-                        <select id="gabaritoPDFSelect"></select>
-                        <button type="button" class="botao"
-                            id="btnAplicarGabaritoPDF">
-                            Aplicar gabarito
-                        </button>
-                    </div>
-
-                    <p class="mensagem" id="mensagemGabaritoPDF" role="status"></p>
-                </div>
-
-                <p class="texto-apoio">
-                    Instituição, banca e ano, quando preenchidos, valem para
-                    todas as questões importadas e identificam a prova no banco.
-                    A disciplina e o assunto padrão preenchem apenas as questões
-                    que não trazem essa informação no PDF.
-                </p>
-
-                <p class="mensagem" id="mensagemImportacao" role="status"></p>
-
-                <div id="paginasFalhasPainel" hidden style="margin-top:12px">
-                    <h3>Páginas que falharam</h3>
-                    <ul id="paginasFalhasLista" class="lista-simples"></ul>
-                    <button type="button" class="botao secundario" id="btnReprocessarPaginas">
-                        Reprocessar páginas que falharam
-                    </button>
-                </div>
-            </article>
-
-            <article class="cartao" id="painelPrevia" hidden>
-                <div class="cartao-cabecalho">
-                    <h2>Revisão das questões extraídas</h2>
-                    <span class="etiqueta" id="contadorSelecao">0 selecionadas</span>
-                </div>
-
-                <p class="texto-apoio" id="resumoPrevia"></p>
-
-                <div class="acoes-cartao" style="justify-content:flex-start;margin-top:0">
-                    <button type="button" class="botao secundario" id="btnMarcarTodas">
-                        Marcar todas
-                    </button>
-                    <button type="button" class="botao secundario" id="btnRevisarTodas">
-                        Confirmar revisão de todas
-                    </button>
-                </div>
-
-                <div class="dupla-importacao">
-                    <div id="listaQuestoesImportadas" class="lista-importadas"></div>
-                    <div id="detalheQuestaoImportada" class="detalhe-importada">
-                        <p class="texto-apoio">Selecione uma questão para revisar.</p>
-                    </div>
-                </div>
-
-                <div class="acoes-cartao">
-                    <button type="button" class="botao" id="btnImportarSelecionadas">
-                        Importar questões selecionadas
-                    </button>
-                </div>
-                <p class="mensagem" id="mensagemLote" role="status"></p>
-            </article>
+<div class="sidebar-rodape">
+            <p id="sidebarResumo">— questões no banco</p>
+            <small>Dados salvos localmente neste computador.</small>
+        </div>
+        <dialog id="paletaComandos" class="cartao paleta">
+        <div class="paleta-cabecalho">
+            <span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+            <input id="paletaInput" type="text" placeholder="Buscar telas, ações e questões..." autocomplete="off" spellcheck="false">
+            <kbd class="atalho-teclado">Esc</kbd>
         </div>
+        <div id="paletaResultados" class="paleta-resultados" role="listbox"></div>
+        <p class="texto-apoio paleta-dica">Use as setas para escolher e Enter para abrir.</p>
+    </dialog>
 
-        <!-- ================= CADASTRAR ================= -->
-        <div class="admin-painel" data-admin-painel="cadastrar" hidden>
-            <header class="view-cabecalho">
-                <div>
-                    <h1>Nova questão</h1>
-                    <p>Cadastre manualmente uma questão no seu banco.</p>
-                </div>
-            </header>
-
-            <article class="cartao">
-                <form id="formQuestao">
-                    <div class="form-grade">
-                        <div class="campo">
-                            <label for="disciplina">Disciplina *</label>
-                            <input id="disciplina" required placeholder="Ex.: Língua Portuguesa">
-                        </div>
-
-                        <div class="campo">
-                            <label for="assunto">Assunto</label>
-                            <input id="assunto" placeholder="Ex.: Concordância verbal">
-                        </div>
-
-                        <div class="campo">
-                            <label for="tipo">Tipo de questão</label>
-                            <select id="tipo">
-                                <option value="multipla_escolha">Múltipla escolha</option>
-                                <option value="certo_errado">Certo ou Errado</option>
-                            </select>
-                        </div>
-
-                        <div class="campo">
-                            <label for="gabarito">Gabarito *</label>
-                            <select id="gabarito" required></select>
-                        </div>
-                    </div>
-
-                    <div class="campo">
-                        <label for="enunciado">Enunciado *</label>
-                        <textarea id="enunciado" rows="6" required></textarea>
-                    </div>
-
-                    <div class="campo">
-                        <label for="comentario">Comentário / explicação (opcional)</label>
-                        <textarea id="comentario" rows="4"
-                            placeholder="Explicação da resposta correta, regra ou macete."></textarea>
-                    </div>
-
-                    <div id="grupoAlternativas">
-                        <h3 class="subtitulo">Alternativas</h3>
-
-                        <div class="form-grade">
-                            <div class="campo">
-                                <label for="altA">Alternativa A</label>
-                                <input id="altA" placeholder="Texto da alternativa A">
-                            </div>
-                            <div class="campo">
-                                <label for="altB">Alternativa B</label>
-                                <input id="altB" placeholder="Texto da alternativa B">
-                            </div>
-                            <div class="campo">
-                                <label for="altC">Alternativa C</label>
-                                <input id="altC" placeholder="Texto da alternativa C">
-                            </div>
-                            <div class="campo">
-                                <label for="altD">Alternativa D</label>
-                                <input id="altD" placeholder="Texto da alternativa D">
-                            </div>
-                            <div class="campo">
-                                <label for="altE">Alternativa E</label>
-                                <input id="altE" placeholder="Texto da alternativa E">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="acoes-cartao">
-                        <button type="submit">Salvar questão</button>
-                    </div>
-                    <p class="mensagem" id="mensagem" role="status"></p>
-                </form>
-            </article>
-        </div>
-
-            </div>
-        </section>
-    </main>
-</div>
-
-<dialog id="dialogoEdital" class="cartao dialogo-edital">
-    <div id="editalConteudo"></div>
-</dialog>
-
-<dialog id="dialogoTexto" class="cartao" style="max-width:440px;width:90%">
-    <form id="formDialogoTexto">
-        <div class="cartao-cabecalho">
-            <h2 id="dialogoTextoTitle">Informe um nome</h2>
-        </div>
-        <div class="campo">
-            <label for="dialogoTextoInput" id="dialogoTextoRotulo">Nome</label>
-            <input id="dialogoTextoInput" autocomplete="off">
-        </div>
-        <div class="acoes-cartao" style="justify-content:flex-end">
-            <button type="button" class="botao secundario" id="btnDialogoTextoCancelar">Cancelar</button>
-            <button type="submit" class="botao" id="btnDialogoTextoConfirmar">Confirmar</button>
-        </div>
-    </form>
-</dialog>
-
-<script src="js/flashcards-data.js"></script>
-<script src="js/renderer.js"></script>
-
-</body>
-</html>
+</aside>
+
+    <main class="conteudo">
+
+        <!-- ================= INÍCIO ================= -->
+        <section class="view ativa" id="view-inicio" data-panel="inicio">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Seu painel de estudos</h1>
+                    <p id="saudacao">Vamos treinar hoje?</p>
+                </div>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao secundario" id="btnRevisarHoje">
+                        Revisar pendentes
+                    </button>
+                    <button type="button" class="botao" id="btnContinuarEstudo">
+                        Começar a estudar
+                    </button>
+                </div>
+            </header>
+
+            <div class="grade-metricas">
+                <article class="metrica">
+                    <span class="metrica-rotulo">Questões no banco</span>
+                    <strong id="statTotal">0</strong>
+                </article>
+                <article class="metrica">
+                    <span class="metrica-rotulo">Pendentes</span>
+                    <strong id="statPendentes">0</strong>
+                </article>
+                <article class="metrica">
+                    <span class="metrica-rotulo">Aproveitamento</span>
+                    <strong id="statAproveitamento">0%</strong>
+                </article>
+                <article class="metrica">
+                    <span class="metrica-rotulo">Revisões para hoje</span>
+                    <strong id="statRevisoes">0</strong>
+                </article>
+                <article class="metrica">
+                    <span class="metrica-rotulo">Sequência</span>
+                    <strong id="statSequencia">0 <small>dias</small></strong>
+                </article>
+            </div>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Agenda de hoje</h2>
+                </div>
+                <div id="agendaHoje" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Evolução (7 dias)</h2>
+                    <span class="legenda-grafico">
+                        <span class="amostra total"></span> Respondidas
+                        <span class="amostra acertos"></span> Acertos
+                    </span>
+                </div>
+                <div id="graficoEvolucao" class="grafico-evolucao"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Relatório semanal</h2>
+                    <button type="button" class="botao secundario" id="btnExportarRelatorioSemanal">
+                        Exportar PDF
+                    </button>
+                </div>
+                <div id="relatorioSemanal" class="lista-desempenho"></div>
+                <p class="texto-apoio" id="relatorioSemanalMensagem" role="status"></p>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Constância</h2>
+                    <span class="etiqueta" id="constanciaResumo">—</span>
+                </div>
+                <div class="grade-constancia" id="gradeConstancia"></div>
+                <p class="texto-apoio">
+                    Cada quadrado é um dia. Quanto mais escuro, mais questões
+                    você respondeu naquele dia.
+                </p>
+            </article>
+
+            <div class="grade-dupla">
+                <article class="cartao">
+                    <div class="cartao-cabecalho">
+                        <h2>Meta diária</h2>
+                        <span class="etiqueta" id="metaTexto">0 / 20 questões</span>
+                    </div>
+                    <div class="barra">
+                        <div class="barra-preenchimento" id="metaBarra" style="width:0%"></div>
+                    </div>
+                    <div class="campo" style="margin-top:8px">
+                        <label for="metaDiariaInput">Meta diária (questões)</label>
+                        <input id="metaDiariaInput" type="number" min="1" max="200" step="1"
+                            value="20" style="max-width:120px">
+                    </div>
+                    <p class="texto-apoio" id="metaAviso"></p>
+                </article>
+
+                <article class="cartao">
+                    <div class="cartao-cabecalho">
+                        <h2>Contagem até a prova</h2>
+                    </div>
+                    <div id="contagemProva" class="lista-desempenho"></div>
+                </article>
+
+                <article class="cartao">
+                    <div class="cartao-cabecalho">
+                        <h2>Plano até a prova</h2>
+                    </div>
+                    <div class="campo">
+                        <label for="dataProva">Data da prova</label>
+                        <input type="date" id="dataProva">
+                    </div>
+                    <p class="texto-apoio" id="planoProvaTexto">Defina a data da prova para ver o plano.</p>
+                </article>
+
+                <article class="cartao">
+                    <div class="cartao-cabecalho">
+                        <h2>Pontos de atenção</h2>
+                    </div>
+                    <div id="pontosFracos" class="lista-simples">
+                        <p class="texto-apoio">
+                            Responda algumas questões para identificar os assuntos
+                            em que você precisa reforçar.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Desempenho por disciplina</h2>
+                </div>
+                <div id="desempenhoDisciplinas" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Desempenho por banca</h2>
+                </div>
+                <div id="desempenhoBancas" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Desempenho por ano</h2>
+                </div>
+                <div id="desempenhoAnos" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Tempo de estudo (7 dias)</h2>
+                </div>
+                <div id="tempoEstudo" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Erros por tipo</h2>
+                </div>
+                <div id="errosPorTipo" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Diário de erros</h2>
+                </div>
+                <div id="diarioErros" class="lista-desempenho"></div>
+                <button type="button" class="botao secundario" id="btnExportarFicha">
+                    Exportar ficha de estudo (PDF)
+                </button>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Atividade (90 dias)</h2>
+                </div>
+                <div id="heatmapAtividade" style="display:flex;flex-wrap:wrap;gap:3px"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Sessões recentes</h2>
+                </div>
+                <div id="sessoesRecentes"></div>
+            </article>
+        </section>
+
+        <!-- ================= ESTUDAR ================= -->
+        <section class="view" id="view-estudar" data-panel="estudar">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Estudar por questões</h1>
+                    <p>Uma questão por vez, com correção imediata e revisão programada.</p>
+                </div>
+            </header>
+
+            <article class="cartao" id="cartaoRetomarSessao" hidden>
+                <div class="cartao-cabecalho">
+                    <h2>Sessão de estudo em andamento</h2>
+                    <span class="etiqueta">Retomar</span>
+                </div>
+                <p class="texto-apoio">
+                    Você interrompeu uma sessão de estudo. Pode continuar de
+                    onde parou.
+                </p>
+                <div class="acoes-cartao">
+                    <button type="button" class="botao" id="btnRetomarEstudo">
+                        Retomar sessão
+                    </button>
+                    <button type="button" class="botao secundario" id="btnDescartarEstudo">
+                        Descartar
+                    </button>
+                </div>
+            </article>
+
+            <article class="cartao" id="estudoConfig">
+                <div class="cartao-cabecalho">
+                    <h2>Montar sessão de estudo</h2>
+                    <span class="etiqueta" id="estudoDisponiveis">—</span>
+                </div>
+
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="estudoDisciplina">Disciplina</label>
+                        <select id="estudoDisciplina">
+                            <option value="">Todas as disciplinas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoAssunto">Assunto</label>
+                        <select id="estudoAssunto">
+                            <option value="">Todos os assuntos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoTipo">Tipo</label>
+                        <select id="estudoTipo">
+                            <option value="">Todos</option>
+                            <option value="multipla_escolha">Múltipla escolha</option>
+                            <option value="certo_errado">Certo ou Errado</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoBanca">Banca</label>
+                        <select id="estudoBanca">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoAno">Ano</label>
+                        <select id="estudoAno">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoSecao">Origem</label>
+                        <select id="estudoSecao">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoCargo">Cargo</label>
+                        <select id="estudoCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoOrgao">Órgão</label>
+                        <select id="estudoOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoDificuldade">Dificuldade</label>
+                        <select id="estudoDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoFavoritas">Favoritas</label>
+                        <select id="estudoFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo cresce filtros-busca">
+                        <label for="estudoBusca">Buscar no enunciado</label>
+                        <input id="estudoBusca" placeholder="Digite uma palavra-chave ou expressão">
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoModo">O que estudar</label>
+                        <select id="estudoModo">
+                            <option value="novas">Questões que ainda não respondi</option>
+                            <option value="todas" selected>Todas as questões</option>
+                            <option value="erradas">Somente as que errei</option>
+                            <option value="fracos">Meus pontos fracos (abaixo de 60%)</option>
+                            <option value="erro_recente">Erros das últimas 24 horas</option>
+                            <option value="revisao">Revisão programada de hoje</option>
+                            <option value="adaptativo">Sessão adaptativa</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estudoQuantidade">Quantidade</label>
+                        <select id="estudoQuantidade">
+                            <option value="5">5 questões</option>
+                            <option value="10" selected>10 questões</option>
+                            <option value="20">20 questões</option>
+                            <option value="30">30 questões</option>
+                            <option value="50">50 questões</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acoes-cartao">
+                    <button type="button" class="botao" id="btnIniciarEstudo">
+                        Iniciar sessão
+                    </button>
+                </div>
+                <p class="mensagem" id="estudoMensagem" role="status"></p>
+            </article>
+
+            <article class="cartao sessao" id="estudoSessao" hidden>
+                <div class="sessao-topo">
+                    <div>
+                        <span class="etiqueta" id="estudoContador">Questão 1 de 10</span>
+                        <span class="etiqueta clara" id="estudoChip">Disciplina</span>
+                    </div>
+                    <div class="sessao-acoes">
+                        <span class="cronometro" id="estudoTimer">00:00</span>
+                        <span class="cronometro" id="pomodoroTimer" hidden>25:00</span>
+                        <button type="button" class="botao texto" id="btnFavoritarEstudo">☆ Favoritar</button>
+                        <button type="button" class="botao texto" id="btnFocoEstudo">Foco</button>
+                        <button type="button" class="botao texto" id="btnProvaReal">Prova real</button>
+                        <button type="button" class="botao texto" id="btnPomodoro">Pomodoro</button>
+                        <button type="button" class="botao texto" id="btnEncerrarEstudo">
+                            Encerrar sessão
+                        </button>
+                    </div>
+                </div>
+
+                <div class="barra barra-fina">
+                    <div class="barra-preenchimento" id="estudoProgresso" style="width:0%"></div>
+                </div>
+
+                <h2 class="sessao-titulo" id="estudoAssuntoTitulo"></h2>
+                <p class="enunciado" id="estudoEnunciado"></p>
+
+                <div class="imagens-questao" id="estudoImagens"></div>
+
+                <div class="textos-base" id="estudoTextosBase"></div>
+
+                <div class="alternativas" id="estudoAlternativas"></div>
+
+                <div class="submissao" id="estudoSubmissao">
+                    <button type="button" class="botao" id="btnConfirmarEstudo" disabled>
+                        Confirmar resposta
+                    </button>
+                </div>
+
+                <div class="retorno" id="estudoRetorno" hidden></div>
+            </article>
+
+            <article class="cartao" id="estudoResumo" hidden>
+                <div class="cartao-cabecalho">
+                    <h2>Resultado da sessão</h2>
+                    <span class="etiqueta" id="resumoTempo">00:00</span>
+                </div>
+
+                <div class="grade-metricas compacta">
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Acertos</span>
+                        <strong class="positivo" id="resumoAcertos">0</strong>
+                    </article>
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Erros</span>
+                        <strong class="negativo" id="resumoErros">0</strong>
+                    </article>
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Aproveitamento</span>
+                        <strong id="resumoAproveitamento">0%</strong>
+                    </article>
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Questões</span>
+                        <strong id="resumoRespondidas">0</strong>
+                    </article>
+                </div>
+
+                <p class="texto-apoio" id="resumoRitmo"></p>
+
+                <div id="resumoErrosLista" class="lista-revisao"></div>
+
+                <div class="acoes-cartao">
+                    <button type="button" class="botao secundario" id="btnRefazerErradas" hidden>
+                        Refazer as questões erradas
+                    </button>
+                    <button type="button" class="botao" id="btnNovoEstudo">
+                        Nova sessão
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- ================= SIMULADO ================= -->
+        <section class="view" id="view-simulado" data-panel="simulado">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Simulado cronometrado</h1>
+                    <p>Responda sem correção imediata, como no dia da prova.</p>
+                </div>
+            </header>
+
+            <article class="cartao" id="simuladoConfig">
+                <div class="cartao-cabecalho">
+                    <h2>Configurar simulado</h2>
+                </div>
+
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="simuladoQuantidade">Número de questões</label>
+                        <select id="simuladoQuantidade">
+                            <option value="10">10 questões</option>
+                            <option value="20" selected>20 questões</option>
+                            <option value="30">30 questões</option>
+                            <option value="50">50 questões</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoDuracao">Tempo de prova</label>
+                        <select id="simuladoDuracao">
+                            <option value="15">15 minutos</option>
+                            <option value="30">30 minutos</option>
+                            <option value="60" selected>60 minutos</option>
+                            <option value="120">120 minutos</option>
+                            <option value="0">Sem cronômetro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoNotaCorte">Nota de corte (%)</label>
+                        <input id="simuladoNotaCorte" type="number" min="0" max="100" step="1"
+                            value="60" style="max-width:120px">
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoTipo">Tipo</label>
+                        <select id="simuladoTipo">
+                            <option value="">Todos</option>
+                            <option value="multipla_escolha">Múltipla escolha</option>
+                            <option value="certo_errado">Certo ou Errado</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoProva">Prova cadastrada</label>
+                        <select id="simuladoProva">
+                            <option value="">Todas as provas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoBanca">Banca</label>
+                        <select id="simuladoBanca">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoAno">Ano</label>
+                        <select id="simuladoAno">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoSecao">Origem</label>
+                        <select id="simuladoSecao">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoCargo">Cargo</label>
+                        <select id="simuladoCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoOrgao">Órgão</label>
+                        <select id="simuladoOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoDificuldade">Dificuldade</label>
+                        <select id="simuladoDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="simuladoFavoritas">Favoritas</label>
+                        <select id="simuladoFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo cresce filtros-busca">
+                        <label for="simuladoBusca">Buscar no enunciado</label>
+                        <input id="simuladoBusca" placeholder="Digite uma palavra-chave ou expressão">
+                    </div>
+                </div>
+
+                <h3 class="subtitulo">Disciplinas</h3>
+                <div class="selecao-disciplinas" id="simuladoDisciplinas"></div>
+
+                <div class="acoes-cartao">
+                    <button type="button" class="botao secundario" id="btnContinuarSimulado" hidden>
+                        Continuar simulado salvo
+                    </button>
+                    <button type="button" class="botao" id="btnIniciarSimulado">
+                        Iniciar simulado
+                    </button>
+                </div>
+                <p class="mensagem" id="simuladoMensagem" role="status"></p>
+
+                <h3 class="subtitulo" style="margin-top:16px">Histórico de simulados</h3>
+                <div id="simuladoHistorico" class="lista-desempenho"></div>
+            </article>
+
+            <article class="cartao sessao" id="simuladoSessao" hidden>
+                <div class="sessao-topo">
+                    <div>
+                        <span class="etiqueta" id="simuladoContador">Questão 1 de 20</span>
+                    </div>
+                    <div class="sessao-acoes">
+                        <span class="cronometro" id="simuladoTimer">60:00</span>
+                        <button type="button" class="botao" id="btnFinalizarSimulado">
+                            Finalizar simulado
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grade-simulado">
+                    <div class="simulado-prova">
+                        <h2 class="sessao-titulo" id="simuladoTitulo"></h2>
+                        <p class="enunciado" id="simuladoEnunciado"></p>
+
+                        <div class="imagens-questao" id="simuladoImagens"></div>
+
+                        <div class="textos-base" id="simuladoTextosBase"></div>
+                        <div class="alternativas" id="simuladoAlternativas"></div>
+
+                        <div class="navegacao-questao">
+                            <button type="button" class="botao secundario" id="btnSimuladoAnterior">
+                                Anterior
+                            </button>
+                            <button type="button" class="botao" id="btnSimuladoProxima">
+                                Próxima
+                            </button>
+                        </div>
+                    </div>
+
+                    <aside class="cartao-lateral">
+                        <h3 class="subtitulo">Folha de respostas</h3>
+                        <div class="grade-respostas" id="simuladoGrade"></div>
+                        <p class="texto-apoio">
+                            <span class="legenda marcada"></span> respondida
+                            <span class="legenda atual"></span> atual
+                        </p>
+                        <p class="texto-apoio" id="simuladoRespondidas">0 respondidas</p>
+                    </aside>
+                </div>
+            </article>
+
+            <article class="cartao" id="simuladoResultado" hidden>
+                <div class="cartao-cabecalho">
+                    <h2>Resultado do simulado</h2>
+                    <span class="etiqueta" id="simuladoTempoTotal">—</span>
+                </div>
+
+                <div class="nota-simulado">
+                    <strong id="simuladoNota">0%</strong>
+                    <span id="simuladoNotaTexto">aproveitamento</span>
+                </div>
+
+                <div class="grade-metricas compacta">
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Acertos</span>
+                        <strong class="positivo" id="simuladoAcertos">0</strong>
+                    </article>
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Erros</span>
+                        <strong class="negativo" id="simuladoErros">0</strong>
+                    </article>
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Em branco</span>
+                        <strong id="simuladoBranco">0</strong>
+                    </article>
+                    <article class="metrica">
+                        <span class="metrica-rotulo">Nota com penalidade C/E</span>
+                        <strong id="simuladoPenalidade">—</strong>
+                    </article>
+                </div>
+                <p class="texto-apoio" id="simuladoPenalidadeTexto"></p>
+
+                <h3 class="subtitulo">Aproveitamento por disciplina</h3>
+                <div id="simuladoPorDisciplina" class="lista-desempenho"></div>
+
+                <h3 class="subtitulo">Correção comentada</h3>
+                <div id="simuladoRevisao" class="lista-revisao"></div>
+
+                <div class="acoes-cartao">
+                    <button type="button" class="botao secundario" id="btnRefazerSimuladoErros" hidden>
+                        Refazer as erradas
+                    </button>
+                    <button type="button" class="botao secundario" id="btnExportarPDFSimulado">
+                        Exportar PDF
+                    </button>
+                    <button type="button" class="botao" id="btnNovoSimulado">
+                        Novo simulado
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- ================= REVISÕES ================= -->
+        <section class="view" id="view-revisoes" data-panel="revisoes">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Revisão espaçada</h1>
+                    <p>
+                        Cada questão respondida entra num ciclo de revisão:
+                        1, 3, 7, 15 e 30 dias. Um erro reinicia o ciclo.
+                    </p>
+                </div>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao secundario" id="btnExportarErros">
+                        Exportar erros
+                    </button>
+                    <button type="button" class="botao" id="btnRevisarAgora">
+                        Revisar agora
+                    </button>
+                </div>
+            </header>
+
+            <div class="grade-metricas compacta">
+                <article class="metrica">
+                    <span class="metrica-rotulo">Para hoje</span>
+                    <strong id="revisoesHojeContagem">0</strong>
+                </article>
+                <article class="metrica">
+                    <span class="metrica-rotulo">Agendadas</span>
+                    <strong id="revisoesAgendadasContagem">0</strong>
+                </article>
+            </div>
+
+            <article class="cartao">
+                <div class="filtros-banco">
+                    <div class="campo cresce filtros-busca">
+                        <label for="revisoesBusca">Buscar no enunciado</label>
+                        <input id="revisoesBusca" placeholder="Digite uma palavra-chave ou expressão">
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesDisciplina">Disciplina</label>
+                        <select id="revisoesDisciplina">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesAssunto">Assunto</label>
+                        <select id="revisoesAssunto">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesTipo">Tipo</label>
+                        <select id="revisoesTipo">
+                            <option value="">Todos</option>
+                            <option value="multipla_escolha">Múltipla escolha</option>
+                            <option value="certo_errado">Certo ou Errado</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesBanca">Banca</label>
+                        <select id="revisoesBanca">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesAno">Ano</label>
+                        <select id="revisoesAno">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesSecao">Origem</label>
+                        <select id="revisoesSecao">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesCargo">Cargo</label>
+                        <select id="revisoesCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesOrgao">Órgão</label>
+                        <select id="revisoesOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesDificuldade">Dificuldade</label>
+                        <select id="revisoesDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesFavoritas">Favoritas</label>
+                        <select id="revisoesFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="revisoesStatus">Situação</label>
+                        <select id="revisoesStatus">
+                            <option value="todas">Todas</option>
+                            <option value="acertos">Que acertei</option>
+                            <option value="erros">Que errei</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filtros-rodape">
+                    <button type="button" class="botao secundario" id="btnRevisoesLimparFiltros">Limpar filtros</button>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Pendentes de hoje</h2>
+                </div>
+                <div id="listaRevisoes" class="lista-simples"></div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Próximas revisões</h2>
+                </div>
+                <div id="revisoesAgendadas" class="lista-simples"></div>
+            </article>
+        </section>
+
+        <!-- ================= BANCO ================= -->
+        <section class="view" id="view-banco" data-panel="banco">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Banco de questões</h1>
+                    <p>Consulte, filtre e revise todo o acervo cadastrado.</p>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="filtros-banco">
+                    <div class="campo cresce filtros-busca">
+                        <label for="bancoBusca">Buscar no enunciado</label>
+                        <input id="bancoBusca" placeholder="Digite uma palavra-chave ou expressão">
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <input type="checkbox" id="bancoBuscaSemantica">
+                            Busca semântica
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label for="bancoTags">Tags</label>
+                        <input id="bancoTags" placeholder="Ex.: gramatica, revisao">
+                    </div>
+                    <div class="campo">
+                        <label for="bancoDisciplina">Disciplina</label>
+                        <select id="bancoDisciplina">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoAssunto">Assunto</label>
+                        <select id="bancoAssunto">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoTipo">Tipo</label>
+                        <select id="bancoTipo">
+                            <option value="">Todos</option>
+                            <option value="multipla_escolha">Múltipla escolha</option>
+                            <option value="certo_errado">Certo ou Errado</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoBanca">Banca</label>
+                        <select id="bancoBanca">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoAno">Ano</label>
+                        <select id="bancoAno">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoSecao">Origem</label>
+                        <select id="bancoSecao">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoCargo">Cargo</label>
+                        <select id="bancoCargo">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoOrgao">Órgão</label>
+                        <select id="bancoOrgao">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoDificuldade">Dificuldade</label>
+                        <select id="bancoDificuldade">
+                            <option value="">Todas</option>
+                            <option value="facil">Fácil (1-2)</option>
+                            <option value="media">Média (3)</option>
+                            <option value="dificil">Difícil (4-5)</option>
+                            <option value="sem">Sem avaliação</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoFavoritas">Favoritas</label>
+                        <select id="bancoFavoritas">
+                            <option value="">Todas</option>
+                            <option value="1">Somente favoritas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="bancoStatus">Situação</label>
+                        <select id="bancoStatus">
+                            <option value="todas">Todas</option>
+                            <option value="pendentes">Pendentes</option>
+                            <option value="acertos">Que acertei</option>
+                            <option value="erros">Que errei</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filtros-rodape">
+                    <div class="filtros-modo">
+                        <span class="rotulo-filtro">Exibição</span>
+                        <div class="grupo-botoes">
+                            <button type="button" class="botao-chip ativo" id="btnModoDetalhado" data-modo="detalhado">Detalhada</button>
+                            <button type="button" class="botao-chip" id="btnModoCompacto" data-modo="compacto">Compacta</button>
+                        </div>
+                    </div>
+                    <div class="campo campo-ordenar">
+                        <label for="bancoOrdenacao">Ordenar por</label>
+                        <select id="bancoOrdenacao">
+                            <option value="recente">Mais recentes</option>
+                            <option value="antigo">Mais antigas</option>
+                            <option value="disciplina">Disciplina</option>
+                            <option value="banca">Banca</option>
+                        </select>
+                    </div>
+                    <button type="button" class="botao secundario" id="btnLimparFiltros">Limpar filtros</button>
+                    <button type="button" class="botao secundario" id="btnExportarFiltradas">Exportar filtradas</button>
+                    <p class="texto-apoio" id="bancoContagem" style="margin:0;flex:1;text-align:right">—</p>
+                </div>
+            </article>
+
+            <article class="cartao" style="margin-top:16px">
+                <div class="cartao-cabecalho">
+                    <h2>Cadernos</h2>
+                </div>
+                <div class="acoes-cartao" style="justify-content:flex-start">
+                    <input id="cadernoNome" placeholder="Nome do novo caderno" style="min-width:220px">
+                    <button type="button" class="botao" id="btnCriarCaderno">Criar caderno</button>
+                </div>
+                <div id="cadernosLista" class="lista-desempenho"></div>
+                <p class="texto-apoio" id="cadernoMensagem" role="status"></p>
+            </article>
+
+            <div id="bancoLista" class="lista-banco"></div>
+
+            <div class="acoes-cartao">
+                <button type="button" class="botao secundario" id="btnCarregarMais" hidden>
+                    Carregar mais
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= MATERIAIS DE ESTUDO ================= -->
+        <section class="view" id="view-materiais" data-panel="materiais">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Materiais de estudo</h1>
+                    <p>
+                        Anexe livros, dicionários e manuais para ler dentro do
+                        aplicativo e extrair trechos e questões.
+                    </p>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Anexar material</h2>
+                    <span class="etiqueta" id="materialArquivoNome">
+                        Nenhum arquivo selecionado
+                    </span>
+                </div>
+
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="materialTitulo">Título</label>
+                        <input id="materialTitulo"
+                            placeholder="Ex.: Gramática completa">
+                    </div>
+
+                    <div class="campo">
+                        <label for="materialTipo">Tipo</label>
+                        <select id="materialTipo">
+                            <option value="livro">Livro</option>
+                            <option value="dicionario">Dicionário</option>
+                            <option value="manual">Manual</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="materialDisciplina">Disciplina</label>
+                        <input id="materialDisciplina"
+                            placeholder="Ex.: Língua Portuguesa">
+                    </div>
+
+                    <div class="campo">
+                        <label>Arquivo</label>
+                        <button type="button" class="botao secundario"
+                            id="btnSelecionarMaterial">
+                            Selecionar PDF/TXT/MD
+                        </button>
+                    </div>
+                </div>
+
+                <input type="hidden" id="materialCaminho">
+
+                <div class="acoes-cartao">
+                    <button type="button" class="botao" id="btnAnexarMaterial"
+                        disabled>
+                        Anexar material
+                    </button>
+                </div>
+                <p class="mensagem" id="materialMensagem" role="status"></p>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Biblioteca</h2>
+                    <div class="campo" style="margin:0;min-width:220px">
+                        <label for="materialFiltroDisciplina">Disciplina</label>
+                        <select id="materialFiltroDisciplina">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="materiaisLista" class="lista-materiais"></div>
+            </article>
+
+            <article class="cartao material-leitor" id="materialLeitor" hidden>
+                <div class="cartao-cabecalho">
+                    <div>
+                        <h2 id="materialLeitorTitulo"></h2>
+                        <p class="texto-apoio" id="materialLeitorInfo"></p>
+                    </div>
+                    <button type="button" class="botao secundario"
+                        id="btnFecharMaterial">
+                        Fechar material
+                    </button>
+                </div>
+
+                <div class="material-barra">
+                    <button type="button" class="botao secundario"
+                        id="btnMaterialAnterior">
+                        Anterior
+                    </button>
+                    <span class="etiqueta" id="materialPaginaAtual">Página 1</span>
+                    <button type="button" class="botao secundario"
+                        id="btnMaterialProxima">
+                        Próxima
+                    </button>
+                    <input id="materialIrPagina" type="number" min="1"
+                        step="1" placeholder="Ir para página">
+                    <button type="button" class="botao secundario"
+                        id="btnMaterialIr">
+                        Ir
+                    </button>
+                </div>
+
+                <div class="material-ferramentas">
+                    <div class="campo cresce">
+                        <label for="materialBusca">Buscar trecho no material</label>
+                        <input id="materialBusca"
+                            placeholder="Digite uma palavra ou expressão">
+                    </div>
+                    <button type="button" class="botao secundario"
+                        id="btnMaterialBuscar">
+                        Buscar
+                    </button>
+                    <button type="button" class="botao secundario"
+                        id="btnMaterialReprocessar"
+                        title="Extrai novamente o texto do arquivo original">
+                        Reprocessar texto
+                    </button>
+                    <button type="button" class="botao secundario"
+                        id="btnMaterialMapearDisciplinas">
+                        Mapear disciplinas
+                    </button>
+                    <button type="button" class="botao"
+                        id="btnMaterialExtrairQuestoes">
+                        Extrair questões
+                    </button>
+                </div>
+
+                <p class="mensagem" id="materialBuscaMensagem" role="status"></p>
+
+                <div id="materialBuscaResultados" class="material-resultados"
+                    hidden></div>
+
+                <div id="materialSumario" class="material-sumario"
+                    hidden></div>
+
+                <div id="materialConteudo" class="material-conteudo"></div>
+
+                <div id="materialQuestoesExtraidas" class="material-questoes"
+                    hidden></div>
+            </article>
+        </section>
+
+        <!-- ================= FLASHCARDS ================= -->
+        <section class="view" id="view-flashcards" data-panel="flashcards">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Flashcards de estudo</h1>
+                    <p>Conceitos-chave com resumo, associações, contrapontos e exemplos.</p>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="filtros-banco">
+                    <div class="campo">
+                        <label for="flashArea">Área</label>
+                        <select id="flashArea">
+                            <option value="">Todas as áreas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="flashTopico">Tópico</label>
+                        <select id="flashTopico">
+                            <option value="">Todos os tópicos</option>
+                        </select>
+                    </div>
+                    <div class="campo cresce filtros-busca">
+                        <label for="flashBusca">Buscar</label>
+                        <input id="flashBusca" placeholder="Termo ou conceito">
+                    </div>
+                </div>
+
+                <button type="button" class="botao secundario" id="btnExportarAnki">
+                    Exportar para Anki (CSV)
+                </button>
+                <button type="button" class="botao" id="btnRevisarFlashcards">
+                    Revisar flashcards de hoje (<span id="flashRevisaoPendentes">0</span>)
+                </button>
+                <div class="filtros-rodape">
+                    <span class="texto-apoio" id="flashContagem" style="margin:0;flex:1">—</span>
+                </div>
+                <p class="texto-apoio" id="flashRevisaoMensagem"></p>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Meus flashcards</h2>
+                </div>
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="flashUsuarioArea">Área</label>
+                        <input id="flashUsuarioArea" placeholder="Ex.: Direito Constitucional">
+                    </div>
+                    <div class="campo">
+                        <label for="flashUsuarioTopico">Tópico</label>
+                        <input id="flashUsuarioTopico" placeholder="Ex.: Direitos fundamentais">
+                    </div>
+                    <div class="campo cresce">
+                        <label for="flashUsuarioFrente">Frente</label>
+                        <input id="flashUsuarioFrente" placeholder="Pergunta ou cloze {{c1::resposta}}">
+                    </div>
+                    <div class="campo cresce">
+                        <label for="flashUsuarioVerso">Verso</label>
+                        <input id="flashUsuarioVerso" placeholder="Resposta ou explicação">
+                    </div>
+                    <div class="campo">
+                        <label for="flashUsuarioCloze">Cloze</label>
+                        <select id="flashUsuarioCloze">
+                            <option value="0">Não</option>
+                            <option value="1">Sim ({{c1::...}})</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="acoes-cartao">
+                    <button type="button" class="botao" id="btnSalvarFlashUsuario">Adicionar flashcard</button>
+                </div>
+                <div id="flashUsuarioLista" class="lista-simples"></div>
+            </article>
+
+            <article class="cartao" id="flashRevisaoCartao" hidden>
+                <div class="cartao-cabecalho">
+                    <h2>Revisão de flashcards</h2>
+                    <span class="etiqueta" id="flashRevisaoContagem">0</span>
+                </div>
+                <div id="flashRevisaoArea"></div>
+            </article>
+
+            <div class="flash-grid" id="flashGrid"></div>
+        </section>
+
+        <!-- ================= PLANO DE ESTUDOS ================= -->
+        <section class="view" id="view-plano" data-panel="plano">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Plano de estudos</h1>
+                    <p>Defina metas semanais por peso de disciplina e acompanhe o progresso.</p>
+                </div>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao secundario" id="btnExportarPlano">Exportar PDF</button>
+                    <button type="button" class="botao" id="btnSalvarPlano">Salvar plano</button>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="planoMetaSemanal">Meta semanal (questões)</label>
+                        <input id="planoMetaSemanal" type="number" min="1" max="10000" step="1" value="100" style="max-width:160px">
+                    </div>
+                    <div class="campo">
+                        <label for="planoDataProva">Data da prova</label>
+                        <input id="planoDataProva" type="date">
+                    </div>
+                </div>
+                <p class="texto-apoio" id="planoResumo"></p>
+                <div class="barra">
+                    <div class="barra-preenchimento" id="planoBarra" style="width:0%"></div>
+                </div>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Pesos e progresso por disciplina</h2>
+                </div>
+                <p class="texto-apoio">
+                    A meta semanal é dividida entre as disciplinas conforme o peso.
+                    Aumente o peso das disciplinas mais importantes para a sua prova.
+                </p>
+                <div id="planoDisciplinas" class="lista-simples" style="margin-top:12px"></div>
+            </article>
+        </section>
+
+        <!-- ================= RAIO-X ================= -->
+        <section class="view" id="view-raiox" data-panel="raiox">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Raio-X da banca</h1>
+                    <p>Frequência de questões e seu desempenho por banca, disciplina e assunto.</p>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="raioxBanca">Banca</label>
+                        <select id="raioxBanca"><option value="">Todas</option></select>
+                    </div>
+                    <div class="campo">
+                        <label for="raioxDisciplina">Disciplina</label>
+                        <select id="raioxDisciplina"><option value="">Todas</option></select>
+                    </div>
+                </div>
+                <p class="texto-apoio" id="raioxResumo"></p>
+            </article>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho"><h2>Por banca</h2></div>
+                <div id="raioxPorBanca" class="lista-desempenho"></div>
+            </article>
+            <article class="cartao">
+                <div class="cartao-cabecalho"><h2>Por disciplina</h2></div>
+                <div id="raioxPorDisciplina" class="lista-desempenho"></div>
+            </article>
+            <article class="cartao">
+                <div class="cartao-cabecalho"><h2>Assuntos mais cobrados</h2></div>
+                <div id="raioxPorAssunto" class="lista-desempenho"></div>
+            </article>
+        </section>
+
+        <!-- ================= EDITAIS ================= -->
+        <section class="view" id="view-editais" data-panel="editais">
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Editais de concursos</h1>
+                    <p>Previstos, para abrir inscrição e em andamento. Acompanhe o conteúdo de cada edital com o edital verticalizado.</p>
+                </div>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao" id="btnAtualizarEditais">Atualizar editais</button>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="form-grade">
+                    <div class="campo">
+                        <label for="editaisBusca">Buscar por órgão, banca ou cidade</label>
+                        <input id="editaisBusca" type="search" placeholder="Ex.: Receita Federal, Cebraspe, Prefeitura">
+                    </div>
+                    <div class="campo">
+                        <label for="editaisUf">Estado</label>
+                        <select id="editaisUf"><option value="">Todos</option></select>
+                    </div>
+                </div>
+                <p class="texto-apoio" id="editaisAtualizacao">Carregando editais...</p>
+                <p class="mensagem" id="editaisMensagem" role="status"></p>
+            </article>
+
+            <nav class="admin-abas editais-abas" aria-label="Situação dos editais">
+                <button type="button" class="admin-aba ativa" data-editais-aba="previstos">
+                    Previstos <span class="edital-contagem" id="contagemPrevistos">0</span>
+                </button>
+                <button type="button" class="admin-aba" data-editais-aba="abrir">
+                    Para abrir inscrição <span class="edital-contagem" id="contagemAbrir">0</span>
+                </button>
+                <button type="button" class="admin-aba" data-editais-aba="andamento">
+                    Em andamento <span class="edital-contagem" id="contagemAndamento">0</span>
+                </button>
+            </nav>
+
+            <div id="editaisLista" class="lista-editais"></div>
+            <p class="texto-apoio" id="editaisVazio" hidden></p>
+        </section>
+
+        <!-- ================= ADMINISTRAÇÃO ================= -->
+        <section class="view" id="view-admin" data-panel="admin">
+            <div class="cartao admin-portao" id="adminPortao" hidden>
+                <div class="cartao-cabecalho">
+                    <h2 id="adminPortaoTitulo">Área protegida</h2>
+                    <span class="etiqueta">Senha</span>
+                </div>
+
+                <div id="adminCriarSenha" hidden>
+                    <p class="texto-apoio">
+                        Defina uma senha para entrar na Administração.
+                        Guarde-a bem: ela não pode ser recuperada.
+                    </p>
+                    <div class="form-grade">
+                        <div class="campo">
+                            <label for="adminSenhaNova">Nova senha</label>
+                            <input id="adminSenhaNova" type="password" autocomplete="new-password" minlength="4" required>
+                        </div>
+                        <div class="campo">
+                            <label for="adminSenhaConfirma">Confirmar senha</label>
+                            <input id="adminSenhaConfirma" type="password" autocomplete="new-password" minlength="4" required>
+                        </div>
+                    </div>
+                    <div class="acoes-cartao inicio">
+                        <button type="button" class="botao" id="btnAdminCriarSenha">
+                            Criar senha
+                        </button>
+                    </div>
+                </div>
+
+                <div id="adminEntrar" hidden>
+                    <p class="texto-apoio">
+                        Digite a senha da Administração para continuar.
+                    </p>
+                    <div class="campo campo-senha">
+                        <label for="adminSenha">Senha</label>
+                        <input id="adminSenha" type="password" autocomplete="current-password" minlength="4" required>
+                    </div>
+                    <div class="acoes-cartao inicio">
+                        <button type="button" class="botao" id="btnAdminEntrar">
+                            Entrar
+                        </button>
+                    </div>
+                </div>
+
+                <p class="mensagem" id="adminPortaoMensagem" role="status"></p>
+            </div>
+
+            <div id="adminConteudo" hidden>
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Administração</h1>
+                    <p>
+                        Questões, importação de provas e cadastro manual.
+                        Área protegida por senha.
+                    </p>
+                </div>
+                <div class="cabecalho-acoes">
+                    <button type="button" class="botao secundario" id="btnAdminBloquear">
+                        Bloquear
+                    </button>
+                </div>
+            </header>
+
+            <nav class="admin-abas">
+                <button type="button" class="admin-aba ativa" data-admin-aba="questoes">
+                    Questões
+                </button>
+                <button type="button" class="admin-aba" data-admin-aba="importar">
+                    Importar PDF
+                </button>
+                <button type="button" class="admin-aba" data-admin-aba="cadastrar">
+                    Nova questão
+                </button>
+                <button type="button" class="admin-aba" data-admin-aba="sistema">
+                    Sistema e banco
+                </button>
+            </nav>
+
+            <div class="admin-painel" data-admin-painel="questoes">
+
+            <article class="cartao">
+                <div class="filtros-banco">
+                    <div class="campo cresce filtros-busca">
+                        <label for="adminBusca">Buscar no enunciado</label>
+                        <input id="adminBusca" placeholder="Digite uma palavra-chave ou expressão">
+                    </div>
+                    <div class="campo">
+                        <label for="adminDisciplina">Disciplina</label>
+                        <select id="adminDisciplina">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="adminAssunto">Assunto</label>
+                        <select id="adminAssunto">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="adminTipo">Tipo</label>
+                        <select id="adminTipo">
+                            <option value="">Todos</option>
+                            <option value="multipla_escolha">Múltipla escolha</option>
+                            <option value="certo_errado">Certo ou Errado</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="adminBanca">Banca</label>
+                        <select id="adminBanca">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="adminAno">Ano</label>
+                        <select id="adminAno">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="adminSecao">Origem</label>
+                        <select id="adminSecao">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="adminStatus">Situação</label>
+                        <select id="adminStatus">
+                            <option value="todas">Todas</option>
+                            <option value="pendentes">Pendentes</option>
+                            <option value="acertos">Que acertei</option>
+                            <option value="erros">Que errei</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filtros-rodape">
+                    <div class="campo campo-ordenar">
+                        <label for="adminOrdenacao">Ordenar por</label>
+                        <select id="adminOrdenacao">
+                            <option value="recente">Mais recentes</option>
+                            <option value="antigo">Mais antigas</option>
+                            <option value="disciplina">Disciplina</option>
+                            <option value="banca">Banca</option>
+                        </select>
+                    </div>
+                    <button type="button" class="botao secundario" id="btnAdminLimparFiltros">Limpar filtros</button>
+                    <p class="texto-apoio" id="adminContagem" style="margin:0;flex:1;text-align:right">—</p>
+                </div>
+            </article>
+
+            <div id="adminLista" class="lista-banco"></div>
+
+            <div class="acoes-cartao">
+                <button type="button" class="botao secundario" id="btnAdminCarregarMais" hidden>
+                    Carregar mais questões
+                </button>
+            </div>
+
+            <article class="cartao" id="adminFormulario" hidden>
+                <div class="cartao-cabecalho">
+                    <h2 id="adminFormTitulo">Nova questão</h2>
+                </div>
+                <form id="formAdmin">
+                    <div class="form-grade">
+                        <div class="campo">
+                            <label for="adminDisciplinaForm">Disciplina *</label>
+                            <input id="adminDisciplinaForm" required>
+                        </div>
+                        <div class="campo">
+                            <label for="adminAssuntoForm">Assunto</label>
+                            <input id="adminAssuntoForm">
+                        </div>
+                        <div class="campo">
+                            <label for="adminTipoForm">Tipo</label>
+                            <select id="adminTipoForm">
+                                <option value="multipla_escolha">Múltipla escolha</option>
+                                <option value="certo_errado">Certo ou Errado</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="adminGabaritoForm">Gabarito *</label>
+                            <select id="adminGabaritoForm" required></select>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="adminEnunciadoForm">Enunciado *</label>
+                        <textarea id="adminEnunciadoForm" rows="6" required></textarea>
+                        <div class="barra-formatacao" id="adminBarraEnunciado"></div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="adminComentarioForm">Comentário / explicação (opcional)</label>
+                        <textarea id="adminComentarioForm" rows="4"
+                            placeholder="Explicação da resposta correta, regra ou macete."></textarea>
+                    </div>
+
+                    <div id="adminGrupoAlternativas">
+                        <h3 class="subtitulo">Alternativas</h3>
+                        <div id="adminAlternativasContainer"></div>
+                    </div>
+
+                    <div class="acoes-cartao">
+                        <button type="submit" class="botao" id="adminSalvar">Salvar</button>
+                        <button type="button" class="botao secundario" id="adminCancelar">Cancelar</button>
+                    </div>
+                    <p class="mensagem" id="adminMensagem" role="status"></p>
+                </form>
+            </article>
+            </div>
+
+        <div class="admin-painel" data-admin-painel="sistema" hidden>
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Sistema e banco</h1>
+                    <p>Manutenção do banco, backup, atualizações e ferramentas.</p>
+                </div>
+            </header>
+
+            <nav class="admin-subabas" id="adminSubabas" aria-label="Ferramentas do sistema">
+                <button type="button" class="admin-subaba ativa" data-admin-subaba="saude">Saúde do banco</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="qualidade">Fila de revisão e qualidade</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="backups">Backups</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="versoes">Versão e atualizações</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="transferir">Exportar / Importar banco</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="disciplinas">Padronizar disciplinas</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="tags">Tags automáticas</button>
+                <button type="button" class="admin-subaba" data-admin-subaba="historico">Histórico de versões</button>
+            </nav>
+
+            <section data-admin-subsecao="saude">
+                <div class="cartao">
+                    <h3>Saúde do banco</h3>
+                    <div class="acoes-cartao" style="justify-content:flex-start">
+                        <button type="button" class="botao" id="btnAuditarBanco">Verificar saúde</button>
+                        <button type="button" class="botao secundario" id="btnRepararBanco">Corrigir problemas</button>
+                        <button type="button" class="botao secundario" id="btnDeduplicar">Remover duplicadas</button>
+                    </div>
+                    <div id="adminSaudeResultado" class="lista-desempenho"></div>
+                    <p class="texto-apoio" id="adminSaudeMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="qualidade" hidden>
+                <div class="cartao">
+                    <h3>Fila de revisão da importação e qualidade dos dados</h3>
+                    <button type="button" class="botao" id="btnCarregarQualidade">Ver fila de revisão</button>
+                    <p class="texto-apoio" id="adminQualidadeResumo" role="status"></p>
+                    <div id="adminQualidadeLista" class="lista-desempenho"></div>
+                    <p class="texto-apoio" id="adminQualidadeMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="backups" hidden>
+                <div class="cartao">
+                    <h3>Backups</h3>
+                    <div class="acoes-cartao" style="justify-content:flex-start">
+                        <select id="adminBackupSelect" style="min-width:280px"></select>
+                        <button type="button" class="botao" id="btnRestaurarBackup">Restaurar backup</button>
+                        <button type="button" class="botao secundario" id="btnRestaurarBackupArquivo">Restaurar de arquivo</button>
+                        <button type="button" class="botao secundario" id="btnSincronizarGoogleDrive">Sincronizar com Google Drive</button>
+                    </div>
+                    <p class="texto-apoio" id="adminBackupMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="versoes" hidden>
+                <div class="cartao">
+                    <h3>Versão e atualizações</h3>
+                    <p class="texto-apoio">Versão atual: <strong id="adminVersao">—</strong></p>
+                    <div class="acoes-cartao" style="justify-content:flex-start">
+                        <button type="button" class="botao secundario" id="btnVerificarAtualizacao">Verificar atualização</button>
+                        <button type="button" class="botao" id="btnBaixarAtualizacao" hidden>Baixar atualização</button>
+                        <button type="button" class="botao" id="btnInstalarAtualizacao" hidden>Reiniciar e instalar atualização</button>
+                        <button type="button" class="botao secundario" id="btnAbrirAtualizacao" hidden>Abrir página da atualização</button>
+                    </div>
+                    <p class="texto-apoio" id="adminAtualizacaoMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="transferir" hidden>
+                <div class="cartao">
+                    <h3>Exportar / Importar banco</h3>
+                    <div class="acoes-cartao">
+                        <button type="button" class="botao" id="btnExportarBanco">Exportar banco</button>
+                        <button type="button" class="botao secundario" id="btnImportarBanco">Importar banco</button>
+                    </div>
+                    <p class="texto-apoio" id="adminBancoMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="disciplinas" hidden>
+                <div class="cartao">
+                    <h3>Padronizar disciplinas</h3>
+                    <button type="button" class="botao" id="btnNormalizarDisciplinas">
+                        Padronizar nomes de disciplinas
+                    </button>
+                    <p class="texto-apoio" id="adminNormalizarMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="tags" hidden>
+                <div class="cartao">
+                    <h3>Tags automáticas</h3>
+                    <button type="button" class="botao" id="btnGerarTags">
+                        Gerar tags automáticas
+                    </button>
+                    <p class="texto-apoio" id="adminTagsMensagem" role="status"></p>
+                </div>
+            </section>
+
+            <section data-admin-subsecao="historico" hidden>
+                <div class="cartao">
+                    <h3>Histórico de versões do banco</h3>
+                    <div class="acoes-cartao">
+                        <button type="button" class="botao" id="btnCriarSnapshot">
+                            Criar snapshot
+                        </button>
+                    </div>
+                    <div id="listaSnapshots" class="lista-desempenho"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= IMPORTAR ================= -->
+        <div class="admin-painel" data-admin-painel="importar" hidden>
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Importar prova</h1>
+                    <p>
+                        Extraia as questões de uma prova, revise e cadastre
+                        no banco em lote.
+                    </p>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <div class="cartao-cabecalho">
+                    <h2>Arquivo da prova</h2>
+                </div>
+                <button type="button" class="botao" id="btnSelecionarPDF">
+                    Selecionar arquivo da prova
+                </button>
+
+                <button type="button" class="botao secundario" id="btnSelecionarCSV"
+                    style="margin-left:8px">
+                    Importar CSV
+                </button>
+
+                <div class="form-grade" style="margin-top:18px">
+                    <div class="campo">
+                        <label for="importDisciplina">Disciplina padrão</label>
+                        <input id="importDisciplina"
+                            placeholder="Ex.: Língua Portuguesa">
+                    </div>
+
+                    <div class="campo">
+                        <label for="importAssunto">Assunto padrão</label>
+                        <input id="importAssunto"
+                            placeholder="Ex.: Gramática">
+                    </div>
+
+                    <div class="campo">
+                        <label for="importInstituicao">Instituição</label>
+                        <input id="importInstituicao"
+                            placeholder="Ex.: SEDUC/CE">
+                    </div>
+
+                    <div class="campo">
+                        <label for="importBanca">Banca</label>
+                        <input id="importBanca"
+                            placeholder="Ex.: CESPE">
+                    </div>
+
+                    <div class="campo">
+                        <label for="importAno">Ano</label>
+                        <input id="importAno" type="number" min="1900"
+                            max="2100" step="1" placeholder="Ex.: 2018">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="importGabarito">Gabarito em lote (opcional)</label>
+                    <textarea id="importGabarito" rows="2"
+                        placeholder="Ex.: 1A 2B 3C 4D ou 1-A, 2-B, 3-C. Para provas sem gabarito no PDF."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label>Gabarito em arquivo separado</label>
+                    <button type="button" class="botao secundario"
+                        id="btnGabaritoPDF">
+                        Carregar gabarito de outro PDF
+                    </button>
+
+                    <div id="gabaritoPDFOpcoes" hidden>
+                        <label for="gabaritoPDFSelect">Cargo / bloco do gabarito</label>
+                        <select id="gabaritoPDFSelect"></select>
+                        <button type="button" class="botao"
+                            id="btnAplicarGabaritoPDF">
+                            Aplicar gabarito
+                        </button>
+                    </div>
+
+                    <p class="mensagem" id="mensagemGabaritoPDF" role="status"></p>
+                </div>
+
+                <p class="texto-apoio">
+                    Instituição, banca e ano, quando preenchidos, valem para
+                    todas as questões importadas e identificam a prova no banco.
+                    A disciplina e o assunto padrão preenchem apenas as questões
+                    que não trazem essa informação no PDF.
+                </p>
+
+                <p class="mensagem" id="mensagemImportacao" role="status"></p>
+
+                <div id="paginasFalhasPainel" hidden style="margin-top:12px">
+                    <h3>Páginas que falharam</h3>
+                    <ul id="paginasFalhasLista" class="lista-simples"></ul>
+                    <button type="button" class="botao secundario" id="btnReprocessarPaginas">
+                        Reprocessar páginas que falharam
+                    </button>
+                </div>
+            </article>
+
+            <article class="cartao" id="painelPrevia" hidden>
+                <div class="cartao-cabecalho">
+                    <h2>Revisão das questões extraídas</h2>
+                    <span class="etiqueta" id="contadorSelecao">0 selecionadas</span>
+                </div>
+
+                <p class="texto-apoio" id="resumoPrevia"></p>
+
+                <div class="acoes-cartao" style="justify-content:flex-start;margin-top:0">
+                    <button type="button" class="botao secundario" id="btnMarcarTodas">
+                        Marcar todas
+                    </button>
+                    <button type="button" class="botao secundario" id="btnRevisarTodas">
+                        Confirmar revisão de todas
+                    </button>
+                </div>
+
+                <div class="dupla-importacao">
+                    <div id="listaQuestoesImportadas" class="lista-importadas"></div>
+                    <div id="detalheQuestaoImportada" class="detalhe-importada">
+                        <p class="texto-apoio">Selecione uma questão para revisar.</p>
+                    </div>
+                </div>
+
+                <div class="acoes-cartao">
+                    <button type="button" class="botao" id="btnImportarSelecionadas">
+                        Importar questões selecionadas
+                    </button>
+                </div>
+                <p class="mensagem" id="mensagemLote" role="status"></p>
+            </article>
+        </div>
+
+        <!-- ================= CADASTRAR ================= -->
+        <div class="admin-painel" data-admin-painel="cadastrar" hidden>
+            <header class="view-cabecalho">
+                <div>
+                    <h1>Nova questão</h1>
+                    <p>Cadastre manualmente uma questão no seu banco.</p>
+                </div>
+            </header>
+
+            <article class="cartao">
+                <form id="formQuestao">
+                    <div class="form-grade">
+                        <div class="campo">
+                            <label for="disciplina">Disciplina *</label>
+                            <input id="disciplina" required placeholder="Ex.: Língua Portuguesa">
+                        </div>
+
+                        <div class="campo">
+                            <label for="assunto">Assunto</label>
+                            <input id="assunto" placeholder="Ex.: Concordância verbal">
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipo">Tipo de questão</label>
+                            <select id="tipo">
+                                <option value="multipla_escolha">Múltipla escolha</option>
+                                <option value="certo_errado">Certo ou Errado</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="gabarito">Gabarito *</label>
+                            <select id="gabarito" required></select>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="enunciado">Enunciado *</label>
+                        <textarea id="enunciado" rows="6" required></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label for="comentario">Comentário / explicação (opcional)</label>
+                        <textarea id="comentario" rows="4"
+                            placeholder="Explicação da resposta correta, regra ou macete."></textarea>
+                    </div>
+
+                    <div id="grupoAlternativas">
+                        <h3 class="subtitulo">Alternativas</h3>
+
+                        <div class="form-grade">
+                            <div class="campo">
+                                <label for="altA">Alternativa A</label>
+                                <input id="altA" placeholder="Texto da alternativa A">
+                            </div>
+                            <div class="campo">
+                                <label for="altB">Alternativa B</label>
+                                <input id="altB" placeholder="Texto da alternativa B">
+                            </div>
+                            <div class="campo">
+                                <label for="altC">Alternativa C</label>
+                                <input id="altC" placeholder="Texto da alternativa C">
+                            </div>
+                            <div class="campo">
+                                <label for="altD">Alternativa D</label>
+                                <input id="altD" placeholder="Texto da alternativa D">
+                            </div>
+                            <div class="campo">
+                                <label for="altE">Alternativa E</label>
+                                <input id="altE" placeholder="Texto da alternativa E">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acoes-cartao">
+                        <button type="submit">Salvar questão</button>
+                    </div>
+                    <p class="mensagem" id="mensagem" role="status"></p>
+                </form>
+            </article>
+        </div>
+
+            </div>
+        </section>
+    </main>
+</div>
+
+<dialog id="dialogoEdital" class="cartao dialogo-edital">
+    <div id="editalConteudo"></div>
+</dialog>
+
+<dialog id="dialogoTexto" class="cartao" style="max-width:440px;width:90%">
+    <form id="formDialogoTexto">
+        <div class="cartao-cabecalho">
+            <h2 id="dialogoTextoTitle">Informe um nome</h2>
+        </div>
+        <div class="campo">
+            <label for="dialogoTextoInput" id="dialogoTextoRotulo">Nome</label>
+            <input id="dialogoTextoInput" autocomplete="off">
+        </div>
+        <div class="acoes-cartao" style="justify-content:flex-end">
+            <button type="button" class="botao secundario" id="btnDialogoTextoCancelar">Cancelar</button>
+            <button type="submit" class="botao" id="btnDialogoTextoConfirmar">Confirmar</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/flashcards-data.js"></script>
+<script src="js/modules/core.js"></script>
+<script src="js/modules/painel.js"></script>
+<script src="js/modules/sessao.js"></script>
+<script src="js/modules/simulado.js"></script>
+<script src="js/modules/revisoes-banco.js"></script>
+<script src="js/modules/materiais.js"></script>
+<script src="js/modules/cadastro-importacao.js"></script>
+<script src="js/modules/admin-cadernos.js"></script>
+<script src="js/modules/extras.js"></script>
+<script src="js/modules/editais.js"></script>
+<script src="js/modules/navigation-ui.js"></script>
+
+</body>
+</html>
