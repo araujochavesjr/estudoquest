@@ -71,7 +71,6 @@ O importador Python (`importador/`) extrai questões de PDFs de prova, incluindo
 - `npm run test:ui` — verificações da interface (gera o renderer antes).
 - `node testes/dialogos.js` — diálogos nativos de exportação, importação, restauração e Google Drive.
 - `node testes/pacote.js` — smoke test do aplicativo empacotado.
-- `.github/workflows/ci.yml` — integração contínua no GitHub Actions: a cada push na `main` e a cada pull request, um agente Windows roda `npm ci`, `npm test`, `npm run build` e `npm run test:ui`.
 
 ## Instalação
 
