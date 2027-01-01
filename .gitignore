@@ -34,8 +34,21 @@ base_concursos_final2.csv
 hf_cebraspe_petrobras.csv
 questoes_cebraspe_sem_texto.csv
 questoes_concursos.csv
-# PDFs de dados (provas/gabaritos) nao versionados; recursos do app mantidos:
+# PDFs de dados (provas/gabaritos) e materiais com questoes nao versionados
 *.pdf
-!/apostila_seduc_ce_2018.pdf
-!/Fernando Pestana - A Gramatica para Concursos.pdf
-!/APOSTILA SEDUC CE.pdf
+# Dados de questoes (acesso apenas com pedido formal)
+/apostila_questoes.json
+/flashcards_seduc_ce.json
+/questoes_cespe_portugues.json
+/textos_recuperados_cebraspe.json
+/textos_apoio_cespe.md
+/importador/questoes_ifrn_2025.json
+/importador/questoes_ifrn_2025_universal.json
+/importador/gabarito_ifrn_2025.json
+/importador/prova_teste.json
+/importador/prova_proxy_q2_a5.txt
+/banco_*.csv
+/banco_*.parquet
+/aplicar_sync.sql
+/sync_alteracoes.csv
+/pdfs_amostra.csv
