@@ -20,7 +20,7 @@ import sqlite3
 from datetime import datetime
 
 BANCO = os.path.join(
-    os.environ['APPDATA'], 'bancoquestoes', 'database', 'questoes.db'
+    os.environ['APPDATA'], 'bancoquestoes', 'database', 'acervo.db'
 )
 
 # Disciplinas que hoje nao servem para filtrar nada.
@@ -191,7 +191,7 @@ def main():
 
     marca = datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
     backup = os.path.join(
-        os.path.dirname(BANCO), f'questoes_backup_disciplinas_{marca}.db'
+        os.path.dirname(BANCO), f'acervo_backup_disciplinas_{marca}.db'
     )
     destino = sqlite3.connect(backup)
     con.backup(destino)

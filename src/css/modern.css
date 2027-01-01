@@ -1,38 +1,6 @@
 /* Modern.css — EstudoQuest visual minimalista claro/escuro */
 
-/* ============= VARIÁVEIS / ROOT ============= */
-:root {
-    --cor-fundo-claro: #fafbfc;
-    --cor-superficie-claro: #ffffff;
-    --cor-borda-claro: #e3e7ee;
-    --cor-texto-claro: #1f2733;
-    --cor-texto-suave-claro: #63708a;
-    --cor-primaria-claro: #3b5bdb;
-    --cor-primaria-claro-suave: #e8f0f8;
-    --cor-acento-claro: #3b5bdb;
-    --cor-acento-hover-claro: #2c4a9e;
-    --cor-sucesso-claro: #1f7a4d;
-    --cor-erro-claro: #b23b3b;
-    --cor-alerta-claro: #9a6b17;
-    --cor-sombra-claro: 0 1px 2px rgba(23, 38, 62, 0.06), 0 4px 14px rgba(23, 38, 62, 0.05);
-    --cor-raio-claro: 10px;
-}
-
-/* Modo escuro */
-body.tema-escuro {
-    --cor-fundo-escuro: #12151b;
-    --cor-superficie-escuro: #1e222c;
-    --cor-borda-escuro: #3a3f4b;
-    --cor-texto-escuro: #e6e8ec;
-    --cor-texto-suave-escuro: #a0a6b3;
-    --cor-primaria-escuro: #6fa3d6;
-    --cor-primaria-escuro-escura: #5a8fc4;
-    --cor-primaria-escuro-suave: #2a3a4d;
-    --cor-acento-escuro: #748ffc;
-    --cor-acento-escuro-mais-claro: #6a9df8;
-    --cor-acento-escuro-mais-escuro: #5a7ffc;
-    --cor-sombra-escuro: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
-}
+/* Variáveis de tema: src/css/tokens.css */
 
 /* ============= SIDEBAR / NAV ============= */
 .grupo-navegacao {
@@ -190,8 +158,12 @@ body.tema-escuro .sidebar.recolhida {
     cursor: pointer;
     transition: background 0.1s ease;
 }
-.paleta-resultados [role="option"]:hover {
+.paleta-resultados [role="option"]:hover,
+.paleta-resultados [role="option"].ativa {
     background: var(--cor-primaria-claro-suave, var(--cor-primaria-escuro-suave));
+}
+.paleta-resultados [role="option"].ativa {
+    box-shadow: inset 2px 0 0 var(--cor-primaria-claro, var(--cor-primaria-escuro));
 }
 .paleta-dica {
     padding: 6px 14px;
@@ -270,4 +242,16 @@ body.prova-real .nav-item {
     text-align: left;
     font-size: 13.5px;
     white-space: nowrap;
+}
+
+/* Respeitar a preferência do sistema por menos animação. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

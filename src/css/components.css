@@ -382,6 +382,26 @@
     gap: 14px;
 }
 
+.discursivas-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.discursivas-grupo-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.discursivas-grupo-topo h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
 .questao {
     background: var(--superficie);
     border: 1px solid var(--borda);

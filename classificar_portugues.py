@@ -19,7 +19,7 @@ import sqlite3
 from datetime import datetime
 
 DB_PATH = os.path.join(
-    os.environ['APPDATA'], 'bancoquestoes', 'database', 'questoes.db'
+    os.environ['APPDATA'], 'bancoquestoes', 'database', 'acervo.db'
 )
 
 DISCIPLINAS = (
@@ -204,7 +204,7 @@ def main():
 
     marca = datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
     backup = os.path.join(
-        os.path.dirname(DB_PATH), f'questoes_backup_assuntos_{marca}.db'
+        os.path.dirname(DB_PATH), f'acervo_backup_assuntos_{marca}.db'
     )
     destino = sqlite3.connect(backup)
     con.backup(destino)

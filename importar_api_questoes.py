@@ -37,7 +37,7 @@ import requests
 
 BASE = "https://api.apidasquestoes.com.br/api/v1"
 BANCO = os.path.join(
-    os.environ.get("APPDATA", ""), "bancoquestoes", "database", "questoes.db"
+    os.environ.get("APPDATA", ""), "bancoquestoes", "database", "acervo.db"
 )
 PASTA_CACHE = Path(__file__).resolve().parent / "_coleta" / "api_questoes"
 LETRAS = "ABCDE"

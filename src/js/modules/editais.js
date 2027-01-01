@@ -32,7 +32,7 @@ function formatarDataHoraEditais(valor) {
     if (!valor) return '';
     const data = new Date(valor);
     if (Number.isNaN(data.getTime())) return String(valor);
-    return `${data.toLocaleDateString('pt-BR')} às ${data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+    return `${data.toLocaleDateString('pt-BR')} às ${data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
 }
 
 function classeStatusEdital(status) {
@@ -80,7 +80,7 @@ function atualizarResumoEditais() {
     const partes = [];
     if (meta.atualizadoEm) partes.push(`Atualizado em ${formatarDataHoraEditais(meta.atualizadoEm)}`);
     if (meta.verificadoEm) partes.push(`Fonte conferida em ${formatarDataHoraEditais(meta.verificadoEm)}`);
-    partes.push('Editais: concursor.com.br · Previstos: notícias (Google Notícias / Bing)');
+    partes.push('Editais: concursor.com.br · Previstos: notícias (Google Notícias, Bing, G1 Concursos, Concursos no Brasil)');
     const resumo = $('editaisAtualizacao');
     if (resumo) resumo.textContent = partes.join(' · ');
 
@@ -132,9 +132,17 @@ function mostrarVazioEditais(texto) {
 }
 
 function textoSemHtml(texto) {
-    const div = document.createElement('div');
-    div.innerHTML = String(texto || '');
-    return (div.textContent || '').replace(/\s+/g, ' ').trim();
+    const html = String(texto || '');
+    if (!html) return '';
+
+    // DOMParser cria um documento inerte: o HTML externo (notícias) não
+    // carrega imagens nem scripts. Só o texto é aproveitado.
+    try {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+    } catch (erro) {
+        return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
 }
 
 function criarCartaoPrevisto(noticia) {
@@ -662,11 +670,22 @@ $('btnAtualizarEditais')?.addEventListener('click', async () => {
     if (botao) botao.disabled = true;
     definirMensagem($('editaisMensagem'), 'Atualizando editais...');
     try {
+        const antesItens = (estado.editais.itens || []).length;
+        const antesPrevistos = (estado.editais.previstos || []).length;
         const dados = await API.atualizarEditais();
         aplicarDadosEditais(dados);
+        const total = estado.editais.itens.length;
+        const noticias = estado.editais.previstos.length;
+        const abrir = estado.editais.itens.filter(item => item.status === 'previsto').length;
+        const andamento = total - abrir;
+        const hora = formatarDataHoraEditais(estado.editais.meta.atualizadoEm);
+        const resumo = `${total} editais (${abrir} para abrir inscrição, ${andamento} em andamento) e ${noticias} notícias de previstos`;
+        const mudou = total !== antesItens || noticias !== antesPrevistos;
         definirMensagem(
             $('editaisMensagem'),
-            `Editais atualizados: ${estado.editais.itens.length} editais e ${estado.editais.previstos.length} notícias de previstos.`,
+            mudou
+                ? `Editais atualizados: ${resumo}. Atualizado em ${hora}.`
+                : `Atualização concluída. A fonte não mudou: ${resumo}. Atualizado em ${hora}.`,
             'sucesso'
         );
     } catch (erro) {

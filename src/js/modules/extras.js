@@ -1063,9 +1063,11 @@ $('btnGerarTags')?.addEventListener('click', async () => {
 
 $('btnCriarSnapshot')?.addEventListener('click', async () => {
     try {
-        await API.criarSnapshot();
+        const resultado = await API.criarSnapshot();
         await carregarSnapshotsAdmin();
-        alert('Snapshot criado.');
+        alert(resultado && resultado.criado === false
+            ? 'Já existe um snapshot atualizado. Nada foi criado.'
+            : 'Snapshot criado.');
     } catch (erro) {
         alert(erro.message);
     }

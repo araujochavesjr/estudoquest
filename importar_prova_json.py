@@ -16,7 +16,7 @@ import sqlite3
 from datetime import datetime
 
 BANCO = os.path.join(
-    os.environ['APPDATA'], 'bancoquestoes', 'database', 'questoes.db'
+    os.environ['APPDATA'], 'bancoquestoes', 'database', 'acervo.db'
 )
 LETRAS = 'ABCDE'
 

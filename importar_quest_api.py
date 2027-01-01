@@ -34,7 +34,7 @@ import requests
 BASE = "https://api.quest.api.br/v2"
 SITE = "https://api.quest.api.br"
 BANCO = os.path.join(
-    os.environ.get("APPDATA", ""), "bancoquestoes", "database", "questoes.db"
+    os.environ.get("APPDATA", ""), "bancoquestoes", "database", "acervo.db"
 )
 PASTA_CACHE = Path(__file__).resolve().parent / "_coleta" / "quest_api"
 LETRAS = "ABCDE"

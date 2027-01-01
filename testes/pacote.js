@@ -74,8 +74,10 @@ const dormir = ms => new Promise(resolve => setTimeout(resolve, ms));
 
     const info = await avaliar('window.bancoQuestoes.infoApp()');
     assert.strictEqual(info.versao, '1.0.0-beta.4', 'Versão do app empacotado deve ser 1.0.0-beta.4.');
-    const banco = path.join(userDataDir, 'database', 'questoes.db');
+    const banco = path.join(userDataDir, 'database', 'acervo.db');
+    const bancoUsuario = path.join(userDataDir, 'database', 'usuario.db');
     assert.ok(fs.existsSync(banco), 'O app empacotado deve criar o banco na pasta temporária.');
+    assert.ok(fs.existsSync(bancoUsuario), 'O app empacotado deve criar o banco do usuário na pasta temporária.');
     const total = await avaliar('window.bancoQuestoes.listarLeves().then(q => q.length)');
     assert.strictEqual(total, 0, 'Banco temporário novo deve iniciar vazio.');
     const js = await avaliar('typeof window.bancoQuestoes.painelEstudo');

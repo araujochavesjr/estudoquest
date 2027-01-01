@@ -309,11 +309,14 @@ function anexarTextosBase(container, questao) {
 // NAVEGAÇÃO
 // ------------------------------------------------------
 
-function mostrarView(nome) {
+function mostrarView(nome, opcoes) {
     try { localStorage.setItem('ultimaView', nome); } catch (erro) {}
 
     document.querySelectorAll('.nav-item').forEach(botao => {
-        botao.classList.toggle('ativo', botao.dataset.view === nome);
+        const ativo = botao.dataset.view === nome;
+        botao.classList.toggle('ativo', ativo);
+        if (ativo) botao.setAttribute('aria-current', 'page');
+        else botao.removeAttribute('aria-current');
     });
 
     document.querySelectorAll('.view').forEach(view => {
@@ -348,10 +351,19 @@ function mostrarView(nome) {
     if (nome === 'plano') carregarPlano();
     if (nome === 'raiox') carregarRaioX();
     if (nome === 'editais') carregarEditais();
+    if (nome === 'discursivas' && typeof carregarDiscursivas === 'function') carregarDiscursivas();
+
+    if (opcoes && opcoes.focar) {
+        const titulo = document.querySelector('.view.ativa h1');
+        if (titulo) {
+            if (!titulo.hasAttribute('tabindex')) titulo.setAttribute('tabindex', '-1');
+            titulo.focus();
+        }
+    }
 }
 
 document.querySelectorAll('.nav-item').forEach(botao => {
-    botao.addEventListener('click', () => mostrarView(botao.dataset.view));
+    botao.addEventListener('click', () => mostrarView(botao.dataset.view, { focar: true }));
 });
 
 // Expor para navigation-ui.js e outros modulos

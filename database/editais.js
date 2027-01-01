@@ -3,12 +3,13 @@
 // Fonte principal: API pública do Concursor
 // (https://concursor.com.br/api/v1/public/editais).
 // Previstos sem edital: busca em notícias (Google Notícias,
-// com Bing como alternativa).
+// Bing, G1 Concursos e Concursos no Brasil).
 // Guarda tudo no SQLite local e mantém o edital verticalizado.
 // ======================================================
 
 const https = require('https');
 const http = require('http');
+const zlib = require('zlib');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -17,6 +18,7 @@ const { execFile } = require('child_process');
 const API_BASE = (process.env.EQ_EDITAIS_API || 'https://concursor.com.br/api/v1/public').replace(/\/+$/, '');
 const SITE_BASE = (process.env.EQ_EDITAIS_SITE || 'https://concursor.com.br').replace(/\/+$/, '');
 const POR_PAGINA = 200;
+const LIMITE_NOTICIAS = 150;
 const STATUS_BUSCADOS = ['inscricoes_abertas', 'previsto', 'em_andamento'];
 
 const ROTULOS_STATUS = {
@@ -159,7 +161,14 @@ function requisitar(urlTexto, redirecionamentos = 5, opcoes = {}) {
                     reject(erro);
                     return;
                 }
-                resolve(Buffer.concat(partes));
+                let buffer = Buffer.concat(partes);
+                const encoding = String(resposta.headers['content-encoding'] || '').toLowerCase();
+                try {
+                    if (encoding.includes('gzip')) buffer = zlib.gunzipSync(buffer);
+                    else if (encoding.includes('deflate')) buffer = zlib.inflateSync(buffer);
+                    else if (encoding.includes('br')) buffer = zlib.brotliDecompressSync(buffer);
+                } catch (erro) {}
+                resolve(buffer);
             });
             resposta.on('error', reject);
         });
@@ -285,28 +294,83 @@ function parsearRss(xml, consulta) {
             vistos.add(item.link);
             return true;
         })
-        .slice(0, 40);
+        .slice(0, 60);
+}
+
+function ehNoticiaConcurso(item) {
+    const texto = semAcento(`${(item && item.titulo) || ''} ${(item && item.descricao) || ''}`);
+    return /concurso|edital|previsto|selecao|vaga/.test(texto);
 }
 
 async function buscarNoticiasPrevistos() {
     const proximo = new Date().getFullYear() + 1;
-    const consulta = `concursos públicos previstos editais ${proximo}`;
 
-    try {
+    const consultasGoogle = [
+        `concursos públicos previstos editais ${proximo}`,
+        `novos concursos públicos edital ${proximo}`,
+        `concursos públicos anunciados ${proximo}`
+    ];
+    const consultasBing = [
+        `concursos previstos editais ${proximo}`,
+        `concursos públicos ${proximo} edital previsto`
+    ];
+    const feedsDiretos = [
+        { url: 'https://g1.globo.com/rss/g1/trabalho-e-carreira/concursos/', consulta: 'G1 Concursos' },
+        { url: 'https://concursosnobrasil.com/feed/', consulta: 'Concursos no Brasil' }
+    ];
+
+    const tarefas = [];
+
+    for (const consulta of consultasGoogle) {
         const url = `https://news.google.com/rss/search?q=${encodeURIComponent(consulta)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
-        const xml = (await requisitar(url)).toString('utf8');
-        const noticias = parsearRss(xml, consulta);
-        if (noticias.length > 0) return noticias;
-    } catch (erro) {}
-
-    try {
-        const consultaBing = `concursos previstos editais ${proximo}`;
-        const url = `https://www.bing.com/search?q=${encodeURIComponent(consultaBing)}&format=rss&cc=BR&setlang=pt-BR`;
-        const xml = (await requisitar(url)).toString('utf8');
-        return parsearRss(xml, consultaBing);
-    } catch (erro) {
-        return [];
+        tarefas.push((async () => {
+            try {
+                const xml = (await requisitar(url)).toString('utf8');
+                return parsearRss(xml, consulta).filter(ehNoticiaConcurso);
+            } catch (erro) {
+                return [];
+            }
+        })());
     }
+
+    for (const consulta of consultasBing) {
+        const url = `https://www.bing.com/search?q=${encodeURIComponent(consulta)}&format=rss&cc=BR&setlang=pt-BR`;
+        tarefas.push((async () => {
+            try {
+                const xml = (await requisitar(url)).toString('utf8');
+                return parsearRss(xml, consulta).filter(ehNoticiaConcurso);
+            } catch (erro) {
+                return [];
+            }
+        })());
+    }
+
+    for (const feed of feedsDiretos) {
+        tarefas.push((async () => {
+            try {
+                const xml = (await requisitar(feed.url)).toString('utf8');
+                return parsearRss(xml, feed.consulta).filter(ehNoticiaConcurso);
+            } catch (erro) {
+                return [];
+            }
+        })());
+    }
+
+    const resultados = await Promise.all(tarefas);
+    const vistos = new Set();
+    const agregados = [];
+
+    for (const lista of resultados) {
+        for (const item of (lista || [])) {
+            if (!item || !item.link || vistos.has(item.link)) continue;
+            vistos.add(item.link);
+            agregados.push(item);
+            if (agregados.length >= LIMITE_NOTICIAS) break;
+        }
+        if (agregados.length >= LIMITE_NOTICIAS) break;
+    }
+
+    return agregados;
 }
 
 // ------------------------------------------------------
@@ -341,8 +405,36 @@ function mapearItemApi(item) {
     };
 }
 
-function formatarEdital(linha) {
+function hojeIso() {
+    const agora = new Date();
+    return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`;
+}
+
+// A API do Concursor demora para mudar o status. Aqui o status é
+// corrigido pelas datas de inscrição e de prova.
+function statusAtivo(status, inscricaoInicio, inscricaoFim, provaData, hoje = hojeIso()) {
+    if (status === 'encerrado') return 'encerrado';
+    if (provaData && provaData < hoje) return 'encerrado';
+    if (!provaData && inscricaoFim && inscricaoFim < hoje) return 'encerrado';
+    if (status === 'previsto') {
+        if (inscricaoInicio && inscricaoInicio <= hoje && (!inscricaoFim || inscricaoFim >= hoje)) {
+            return 'inscricoes_abertas';
+        }
+        return 'previsto';
+    }
+    if (inscricaoInicio && inscricaoInicio <= hoje && inscricaoFim && inscricaoFim >= hoje) {
+        return 'inscricoes_abertas';
+    }
+    if (status === 'inscricoes_abertas' && inscricaoFim && inscricaoFim < hoje) {
+        return 'em_andamento';
+    }
+    return status;
+}
+
+function formatarEdital(linha, hoje = hojeIso()) {
     if (!linha) return null;
+
+    const status = statusAtivo(linha.status, linha.inscricao_inicio, linha.inscricao_fim, linha.prova_data, hoje);
 
     return {
         slug: linha.slug,
@@ -353,8 +445,10 @@ function formatarEdital(linha) {
         uf: linha.uf || '',
         ano: linha.ano || null,
         tipo: linha.tipo || '',
-        status: linha.status,
-        statusRotulo: linha.status_rotulo || ROTULOS_STATUS[linha.status] || '',
+        status,
+        statusRotulo: status === linha.status
+            ? (linha.status_rotulo || ROTULOS_STATUS[status] || '')
+            : (ROTULOS_STATUS[status] || linha.status_rotulo || ''),
         fase: linha.fase_declarada || '',
         inscricoes: {
             inicio: linha.inscricao_inicio || '',
@@ -413,7 +507,16 @@ function listarEditais() {
             e.nome COLLATE NOCASE
     `).all();
 
-    const itens = linhas.map(formatarEdital);
+    const hoje = hojeIso();
+    const itens = linhas
+        .map(linha => formatarEdital(linha, hoje))
+        .filter(item => item && item.status !== 'encerrado')
+        .sort((a, b) => {
+            const peso = { inscricoes_abertas: 0, previsto: 1, em_andamento: 2 };
+            const diferenca = (peso[a.status] ?? 3) - (peso[b.status] ?? 3);
+            if (diferenca !== 0) return diferenca;
+            return String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR');
+        });
     const previstos = listarPrevistos();
     const meta = obterMeta();
 
@@ -679,6 +782,18 @@ function normalizarDetalhe(bruto, linha) {
     };
 }
 
+function aplicarStatusAtivoDetalhe(detalhe) {
+    if (!detalhe) return detalhe;
+    const inscricoes = detalhe.inscricoes || {};
+    const prova = detalhe.prova || {};
+    const status = statusAtivo(detalhe.status, inscricoes.inicio, inscricoes.fim, prova.data);
+    if (status !== detalhe.status) {
+        detalhe.status = status;
+        detalhe.statusRotulo = ROTULOS_STATUS[status] || detalhe.statusRotulo || '';
+    }
+    return detalhe;
+}
+
 async function obterDetalheEdital(slug, forcar = false) {
     garantirBanco();
 
@@ -689,7 +804,7 @@ async function obterDetalheEdital(slug, forcar = false) {
 
     if (linha && linha.detalhe_json && !forcar) {
         try {
-            return JSON.parse(linha.detalhe_json);
+            return aplicarStatusAtivoDetalhe(JSON.parse(linha.detalhe_json));
         } catch (erro) {}
     }
 
@@ -703,7 +818,7 @@ async function obterDetalheEdital(slug, forcar = false) {
         throw new Error(traduzirErro(erro));
     }
 
-    const detalhe = normalizarDetalhe(bruto, linha);
+    const detalhe = aplicarStatusAtivoDetalhe(normalizarDetalhe(bruto, linha));
 
     if (linha) {
         db.prepare(`

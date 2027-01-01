@@ -4,9 +4,15 @@
   "description": "EstudoQuest — plataforma local de estudos para concursos",
   "main": "main.js",
   "scripts": {
-    "test": "node testes/banco.js",
+    "test": "node testes/banco.js && node testes/unidade.js",
+    "test:banco": "node testes/banco.js",
+    "test:unidade": "node testes/unidade.js",
     "test:ui": "node testes/ui.js",
+    "build": "vite build",
+    "prestart": "npm run build",
     "start": "electron .",
+    "predist": "npm run build",
+    "pretest:ui": "npm run build",
     "dist": "electron-builder"
   },
   "keywords": [],
@@ -19,7 +25,8 @@
   },
   "devDependencies": {
     "electron": "^45.8.2",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "vite": "^8.4.6"
   },
   "allowScripts": {
     "better-sqlite3@13.2.0": true
@@ -31,9 +38,11 @@
     "npmRebuild": false,
     "files": [
       "main.js",
+      "main/**/*",
       "preload.js",
       "database/**/*",
-      "src/**/*",
+      "dist-renderer/**/*",
+      "src/assets/icon.ico",
       "importador/**/*",
       "package.json"
     ],

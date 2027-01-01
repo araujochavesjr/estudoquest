@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('bancoQuestoes', {
     listarBanco: (filtros) => ipcRenderer.invoke('questoes:listar-banco', filtros),
     idsBanco: (filtros) => ipcRenderer.invoke('questoes:ids-banco', filtros),
     filtrosBanco: () => ipcRenderer.invoke('questoes:filtros-banco'),
+    listarDiscursivas: (filtros) => ipcRenderer.invoke('questoes:listar-discursivas', filtros),
     questoesPorIds: (ids) => ipcRenderer.invoke('questoes:por-ids', ids),
 
     cadastrar: (dados) =>

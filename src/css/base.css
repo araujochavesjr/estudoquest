@@ -1,20 +1,4 @@
-:root {
-    --fundo: #f2f4f7;
-    --superficie: #ffffff;
-    --borda: #e3e7ee;
-    --texto: #1f2733;
-    --texto-suave: #63708a;
-    --primaria: #2b5c8a;
-    --primaria-escura: #1e4468;
-    --primaria-suave: #e8f0f8;
-    --sucesso: #1f7a4d;
-    --sucesso-suave: #e6f5ee;
-    --erro: #b23b3b;
-    --erro-suave: #fdeaea;
-    --alerta: #9a6b17;
-    --sombra: 0 1px 2px rgba(23, 38, 62, 0.06), 0 4px 14px rgba(23, 38, 62, 0.05);
-    --raio: 10px;
-}
+/* Variáveis de tema: src/css/tokens.css */
 
 * {
     box-sizing: border-box;
@@ -78,6 +62,30 @@ label {
 
 [hidden] {
     display: none !important;
+}
+
+/* Atalho visível apenas quando recebe foco pelo teclado. */
+.pular-conteudo {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 1000;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--primaria);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pular-conteudo:focus {
+    top: 12px;
+}
+
+/* Títulos e área principal recebem foco programático ao trocar de tela. */
+.conteudo:focus,
+.view-cabecalho h1:focus {
+    outline: none;
 }
 
 /* ------------------------- ESTRUTURA ------------------------- */

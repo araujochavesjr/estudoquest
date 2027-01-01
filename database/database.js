@@ -2,6 +2,9 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
+
+const SCHEMA_VERSION = '7';
 const editais = require('./editais');
 
 let db;
@@ -14,16 +17,35 @@ const VARIANTE_DISCIPLINA = {
     'portugues': 'Língua Portuguesa',
     'lingua portuguesa': 'Língua Portuguesa',
     'portugues e literatura': 'Língua Portuguesa',
-    'matematica': 'Matemática',
-    'mat': 'Matemática',
+    'leitura e producao de textos': 'Língua Portuguesa',
+    'matematica': 'Matemática e Raciocínio Lógico',
+    'mat': 'Matemática e Raciocínio Lógico',
+    'raciocinio logico': 'Matemática e Raciocínio Lógico',
+    'rl': 'Matemática e Raciocínio Lógico',
+    'raciocinio logico, matematica e estatistica': 'Matemática e Raciocínio Lógico',
     'conhecimentos gerais': 'Conhecimentos Gerais',
     'conh gerais': 'Conhecimentos Gerais',
     'direito constitucional': 'Direito Constitucional',
     'dir constitucional': 'Direito Constitucional',
-    'informatica': 'Informática',
-    'ti': 'Informática',
-    'raciocinio logico': 'Raciocínio Lógico',
-    'rl': 'Raciocínio Lógico'
+    'direito civil e processual civil': 'Direito Civil',
+    'direito trabalhista': 'Direito do Trabalho e Processual do Trabalho',
+    'direito processual do trabalho': 'Direito do Trabalho e Processual do Trabalho',
+    'informatica': 'Tecnologia da Informação',
+    'informatica basica': 'Tecnologia da Informação',
+    'ti': 'Tecnologia da Informação',
+    'tecnologia da informacao e informatica': 'Tecnologia da Informação',
+    'tecnologia da informacao (ti)': 'Tecnologia da Informação',
+    'banco de dados': 'Tecnologia da Informação',
+    'ciencia de dados': 'Tecnologia da Informação',
+    'engenharia de software': 'Tecnologia da Informação',
+    'seguranca da informacao': 'Tecnologia da Informação',
+    'saude': 'Saúde Pública e Enfermagem',
+    'saude publica': 'Saúde Pública e Enfermagem',
+    'contabilidade, economia e afo': 'Contabilidade',
+    'administracao publica': 'Administração Geral e Pública',
+    'ingles': 'Língua Estrangeira (Inglês/Espanhol)',
+    'etica, cidadania e sociedade': 'Ética no Serviço Público',
+    'linguagens, codigos e suas tecnologias': 'Linguagens, Códigos e suas Tecnologias'
 };
 
 function normalizarDisciplina(nome) {
@@ -42,16 +64,284 @@ function normalizarDisciplina(nome) {
     return limpo;
 }
 
+const ARQUIVO_ACERVO = 'acervo.db';
+const ARQUIVO_USUARIO = 'usuario.db';
+const ARQUIVO_LEGADO = 'questoes.db';
+
+// Tabelas de conteúdo (acervo.db).
+const TABELAS_ACERVO = [
+    'provas', 'questoes', 'alternativas', 'textos_base', 'questoes_textos_base',
+    'questoes_discursivas', 'arquivos_prova', 'materiais', 'material_paginas',
+    'editais', 'editais_meta', 'editais_previstos', 'edital_topicos'
+];
+
+// Tabelas do usuário (usuario.db).
+const TABELAS_USUARIO = [
+    'tentativas', 'sessoes', 'sessoes_questoes', 'revisoes', 'anotacoes',
+    'favoritos', 'cadernos', 'caderno_questoes', 'flashcards_revisao',
+    'plano_config', 'plano_disciplinas', 'flashcards_usuario'
+];
+
+// {{U}} vira o prefixo do esquema: "usuario." quando o banco está anexado
+// ao acervo, ou vazio quando o arquivo é criado sozinho (backup/migração).
+const SQL_TABELAS_USUARIO = `
+    CREATE TABLE IF NOT EXISTS {{U}}tentativas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        questao_id INTEGER NOT NULL,
+        resposta TEXT NOT NULL,
+        correta INTEGER NOT NULL,
+        respondida_em TEXT DEFAULT CURRENT_TIMESTAMP,
+        tipo_erro TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}sessoes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tipo TEXT NOT NULL DEFAULT 'estudo',
+        configuracao TEXT,
+        total_questoes INTEGER NOT NULL DEFAULT 0,
+        duracao_segundos INTEGER,
+        iniciada_em TEXT DEFAULT CURRENT_TIMESTAMP,
+        finalizada_em TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}sessoes_questoes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        sessao_id INTEGER NOT NULL,
+        questao_id INTEGER NOT NULL,
+        resposta TEXT,
+        correta INTEGER,
+        respondida_em TEXT DEFAULT CURRENT_TIMESTAMP,
+        tempo_segundos INTEGER,
+        UNIQUE (sessao_id, questao_id),
+        FOREIGN KEY (sessao_id)
+            REFERENCES sessoes(id)
+            ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}revisoes (
+        questao_id INTEGER PRIMARY KEY,
+        proxima_revisao TEXT NOT NULL,
+        intervalo_dias INTEGER NOT NULL DEFAULT 1,
+        acertos_seguidos INTEGER NOT NULL DEFAULT 0,
+        total_revisoes INTEGER NOT NULL DEFAULT 0,
+        ultima_revisao TEXT,
+        facilidade REAL NOT NULL DEFAULT 2.5
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}anotacoes (
+        questao_id INTEGER PRIMARY KEY,
+        texto TEXT NOT NULL,
+        atualizada_em TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}cadernos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT NOT NULL,
+        automatico INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}favoritos (
+        questao_id INTEGER PRIMARY KEY,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}caderno_questoes (
+        caderno_id INTEGER NOT NULL,
+        questao_id INTEGER NOT NULL,
+        PRIMARY KEY (caderno_id, questao_id),
+        FOREIGN KEY (caderno_id) REFERENCES cadernos(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}flashcards_revisao (
+        flashcard_id TEXT PRIMARY KEY,
+        proxima_revisao TEXT NOT NULL,
+        intervalo_dias INTEGER NOT NULL DEFAULT 1,
+        acertos_seguidos INTEGER NOT NULL DEFAULT 0,
+        total_revisoes INTEGER NOT NULL DEFAULT 0,
+        ultima_revisao TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}plano_config (
+        chave TEXT PRIMARY KEY,
+        valor TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}plano_disciplinas (
+        disciplina TEXT PRIMARY KEY,
+        peso INTEGER NOT NULL DEFAULT 1,
+        atualizado_em TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS {{U}}flashcards_usuario (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        area TEXT,
+        topico TEXT,
+        frente TEXT NOT NULL,
+        verso TEXT NOT NULL,
+        cloze INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+`;
+
+const SQL_INDICES_USUARIO = `
+    CREATE INDEX IF NOT EXISTS {{U}}idx_tentativas_questao ON tentativas(questao_id);
+    CREATE INDEX IF NOT EXISTS {{U}}idx_tentativas_data ON tentativas(respondida_em);
+    CREATE INDEX IF NOT EXISTS {{U}}idx_sessoes_questoes_sessao ON sessoes_questoes(sessao_id);
+    CREATE INDEX IF NOT EXISTS {{U}}idx_revisoes_proxima ON revisoes(proxima_revisao);
+    CREATE INDEX IF NOT EXISTS {{U}}idx_caderno_questoes_questao ON caderno_questoes(questao_id);
+    CREATE INDEX IF NOT EXISTS {{U}}idx_favoritos_questao ON favoritos(questao_id);
+`;
+
+function sqlUsuario(texto, prefixo = 'usuario.') {
+    return texto.replace(/\{\{U\}\}/g, prefixo);
+}
+
+function literalSql(texto) {
+    return "'" + String(texto).replace(/'/g, "''") + "'";
+}
+
+function colunasDaTabela(conexao, esquema, tabela) {
+    return conexao.prepare(`PRAGMA ${esquema}.table_info(${tabela})`)
+        .all()
+        .map(coluna => coluna.name);
+}
+
+function copiarTabela(destino, esquemaOrigem, tabela) {
+    const colunasOrigem = colunasDaTabela(destino, esquemaOrigem, tabela);
+    if (colunasOrigem.length === 0) return 0;
+    const colunasDestino = new Set(colunasDaTabela(destino, 'main', tabela));
+    const colunas = colunasOrigem.filter(nome => colunasDestino.has(nome));
+    if (colunas.length === 0) return 0;
+    const lista = colunas.map(nome => `"${nome}"`).join(', ');
+    return destino.prepare(
+        `INSERT INTO main."${tabela}" (${lista}) SELECT ${lista} FROM ${esquemaOrigem}."${tabela}"`
+    ).run().changes;
+}
+
+// Divide um arquivo único (questoes.db ou backup completo) em acervo.db e
+// usuario.db. Gera arquivos temporários e só troca os definitivos no final.
+function dividirBancoLegado(arquivoOrigem, databaseFolder) {
+    const origem = new Database(arquivoOrigem, { fileMustExist: true });
+    const acervoFinal = path.join(databaseFolder, ARQUIVO_ACERVO);
+    const usuarioFinal = path.join(databaseFolder, ARQUIVO_USUARIO);
+    const acervoTemp = acervoFinal + '.tmp';
+    const usuarioTemp = usuarioFinal + '.tmp';
+
+    fs.mkdirSync(databaseFolder, { recursive: true });
+
+    const limpar = arquivo => {
+        for (const sufixo of ['', '-wal', '-shm']) {
+            try { fs.rmSync(arquivo + sufixo, { force: true }); } catch (erro) {}
+        }
+    };
+
+    try {
+        const temQuestoes = origem.prepare(
+            "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'questoes'"
+        ).get();
+
+        // Backup apenas do usuario.db: substitui só o arquivo do usuário.
+        if (!temQuestoes) {
+            const temUsuario = origem.prepare(
+                "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'tentativas'"
+            ).get();
+            if (!temUsuario) {
+                throw new Error('O arquivo não contém um banco de usuário válido.');
+            }
+
+            const usuarioFinal = path.join(databaseFolder, ARQUIVO_USUARIO);
+            const limpar = arquivo => {
+                for (const sufixo of ['', '-wal', '-shm']) {
+                    try { fs.rmSync(arquivo + sufixo, { force: true }); } catch (erro) {}
+                }
+            };
+            limpar(usuarioFinal);
+            fs.copyFileSync(arquivoOrigem, usuarioFinal);
+            origem.close();
+            return { usuario: usuarioFinal };
+        }
+
+        limpar(acervoTemp);
+        limpar(usuarioTemp);
+
+        // acervo.db: cópia consistente do arquivo inteiro, sem as tabelas do usuário.
+        origem.exec(`VACUUM INTO ${literalSql(acervoTemp)}`);
+        const acervo = new Database(acervoTemp);
+        try {
+            acervo.pragma('foreign_keys = OFF');
+            for (const tabela of TABELAS_USUARIO) {
+                acervo.exec(`DROP TABLE IF EXISTS "${tabela}"`);
+            }
+        } finally {
+            acervo.close();
+        }
+
+        // usuario.db: esquema novo, só com as tabelas do usuário.
+        const usuario = new Database(usuarioTemp);
+        try {
+            usuario.pragma('journal_mode = OFF');
+            usuario.pragma('synchronous = OFF');
+            usuario.pragma('foreign_keys = OFF');
+            usuario.exec(sqlUsuario(SQL_TABELAS_USUARIO, ''));
+            usuario.exec(`ATTACH DATABASE ${literalSql(arquivoOrigem)} AS origem`);
+            for (const tabela of TABELAS_USUARIO) {
+                copiarTabela(usuario, 'origem', tabela);
+            }
+            usuario.exec('DETACH DATABASE origem');
+            usuario.exec(sqlUsuario(SQL_INDICES_USUARIO, ''));
+            usuario.pragma('journal_mode = DELETE');
+        } finally {
+            usuario.close();
+        }
+
+        limpar(acervoFinal);
+        limpar(usuarioFinal);
+        fs.renameSync(acervoTemp, acervoFinal);
+        fs.renameSync(usuarioTemp, usuarioFinal);
+
+        return { acervo: acervoFinal, usuario: usuarioFinal };
+    } finally {
+        origem.close();
+        limpar(acervoTemp);
+        limpar(usuarioTemp);
+    }
+}
+
+function restaurarBancoDeArquivo(arquivoOrigem, userDataPath) {
+    return dividirBancoLegado(
+        arquivoOrigem,
+        path.join(userDataPath, 'database')
+    );
+}
+
 function initializeDatabase(userDataPath) {
     const databaseFolder = path.join(userDataPath, 'database');
 
     fs.mkdirSync(databaseFolder, { recursive: true });
 
-    const databasePath = path.join(databaseFolder, 'questoes.db');
+    const databasePath = path.join(databaseFolder, ARQUIVO_ACERVO);
+    const usuarioPath = path.join(databaseFolder, ARQUIVO_USUARIO);
+
+    // Banco antigo de arquivo único: divide em acervo.db e usuario.db.
+    if (!fs.existsSync(databasePath) && !fs.existsSync(usuarioPath)) {
+        const legado = path.join(databaseFolder, ARQUIVO_LEGADO);
+        if (fs.existsSync(legado)) {
+            dividirBancoLegado(legado, databaseFolder);
+        }
+    }
+
+    // Garante que usuario.db exista e fique em modo WAL.
+    try {
+        const usuario = new Database(usuarioPath);
+        usuario.pragma('journal_mode = WAL');
+        usuario.close();
+    } catch (erro) {}
 
     db = new Database(databasePath);
 
     db.pragma('journal_mode = WAL');
+    db.exec(`ATTACH DATABASE ${literalSql(usuarioPath)} AS usuario`);
     db.pragma('foreign_keys = ON');
 
     // --------------------------------------------------
@@ -74,12 +364,18 @@ function initializeDatabase(userDataPath) {
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
 
+        CREATE TABLE IF NOT EXISTS meta (
+            chave TEXT PRIMARY KEY,
+            valor TEXT
+        );
+
         CREATE TABLE IF NOT EXISTS questoes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             disciplina TEXT NOT NULL,
             assunto TEXT,
             enunciado TEXT NOT NULL,
             gabarito TEXT,
+            chave_unica TEXT,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
             tipo TEXT NOT NULL DEFAULT 'multipla_escolha',
             prova_id INTEGER,
@@ -107,17 +403,6 @@ function initializeDatabase(userDataPath) {
                 REFERENCES questoes(id)
                 ON DELETE CASCADE,
             UNIQUE (questao_id, letra)
-        );
-
-        CREATE TABLE IF NOT EXISTS tentativas (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            questao_id INTEGER NOT NULL,
-            resposta TEXT NOT NULL,
-            correta INTEGER NOT NULL,
-            respondida_em TEXT DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (questao_id)
-                REFERENCES questoes(id)
-                ON DELETE CASCADE
         );
 
         CREATE TABLE IF NOT EXISTS textos_base (
@@ -153,44 +438,6 @@ function initializeDatabase(userDataPath) {
             excerto_motivador TEXT,
             orientacoes TEXT,
             criterios_correcao TEXT,
-            FOREIGN KEY (questao_id)
-                REFERENCES questoes(id)
-                ON DELETE CASCADE
-        );
-
-        CREATE TABLE IF NOT EXISTS sessoes (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            tipo TEXT NOT NULL DEFAULT 'estudo',
-            configuracao TEXT,
-            total_questoes INTEGER NOT NULL DEFAULT 0,
-            duracao_segundos INTEGER,
-            iniciada_em TEXT DEFAULT CURRENT_TIMESTAMP,
-            finalizada_em TEXT
-        );
-
-        CREATE TABLE IF NOT EXISTS sessoes_questoes (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            sessao_id INTEGER NOT NULL,
-            questao_id INTEGER NOT NULL,
-            resposta TEXT,
-            correta INTEGER,
-            respondida_em TEXT DEFAULT CURRENT_TIMESTAMP,
-            UNIQUE (sessao_id, questao_id),
-            FOREIGN KEY (sessao_id)
-                REFERENCES sessoes(id)
-                ON DELETE CASCADE,
-            FOREIGN KEY (questao_id)
-                REFERENCES questoes(id)
-                ON DELETE CASCADE
-        );
-
-        CREATE TABLE IF NOT EXISTS revisoes (
-            questao_id INTEGER PRIMARY KEY,
-            proxima_revisao TEXT NOT NULL,
-            intervalo_dias INTEGER NOT NULL DEFAULT 1,
-            acertos_seguidos INTEGER NOT NULL DEFAULT 0,
-            total_revisoes INTEGER NOT NULL DEFAULT 0,
-            ultima_revisao TEXT,
             FOREIGN KEY (questao_id)
                 REFERENCES questoes(id)
                 ON DELETE CASCADE
@@ -236,6 +483,9 @@ function initializeDatabase(userDataPath) {
         CREATE INDEX IF NOT EXISTS idx_material_paginas_material
             ON material_paginas(material_id, numero);
     `);
+
+    // As tabelas do usuário ficam em usuario.db (anexado como "usuario").
+    db.exec(sqlUsuario(SQL_TABELAS_USUARIO));
 
     // --------------------------------------------------
     // Migrações incrementais
@@ -283,22 +533,64 @@ function initializeDatabase(userDataPath) {
     adicionarColunaSeAusente('tags', 'TEXT');
     adicionarColunaSeAusente('dificuldade_usuario', 'INTEGER');
     adicionarColunaSeAusente('comentario', 'TEXT');
+    adicionarColunaSeAusente('chave_unica', 'TEXT');
 
-    const colunasRevisoes = db.prepare('PRAGMA table_info(revisoes)').all();
+    // Preenche a chave única das questões que ainda não a têm.
+    try {
+        const faltando = db.prepare(
+            'SELECT COUNT(*) AS c FROM questoes WHERE chave_unica IS NULL'
+        ).get().c;
+
+        if (faltando > 0) {
+            const buscarAlternativas = db.prepare(
+                'SELECT texto FROM alternativas WHERE questao_id = ? ORDER BY letra'
+            );
+            const atualizar = db.prepare(
+                'UPDATE questoes SET chave_unica = ? WHERE id = ?'
+            );
+            const linhas = db.prepare(
+                'SELECT id, disciplina, enunciado, gabarito FROM questoes WHERE chave_unica IS NULL'
+            ).all();
+
+            const transacao = db.transaction(lista => {
+                for (const linha of lista) {
+                    const alternativas = buscarAlternativas
+                        .all(linha.id)
+                        .map(item => normalizarTextoDuplicidade(item.texto))
+                        .join('|');
+                    const base = [
+                        normalizarDisciplina(linha.disciplina || '').toLowerCase(),
+                        normalizarTextoDuplicidade(linha.enunciado),
+                        normalizarTextoDuplicidade(linha.gabarito),
+                        alternativas
+                    ].join('\u0000');
+                    const hash = crypto
+                        .createHash('sha256')
+                        .update(base)
+                        .digest('hex');
+                    atualizar.run(hash, linha.id);
+                }
+            });
+
+            transacao(linhas);
+        }
+    } catch (erro) {}
+
+    const colunasRevisoes = db.prepare('PRAGMA usuario.table_info(revisoes)').all();
 
     if (!colunasRevisoes.some(coluna => coluna.name === 'facilidade')) {
         db.exec(`
-            ALTER TABLE revisoes
+            ALTER TABLE usuario.revisoes
             ADD COLUMN facilidade REAL NOT NULL DEFAULT 2.5
         `);
     }
 
     const colunasTentativas = db.prepare(
-        'PRAGMA table_info(tentativas)'
+        'PRAGMA usuario.table_info(tentativas)'
     ).all();
 
     if (!colunasTentativas.some(coluna => coluna.name === 'tipo_erro')) {
-        db.exec('ALTER TABLE tentativas ADD COLUMN tipo_erro TEXT');
+        db.exec('ALTER TABLE usuario.tentativas ADD COLUMN tipo_erro TEXT');
     }
 
     const colunasMaterial = db.prepare(
@@ -313,22 +605,11 @@ function initializeDatabase(userDataPath) {
     }
 
     // --------------------------------------------------
-    // Anotações pessoais e tempo por questão
+    // Anotações pessoais e tempo por questão (usuario.db)
     // --------------------------------------------------
 
-    db.exec(`
-        CREATE TABLE IF NOT EXISTS anotacoes (
-            questao_id INTEGER PRIMARY KEY,
-            texto TEXT NOT NULL,
-            atualizada_em TEXT DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (questao_id)
-                REFERENCES questoes(id)
-                ON DELETE CASCADE
-        );
-    `);
-
     const colunasSessaoQuestao = db.prepare(
-        'PRAGMA table_info(sessoes_questoes)'
+        'PRAGMA usuario.table_info(sessoes_questoes)'
     ).all();
 
     if (
@@ -337,7 +618,7 @@ function initializeDatabase(userDataPath) {
         )
     ) {
         db.exec(`
-            ALTER TABLE sessoes_questoes
+            ALTER TABLE usuario.sessoes_questoes
             ADD COLUMN tempo_segundos INTEGER
         `);
     }
@@ -346,99 +627,89 @@ function initializeDatabase(userDataPath) {
     // Cadernos, revisão de flashcards e índices
     // --------------------------------------------------
 
-    db.exec(`
-        CREATE TABLE IF NOT EXISTS cadernos (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nome TEXT NOT NULL,
-            automatico INTEGER NOT NULL DEFAULT 0,
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP
-        );
-
-        CREATE TABLE IF NOT EXISTS favoritos (
-            questao_id INTEGER PRIMARY KEY,
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (questao_id)
-                REFERENCES questoes(id)
-                ON DELETE CASCADE
-        );
-
-        CREATE TABLE IF NOT EXISTS caderno_questoes (
-            caderno_id INTEGER NOT NULL,
-            questao_id INTEGER NOT NULL,
-            PRIMARY KEY (caderno_id, questao_id),
-            FOREIGN KEY (caderno_id) REFERENCES cadernos(id) ON DELETE CASCADE,
-            FOREIGN KEY (questao_id) REFERENCES questoes(id) ON DELETE CASCADE
-        );
-
-        CREATE TABLE IF NOT EXISTS flashcards_revisao (
-            flashcard_id TEXT PRIMARY KEY,
-            proxima_revisao TEXT NOT NULL,
-            intervalo_dias INTEGER NOT NULL DEFAULT 1,
-            acertos_seguidos INTEGER NOT NULL DEFAULT 0,
-            total_revisoes INTEGER NOT NULL DEFAULT 0,
-            ultima_revisao TEXT
-        );
-
-        CREATE TABLE IF NOT EXISTS plano_config (
-            chave TEXT PRIMARY KEY,
-            valor TEXT
-        );
-
-        CREATE TABLE IF NOT EXISTS plano_disciplinas (
-            disciplina TEXT PRIMARY KEY,
-            peso INTEGER NOT NULL DEFAULT 1,
-            atualizado_em TEXT DEFAULT CURRENT_TIMESTAMP
-        );
-
-        CREATE TABLE IF NOT EXISTS flashcards_usuario (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            area TEXT,
-            topico TEXT,
-            frente TEXT NOT NULL,
-            verso TEXT NOT NULL,
-            cloze INTEGER NOT NULL DEFAULT 0,
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP
-        );
-    `);
-
-    const colunasCaderno = db.prepare('PRAGMA table_info(cadernos)').all();
+    const colunasCaderno = db.prepare('PRAGMA usuario.table_info(cadernos)').all();
 
     if (!colunasCaderno.some(coluna => coluna.name === 'automatico')) {
         db.exec(`
-            ALTER TABLE cadernos
+            ALTER TABLE usuario.cadernos
             ADD COLUMN automatico INTEGER NOT NULL DEFAULT 0
         `);
     }
 
     db.exec(`
-        INSERT INTO cadernos (nome, automatico)
+        INSERT INTO usuario.cadernos (nome, automatico)
         SELECT 'Caderno de erros', 1
         WHERE NOT EXISTS (
-            SELECT 1 FROM cadernos WHERE automatico = 1
+            SELECT 1 FROM usuario.cadernos WHERE automatico = 1
         )
     `);
 
+    // Resolve o COALESCE(prova, questão) já na importação: copia os dados da
+    // prova para a questão quando estes estiverem vazios.
+    try {
+        db.exec(`
+            UPDATE questoes
+            SET banca = (SELECT p.banca FROM provas p WHERE p.id = questoes.prova_id)
+            WHERE prova_id IS NOT NULL
+              AND (banca IS NULL OR TRIM(banca) = '')
+              AND EXISTS (SELECT 1 FROM provas p WHERE p.id = questoes.prova_id AND p.banca IS NOT NULL);
+
+            UPDATE questoes
+            SET orgao = (SELECT p.instituicao FROM provas p WHERE p.id = questoes.prova_id)
+            WHERE prova_id IS NOT NULL
+              AND (orgao IS NULL OR TRIM(orgao) = '')
+              AND EXISTS (SELECT 1 FROM provas p WHERE p.id = questoes.prova_id AND p.instituicao IS NOT NULL);
+
+            UPDATE questoes
+            SET ano = (SELECT p.ano FROM provas p WHERE p.id = questoes.prova_id)
+            WHERE prova_id IS NOT NULL
+              AND ano IS NULL
+              AND EXISTS (SELECT 1 FROM provas p WHERE p.id = questoes.prova_id AND p.ano IS NOT NULL);
+
+            UPDATE questoes
+            SET cargo = (SELECT p.cargo FROM provas p WHERE p.id = questoes.prova_id)
+            WHERE prova_id IS NOT NULL
+              AND (cargo IS NULL OR TRIM(cargo) = '')
+              AND EXISTS (SELECT 1 FROM provas p WHERE p.id = questoes.prova_id AND p.cargo IS NOT NULL);
+        `);
+    } catch (erro) {}
+
     // Índices para filtros e junções sobre o acervo (20 mil+ questões).
     db.exec(`
+        CREATE INDEX IF NOT EXISTS idx_questoes_chave_unica ON questoes(chave_unica);
         CREATE INDEX IF NOT EXISTS idx_questoes_disciplina ON questoes(disciplina);
         CREATE INDEX IF NOT EXISTS idx_questoes_prova ON questoes(prova_id);
         CREATE INDEX IF NOT EXISTS idx_questoes_status ON questoes(status);
         CREATE INDEX IF NOT EXISTS idx_questoes_banca ON questoes(banca);
         CREATE INDEX IF NOT EXISTS idx_questoes_ano ON questoes(ano);
+        CREATE INDEX IF NOT EXISTS idx_questoes_assunto ON questoes(assunto);
+        CREATE INDEX IF NOT EXISTS idx_questoes_tipo ON questoes(tipo);
+        CREATE INDEX IF NOT EXISTS idx_questoes_secao ON questoes(secao);
+        CREATE INDEX IF NOT EXISTS idx_questoes_cargo ON questoes(cargo);
+        CREATE INDEX IF NOT EXISTS idx_questoes_orgao ON questoes(orgao);
+        CREATE INDEX IF NOT EXISTS idx_questoes_dificuldade ON questoes(dificuldade_usuario);
+        CREATE INDEX IF NOT EXISTS idx_questoes_tags ON questoes(tags);
         CREATE INDEX IF NOT EXISTS idx_questoes_dup
             ON questoes(LOWER(TRIM(disciplina)), LOWER(TRIM(enunciado)));
         CREATE INDEX IF NOT EXISTS idx_alternativas_questao ON alternativas(questao_id);
-        CREATE INDEX IF NOT EXISTS idx_tentativas_questao ON tentativas(questao_id);
-        CREATE INDEX IF NOT EXISTS idx_tentativas_data ON tentativas(respondida_em);
-        CREATE INDEX IF NOT EXISTS idx_sessoes_questoes_sessao ON sessoes_questoes(sessao_id);
-        CREATE INDEX IF NOT EXISTS idx_revisoes_proxima ON revisoes(proxima_revisao);
         CREATE INDEX IF NOT EXISTS idx_questoes_textos_base_tb ON questoes_textos_base(texto_base_id);
-        CREATE INDEX IF NOT EXISTS idx_caderno_questoes_questao ON caderno_questoes(questao_id);
-        -- Índice de cobertura para contagens, estatísticas e filtros de estudo.
+            -- Índice de cobertura para contagens, estatísticas e filtros de estudo.
         -- Sem ele, cada consulta varre a tabela questoes (centenas de MB).
         CREATE INDEX IF NOT EXISTS idx_questoes_estat
             ON questoes(status, tipo, gabarito, disciplina, assunto, banca, ano);
     `);
+
+    // Índices nas colunas filtradas de provas.
+    try {
+        db.exec(`
+            CREATE INDEX IF NOT EXISTS idx_provas_banca ON provas(banca);
+            CREATE INDEX IF NOT EXISTS idx_provas_instituicao ON provas(instituicao);
+            CREATE INDEX IF NOT EXISTS idx_provas_ano ON provas(ano);
+            CREATE INDEX IF NOT EXISTS idx_provas_cargo ON provas(cargo);
+        `);
+    } catch (erro) {}
+
+    db.exec(sqlUsuario(SQL_INDICES_USUARIO));
 
     // Índice de busca das páginas dos materiais, sem acento e sem caixa.
     const ftsMateriaisExistia = Boolean(db.prepare(`
@@ -616,25 +887,44 @@ function initializeDatabase(userDataPath) {
             END;
         `);
 
-        // Reindexa se necessário ou se o índice estiver corrompido.
+        // A checagem do FTS é custosa: roda só quando a versão do schema muda.
+        let versaoMeta = null;
         try {
-            db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('integrity-check');");
-        } catch (erro) {
+            const linha = db.prepare(
+                "SELECT valor FROM meta WHERE chave = 'schema_version'"
+            ).get();
+            versaoMeta = linha ? linha.valor : null;
+        } catch (erro) {}
+
+        const verificarFts = versaoMeta !== SCHEMA_VERSION;
+
+        if (verificarFts) {
+            // Reindexa se necessário ou se o índice estiver corrompido.
             try {
+                db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('integrity-check');");
+            } catch (erro) {
+                try {
+                    db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('rebuild');");
+                } catch (erro2) {}
+            }
+
+            const total = db.prepare(
+                'SELECT COUNT(*) AS n FROM questoes'
+            ).get().n;
+            const indexado = db.prepare(
+                'SELECT COUNT(*) AS n FROM questoes_fts'
+            ).get().n;
+
+            if (indexado < total) {
                 db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('rebuild');");
-            } catch (erro2) {}
+            }
         }
 
-        const total = db.prepare(
-            'SELECT COUNT(*) AS n FROM questoes'
-        ).get().n;
-        const indexado = db.prepare(
-            'SELECT COUNT(*) AS n FROM questoes_fts'
-        ).get().n;
-
-        if (indexado < total) {
-            db.exec("INSERT INTO questoes_fts(questoes_fts) VALUES ('rebuild');");
-        }
+        try {
+            db.prepare(
+                "INSERT OR REPLACE INTO meta (chave, valor) VALUES ('schema_version', ?)"
+            ).run(SCHEMA_VERSION);
+        } catch (erro) {}
     } catch (erro) {
         // FTS5 pode não estar disponível; ignora.
     }
@@ -838,12 +1128,12 @@ function montarFiltrosListaQuestoes(filtros = {}) {
     }
 
     if (banca) {
-        condicoes.push('COALESCE(p.banca, q.banca) = ?');
+        condicoes.push('q.banca = ?');
         parametros.push(banca);
     }
 
     if (ano) {
-        condicoes.push('COALESCE(p.ano, q.ano) = ?');
+        condicoes.push('q.ano = ?');
         parametros.push(Number(ano));
     }
 
@@ -853,12 +1143,12 @@ function montarFiltrosListaQuestoes(filtros = {}) {
     }
 
     if (cargo) {
-        condicoes.push('COALESCE(p.cargo, q.cargo) = ?');
+        condicoes.push('q.cargo = ?');
         parametros.push(cargo);
     }
 
     if (orgao) {
-        condicoes.push('COALESCE(p.instituicao, q.orgao) = ?');
+        condicoes.push('q.orgao = ?');
         parametros.push(orgao);
     }
 
@@ -894,8 +1184,27 @@ function montarFiltrosListaQuestoes(filtros = {}) {
             parametros.push(...ids);
         }
     } else if (busca) {
-        condicoes.push('LOWER(q.enunciado) LIKE ?');
-        parametros.push(`%${busca}%`);
+        // FTS5 para busca normal; LIKE só para prefixos curtos ou falha do FTS.
+        let usarFts = busca.length >= 3;
+        if (usarFts) {
+            try {
+                db.prepare(
+                    "SELECT 1 FROM questoes_fts WHERE questoes_fts MATCH ? LIMIT 1"
+                ).get(busca + '*');
+            } catch (erro) {
+                usarFts = false;
+            }
+        }
+
+        if (usarFts) {
+            condicoes.push(
+                'q.id IN (SELECT rowid FROM questoes_fts WHERE questoes_fts MATCH ?)'
+            );
+            parametros.push(busca + '*');
+        } else {
+            condicoes.push('LOWER(q.enunciado) LIKE ?');
+            parametros.push(`%${busca}%`);
+        }
     }
 
     if (status === 'pendentes') {
@@ -920,7 +1229,7 @@ function montarFiltrosListaQuestoes(filtros = {}) {
     } else if (filtros.ordenacao === 'disciplina') {
         ordenacao = 'q.disciplina ASC, q.id DESC';
     } else if (filtros.ordenacao === 'banca') {
-        ordenacao = 'COALESCE(p.banca, q.banca) ASC, q.id DESC';
+        ordenacao = 'q.banca ASC, q.id DESC';
     }
 
     return {
@@ -1017,6 +1326,101 @@ function listarQuestoesBanco(filtros = {}) {
     };
 }
 
+function listarQuestoesDiscursivas(filtros = {}) {
+    const texto = valor => (typeof valor === 'string' ? valor.trim() : '');
+    const disciplina = texto(filtros.disciplina);
+    const banca = texto(filtros.banca);
+    const busca = texto(filtros.busca).toLowerCase();
+    const limite = Number.isInteger(filtros.limite) && filtros.limite > 0
+        ? Math.min(filtros.limite, 100)
+        : 20;
+
+    const condicoes = ["q.tipo = 'discursiva'", "q.status = 'valida'"];
+    const parametros = [];
+
+    if (disciplina) {
+        condicoes.push('q.disciplina = ?');
+        parametros.push(disciplina);
+    }
+
+    if (banca) {
+        condicoes.push("COALESCE(NULLIF(TRIM(p.banca), ''), NULLIF(TRIM(q.banca), '')) = ?");
+        parametros.push(banca);
+    }
+
+    if (busca) {
+        condicoes.push('LOWER(q.enunciado) LIKE ?');
+        parametros.push(`%${busca}%`);
+    }
+
+    const where = `WHERE ${condicoes.join(' AND ')}`;
+
+    const total = db.prepare(`
+        SELECT COUNT(*) AS total
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        ${where}
+    `).get(...parametros).total;
+
+    // Agrupa por disciplina e distribui as linhas em rodadas (uma questão de
+    // cada disciplina por vez). Assim cada página mostra todas as disciplinas,
+    // e as disciplinas com mais questões vêm primeiro.
+    const itens = db.prepare(`
+        WITH grupos AS (
+            SELECT q.disciplina AS disciplina, COUNT(*) AS total
+            FROM questoes q
+            LEFT JOIN provas p ON p.id = q.prova_id
+            ${where}
+            GROUP BY q.disciplina
+        ),
+        base AS (
+            SELECT
+                q.id,
+                q.disciplina,
+                q.assunto,
+                q.enunciado,
+                q.numero_original,
+                q.secao,
+                q.created_at,
+                COALESCE(p.banca, q.banca) AS banca,
+                COALESCE(p.instituicao, q.orgao) AS instituicao,
+                COALESCE(p.ano, q.ano) AS ano,
+                COALESCE(p.cargo, q.cargo) AS cargo,
+                g.total AS disciplina_total,
+                ROW_NUMBER() OVER (
+                    PARTITION BY q.disciplina ORDER BY q.id DESC
+                ) AS rodada
+            FROM questoes q
+            LEFT JOIN provas p ON p.id = q.prova_id
+            JOIN grupos g ON g.disciplina = q.disciplina
+            ${where}
+        )
+        SELECT *
+        FROM base
+        ORDER BY rodada ASC, disciplina_total DESC, disciplina ASC
+        LIMIT ?
+    `).all(...parametros, ...parametros, limite);
+
+    const disciplinas = db.prepare(`
+        SELECT DISTINCT q.disciplina
+        FROM questoes q
+        WHERE q.tipo = 'discursiva' AND q.status = 'valida'
+            AND TRIM(COALESCE(q.disciplina, '')) != ''
+        ORDER BY q.disciplina
+    `).all().map(linha => linha.disciplina);
+
+    const bancas = db.prepare(`
+        SELECT DISTINCT COALESCE(NULLIF(TRIM(p.banca), ''), NULLIF(TRIM(q.banca), '')) AS banca
+        FROM questoes q
+        LEFT JOIN provas p ON p.id = q.prova_id
+        WHERE q.tipo = 'discursiva' AND q.status = 'valida'
+            AND COALESCE(NULLIF(TRIM(p.banca), ''), NULLIF(TRIM(q.banca), '')) IS NOT NULL
+        ORDER BY banca
+    `).all().map(linha => linha.banca);
+
+    return { total, itens, disciplinas, bancas };
+}
+
 function listarIdsQuestoesBanco(filtros = {}) {
     const { where, parametros, ordenacao } = montarFiltrosListaQuestoes(filtros);
 
@@ -1068,7 +1472,40 @@ function obterFiltrosBanco() {
 // CADASTRO DE QUESTÕES
 // ======================================================
 
+function calcularChaveUnicaQuestao(dados) {
+    const disciplina = normalizarDisciplina(
+        (dados && dados.disciplina) || ''
+    ).toLowerCase();
+    const enunciado = normalizarTextoDuplicidade(
+        (dados && dados.enunciado) || ''
+    );
+    const gabarito = normalizarTextoDuplicidade(
+        (dados && dados.gabarito) || ''
+    );
+    const alternativas = Array.isArray(dados && dados.alternativas)
+        ? dados.alternativas
+            .map(item => normalizarTextoDuplicidade(item && item.texto))
+            .join('|')
+        : '';
+
+    const base = [disciplina, enunciado, gabarito, alternativas].join('\u0000');
+
+    return crypto.createHash('sha256').update(base).digest('hex');
+}
+
 function cadastrarQuestao(dados) {
+    // Resolve banca/orgao/ano/cargo a partir da prova, quando a questão a tiver.
+    let provaDados = null;
+    if (dados && dados.prova_id) {
+        try {
+            provaDados = db.prepare(
+                'SELECT banca, instituicao, ano, cargo FROM provas WHERE id = ?'
+            ).get(dados.prova_id);
+        } catch (erro) {
+            provaDados = null;
+        }
+    }
+
     const inserir = db.prepare(`
         INSERT INTO questoes (
             disciplina,
@@ -1089,8 +1526,9 @@ function cadastrarQuestao(dados) {
             orgao,
             ano,
             cargo,
-            comentario
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            comentario,
+            chave_unica
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     const inserirAlternativa = db.prepare(`
@@ -1130,13 +1568,14 @@ function cadastrarQuestao(dados) {
                 ? JSON.stringify(dados.imagens)
                 : (dados.imagens ?? null),
             dados.tags || null,
-            dados.banca ?? null,
-            dados.orgao ?? null,
-            dados.ano ?? null,
-            dados.cargo ?? null,
+            dados.banca ?? provaDados?.banca ?? null,
+            dados.orgao ?? provaDados?.instituicao ?? null,
+            dados.ano ?? provaDados?.ano ?? null,
+            dados.cargo ?? provaDados?.cargo ?? null,
             typeof dados.comentario === 'string'
                 ? (dados.comentario.trim() || null)
-                : (dados.comentario ?? null)
+                : (dados.comentario ?? null),
+            dados.chave_unica || calcularChaveUnicaQuestao(dados)
         );
 
         const id = Number(resultado.lastInsertRowid);
@@ -1180,6 +1619,21 @@ function normalizarTextoDuplicidade(texto) {
 }
 
 function verificarQuestaoExistente(dados) {
+    // Consulta rápida pela chave única, quando disponível.
+    try {
+        const chave = calcularChaveUnicaQuestao(dados);
+        const candidato = db.prepare(`
+            SELECT id, gabarito
+            FROM questoes
+            WHERE chave_unica = ?
+            LIMIT 1
+        `).get(chave);
+
+        if (candidato) {
+            return candidato;
+        }
+    } catch (erro) {}
+
     const candidatas = db.prepare(`
         SELECT id, gabarito
         FROM questoes
@@ -1810,8 +2264,13 @@ function importarProvaCompleta(dados) {
                 pagina_inicio,
                 pagina_fim,
                 ordem,
-                imagens
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                imagens,
+                banca,
+                orgao,
+                ano,
+                cargo,
+                chave_unica
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `);
 
         const inserirAlternativa = db.prepare(`
@@ -2045,7 +2504,17 @@ function importarProvaCompleta(dados) {
                 questao.ordem ?? null,
                 Array.isArray(questao.imagens)
                     ? JSON.stringify(questao.imagens)
-                    : (questao.imagens ?? null)
+                    : (questao.imagens ?? null),
+                p.banca ?? null,
+                p.instituicao ?? null,
+                p.ano ?? null,
+                p.cargo ?? null,
+                calcularChaveUnicaQuestao({
+                    disciplina: questao.disciplina,
+                    enunciado: questao.enunciado,
+                    gabarito,
+                    alternativas
+                })
             );
 
             const questaoId = Number(
@@ -2229,22 +2698,22 @@ function montarFiltroEstudo(filtros = {}) {
     }
 
     if (banca) {
-        condicoes.push('COALESCE(p.banca, q.banca) = ?');
+        condicoes.push('q.banca = ?');
         parametros.push(banca);
     }
 
     if (ano) {
-        condicoes.push('COALESCE(p.ano, q.ano) = ?');
+        condicoes.push('q.ano = ?');
         parametros.push(Number(ano));
     }
 
     if (cargo) {
-        condicoes.push('COALESCE(p.cargo, q.cargo) = ?');
+        condicoes.push('q.cargo = ?');
         parametros.push(cargo);
     }
 
     if (orgao) {
-        condicoes.push('COALESCE(p.instituicao, q.orgao) = ?');
+        condicoes.push('q.orgao = ?');
         parametros.push(orgao);
     }
 
@@ -2277,8 +2746,15 @@ function montarFiltroEstudo(filtros = {}) {
     }
 
     if (busca) {
-        condicoes.push('LOWER(q.enunciado) LIKE ?');
-        parametros.push(`%${busca}%`);
+        if (busca.length >= 3) {
+            condicoes.push(
+                'q.id IN (SELECT rowid FROM questoes_fts WHERE questoes_fts MATCH ?)'
+            );
+            parametros.push(busca + '*');
+        } else {
+            condicoes.push('LOWER(q.enunciado) LIKE ?');
+            parametros.push(`%${busca}%`);
+        }
     }
 
     const modo = MODOS_ESTUDO.includes(filtros.modo)
@@ -3561,12 +4037,61 @@ function alternarFavorito(questaoId) {
     return { questaoId, favorita: 1 };
 }
 
-function criarBackup(caminho) {
+async function criarBackup(caminho) {
     if (typeof caminho !== 'string' || !caminho.trim()) {
         throw new Error('Caminho de backup inválido.');
     }
 
-    return db.backup(caminho.trim());
+    const destino = caminho.trim();
+
+    // O arquivo de backup guarda acervo e usuário juntos (formato antigo).
+    await db.backup(destino);
+
+    const backup = new Database(destino);
+    try {
+        backup.pragma('journal_mode = DELETE');
+        backup.pragma('foreign_keys = OFF');
+        backup.exec(sqlUsuario(SQL_TABELAS_USUARIO, ''));
+
+        for (const tabela of TABELAS_USUARIO) {
+            const colunas = colunasDaTabela(db, 'usuario', tabela);
+            if (colunas.length === 0) continue;
+            const lista = colunas.map(nome => `"${nome}"`).join(', ');
+            const linhas = db.prepare(
+                `SELECT ${lista} FROM usuario."${tabela}"`
+            ).all();
+            if (linhas.length === 0) continue;
+
+            const inserir = backup.prepare(
+                `INSERT INTO "${tabela}" (${lista}) VALUES (${colunas.map(() => '?').join(', ')})`
+            );
+            const gravar = backup.transaction(listaDeLinhas => {
+                for (const linha of listaDeLinhas) {
+                    inserir.run(colunas.map(nome => linha[nome]));
+                }
+            });
+            gravar(linhas);
+        }
+
+        backup.exec(sqlUsuario(SQL_INDICES_USUARIO, ''));
+    } finally {
+        backup.close();
+    }
+
+    return destino;
+}
+
+async function criarBackupUsuario(caminho) {
+    if (typeof caminho !== 'string' || !caminho.trim()) {
+        throw new Error('Caminho de backup inválido.');
+    }
+
+    const destino = caminho.trim();
+
+    // Guarda só o usuario.db; o acervo.db pode ser recriado.
+    await db.backup(destino, { attached: 'usuario' });
+
+    return destino;
 }
 
 function checkpointBanco() {
@@ -3579,6 +4104,14 @@ function encerrarBanco() {
 
     try {
         db.pragma('wal_checkpoint(TRUNCATE)');
+    } catch (erro) {}
+
+    try {
+        db.pragma('usuario.wal_checkpoint(TRUNCATE)');
+    } catch (erro) {}
+
+    try {
+        db.pragma('optimize');
     } catch (erro) {}
 
     try {
@@ -3595,20 +4128,32 @@ function buscarQuestoesTexto(termo, limite = 50) {
 
     let ids = [];
 
-    try {
-        ids = db.prepare(`
-            SELECT rowid AS id
-            FROM questoes_fts
-            WHERE questoes_fts MATCH ?
-            LIMIT ?
-        `).all(limpo + '*', limite).map(linha => linha.id);
-    } catch (erro) {
-        // Fallback para LIKE.
+    // FTS5 para termos com 3 ou mais caracteres; LIKE só para prefixos curtos.
+    if (limpo.length < 3) {
         ids = db.prepare(`
             SELECT id FROM questoes
             WHERE enunciado LIKE ?
             LIMIT ?
         `).all('%' + limpo + '%', limite).map(linha => linha.id);
+    } else {
+        try {
+            ids = db.prepare(`
+                SELECT rowid AS id
+                FROM questoes_fts
+                WHERE questoes_fts MATCH ?
+                LIMIT ?
+            `).all(limpo + '*', limite).map(linha => linha.id);
+        } catch (erro) {
+            ids = [];
+        }
+
+        if (ids.length === 0) {
+            ids = db.prepare(`
+                SELECT id FROM questoes
+                WHERE enunciado LIKE ?
+                LIMIT ?
+            `).all('%' + limpo + '%', limite).map(linha => linha.id);
+        }
     }
 
     if (ids.length === 0) return [];
@@ -3824,6 +4369,16 @@ function deduplicarQuestoes() {
         apagarRevisao: db.prepare('DELETE FROM revisoes WHERE questao_id = ?'),
         moverSessaoQuestao: db.prepare('UPDATE OR IGNORE sessoes_questoes SET questao_id = ? WHERE questao_id = ?'),
         apagarSessaoQuestao: db.prepare('DELETE FROM sessoes_questoes WHERE questao_id = ?'),
+        moverFavorito: db.prepare(`
+            INSERT OR IGNORE INTO favoritos (questao_id, created_at)
+            SELECT ?, created_at FROM favoritos WHERE questao_id = ?
+        `),
+        apagarFavorito: db.prepare('DELETE FROM favoritos WHERE questao_id = ?'),
+        moverCadernoQuestao: db.prepare(`
+            INSERT OR IGNORE INTO caderno_questoes (caderno_id, questao_id)
+            SELECT caderno_id, ? FROM caderno_questoes WHERE questao_id = ?
+        `),
+        apagarCadernoQuestao: db.prepare('DELETE FROM caderno_questoes WHERE questao_id = ?'),
         apagarQuestao: db.prepare('DELETE FROM questoes WHERE id = ?')
     };
 
@@ -3847,6 +4402,10 @@ function deduplicarQuestoes() {
                 comando.apagarRevisao.run(item.id);
                 comando.moverSessaoQuestao.run(keeper, item.id);
                 comando.apagarSessaoQuestao.run(item.id);
+                comando.moverFavorito.run(keeper, item.id);
+                comando.apagarFavorito.run(item.id);
+                comando.moverCadernoQuestao.run(keeper, item.id);
+                comando.apagarCadernoQuestao.run(item.id);
                 comando.apagarQuestao.run(item.id);
                 removidas++;
             }
@@ -4576,10 +5135,14 @@ function normalizarDisciplinasExistentes() {
 }
 
 module.exports = {
+    TABELAS_ACERVO,
+    TABELAS_USUARIO,
     initializeDatabase,
+    normalizarDisciplina,
     listarQuestoes,
     listarQuestoesLeves,
     listarQuestoesBanco,
+    listarQuestoesDiscursivas,
     listarIdsQuestoesBanco,
     obterFiltrosBanco,
     cadastrarQuestao,
@@ -4625,11 +5188,14 @@ module.exports = {
     mapearDisciplinasMaterial,
     atualizarMaterial,
     excluirMaterial,
+    dividirBancoLegado,
+    restaurarBancoDeArquivo,
     substituirPaginasMaterial,
     salvarAnotacao,
     listarQuestoesComErro,
     alternarFavorito,
     criarBackup,
+    criarBackupUsuario,
     encerrarBanco,
     checkpointBanco,
     auditarBanco,
@@ -5067,7 +5633,21 @@ function excluirQuestao(id) {
         throw new Error('Questão não encontrada.');
     }
 
-    db.prepare('DELETE FROM questoes WHERE id = ?').run(id);
+    // O progresso do usuário fica em usuario.db; as chaves estrangeiras não
+    // fazem exclusão em cascata entre arquivos diferentes.
+    const transacao = db.transaction(() => {
+        for (const tabela of [
+            'sessoes_questoes', 'tentativas', 'revisoes', 'anotacoes',
+            'favoritos', 'caderno_questoes'
+        ]) {
+            db.prepare(
+                `DELETE FROM usuario.${tabela} WHERE questao_id = ?`
+            ).run(id);
+        }
+        db.prepare('DELETE FROM questoes WHERE id = ?').run(id);
+    });
+
+    transacao();
 
     return { sucesso: true };
 }

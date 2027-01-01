@@ -410,6 +410,59 @@ async function principal() {
     const sugestoes = await avaliar(`window.bancoQuestoes.sugerirPaginaMaterial(${qFilo})`);
     ok(Array.isArray(sugestoes) && sugestoes.length >= 1 && sugestoes[0].pagina === 1, 'Sugestão de página funciona pela ponte do Electron.');
 
+    // 8. Acessibilidade: atalho de pulo, aria-current e paleta por teclado.
+    ok(
+        await avaliar(`Boolean(document.querySelector('.pular-conteudo[href="#conteudoPrincipal"]') && document.getElementById('conteudoPrincipal'))`),
+        'A interface oferece atalho para pular ao conteúdo.'
+    );
+    ok(
+        await avaliar('document.querySelector(".nav-item.ativo")?.getAttribute("aria-current") === "page"'),
+        'O item ativo da navegação tem aria-current="page".'
+    );
+    await avaliar(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);
+    await aguardar('document.querySelector("#paletaComandos")?.open', 'paleta abrir por Ctrl+K');
+    await preencher('#paletaInput', 'banco');
+    await aguardar('document.querySelectorAll("#paletaResultados [role=option][data-view]").length >= 1', 'resultados da paleta');
+    ok(
+        await avaliar('document.querySelector("#paletaInput").getAttribute("aria-activedescendant") === document.querySelector("#paletaResultados [role=option].ativa")?.id'),
+        'A paleta marca a primeira opção como ativa para leitores de tela.'
+    );
+    await avaliar(`document.querySelector('#paletaInput').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))`);
+    ok(
+        await avaliar(`Boolean(document.querySelector('#paletaResultados [role=option][aria-selected="true"]'))`),
+        'As setas selecionam uma opção da paleta.'
+    );
+    await avaliar(`document.querySelector('#paletaInput').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`);
+    await aguardar('!document.querySelector("#paletaComandos").open && document.querySelector(".view.ativa")?.id === "view-banco"', 'Enter abre a opção da paleta');
+    ok(
+        await avaliar('document.activeElement === document.querySelector("#view-banco h1")'),
+        'Ao trocar de tela pelo teclado, o foco vai para o título da tela.'
+    );
+
+    // 8b. A paleta trata HTML vindo das questões como texto.
+    await avaliar(`window.bancoQuestoes.cadastrar({
+        disciplina: 'Teste',
+        enunciado: '<b>chavepaleta</b> <img src=x onerror="window.__xss=1">',
+        tipo: 'certo_errado',
+        gabarito: 'Certo'
+    })`);
+    await avaliar(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))`);
+    await aguardar('document.querySelector("#paletaComandos")?.open', 'paleta reabrir');
+    await preencher('#paletaInput', 'chavepaleta');
+    await aguardar('document.querySelector("#paletaResultados .paleta-item")?.textContent.includes("chavepaleta")', 'resultado da paleta com HTML');
+    ok(
+        await avaliar(`(() => {
+            const r = document.querySelector('#paletaResultados');
+            return Boolean(r.querySelector('.paleta-item'))
+                && !r.querySelector('.paleta-item b')
+                && !r.querySelector('img')
+                && r.textContent.includes('<b>chavepaleta</b>')
+                && !window.__xss;
+        })()`),
+        'A paleta mostra texto com HTML como texto, não como marcação.'
+    );
+    await avaliar(`document.querySelector('#paletaInput').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+
     ok(errosConsole.length === 0, 'Sem erros no console: ' + errosConsole.join(' | '));
     ok(excecoes.length === 0, 'Sem exceções não tratadas: ' + excecoes.join(' | '));
 

@@ -34,10 +34,10 @@ def caminho_banco():
     import os
     appdata = os.environ.get('APPDATA')
     if appdata:
-        candidato = Path(appdata) / 'bancoquestoes' / 'database' / 'questoes.db'
+        candidato = Path(appdata) / 'bancoquestoes' / 'database' / 'acervo.db'
         if candidato.exists():
             return candidato
-    return RAIZ / 'database' / 'questoes.db'
+    return RAIZ / 'database' / 'acervo.db'
 
 
 def texto_do_pdf_local(nome):

@@ -10,6 +10,8 @@ Uso:
     .venv/Scripts/python.exe recalcular_revisoes.py            # aplica no banco real
     .venv/Scripts/python.exe recalcular_revisoes.py --simular  # so mostra o que mudaria
     .venv/Scripts/python.exe recalcular_revisoes.py --db copia.db --simular
+
+As revisoes ficam em usuario.db. Use --db para apontar para outra copia.
 """
 
 import argparse
@@ -21,7 +23,7 @@ from datetime import datetime
 INTERVALOS = [3, 7, 15, 30, 60]
 
 DB_PATH = os.path.join(
-    os.environ.get('APPDATA', ''), 'bancoquestoes', 'database', 'questoes.db'
+    os.environ.get('APPDATA', ''), 'bancoquestoes', 'database', 'usuario.db'
 )
 SNAPSHOT_DIR = os.path.join(tempfile.gettempdir(), 'revisoes_verificacao', 'database')
 
@@ -36,7 +38,7 @@ def main():
     parser = argparse.ArgumentParser(
         description='Recalcula revisoes com intervalo de 1 dia para o novo esquema (3, 7, 15, 30, 60 dias).'
     )
-    parser.add_argument('--db', default=DB_PATH, help='caminho do banco (padrao: banco real do app)')
+    parser.add_argument('--db', default=DB_PATH, help='caminho do banco de revisoes (padrao: usuario.db do app)')
     parser.add_argument('--simular', action='store_true', help='apenas mostra as mudancas, sem gravar')
     args = parser.parse_args()
 
@@ -49,7 +51,7 @@ def main():
     if not simular:
         marca = datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
         backup_path = os.path.join(
-            os.path.dirname(db_path), f'questoes_backup_revisoes_{marca}.db'
+            os.path.dirname(db_path), f'usuario_backup_revisoes_{marca}.db'
         )
 
         origem = sqlite3.connect(db_path, timeout=15)
@@ -130,7 +132,7 @@ def main():
     else:
         # Snapshot consistente para a verificacao com o codigo do app.
         os.makedirs(SNAPSHOT_DIR, exist_ok=True)
-        copia = sqlite3.connect(os.path.join(SNAPSHOT_DIR, 'questoes.db'))
+        copia = sqlite3.connect(os.path.join(SNAPSHOT_DIR, 'usuario.db'))
         con.backup(copia)
         copia.close()
         print(f'\nSnapshot para verificacao: {SNAPSHOT_DIR}')
